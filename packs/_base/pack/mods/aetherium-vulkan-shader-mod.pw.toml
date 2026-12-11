@@ -1,0 +1,14 @@
+name = "Aetherium - Vulkan Shader"
+filename = "aetherium-0.1.4-mc26.3-fabric.jar"
+side = "client"
+pin = true
+
+[download]
+hash-format = "sha1"
+hash = "acb850b335389390053a38c081ec11d6f6e70ceb"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9946648
+project-id = 1730933

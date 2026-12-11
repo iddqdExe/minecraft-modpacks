@@ -1,0 +1,186 @@
+hash-format = "sha256"
+
+[[files]]
+file = "mods/advancement-plaques.pw.toml"
+hash = "e221dad5ee1680148c05ed4e1f9dff963861b2a5844c6a24a9699f03e5aac394"
+metafile = true
+
+[[files]]
+file = "mods/aetherium-vulkan-shader-mod.pw.toml"
+hash = "478847c7c87e9760858307928bc558f5e9da502851a6608db22b7014c8a7d991"
+metafile = true
+
+[[files]]
+file = "mods/appleskin.pw.toml"
+hash = "ff675667f4c6924a9eaebc42dc2df5306dc5e8b005e931d9d8b73cebad67d5eb"
+metafile = true
+
+[[files]]
+file = "mods/better-advancements.pw.toml"
+hash = "1902870887f8aa75b3b1880bc7295d10312265dac408d361aad6019f2cb56872"
+metafile = true
+
+[[files]]
+file = "mods/c2me-fabric.pw.toml"
+hash = "21d83b437d13e672c12f4760320c0b487ab8fbc6bd5f5a4a051ef54a44ebea21"
+metafile = true
+
+[[files]]
+file = "mods/cristel-lib.pw.toml"
+hash = "26d1ab497ef70c80f9a429872faa0efcc308c36db4e8f42c78325a46b7f4c58c"
+metafile = true
+
+[[files]]
+file = "mods/distanthorizons.pw.toml"
+hash = "480b8bddc3670454a76c48c82967c72b80110066ceb16e7b1f9bd2cfe3bc8f0c"
+metafile = true
+
+[[files]]
+file = "mods/dungeons-and-taverns.pw.toml"
+hash = "769d23f88efc89fa454620d53716fe19ee090421818daffed5ba21676e874af2"
+metafile = true
+
+[[files]]
+file = "mods/dynamic-fps.pw.toml"
+hash = "4b17d4ef5dd3aece981665024cfeac12b88f869ca104ee276397543ef35b102b"
+metafile = true
+
+[[files]]
+file = "mods/entity-model-features.pw.toml"
+hash = "496a3957e7b14c2feb8baf83af640836874305312bfdb3baaa12f656065b7532"
+metafile = true
+
+[[files]]
+file = "mods/entityculling.pw.toml"
+hash = "776163886f16a283c807b51dc8be1a544c90a4c7eec92a4cc435db71f339a5eb"
+metafile = true
+
+[[files]]
+file = "mods/entitytexturefeatures.pw.toml"
+hash = "7cc96803724c8b34bf026d768a6dde18d5bd2eeaf23d261a2c4a535544263b31"
+metafile = true
+
+[[files]]
+file = "mods/essential.pw.toml"
+hash = "9792b6569d001ea4a95e86e811b62aa23fa1736a1d0c50e8de976b7e628d78ab"
+metafile = true
+
+[[files]]
+file = "mods/explorify.pw.toml"
+hash = "133a8fa53146424351e19d604b1d47a100797a3361b8cb3c2ee8971ee84f63b4"
+metafile = true
+
+[[files]]
+file = "mods/fabric-api.pw.toml"
+hash = "dc58c1bbf0b6344f84dcd6f57cd67d61e0eaec018e5492ef93b858dfdbcd4324"
+metafile = true
+
+[[files]]
+file = "mods/ferrite-core.pw.toml"
+hash = "069d81cab53c0141459ad4d70bcf3e10f17652f24cc62d3b4a0fc2cd2b700871"
+metafile = true
+
+[[files]]
+file = "mods/iceberg.pw.toml"
+hash = "48b9011489f9adc168df5ac842c605e4ed1854a5a5eafcbc16fc181cb818c87e"
+metafile = true
+
+[[files]]
+file = "mods/jade.pw.toml"
+hash = "6a9c2f3995f8bf6d9b5dc0f711f22665c3c0ad488b0f4f04cf423c6f1f305ba6"
+metafile = true
+
+[[files]]
+file = "mods/jei.pw.toml"
+hash = "0598bd1828bea4bc97f6af58ececc9fb54c2a07a016270fab68beec0dd2e8234"
+metafile = true
+
+[[files]]
+file = "mods/lithium.pw.toml"
+hash = "e261f22c7f691acd2d361877e7142f71060d14f3d4cac4110940137c20ce997a"
+metafile = true
+
+[[files]]
+file = "mods/lithostitched.pw.toml"
+hash = "94ab6e5087d2611affab953f3e7d368dcb860e99d6bcd4d360f7876101683ecf"
+metafile = true
+
+[[files]]
+file = "mods/mezzconfig.pw.toml"
+hash = "f3a9e417455555742ecdfbd8b93ace320719625ad3d04338f4ac69590e381429"
+metafile = true
+
+[[files]]
+file = "mods/modmenu.pw.toml"
+hash = "96af9f932b4186b74202536db0b44e96f77acf71f328a453bb1d6e7cea1c21b4"
+metafile = true
+
+[[files]]
+file = "mods/moogs-structure-lib.pw.toml"
+hash = "8b68c532108d5cdfb74064065640b3bfa46c631de7286dcd05f66a641bdd1514"
+metafile = true
+
+[[files]]
+file = "mods/moogs-voyager-structures.pw.toml"
+hash = "5a25dcfd9397f40ce4daab3d15e328f20d915f58c18b7c5a5303257672315306"
+metafile = true
+
+[[files]]
+file = "mods/mouse-tweaks.pw.toml"
+hash = "d9f809b321cdd117600e45f92215c8e750ed0b65641c18d394bb4c111019581d"
+metafile = true
+
+[[files]]
+file = "mods/not-enough-animations.pw.toml"
+hash = "7172be35fa0b668edcb0599e6f507e92b14f13f3d90d2c99028e456fb2994a07"
+metafile = true
+
+[[files]]
+file = "mods/nullscape.pw.toml"
+hash = "5b6531cb49ccb6d2c07a9cfe992260e5bcfbdf3d8de3a87d58217fba95e277da"
+metafile = true
+
+[[files]]
+file = "mods/placeholder-api.pw.toml"
+hash = "4d3d2ad41a037af6f78e2a6c2908c4098bb0b5c03ad0d2711a0c0c6df5e7a172"
+metafile = true
+
+[[files]]
+file = "mods/punchy-fpa.pw.toml"
+hash = "7eebd0c934822a6261197528ca9ca31e7c1b126e67a43f41cf7a3d5e0e9e984b"
+metafile = true
+
+[[files]]
+file = "mods/scalablelux.pw.toml"
+hash = "d8933d8214355ceb7022346c2fd97e08b2669271c9f8d4bc095f93426ceef4f7"
+metafile = true
+
+[[files]]
+file = "mods/sodium.pw.toml"
+hash = "e98ff6ab9253c4f6555b56a64fda393a899551b18d8e5a52908e05ac2def1d49"
+metafile = true
+
+[[files]]
+file = "mods/tectonic.pw.toml"
+hash = "84267ab7d962c58be573737a4bd8a12fe53273cfa522d8323e7e0c2347ed059d"
+metafile = true
+
+[[files]]
+file = "mods/terralith.pw.toml"
+hash = "11753ff4740122b98d7b0aae3eccda9a4ff289c23448c7abfd0c8dbc425b10c7"
+metafile = true
+
+[[files]]
+file = "mods/towns-and-towers.pw.toml"
+hash = "4e491951aa63bf70f11242b8165673e88fdb01e7b4510f4aa50d61d60dc3b266"
+metafile = true
+
+[[files]]
+file = "resourcepacks/fresh-animations.pw.toml"
+hash = "817c682d213e4d8ef43a4b1c674c17970b2368dee45b793f53e009f4f4a95384"
+metafile = true
+
+[[files]]
+file = "shaderpacks/ethereal-vulkan-shader.pw.toml"
+hash = "ae978ad383e5b42fdf8740d44fcf162fb68ad6fed0258d984191a3018498352e"
+metafile = true

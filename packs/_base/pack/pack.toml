@@ -1,0 +1,13 @@
+name = "Фундамент"
+author = "iddqdExe"
+version = "0.1.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "5de6580c426e2baa6d0ffb06b75022ba73003862526a84b4d62c07c06bd64058"
+
+[versions]
+fabric = "0.20.1"
+minecraft = "26.3"

@@ -4,13 +4,13 @@
 
 | Мод / пак | Источник | Лицензия | Статус | Заметки |
 |---|---|---|---|---|
-| Aetherium (SpxceBod) | CurseForge, GitHub | LGPL-3.0 | ✅ | Загрузчик шейдеров для встроенного Vulkan. Fabric и NeoForge, нужен Sodium 0.9.2+. На CurseForge уже 0.1.4 |
-| Ethereal – Vulkan Shader | только CurseForge | ARR | ✅ | Шейдерпак под Aetherium 0.1.1+. Опционально Distant Horizons 3.3.4. В публичный .mrpack не попадёт |
+| Aetherium (SpxceBod) | CurseForge, GitHub | LGPL-3.0 | ✅ | Загрузчик шейдеров для встроенного Vulkan. Fabric и NeoForge, нужен Sodium 0.9.2+. В фундаменте 0.1.4 (закреплена). Шейдерпаки читает из папки `shaderpacks`; по описанию работает с Distant Horizons |
+| Ethereal – Vulkan Shader | только CurseForge | ARR | ✅ | Шейдерпак под Aetherium 0.1.1+. Опционально Distant Horizons 3.3.4. В Sodium выключить Use Fog Occlusion, иначе мир обрезается ~96 блоками в Незере и под водой. В публичный .mrpack не попадёт |
 | Iris, OptiFine, другие шейдерные моды | — | — | ❌ | Не ставятся рядом с Aetherium |
 | Lunar Client | — | — | ❌ | Принудительно включает OpenGL |
 | Voxy | Modrinth | ARR | ❌ | Требует OpenGL 4.6 |
 | Create Fly (Create 6.0.9 на Fabric) | Modrinth, CurseForge | CC0 | ⚠️ | Своя копия Flywheel на прямом OpenGL; жёсткая привязка к OpenGL в перезагрузке ресурсов роняет игру на другом бэкенде. Готовый патч только под VulkanMod. С шейдерами Flywheel-ускорение отключается |
-| Distant Horizons | Modrinth | LGPL-3.0 | ⚠️ | По FAQ рисует через OpenGL или Vulkan; Ethereal заявляет поддержку 3.3.4 |
+| Distant Horizons | Modrinth | LGPL-3.0 | ⚠️ | По FAQ рисует через OpenGL или Vulkan; Ethereal заявляет поддержку 3.3.4. В фундаменте 3.3.4 закреплена, хотя на Modrinth уже 3.4.1 |
 | Entity Culling | Modrinth | tr7zw Protective | ⚠️ | Вмешивается в отрисовку сущностей; Create-шкивы — в белый список |
 | Punchy! | Modrinth, CurseForge | ARR | ⚠️ | Меняет отрисовку рук и предметов от первого лица |
 | Not Enough Animations | Modrinth | tr7zw Protective | ⚠️ | Меняет позы модели игрока |

@@ -1,7 +1,6 @@
 # Фундамент (`_base`)
 
-Статус: черновик состава от 11.12.2026. packwiz-часть ещё не заведена: нужен доступ к API Modrinth,
-поэтому команды ниже запускаем на Mac или в сессии Claude Code.
+Статус: packwiz-часть заведена 11.12.2026 (`pack/`, 37 файлов), в игре ещё не проверена.
 
 Фундамент — моды, которые стоят в каждой сборке хаба. Новая сборка = копия `_base` + моды её направления.
 Сам по себе фундамент — это расширенная ваниль: быстрее, красивее, с дальней прорисовкой, живыми анимациями
@@ -26,6 +25,11 @@
 | Aetherium | шейдерпаки на встроенном Vulkan | CurseForge | клиент | ✅ |
 | Ethereal – Vulkan Shader | шейдерпак (ARR — только ссылкой) | CurseForge | клиент | ✅ |
 | Mod Menu | список модов и вход в их настройки | Modrinth | клиент | низкий риск |
+
+- Шейдерпаки Aetherium читает из папки `shaderpacks`, zip не распаковываем. Включение: клавиша O → Ethereal → Apply,
+  клавиша K включает и выключает шейдер.
+- Для Ethereal в Sodium выключаем Use Fog Occlusion (Настройки видео → Производительность), иначе мир обрезается
+  примерно на 96 блоках в Незере и под водой. Пока это ручная настройка.
 
 ## Производительность
 | Мод | Зачем | Источник | Сторона | Vulkan |
@@ -70,7 +74,7 @@
   Решение окончательное до создания игрового мира: рельеф потом не поменять без швов на границах чанков.
 - Dungeons and Taverns берём только ради структур. Его ~18 чар отключаем датапаком Dungeons and Taverns
   Enchant Disabler (MIT, есть под 26.3): вместо них в сундуках будут ванильные чары. Это датапак, а не мод,
-  поэтому нужен загрузчик глобальных датапаков — выберем при сборке стенда. Совместимость с DnT 5.x автор
+  поэтому нужен загрузчик глобальных датапаков — выберем при сборке стенда. Совместимость с DnT 6.x (в фундаменте 6.2.0) автор
   не подтверждал: проверяем на стенде, при необходимости делаем свой датапак на его основе.
   NoFun DnT не подходит: остановился на 1.21.10.
 - Незер пока без изменений: Incendium отпал, в нём новые мобы и босс.
@@ -97,7 +101,7 @@
 | AppleSkin | сытость и насыщение на HUD | Modrinth | обе | низкий риск |
 | Mouse Tweaks | удобное перетаскивание и раскладка в инвентаре | Modrinth | клиент | низкий риск |
 | Better Advancements | окно достижений на весь экран, крупнее текст и иконки | Modrinth | клиент | низкий риск |
-| Advancement Plaques | эффектные плашки вместо всплывашек о достижении; нужны Iceberg и Forge Config API Port | Modrinth | клиент | низкий риск |
+| Advancement Plaques | эффектные плашки вместо всплывашек о достижении; нужна Iceberg. Forge Config API Port packwiz зависимостью не подтянул — проверить при запуске | Modrinth | клиент | низкий риск |
 
 - JEI выбран вместо REI (решение 11.12.2026): без лишних зависимостей, а будущий порт EMI подхватывает рецепты JEI.
 - JEI с версии 1.21.2 нужен и на сервере, чтобы рецепты дошли до клиента. В одиночной игре и при хостинге
@@ -134,17 +138,18 @@
 | ModernFix | остановился на 26.1.2 | LGPL-3.0 | кандидат на порт |
 | EMI | остановился на 1.21.1 | MIT | кандидат на порт |
 
-## Как завести packwiz-часть
+## Как собрана packwiz-часть
+Так заведена `pack/` 11.12.2026. Команды пригодятся, если собирать заново.
 ```
 cd packs/_base/pack
-packwiz init --name "Фундамент" --mc-version 26.3 --modloader fabric --fabric-version 0.20.1
+packwiz init --name "Фундамент" --author "iddqdExe" --version "0.1.0" --mc-version 26.3 --modloader fabric --fabric-version 0.20.1
 
 # ядро
 packwiz mr add fabric-api
 packwiz mr add sodium
 packwiz mr add modmenu
 packwiz cf add aetherium-vulkan-shader-mod
-packwiz cf add ethereal-vulkan-shader
+packwiz cf add --meta-folder shaderpacks ethereal-vulkan-shader   # зависимость Sodium с CurseForge НЕ принимать
 
 # производительность
 packwiz mr add lithium
@@ -155,7 +160,7 @@ packwiz mr add entityculling
 packwiz mr add dynamic-fps
 
 # дальность прорисовки
-packwiz mr add distanthorizons        # выбрать версию 3.3.4
+packwiz mr add --project-id uCdwusMi --version-id TGgEbP9A   # Distant Horizons 3.3.4-26.3
 
 # мир
 packwiz mr add terralith              # Lithostitched подтянется как зависимость
@@ -179,12 +184,22 @@ packwiz mr add jade
 packwiz mr add appleskin
 packwiz mr add mouse-tweaks
 packwiz mr add Q2OqKxDG              # Better Advancements
-packwiz mr add 9NM0dXub              # Advancement Plaques; Iceberg и Forge Config API Port — зависимостями
+packwiz mr add 9NM0dXub              # Advancement Plaques; Iceberg подтянется зависимостью
 
 # кооператив
 packwiz mr add essential
+
+# версии, завязанные друг на друга, закрепляем от packwiz update
+packwiz pin sodium
+packwiz pin aetherium-vulkan-shader-mod
+packwiz pin ethereal-vulkan-shader
+packwiz pin distanthorizons
 ```
-Остальные зависимости (Cloth Config и подобные) packwiz предложит добавить сам.
+- Остальные зависимости packwiz предлагает добавить сам.
+- Ethereal объявляет зависимость Sodium с CurseForge. Если её принять, она перезапишет `mods/sodium.pw.toml`
+  записью с CurseForge, и Sodium выпадет из открытого .mrpack. Если так вышло — повторить `packwiz mr add sodium`.
+- Без `--meta-folder shaderpacks` packwiz кладёт Ethereal в корень пакета: категорию шейдеров CurseForge он не знает.
+- Для `Aetherium`, `Ethereal` и `Fresh Animations` packwiz не знает сторону и ставит `both` — вручную меняем на `client`.
 
 ## Слои направлений (следующий шаг)
 Кроме фундамента, будут общие наборы под направления: например «мобы», «техника на Create», «прогрессия».
@@ -196,6 +211,12 @@ packwiz mr add essential
 - 11.12.2026: карта в фундамент не входит; Dungeons and Taverns — только структуры, его чары отключаем.
 - 11.12.2026: выбран JEI; Tectonic берём с проверкой на стенде; для кооператива добавлен Essential.
 - 11.12.2026: для красивых достижений добавлены Better Advancements и Advancement Plaques.
+- 11.12.2026: заведена packwiz-часть: 37 файлов (моды, зависимости, ресурспак, шейдерпак). Закреплены Sodium 0.9.4,
+  Aetherium 0.1.4, Ethereal 1.0.2 и Distant Horizons 3.3.4. На Modrinth уже есть DH 3.4.1, но держим 3.3.4,
+  пока Ethereal не подтвердит новую.
 
 ## Открытые вопросы
 - Какой загрузчик глобальных датапаков взять для Enchant Disabler.
+- Нужен ли Advancement Plaques на 26.3 мод Forge Config API Port: packwiz его зависимостью не подтянул.
+- Fog Occlusion для Ethereal: положить в сборку конфиг Sodium или оставить ручной настройкой.
+- Fresh Animations: включить ресурспак через options.txt с флагом preserve.
