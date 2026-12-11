@@ -1,0 +1,7 @@
+.DS_Store
+.idea/
+.vscode/
+# экспортированные сборки не храним в git
+*.mrpack
+*.zip
+dist/
