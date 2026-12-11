@@ -1,0 +1,13 @@
+name = "Reliable Recipes"
+filename = "reliable_recipes-3.9.1+26.3-fabric.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Hl4ARA1z/versions/1VRPQawY/reliable_recipes-3.9.1%2B26.3-fabric.jar"
+hash-format = "sha512"
+hash = "86ccef5c57740f03a5144d9c9d3964571125c540aca1cd31017a42bf845820be4189fa833acab96986201baf5e68c0d468add566820e45d5ac462a039af033ef"
+
+[update]
+[update.modrinth]
+mod-id = "Hl4ARA1z"
+version = "1VRPQawY"

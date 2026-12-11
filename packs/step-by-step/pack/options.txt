@@ -1,0 +1,6 @@
+version:5023
+graphicsPreset:"custom"
+preferredGraphicsBackend:"vulkan"
+renderDistance:32
+simulationDistance:12
+resourcePacks:["vanilla","punchy:punchy"]

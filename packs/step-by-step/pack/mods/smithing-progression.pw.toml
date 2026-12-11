@@ -1,0 +1,13 @@
+name = "Smithing Progression"
+filename = "Smithing-Progression-1.21.110+26-universal.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "6b3dc53f047fd9bef691b782ba1a6ad94055e4a1"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9247418
+project-id = 1712045

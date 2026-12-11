@@ -1,0 +1,14 @@
+name = "Ethereal - Vulkan Shader"
+filename = "Ethereal1.0.2.zip"
+side = "client"
+pin = true
+
+[download]
+hash-format = "sha1"
+hash = "99fd8708043522c4d3815ec72a1e47d3d8832d41"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10142766
+project-id = 1768530

@@ -1,0 +1,310 @@
+hash-format = "sha256"
+
+[[files]]
+file = "config/baunilla/primity.json5"
+hash = "7fdf357add39b68273fbb3ac335daaaf565e70d25737406085644caab80bb657"
+
+[[files]]
+file = "config/sodium-options.json"
+hash = "b13939455b06ff90ade9f021a17e437ced12f6af0dab2e2335b6f3c5b5855f06"
+preserve = true
+
+[[files]]
+file = "datapacks/dnt-enchant-disabler.pw.toml"
+hash = "44d490da6fb9fcd6f464a6f69b7ee6cfcb3365ab9893dfeb6ac5c6f7771801b6"
+metafile = true
+
+[[files]]
+file = "datapacks/shared-lives/data/minecraft/tags/function/load.json"
+hash = "3b95b3fcf14ca978e72958032b517e30ee7012fe1cc3fb21b69174a9b1285fca"
+
+[[files]]
+file = "datapacks/shared-lives/data/minecraft/tags/function/tick.json"
+hash = "e330f70b0e0569812f465c273081ac4f00b0bd05f5a2428c18542659080b4b00"
+
+[[files]]
+file = "datapacks/shared-lives/data/sbs_lives/function/add.mcfunction"
+hash = "95c4e30344257a4dc0f40417de44c490586bc29cdb3340c6b1a68a6ec638d403"
+
+[[files]]
+file = "datapacks/shared-lives/data/sbs_lives/function/eliminate.mcfunction"
+hash = "a0ec309ef40660e017617bae15406500c749646a1f74d0c050d3005fa0ff1fda"
+
+[[files]]
+file = "datapacks/shared-lives/data/sbs_lives/function/game_over.mcfunction"
+hash = "e9bb5d9200898d7fee8a484e28eacb83aeeeff13ca6722fb3bb88f400d29a514"
+
+[[files]]
+file = "datapacks/shared-lives/data/sbs_lives/function/hide.mcfunction"
+hash = "55a10ba0226114d70966bfde7637b471302a798b40043c7e6a171a183e305175"
+
+[[files]]
+file = "datapacks/shared-lives/data/sbs_lives/function/init.mcfunction"
+hash = "c42396185ac599cd082ce1efc03735d713675f77dd56c20bbaa07bbc811da36a"
+
+[[files]]
+file = "datapacks/shared-lives/data/sbs_lives/function/load.mcfunction"
+hash = "d00fb26bbc4579fa1f4e3a80156f7b627efd30d29847a4f00c3e545319e66b2b"
+
+[[files]]
+file = "datapacks/shared-lives/data/sbs_lives/function/on_death.mcfunction"
+hash = "3755690554b3465555280fb85b3c538ead3b2c961792a704e0c1957880f8e63f"
+
+[[files]]
+file = "datapacks/shared-lives/data/sbs_lives/function/revive.mcfunction"
+hash = "913eabc054e8ad1c6b75e4bc608475a456b441ef80ab0712e8edcf2dbc4163c9"
+
+[[files]]
+file = "datapacks/shared-lives/data/sbs_lives/function/set.mcfunction"
+hash = "d77eace7013d1e8d5746ef97b4278795462c1d47540adeb9992614f5e495b1d0"
+
+[[files]]
+file = "datapacks/shared-lives/data/sbs_lives/function/show.mcfunction"
+hash = "331d94f6555e68ffa68a58f1e02eb1a79acce1b4b78e65b947963928ae65cfb7"
+
+[[files]]
+file = "datapacks/shared-lives/data/sbs_lives/function/tick.mcfunction"
+hash = "89efb76cfc6ff3afcd188e3d778d19c6f30687d330ac4ba4bab3c7a0eba3bf2b"
+
+[[files]]
+file = "datapacks/shared-lives/data/sbs_lives/function/update_bar.mcfunction"
+hash = "9bda7ed27f5fd05cadcd2480151e8ceb9060329283c07ef5478a4b8a063b7d7b"
+
+[[files]]
+file = "datapacks/shared-lives/pack.mcmeta"
+hash = "78c19af719b4c9d1fce5a04a0ff3e63953398f43ea6b999d2bda795f2019d60e"
+
+[[files]]
+file = "global_packs/required_resources/fresh-animations.pw.toml"
+hash = "817c682d213e4d8ef43a4b1c674c17970b2368dee45b793f53e009f4f4a95384"
+metafile = true
+
+[[files]]
+file = "mods/advancement-plaques.pw.toml"
+hash = "e221dad5ee1680148c05ed4e1f9dff963861b2a5844c6a24a9699f03e5aac394"
+metafile = true
+
+[[files]]
+file = "mods/aetherium-vulkan-shader-mod.pw.toml"
+hash = "478847c7c87e9760858307928bc558f5e9da502851a6608db22b7014c8a7d991"
+metafile = true
+
+[[files]]
+file = "mods/appleskin.pw.toml"
+hash = "ff675667f4c6924a9eaebc42dc2df5306dc5e8b005e931d9d8b73cebad67d5eb"
+metafile = true
+
+[[files]]
+file = "mods/better-advancements.pw.toml"
+hash = "1902870887f8aa75b3b1880bc7295d10312265dac408d361aad6019f2cb56872"
+metafile = true
+
+[[files]]
+file = "mods/c2me-fabric.pw.toml"
+hash = "21d83b437d13e672c12f4760320c0b487ab8fbc6bd5f5a4a051ef54a44ebea21"
+metafile = true
+
+[[files]]
+file = "mods/cristel-lib.pw.toml"
+hash = "26d1ab497ef70c80f9a429872faa0efcc308c36db4e8f42c78325a46b7f4c58c"
+metafile = true
+
+[[files]]
+file = "mods/dungeons-and-taverns.pw.toml"
+hash = "769d23f88efc89fa454620d53716fe19ee090421818daffed5ba21676e874af2"
+metafile = true
+
+[[files]]
+file = "mods/dynamic-fps.pw.toml"
+hash = "4b17d4ef5dd3aece981665024cfeac12b88f869ca104ee276397543ef35b102b"
+metafile = true
+
+[[files]]
+file = "mods/entity-model-features.pw.toml"
+hash = "496a3957e7b14c2feb8baf83af640836874305312bfdb3baaa12f656065b7532"
+metafile = true
+
+[[files]]
+file = "mods/entityculling.pw.toml"
+hash = "776163886f16a283c807b51dc8be1a544c90a4c7eec92a4cc435db71f339a5eb"
+metafile = true
+
+[[files]]
+file = "mods/entitytexturefeatures.pw.toml"
+hash = "7cc96803724c8b34bf026d768a6dde18d5bd2eeaf23d261a2c4a535544263b31"
+metafile = true
+
+[[files]]
+file = "mods/essential.pw.toml"
+hash = "9792b6569d001ea4a95e86e811b62aa23fa1736a1d0c50e8de976b7e628d78ab"
+metafile = true
+
+[[files]]
+file = "mods/explorify.pw.toml"
+hash = "133a8fa53146424351e19d604b1d47a100797a3361b8cb3c2ee8971ee84f63b4"
+metafile = true
+
+[[files]]
+file = "mods/fabric-api.pw.toml"
+hash = "dc58c1bbf0b6344f84dcd6f57cd67d61e0eaec018e5492ef93b858dfdbcd4324"
+metafile = true
+
+[[files]]
+file = "mods/fabric-language-kotlin.pw.toml"
+hash = "df3067d110b603115321ce67f9839cdbd9d7105551215b8e354f8d058fa8511d"
+metafile = true
+
+[[files]]
+file = "mods/ferrite-core.pw.toml"
+hash = "069d81cab53c0141459ad4d70bcf3e10f17652f24cc62d3b4a0fc2cd2b700871"
+metafile = true
+
+[[files]]
+file = "mods/globalpacks.pw.toml"
+hash = "0ce66b214634ef9f9c673ceed8898cc7273475aae836e7ce696cf1b264b70f0b"
+metafile = true
+
+[[files]]
+file = "mods/iceberg.pw.toml"
+hash = "48b9011489f9adc168df5ac842c605e4ed1854a5a5eafcbc16fc181cb818c87e"
+metafile = true
+
+[[files]]
+file = "mods/ignity.pw.toml"
+hash = "e0ef734cfa6064569451ec06dacfb05c940d7ac8386ed98936c55e08ae348386"
+metafile = true
+
+[[files]]
+file = "mods/jade.pw.toml"
+hash = "6a9c2f3995f8bf6d9b5dc0f711f22665c3c0ad488b0f4f04cf423c6f1f305ba6"
+metafile = true
+
+[[files]]
+file = "mods/jei.pw.toml"
+hash = "0598bd1828bea4bc97f6af58ececc9fb54c2a07a016270fab68beec0dd2e8234"
+metafile = true
+
+[[files]]
+file = "mods/justquests.pw.toml"
+hash = "e50806dcaa3abcf3a8cc055ffd76bde03eb72c7c4b6fb181e4dbbf0fd2822612"
+metafile = true
+
+[[files]]
+file = "mods/lithium.pw.toml"
+hash = "e261f22c7f691acd2d361877e7142f71060d14f3d4cac4110940137c20ce997a"
+metafile = true
+
+[[files]]
+file = "mods/lithostitched.pw.toml"
+hash = "94ab6e5087d2611affab953f3e7d368dcb860e99d6bcd4d360f7876101683ecf"
+metafile = true
+
+[[files]]
+file = "mods/mezzconfig.pw.toml"
+hash = "f3a9e417455555742ecdfbd8b93ace320719625ad3d04338f4ac69590e381429"
+metafile = true
+
+[[files]]
+file = "mods/modmenu.pw.toml"
+hash = "96af9f932b4186b74202536db0b44e96f77acf71f328a453bb1d6e7cea1c21b4"
+metafile = true
+
+[[files]]
+file = "mods/moogs-structure-lib.pw.toml"
+hash = "8b68c532108d5cdfb74064065640b3bfa46c631de7286dcd05f66a641bdd1514"
+metafile = true
+
+[[files]]
+file = "mods/moogs-voyager-structures.pw.toml"
+hash = "5a25dcfd9397f40ce4daab3d15e328f20d915f58c18b7c5a5303257672315306"
+metafile = true
+
+[[files]]
+file = "mods/mouse-tweaks.pw.toml"
+hash = "d9f809b321cdd117600e45f92215c8e750ed0b65641c18d394bb4c111019581d"
+metafile = true
+
+[[files]]
+file = "mods/nullscape.pw.toml"
+hash = "5b6531cb49ccb6d2c07a9cfe992260e5bcfbdf3d8de3a87d58217fba95e277da"
+metafile = true
+
+[[files]]
+file = "mods/placeholder-api.pw.toml"
+hash = "4d3d2ad41a037af6f78e2a6c2908c4098bb0b5c03ad0d2711a0c0c6df5e7a172"
+metafile = true
+
+[[files]]
+file = "mods/primity.pw.toml"
+hash = "96ad9bceed33e11d14c95d8185516897f24ca7791bb8efab84bef30143990174"
+metafile = true
+
+[[files]]
+file = "mods/punchy-fpa.pw.toml"
+hash = "7eebd0c934822a6261197528ca9ca31e7c1b126e67a43f41cf7a3d5e0e9e984b"
+metafile = true
+
+[[files]]
+file = "mods/quest-plus.pw.toml"
+hash = "03c46ab0d24f55581af50a0a9d094a9f08354eedec5b9535ca5698736340ffc2"
+metafile = true
+
+[[files]]
+file = "mods/reliable-recipes.pw.toml"
+hash = "18eb3f31754133c6f17c3b6d2c3a91cea57c14eb36f230c8e8449b5d2c243202"
+metafile = true
+
+[[files]]
+file = "mods/reliable-remover.pw.toml"
+hash = "891db603b7d8ddf15ff9b4fd9c53fc7f220e9d24d8a6034538c35d7611089b25"
+metafile = true
+
+[[files]]
+file = "mods/scalablelux.pw.toml"
+hash = "d8933d8214355ceb7022346c2fd97e08b2669271c9f8d4bc095f93426ceef4f7"
+metafile = true
+
+[[files]]
+file = "mods/smithing-progression.pw.toml"
+hash = "83f738a24fba66b5f2f42f1b0eb9438961795970e4a1fcda8ea87d2357ca1b66"
+metafile = true
+
+[[files]]
+file = "mods/sodium.pw.toml"
+hash = "e98ff6ab9253c4f6555b56a64fda393a899551b18d8e5a52908e05ac2def1d49"
+metafile = true
+
+[[files]]
+file = "mods/techreborn.pw.toml"
+hash = "bbae25bd11dcdcaeadeb8633abdf976586f3b9f792212e9348034f5efca1398b"
+metafile = true
+
+[[files]]
+file = "mods/tectonic.pw.toml"
+hash = "37f7d74ac4334f6d8765cf4267a0a21ed7528cb56253abe0c5d5fdf6ab83ebbc"
+metafile = true
+
+[[files]]
+file = "mods/terralith.pw.toml"
+hash = "11753ff4740122b98d7b0aae3eccda9a4ff289c23448c7abfd0c8dbc425b10c7"
+metafile = true
+
+[[files]]
+file = "mods/towns-and-towers.pw.toml"
+hash = "4e491951aa63bf70f11242b8165673e88fdb01e7b4510f4aa50d61d60dc3b266"
+metafile = true
+
+[[files]]
+file = "mods/yacl.pw.toml"
+hash = "b8cf7111acc042453d826d6fa7725813ac32b65e7b1d026741323387023159a6"
+metafile = true
+
+[[files]]
+file = "options.txt"
+hash = "7652fd3524121f78762b38b2a82d74ab4539080dd898e4adb191a1b773e0c3d1"
+preserve = true
+
+[[files]]
+file = "shaderpacks/ethereal-vulkan-shader.pw.toml"
+hash = "ae978ad383e5b42fdf8740d44fcf162fb68ad6fed0258d984191a3018498352e"
+metafile = true

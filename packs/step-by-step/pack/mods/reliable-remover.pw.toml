@@ -1,0 +1,13 @@
+name = "Reliable Remover"
+filename = "reliable_remover-3.10.1+26.3-fabric.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/pLxsKvNt/versions/qDRuUp2A/reliable_remover-3.10.1%2B26.3-fabric.jar"
+hash-format = "sha512"
+hash = "8a215b2846b3c06d6fb68efed15bdd8c998fe84bf68e61026cbb242829e68aff4e9ccb53c0577bb937f4857df23528faa749cc3c9e014121ca043864d6d46530"
+
+[update]
+[update.modrinth]
+mod-id = "pLxsKvNt"
+version = "qDRuUp2A"

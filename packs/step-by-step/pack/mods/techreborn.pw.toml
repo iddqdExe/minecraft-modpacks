@@ -1,0 +1,13 @@
+name = "Tech Reborn"
+filename = "TechReborn-6.2.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/3eMENr4V/versions/CbObKkCr/TechReborn-6.2.2.jar"
+hash-format = "sha512"
+hash = "e73f33605a727a19e95afedc6241f84c976eb7ec5ad3ff5ae883f0b3f4720bbf56faeada9f095c92dbf9fdff2f96bf40fe5f5b2b6f09a8f409ee18b06fb9af02"
+
+[update]
+[update.modrinth]
+mod-id = "3eMENr4V"
+version = "CbObKkCr"

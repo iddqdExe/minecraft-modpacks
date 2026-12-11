@@ -1,0 +1,16 @@
+name = "Step By Step"
+author = "iddqdExe"
+version = "0.1.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "989b20a38ddf8a8a04308fdf4aaab8f80d4d8f55d98c488794b4f091fd3057b9"
+
+[versions]
+fabric = "0.20.1"
+minecraft = "26.3"
+
+[options]
+datapack-folder = "datapacks"

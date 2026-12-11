@@ -1,0 +1,13 @@
+name = "Ignity"
+filename = "ignity-0.1.2+26.3-fabric.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/rJPUABB9/versions/PRHVPo9e/ignity-0.1.2%2B26.3-fabric.jar"
+hash-format = "sha512"
+hash = "7e3ce3744a41b1c684d84e6fe5093dc10d43d8afd0fb654d8e306ac02cb8e54af1b380b10b7dfa23fd71f606ef63a51011a611cb1888710584dfb05305c6d1b4"
+
+[update]
+[update.modrinth]
+mod-id = "rJPUABB9"
+version = "PRHVPo9e"

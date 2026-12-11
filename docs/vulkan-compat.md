@@ -9,23 +9,24 @@
 | Iris, OptiFine, другие шейдерные моды | — | — | ❌ | Не ставятся рядом с Aetherium |
 | Lunar Client | — | — | ❌ | Принудительно включает OpenGL |
 | Voxy | Modrinth | ARR | ❌ | Требует OpenGL 4.6 |
-| Create Fly (Create 6.0.9 на Fabric) | Modrinth, CurseForge | CC0 | ⚠️ | Своя копия Flywheel на прямом OpenGL; жёсткая привязка к OpenGL в перезагрузке ресурсов роняет игру на другом бэкенде. Готовый патч только под VulkanMod. С шейдерами Flywheel-ускорение отключается |
+| Create Fly (Create 6.0.9 на Fabric) | Modrinth, CurseForge | CC0 | ⚠️ | 6.0.9-3 на стенде стартует на Vulkan: Flywheel не находит OpenGL и уходит на бэкенд `off` (без ускорения). Без шейдера механизмы рисуются и вращаются. С Ethereal подвижные части (шестерни, валы, колёса) рисуются мимо G-буфера: на фоне неба — чёрные, на фоне земли — полупрозрачные; статичные блоки в порядке. Причина: свои пайплайны Create (`entity_block_*`, `glowing`, `additive`, `cube`) сопоставлены с программами шейдера только для Iris (`IrisPipelinesMixin`), для Aetherium — нет. Исправляем в форке |
 | Distant Horizons | Modrinth | LGPL-3.0 | ✅ | Работает на Vulkan вместе с Ethereal, но выключает ванильный туман на границе прорисовки, и дальний мир обрывается резко. Ещё выключает облака, плавное появление чанков и улучшенную прозрачность. Из фундамента убран 11.12.2026 |
 | Entity Culling | Modrinth | tr7zw Protective | ✅ | Проверен на стенде: мобы и сундуки не пропадают. Вмешивается в отрисовку сущностей; Create-шкивы — в белый список |
 | Punchy! | Modrinth, CurseForge | ARR | ✅ | Проверен на стенде. Меняет отрисовку рук и предметов от первого лица |
 | Not Enough Animations | Modrinth | tr7zw Protective | ✅ | Проверен на стенде вместе с Punchy. Меняет позы модели игрока |
 | Entity Model Features + Entity Texture Features | Modrinth | LGPL-3.0 (EMF) | ✅ | Проверены на стенде с Fresh Animations и шейдером. Подменяют модели мобов; с ними Fresh Animations |
 | Essential | Modrinth, CurseForge | ARR | ⚠️ | Рисует косметику на модели игрока; Aetherium 0.1.2 исправлял её отрисовку. На стенде меню работает на Vulkan; хостинг с другом не проверен |
+| Smithing Progression | CurseForge, Modrinth | ARR на Modrinth, CC0 в jar | ⚠️ | Свои рендеры: фонари с подсветкой руд, пояс на модели игрока, анимации. На стенде (Step By Step) стартует на Vulkan, новый мир без ошибок; рендер отдельно не проверяли. Падает вместе с Not Enough Animations — см. packs/step-by-step/README.md |
 | ImmediatelyFast | Modrinth | LGPL-3.0 | ⚠️ | Настройки завязаны на OpenGL (проверка ошибок GL, фреймбуферы) |
 | More Culling | Modrinth | GPL-3.0 | ⚠️ | Вмешивается в рендер блоков; требует Cloth Config |
 | Xaero's Minimap / World Map | Modrinth | ARR | ⚠️ | Свой рендер карты. Не ставить вместе с XaeroPlus |
 
 Правило: мод со своим рендером проверяем на Vulkan до включения в сборку и записываем результат сюда.
-Стенд для проверки — фундамент `packs/_base`.
+Стенд для проверки — фундамент `packs/_base`, для модов Step By Step — `packs/step-by-step`.
 
 ## Стенд
 Игровой ПК: Windows 11, NVIDIA GeForce RTX 4080 SUPER, драйвер 621.47 (Vulkan 1.4.357). Лаунчер — Modrinth App,
-dev-инстанс `base-dev` (см. docs/dev-setup.md).
+dev-инстансы `base-dev` и `sbs-dev` (см. docs/dev-setup.md).
 
 ## Прогоны
 | Дата | Что | Результат |
@@ -34,3 +35,5 @@ dev-инстанс `base-dev` (см. docs/dev-setup.md).
 | 11.12.2026 | Tectonic 3.1.0+beta3 + Terralith | ❌ не запускается: бета объявляет `breaks: terralith`. Релиз 3.0.32 работает |
 | 11.12.2026 | Фундамент в мире (`stand-1`, творческий режим): шейдер Ethereal, рельеф, структуры, Незер и Энд, анимации, Entity Culling, удобства | ✅ всё работает, падений нет. С Ethereal около 115 FPS в 2560×1417 при лимите 120. В логе: ошибки в структуре Hamlet от Dungeons and Taverns (опечатка в блоке, нет части `hamlet/jockey`); Lithium и Aetherium переписывают один метод `PalettedContainer` — проблем не замечено |
 | 11.12.2026 | Distant Horizons 3.3.4 с Ethereal | Работает, но без тумана на границе прорисовки дальний мир обрывается резко → DH убран из фундамента |
+| 11.12.2026 | Step By Step (`sbs-dev`): слой прогрессии поверх фундамента | Стартует на Vulkan, мир создаётся без ошибок. Smithing Progression + Not Enough Animations — падение при запуске (см. packs/step-by-step/README.md) |
+| 11.12.2026 | Create Fly 6.0.9-3, плоский творческий мир, без шейдера и с Ethereal | Без шейдера работает. С Ethereal подвижные части рисуются неправильно → в сборку не берём до форка |

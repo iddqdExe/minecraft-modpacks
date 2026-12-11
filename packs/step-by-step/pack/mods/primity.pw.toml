@@ -1,0 +1,14 @@
+name = "Primity"
+filename = "primity-0.3.0-beta.2+26.3-fabric.jar"
+side = "both"
+pin = true
+
+[download]
+url = "https://cdn.modrinth.com/data/5D3aYhtU/versions/XEbYKyCs/primity-0.3.0-beta.2%2B26.3-fabric.jar"
+hash-format = "sha512"
+hash = "fd03e4958a5c860bee0dcae276dd785633f03ae725f2ecf9c58503f05f6d993c10a0504b45239940346968baa6f067472943395e87bd4b671f015957bf6ab363"
+
+[update]
+[update.modrinth]
+mod-id = "5D3aYhtU"
+version = "XEbYKyCs"

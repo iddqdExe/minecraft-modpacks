@@ -1,0 +1,13 @@
+name = "Global Packs"
+filename = "globalpacks-fabric-26.3-26.3.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/NRLPy2mk/versions/HHR9g342/globalpacks-fabric-26.3-26.3.4.jar"
+hash-format = "sha512"
+hash = "ccc7c3df83d2afd8506630b7de6ec95c0defbbce16a471af3b241a118825e1abc450c70c6f1ac2a22950c21d430ab727f9b10b2f497776c7464821758615469f"
+
+[update]
+[update.modrinth]
+mod-id = "NRLPy2mk"
+version = "HHR9g342"

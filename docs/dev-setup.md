@@ -47,19 +47,26 @@ git push
 
 | Инстанс | Ссылка для установщика | Зачем |
 |---|---|---|
-| dev | `http://localhost:8080/pack.toml` | видит правки сразу, без коммита |
+| dev | `http://localhost:<порт>/pack.toml` | видит правки сразу, без коммита |
 | play | `https://raw.githubusercontent.com/iddqdExe/minecraft-modpacks/main/packs/<сборка>/pack/pack.toml` | то, что уже в GitHub; так же подключается друг |
 
 Play-инстанс пока не заводим: репозиторий приватный, и ссылка на GitHub отдаёт 404 (решение и варианты — в PROJECT.md).
 
-Фундамент: dev-инстанс `base-dev` заведён 11.12.2026, папка `%APPDATA%\ModrinthApp\profiles\base-dev`.
+Порт у каждой сборки свой, чтобы `packwiz serve` нескольких сборок работали одновременно:
+
+| Сборка | Порт | dev-инстанс |
+|---|---|---|
+| Фундамент (`_base`) | 8080 | `base-dev`; `base-fresh` — для проверки первой установки |
+| Step By Step | 8081 | `sbs-dev` |
+
+Инстансы лежат в `%APPDATA%\ModrinthApp\profiles\<инстанс>`.
 
 Настройка инстанса:
 1. «+» → Create instance → Custom setup: имя (например, `base-dev`), загрузчик Fabric, версия игры 26.3,
    Loader version → Other → версия из `pack.toml`. Java 25 Modrinth App скачивает сам.
 2. Скачать `packwiz-installer-bootstrap.jar` со страницы
    https://github.com/packwiz/packwiz-installer-bootstrap/releases и положить в папку инстанса
-   `%APPDATA%\ModrinthApp\profiles\<инстанс>\`.
+   `%APPDATA%\ModrinthApp\profiles\<инстанс>\`. Можно скопировать из уже настроенного инстанса.
 3. Инстанс → Settings → Launch hooks → Customize → поле Pre-launch:
    ```
    "$INST_JAVA" -jar packwiz-installer-bootstrap.jar <ссылка из таблицы>
@@ -70,7 +77,8 @@ Play-инстанс пока не заводим: репозиторий при�
 4. Первый запуск: в новом инстансе сборка сама кладёт `options.txt` с Vulkan, и игра сразу стартует на нём.
    Если `options.txt` в инстансе уже был, Aetherium покажет «Aetherium needs Vulkan» → Switch to Vulkan and Quit →
    запустить ещё раз. Настройка сохраняется в `options.txt` (`preferredGraphicsBackend:"vulkan"`).
-5. Чистый инстанс для проверки первой установки — `base-fresh` (заведён 11.12.2026, тот же хук).
+5. Если при установке часть файлов не скачалась (окно Failed file downloads, обычно таймаут сети) —
+   Cancel launch и запустить ещё раз: скачанное уже не перекачивается.
 
 - Моды в инстансе ставит и обновляет только packwiz. Кнопки обновления и удаления модов в Modrinth App не трогаем:
   packwiz-installer при запуске вернёт свои файлы, а версия, поставленная через Modrinth App, останется рядом —
@@ -79,15 +87,20 @@ Play-инстанс пока не заводим: репозиторий при�
   в Settings → Custom commands → Pre-launch command, jar — в папку `minecraft` инстанса.
 
 ## 5. Цикл разработки
-1. В папке `pack/` нужной сборки запускаем `packwiz serve` и держим окно открытым.
+1. В папке `pack/` нужной сборки запускаем `packwiz serve -p <порт>` и держим окно открытым.
 2. Меняем моды и конфиги (`packwiz mr add ...` и т. д.), запускаем dev-инстанс — установщик подтягивает изменения.
 3. Всё работает — `packwiz refresh`, коммит, push. play-инстанс и друг получат изменения при следующем запуске.
 
-`packwiz serve` обслуживает одну сборку за раз, на порту 8080.
+## 6. Общие датапаки
+Источник — `datapacks/<имя>` в корне репозитория. Какие датапаки нужны сборке, перечислено в
+`packs/<сборка>/datapacks.txt`. После правки датапака запускаем из корня репозитория:
+```
+bash tools/sync-datapacks.sh
+```
+Скрипт копирует датапаки в `packs/<сборка>/pack/datapacks/` (без `.md`) и делает `packwiz refresh`.
+Копию в сборке руками не правим — она перезаписывается. Global Packs подключает её к каждому новому миру.
 
-## 6. Проверка датапака shared-lives
-В dev-инстансе при создании мира: режим «Выживание», сложность «Сложно» →
-«Ещё» → «Наборы данных» → перетащить папку `datapacks\shared-lives`.
+Проверка shared-lives: в `sbs-dev` создать мир «Выживание», «Сложно» — датапак подключится сам.
 
 ## 7. Claude на ПК
 - Сессия Claude Code в папке репозитория: читает `CLAUDE.md`, может запускать packwiz, git и Gradle

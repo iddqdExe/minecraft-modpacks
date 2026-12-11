@@ -1,0 +1,13 @@
+name = "Essential Mod"
+filename = "Essential_1-5-3_fabric_26-3.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/k2ZPuTBm/versions/wexdDE9W/Essential_1-5-3_fabric_26-3.jar"
+hash-format = "sha512"
+hash = "43375f0ee461b071463ad1f4735f669926bdb66d7655375e905951b2877203c7261796642cf40533052c4c06c0089fe2c47049f2a7306125b7879a2ffe2c22bf"
+
+[update]
+[update.modrinth]
+mod-id = "k2ZPuTBm"
+version = "wexdDE9W"

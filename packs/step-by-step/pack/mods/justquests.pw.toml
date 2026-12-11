@@ -1,0 +1,13 @@
+name = "JustQuests"
+filename = "JustQuests-fabric-26.3-0.6.6.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/dHVehhni/versions/tGAXT2zb/JustQuests-fabric-26.3-0.6.6.jar"
+hash-format = "sha512"
+hash = "bf2c3085e7869f9ba3e6f9aa717a1ce78ec9bf7b371d118beed59f9704afe2da945002d073e89c9648cf93cc1a5a57e7a778cd6b9d52568291ec8f08b48f58bf"
+
+[update]
+[update.modrinth]
+mod-id = "dHVehhni"
+version = "tGAXT2zb"
