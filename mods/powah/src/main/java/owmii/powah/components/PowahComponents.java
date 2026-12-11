@@ -1,21 +1,23 @@
 package owmii.powah.components;
 
 import com.mojang.serialization.Codec;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.component.CustomData;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import org.jetbrains.annotations.ApiStatus;
-import owmii.powah.Powah;
 import owmii.powah.api.wrench.WrenchMode;
 
 public final class PowahComponents {
-    @ApiStatus.Internal
-    public static final DeferredRegister<DataComponentType<?>> DR = DeferredRegister
-            .create(Registries.DATA_COMPONENT_TYPE, Powah.MOD_ID);
+    // Компоненты создаются в статических полях, регистрируются в register() в том же порядке.
+    private static final Map<String, DataComponentType<?>> TYPES = new LinkedHashMap<>();
 
     public static final DataComponentType<Long> ENERGY_STORED = register("energy_stored", builder -> builder
             .persistent(Codec.LONG)
@@ -47,11 +49,16 @@ public final class PowahComponents {
     private PowahComponents() {
     }
 
+    @ApiStatus.Internal
+    public static void register(Function<String, Identifier> ids) {
+        TYPES.forEach((name, type) -> Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, ids.apply(name), type));
+    }
+
     private static <T> DataComponentType<T> register(String name, Consumer<DataComponentType.Builder<T>> customizer) {
         var builder = DataComponentType.<T>builder();
         customizer.accept(builder);
         var componentType = builder.build();
-        DR.register(name, () -> componentType);
+        TYPES.put(name, componentType);
         return componentType;
     }
 }

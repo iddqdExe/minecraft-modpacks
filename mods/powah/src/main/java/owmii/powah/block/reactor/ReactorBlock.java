@@ -1,6 +1,7 @@
 package owmii.powah.block.reactor;
 
 import java.util.function.Consumer;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorageUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -20,8 +21,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 import org.jspecify.annotations.Nullable;
 import owmii.powah.Powah;
 import owmii.powah.block.Tier;
@@ -34,6 +33,7 @@ import owmii.powah.lib.item.EnergyBlockItem;
 import owmii.powah.lib.logistics.fluid.Tank;
 import owmii.powah.lib.logistics.inventory.BaseMenu;
 import owmii.powah.util.Util;
+import team.reborn.energy.api.EnergyStorage;
 
 public class ReactorBlock extends PowahBaseGeneratorBlock<ReactorBlock> {
     public static final BooleanProperty CORE = BooleanProperty.create("core");
@@ -75,7 +75,7 @@ public class ReactorBlock extends PowahBaseGeneratorBlock<ReactorBlock> {
         } else if (tileentity instanceof ReactorBlockEntity reactor) {
             if (reactor.isBuilt()) {
                 Tank tank = reactor.getTank();
-                if (FluidUtil.interactWithFluidHandler(pPlayer, pHand, pPos, tank, null)) {
+                if (FluidStorageUtil.interactWithFluidStorage(tank.asFabricStorage(), pPlayer, pHand)) {
                     reactor.sync();
                     return InteractionResult.SUCCESS;
                 }
@@ -112,7 +112,7 @@ public class ReactorBlock extends PowahBaseGeneratorBlock<ReactorBlock> {
     }
 
     @Override
-    public void additionalEnergyInfo(ItemStack stack, EnergyHandler energy, Consumer<Component> tooltip) {
+    public void additionalEnergyInfo(ItemStack stack, EnergyStorage energy, Consumer<Component> tooltip) {
         tooltip.accept(Component.translatable("info.powah.generation.factor").withStyle(ChatFormatting.GRAY).append(Text.COLON)
                 .append(Component.translatable("info.lollipop.fe.pet.tick", Util.numFormat(getEnergyGeneration()))
                         .withStyle(ChatFormatting.DARK_GRAY)));

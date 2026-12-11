@@ -2,13 +2,13 @@ package owmii.powah.lib.logistics.energy;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
+import net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import owmii.powah.util.Util;
 
-public class Energy extends SnapshotJournal<Long> {
+public class Energy extends SnapshotParticipant<Long> {
     public static final Codec<Energy> STORAGE_CODEC = RecordCodecBuilder.create(builder -> builder.group(
             Codec.LONG.fieldOf("capacity").forGetter(e -> e.capacity),
             Codec.LONG.fieldOf("stored").forGetter(e -> e.stored)).apply(builder, (capacity, stored) -> {
@@ -250,7 +250,7 @@ public class Energy extends SnapshotJournal<Long> {
     }
 
     @Override
-    protected void revertToSnapshot(Long snapshot) {
+    protected void readSnapshot(Long snapshot) {
         this.stored = snapshot;
     }
 }

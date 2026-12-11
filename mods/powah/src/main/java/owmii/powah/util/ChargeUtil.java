@@ -1,22 +1,19 @@
 package owmii.powah.util;
 
-import com.google.common.primitives.Ints;
 import java.util.function.Predicate;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
+import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
+import net.fabricmc.fabric.api.transfer.v1.item.ContainerStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.item.PlayerInventoryStorage;
+import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper;
-import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import owmii.powah.ChargeableItemsEvent;
 import owmii.powah.lib.logistics.inventory.Inventory;
+import team.reborn.energy.api.EnergyStorage;
 
 /**
  * Utilities for charging and discharging items.
@@ -30,76 +27,73 @@ public final class ChargeUtil {
         return chargeItemsInPlayerInv(player, maxPerSlot, maxTotal, s -> true, tx);
     }
 
-    public static long chargeItemsInPlayerInv(Player player, long maxPerSlot, long maxTotal, Predicate<ItemResource> allowStack,
+    public static long chargeItemsInPlayerInv(Player player, long maxPerSlot, long maxTotal, Predicate<ItemVariant> allowStack,
             TransactionContext tx) {
-        var invWrapper = PlayerInventoryWrapper.of(player);
-        Stream<ItemAccess> slots = IntStream.range(0, invWrapper.size()).mapToObj(index -> ItemAccess.forHandlerIndex(invWrapper, index));
+        var invWrapper = PlayerInventoryStorage.of(player);
+        Stream<ContainerItemContext> slots = invWrapper.getSlots().stream()
+                .map(slot -> ContainerItemContext.ofPlayerSlot(player, slot));
 
         var event = new ChargeableItemsEvent(player);
-        NeoForge.EVENT_BUS.post(event);
+        ChargeableItemsEvent.EVENT.invoker().gather(event);
         for (var source : event.getSources()) {
             slots = Stream.concat(slots, source);
         }
 
-        slots = slots.filter(access -> allowStack.test(access.getResource()));
+        slots = slots.filter(context -> allowStack.test(context.getItemVariant()));
 
-        return transferSlotList(EnergyHandler::insert, slots, maxPerSlot, maxTotal, tx);
+        return transferSlotList(EnergyStorage::insert, slots, maxPerSlot, maxTotal, tx);
     }
 
     public static long chargeItemsInContainer(Container container, long maxPerSlot, long maxTotal, TransactionContext tx) {
-        var containerWrapper = VanillaContainerWrapper.of(container);
-        Stream<ItemAccess> itemAccesses = IntStream.range(0, containerWrapper.size())
-                .mapToObj(index -> ItemAccess.forHandlerIndex(containerWrapper, index));
-        var ret = transferSlotList(EnergyHandler::insert, itemAccesses, maxPerSlot, maxTotal, tx);
-        if (ret > 0) {
-            container.setChanged();
-        }
-        return ret;
+        var containerWrapper = ContainerStorage.of(container, null);
+        Stream<ContainerItemContext> contexts = containerWrapper.getSlots().stream().map(ContainerItemContext::ofSingleSlot);
+        // ContainerStorage сам вызывает setChanged() после коммита
+        return transferSlotList(EnergyStorage::insert, contexts, maxPerSlot, maxTotal, tx);
     }
 
     public static long chargeItemsInInventory(Inventory inv, int slotFrom, int slotTo, long maxPerSlot, long maxTotal, TransactionContext tx) {
-        // maybe call setChanged?
-        Stream<ItemAccess> itemAccesses = IntStream.range(slotFrom, slotTo).mapToObj(index -> ItemAccess.forHandlerIndex(inv, index));
-        return transferSlotList(EnergyHandler::insert, itemAccesses, maxPerSlot, maxTotal, tx);
+        Stream<ContainerItemContext> contexts = IntStream.range(slotFrom, slotTo)
+                .mapToObj(index -> ContainerItemContext.ofSingleSlot(inv.getSlot(index)));
+        return transferSlotList(EnergyStorage::insert, contexts, maxPerSlot, maxTotal, tx);
     }
 
     public static long dischargeItemsInInventory(Inventory inv, long maxPerSlot, long maxTotal, TransactionContext tx) {
-        // maybe call setChanged?
-        Stream<ItemAccess> itemAccesses = IntStream.range(0, inv.size()).mapToObj(index -> ItemAccess.forHandlerIndex(inv, index));
-        return transferSlotList(EnergyHandler::extract, itemAccesses, maxPerSlot, maxTotal, tx);
+        Stream<ContainerItemContext> contexts = IntStream.range(0, inv.size())
+                .mapToObj(index -> ContainerItemContext.ofSingleSlot(inv.getSlot(index)));
+        return transferSlotList(EnergyStorage::extract, contexts, maxPerSlot, maxTotal, tx);
     }
 
-    private static long transferSlotList(EnergyTransferOperation op, Stream<ItemAccess> itemAccesses, long maxPerStack, long maxTotal,
+    private static long transferSlotList(EnergyTransferOperation op, Stream<ContainerItemContext> contexts, long maxPerStack, long maxTotal,
             TransactionContext tx) {
         long charged = 0;
-        var it = itemAccesses.iterator();
-        while (it.hasNext()) {
-            var access = it.next();
-            var cap = access.getCapability(Capabilities.Energy.ITEM);
+        var it = contexts.iterator();
+        while (it.hasNext() && charged < maxTotal) {
+            var context = it.next();
+            var cap = context.find(EnergyStorage.ITEM);
             if (cap != null) {
-                charged += op.perform(cap, Ints.saturatedCast(Math.min(maxPerStack, maxTotal - charged)), tx);
+                charged += op.perform(cap, Math.min(maxPerStack, maxTotal - charged), tx);
             }
         }
         return charged;
     }
 
     public static boolean isChargeableItem(ItemStack stack) {
-        var energy = ItemAccess.forStack(stack).getCapability(Capabilities.Energy.ITEM);
+        var energy = ContainerItemContext.withConstant(stack).find(EnergyStorage.ITEM);
         if (energy != null) {
-            return energy.getCapacityAsLong() > 0;
+            return energy.getCapacity() > 0;
         }
         return false;
     }
 
     public static long getStored(ItemStack stack) {
-        var energy = ItemAccess.forStack(stack).getCapability(Capabilities.Energy.ITEM);
+        var energy = ContainerItemContext.withConstant(stack).find(EnergyStorage.ITEM);
         if (energy != null) {
-            return energy.getAmountAsLong();
+            return energy.getAmount();
         }
         return 0L;
     }
 
     interface EnergyTransferOperation {
-        int perform(EnergyHandler storage, int maxAmount, TransactionContext tx);
+        long perform(EnergyStorage storage, long maxAmount, TransactionContext tx);
     }
 }

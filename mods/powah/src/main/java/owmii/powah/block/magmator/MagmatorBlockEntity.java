@@ -1,5 +1,6 @@
 package owmii.powah.block.magmator;
 
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -8,8 +9,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
 import owmii.powah.api.PowahAPI;
 import owmii.powah.block.Tiles;
 import owmii.powah.lib.block.IInventoryHolder;
@@ -60,7 +59,7 @@ public class MagmatorBlockEntity extends PowahBaseGeneratorBlockEntity<MagmatorB
         if (!isRemote()) {
             if (checkRedstone()) {
                 if (this.buffer.isEmpty() && !this.tank.isEmpty()) {
-                    FluidStack fluid = this.tank.getFluid();
+                    FluidVariant fluid = this.tank.getFluid();
                     int energyProduced = PowahAPI.getMagmaticFluidEnergyProduced(fluid.getFluid());
                     if (energyProduced > 0) {
                         var amountPerDrain = 100;
@@ -68,7 +67,7 @@ public class MagmatorBlockEntity extends PowahBaseGeneratorBlockEntity<MagmatorB
                         this.buffer.setStored((long) minStored * energyProduced / amountPerDrain);
                         this.buffer.setCapacity((long) minStored * energyProduced / amountPerDrain);
 
-                        ResourceHandlerUtil.extractFirst(this.tank, _ -> true, minStored, null);
+                        this.tank.drain(minStored);
                     }
                 }
 

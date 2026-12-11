@@ -1,5 +1,12 @@
 package owmii.powah.lib.logistics.inventory;
 
+import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes;
+import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
+import net.fabricmc.fabric.api.transfer.v1.storage.StorageUtil;
+import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.sounds.SoundEvent;
@@ -15,14 +22,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import net.neoforged.neoforge.common.SoundActions;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import org.jspecify.annotations.Nullable;
 import owmii.powah.lib.block.IInventoryHolder;
 import owmii.powah.lib.block.PowahBaseBlockEntity;
@@ -103,48 +103,51 @@ public abstract class BaseBlockEntityMenu<T extends PowahBaseBlockEntity<?> & II
             return;
         }
 
-        var carriedTank = ItemAccess.forPlayerCursor(player, this).getCapability(Capabilities.Fluid.ITEM);
+        var carriedTank = ContainerItemContext.ofPlayerCursor(player, this).find(FluidStorage.ITEM);
         if (carriedTank == null) {
             return;
         }
 
-        FluidStack moved;
+        var tankStorage = tank.asFabricStorage();
+        boolean moved;
         if (drain) {
-            moved = moveWithSound(tank, carriedTank, level, player, true);
+            moved = moveWithSound(tankStorage, carriedTank, level, player, true);
         } else {
-            moved = moveWithSound(carriedTank, tank, level, player, false);
+            moved = moveWithSound(carriedTank, tankStorage, level, player, false);
 
             // If that didn't succeed, but the held item is *empty*, try filling it
-            if (moved.isEmpty() && carriedTank.size() > 0 && carriedTank.getAmountAsInt(0) == 0) {
-                moved = moveWithSound(tank, carriedTank, level, player, true);
+            if (!moved && StorageUtil.findStoredResource(carriedTank) == null) {
+                moved = moveWithSound(tankStorage, carriedTank, level, player, true);
             }
         }
 
         // Sync immediately when a user interacts with the block entity
-        if (!moved.isEmpty()) {
+        if (moved) {
             this.blockEntity.sync();
         }
     }
 
-    private static FluidStack moveWithSound(ResourceHandler<FluidResource> from, ResourceHandler<FluidResource> to, Level level, Player player,
-            boolean pickup) {
-        var moved = ResourceHandlerUtil.moveFirst(from, to, fr -> true, Integer.MAX_VALUE, null);
-        if (moved == null) {
-            return FluidStack.EMPTY;
+    private static boolean moveWithSound(Storage<FluidVariant> from, Storage<FluidVariant> to, Level level, Player player, boolean pickup) {
+        try (var tx = Transaction.openOuter()) {
+            var content = StorageUtil.findExtractableContent(from, tx);
+            if (content == null) {
+                return false;
+            }
+            long moved = StorageUtil.move(from, to, fluid -> fluid.equals(content.resource()), Long.MAX_VALUE, tx);
+            if (moved <= 0) {
+                return false;
+            }
+            tx.commit();
+            playSoundAndGameEvent(content.resource(), level, player, pickup);
+            return true;
         }
-
-        var stack = moved.resource().toStack(moved.amount());
-        playSoundAndGameEvent(stack, level, player, pickup);
-        return stack;
     }
 
-    private static void playSoundAndGameEvent(FluidStack stack, Level level, Player player, boolean pickup) {
+    private static void playSoundAndGameEvent(FluidVariant fluid, Level level, Player player, boolean pickup) {
         Vec3 position = new Vec3(player.getX(), player.getY() + 0.5, player.getZ());
 
-        SoundEvent soundEvent = stack.getFluidType().getSound(stack, pickup ? SoundActions.BUCKET_FILL : SoundActions.BUCKET_EMPTY);
-        if (soundEvent != null) {
-            level.playSound(null, position.x, position.y, position.z, soundEvent, SoundSource.BLOCKS, 1.0F, 1.0F);
-        }
+        SoundEvent soundEvent = pickup ? FluidVariantAttributes.getFillSound(fluid) : FluidVariantAttributes.getEmptySound(fluid);
+        level.playSound(null, position.x, position.y, position.z, soundEvent, SoundSource.BLOCKS, 1.0F, 1.0F);
         level.gameEvent(player, pickup ? GameEvent.FLUID_PICKUP : GameEvent.FLUID_PLACE, position);
     }
 }

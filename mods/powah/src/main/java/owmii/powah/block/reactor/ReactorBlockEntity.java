@@ -1,5 +1,6 @@
 package owmii.powah.block.reactor;
 
+import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -10,7 +11,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.jspecify.annotations.Nullable;
 import owmii.powah.api.PowahAPI;
 import owmii.powah.block.Tiles;
@@ -140,7 +140,7 @@ public class ReactorBlockEntity extends PowahBaseGeneratorBlockEntity<ReactorBlo
 
         checkGenMode();
 
-        try (var tx = Transaction.openRoot()) {
+        try (var tx = Transaction.openOuter()) {
             for (Direction direction : Direction.values()) {
                 if (canExtractEnergy(direction)) {
                     long amount = Math.min(getEnergyTransfer(), getEnergy().getStored());

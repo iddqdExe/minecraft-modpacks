@@ -1,5 +1,6 @@
 package owmii.powah.block.thermo;
 
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorageUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.InteractionHand;
@@ -13,7 +14,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.transfer.fluid.FluidUtil;
 import org.jspecify.annotations.Nullable;
 import owmii.powah.Powah;
 import owmii.powah.block.Tier;
@@ -46,7 +46,7 @@ public class ThermoBlock extends PowahBaseGeneratorBlock<ThermoBlock> {
         BlockEntity tile = pLevel.getBlockEntity(pPos);
         if (tile instanceof ThermoBlockEntity genTile) {
             Tank tank = genTile.getTank();
-            if (FluidUtil.interactWithFluidHandler(pPlayer, pHand, pPos, tank, null)) {
+            if (FluidStorageUtil.interactWithFluidStorage(tank.asFabricStorage(), pPlayer, pHand)) {
                 genTile.sync();
                 return InteractionResult.SUCCESS;
             }

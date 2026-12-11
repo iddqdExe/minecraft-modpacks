@@ -1,13 +1,13 @@
 package owmii.powah.block.transmitter;
 
 import java.util.Optional;
+import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
 import owmii.powah.block.Tiles;
 import owmii.powah.components.PowahComponents;
 import owmii.powah.item.BindingCardItem;
@@ -38,7 +38,7 @@ public class PlayerTransmitterBlockEntity extends PowahBaseEnergyStorageBlockEnt
                     ServerPlayer player = op.get();
                     if (card.isMultiDim(stack) || player.level() == world) {
                         long charging = getBlock().getChargingSpeed();
-                        try (var tx = Transaction.openRoot()) {
+                        try (var tx = Transaction.openOuter()) {
                             extracted = ChargeUtil.chargeItemsInPlayerInv(player, charging, getEnergy().getStored(), tx);
                             getEnergy().extractEnergy(extracted, tx);
                             tx.commit();

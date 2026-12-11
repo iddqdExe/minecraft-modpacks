@@ -1,10 +1,10 @@
 package owmii.powah.block.discharger;
 
+import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
 import owmii.powah.block.Tiles;
 import owmii.powah.lib.block.IInventoryHolder;
 import owmii.powah.lib.block.PowahBaseEnergyStorageBlockEntity;
@@ -26,7 +26,7 @@ public class EnergyDischargerBlockEntity extends PowahBaseEnergyStorageBlockEnti
         long extracted = 0;
         if (!isRemote()) {
             if (checkRedstone()) {
-                try (var tx = Transaction.openRoot()) {
+                try (var tx = Transaction.openOuter()) {
                     extracted = ChargeUtil.dischargeItemsInInventory(this.inv, getEnergyTransfer(), getEnergyCapacity() - getEnergy().getStored(),
                             tx);
                     getEnergy().insertEnergy(extracted, tx);

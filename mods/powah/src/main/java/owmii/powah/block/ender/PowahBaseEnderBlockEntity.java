@@ -1,6 +1,8 @@
 package owmii.powah.block.ender;
 
 import com.mojang.authlib.GameProfile;
+import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
+import net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -15,8 +17,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 import owmii.powah.api.energy.endernetwork.IEnderExtender;
 import owmii.powah.lib.block.IInventoryHolder;
@@ -194,19 +194,19 @@ public class PowahBaseEnderBlockEntity<B extends PowahBaseEnderBlock<B>> extends
         return true;
     }
 
-    class EnderNetworkSaver extends SnapshotJournal<Void> {
+    // Fabric не допускает null-снимок, поэтому Boolean вместо Void: нужен только факт участия в транзакции.
+    class EnderNetworkSaver extends SnapshotParticipant<Boolean> {
         @Override
-        protected Void createSnapshot() {
-            return null;
+        protected Boolean createSnapshot() {
+            return Boolean.TRUE;
         }
 
         @Override
-        protected void revertToSnapshot(Void snapshot) {
+        protected void readSnapshot(Boolean snapshot) {
         }
 
         @Override
-        protected void onRootCommit(Void originalState) {
-            super.onRootCommit(originalState);
+        protected void onFinalCommit() {
             saveNetwork();
         }
     }

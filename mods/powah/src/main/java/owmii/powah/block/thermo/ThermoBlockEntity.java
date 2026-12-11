@@ -1,13 +1,12 @@
 package owmii.powah.block.thermo;
 
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
 import owmii.powah.api.PowahAPI;
 import owmii.powah.block.Tiles;
 import owmii.powah.lib.block.IInventoryHolder;
@@ -52,7 +51,7 @@ public class ThermoBlockEntity extends PowahBaseGeneratorBlockEntity<ThermoBlock
         boolean flag = chargeItems(1) + extractFromSides(world) > 0;
         int i = 0;
         if (!isRemote() && checkRedstone() && !this.tank.isEmpty()) {
-            FluidStack fluid = this.tank.getFluid();
+            FluidVariant fluid = this.tank.getFluid();
             var fluidCooling = PowahAPI.getCoolant(fluid.getFluid());
             if (fluidCooling.isPresent()) {
                 BlockPos heatPos = this.worldPosition.below();
@@ -70,7 +69,7 @@ public class ThermoBlockEntity extends PowahBaseGeneratorBlockEntity<ThermoBlock
                     this.generating = (int) (heatRatio * coolantRatio * getEnergyGeneration());
                     getEnergy().produce(this.generating);
                     if (world.getGameTime() % 40 == 0L) {
-                        ResourceHandlerUtil.extractFirst(this.tank, _ -> true, 1, null);
+                        this.tank.drain(1);
                     }
                 } else {
                     this.generating = 0;

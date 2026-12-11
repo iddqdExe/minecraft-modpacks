@@ -2,14 +2,13 @@ package owmii.powah.lib.logistics.inventory;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 import owmii.powah.lib.block.IInventoryHolder;
 import owmii.powah.lib.block.PowahBaseBlockEntity;
@@ -55,11 +54,6 @@ public class Inventory extends ItemStackHandler {
     }
 
     @Override
-    public long getCapacityAsLong(int index, ItemResource resource) {
-        return super.getCapacityAsLong(index, resource);
-    }
-
-    @Override
     protected int getSlotLimit(int slot) {
         if (this.tile != null) {
             return this.tile.getSlotLimit(slot);
@@ -68,11 +62,11 @@ public class Inventory extends ItemStackHandler {
     }
 
     public final boolean isItemValid(int slot, ItemStack stack) {
-        return isValid(slot, ItemResource.of(stack));
+        return isValid(slot, ItemVariant.of(stack));
     }
 
     @Override
-    public boolean isValid(int slot, ItemResource resource) {
+    public boolean isValid(int slot, ItemVariant resource) {
         if (this.tile != null) {
             return this.tile.canInsert(slot, resource.toStack());
         }
@@ -80,11 +74,8 @@ public class Inventory extends ItemStackHandler {
     }
 
     @Override
-    public int extract(int index, ItemResource resource, int amount, TransactionContext transaction) {
-        if (!canExtract(index, resource.toStack())) {
-            return 0;
-        }
-        return super.extract(index, resource, amount, transaction);
+    public boolean canExtract(int slot, ItemVariant resource) {
+        return canExtract(slot, resource.toStack());
     }
 
     public boolean canExtract(int slot, ItemStack stack) {
@@ -101,7 +92,7 @@ public class Inventory extends ItemStackHandler {
     }
 
     @Override
-    public void onContentsChanged(int index, ItemStack previousContents) {
+    protected void onContentsChanged(int index, ItemStack previousContents) {
         if (this.tile != null && sendUpdates) {
             this.tile.onSlotChanged(index);
         }
@@ -161,9 +152,9 @@ public class Inventory extends ItemStackHandler {
     }
 
     public ItemStack addNext(ItemStack stack) {
-        try (var tx = Transaction.openRoot()) {
-            var inserted = insert(ItemResource.of(stack), stack.getCount(), tx);
-            var result = stack.copyWithCount(inserted);
+        try (var tx = Transaction.openOuter()) {
+            var inserted = insert(ItemVariant.of(stack), stack.getCount(), tx);
+            var result = stack.copyWithCount((int) inserted);
             tx.commit();
             return result;
         }

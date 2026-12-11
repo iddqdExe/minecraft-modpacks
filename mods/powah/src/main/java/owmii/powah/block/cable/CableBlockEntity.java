@@ -1,8 +1,10 @@
 package owmii.powah.block.cable;
 
 import com.google.common.collect.Iterables;
-import com.google.common.primitives.Ints;
 import java.util.EnumSet;
+import net.fabricmc.fabric.api.lookup.v1.block.BlockApiCache;
+import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
+import net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -11,16 +13,12 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.apache.commons.lang3.mutable.MutableBoolean;
 import org.jspecify.annotations.Nullable;
 import owmii.powah.block.Tiles;
 import owmii.powah.lib.block.IInventoryHolder;
 import owmii.powah.lib.block.PowahBaseEnergyStorageBlockEntity;
+import team.reborn.energy.api.EnergyStorage;
 
 public class CableBlockEntity extends PowahBaseEnergyStorageBlockEntity<CableBlock> implements IInventoryHolder {
 
@@ -38,19 +36,19 @@ public class CableBlockEntity extends PowahBaseEnergyStorageBlockEntity<CableBlo
      */
     protected MutableBoolean netInsertionGuard = new MutableBoolean(false);
     protected int startIndex = 0;
-    private final SnapshotJournal<Integer> startIndexJournal = new SnapshotJournal<>() {
+    private final SnapshotParticipant<Integer> startIndexJournal = new SnapshotParticipant<>() {
         @Override
         protected Integer createSnapshot() {
             return startIndex;
         }
 
         @Override
-        protected void revertToSnapshot(Integer snapshot) {
+        protected void readSnapshot(Integer snapshot) {
             startIndex = snapshot;
         }
     };
     @SuppressWarnings("unchecked")
-    private final BlockCapabilityCache<EnergyHandler, @Nullable Direction>[] capabilityCaches = new BlockCapabilityCache[6];
+    private final BlockApiCache<EnergyStorage, Direction>[] capabilityCaches = new BlockApiCache[6];
 
     public CableBlockEntity(BlockPos pos, BlockState state) {
         super(Tiles.CABLE.get(), pos, state);
@@ -197,10 +195,10 @@ public class CableBlockEntity extends PowahBaseEnergyStorageBlockEntity<CableBlo
 
     private long receive(ServerLevel level, BlockPos pos, Direction side, long amount, TransactionContext tx) {
         if (capabilityCaches[side.ordinal()] == null) {
-            capabilityCaches[side.ordinal()] = BlockCapabilityCache.create(Capabilities.Energy.BLOCK, level, pos, side);
+            capabilityCaches[side.ordinal()] = BlockApiCache.create(EnergyStorage.SIDED, level, pos);
         }
-        var energy = capabilityCaches[side.ordinal()].getCapability();
-        return energy != null ? energy.insert(Ints.saturatedCast(amount), tx) : 0;
+        var energy = capabilityCaches[side.ordinal()].find(side);
+        return energy != null ? energy.insert(amount, tx) : 0;
     }
 
     public boolean canConnectTo(CableBlockEntity adjCable) {

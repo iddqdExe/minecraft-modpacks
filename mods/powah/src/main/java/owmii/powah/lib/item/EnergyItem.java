@@ -1,17 +1,19 @@
 package owmii.powah.lib.item;
 
 import java.util.function.Consumer;
+import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
 import owmii.powah.block.Tier;
 import owmii.powah.components.PowahComponents;
 import owmii.powah.lib.client.util.Text;
 import owmii.powah.util.Util;
+import team.reborn.energy.api.EnergyStorage;
 
 public abstract class EnergyItem extends PowahBaseItem
         implements IEnergyItemProvider, IEnergyContainingItem {
@@ -44,12 +46,12 @@ public abstract class EnergyItem extends PowahBaseItem
     @Override
     public void appendHoverText(ItemStack itemStack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder,
             TooltipFlag tooltipFlag) {
-        var energy = ItemAccess.forStack(itemStack).getCapability(Capabilities.Energy.ITEM);
+        var energy = ContainerItemContext.withConstant(itemStack).find(EnergyStorage.ITEM);
         if (energy != null) {
             var capacity = getEnergyCapacity();
             builder.accept(Component.translatable("info.lollipop.stored").withStyle(ChatFormatting.GRAY).append(Text.COLON)
                     .append(Component
-                            .translatable("info.lollipop.fe.stored", Util.addCommas(energy.getAmountAsLong()), Util.numFormat(capacity))
+                            .translatable("info.lollipop.fe.stored", Util.addCommas(energy.getAmount()), Util.numFormat(capacity))
                             .withStyle(ChatFormatting.DARK_GRAY)));
             var maxExtract = getEnergyTransfer();
             builder.accept(Component.translatable("info.lollipop.max.io").withStyle(ChatFormatting.GRAY).append(Text.COLON).append(Component
@@ -57,11 +59,9 @@ public abstract class EnergyItem extends PowahBaseItem
         }
     }
 
+    // Fabric: вместо shouldCauseReequipAnimation NeoForge. Смена одного запаса энергии не дёргает предмет в руке.
     @Override
-    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
-        if (!slotChanged && ItemStack.matchesIgnoringComponents(oldStack, newStack, dct -> dct == PowahComponents.ENERGY_STORED)) {
-            return false;
-        }
-        return super.shouldCauseReequipAnimation(oldStack, newStack, slotChanged);
+    public boolean allowComponentsUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
+        return !ItemStack.matchesIgnoringComponents(oldStack, newStack, dct -> dct == PowahComponents.ENERGY_STORED);
     }
 }

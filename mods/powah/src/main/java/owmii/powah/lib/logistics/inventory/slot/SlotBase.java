@@ -1,12 +1,12 @@
 package owmii.powah.lib.logistics.inventory.slot;
 
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
 import owmii.powah.lib.logistics.inventory.Inventory;
 
 public class SlotBase extends Slot {
@@ -48,21 +48,21 @@ public class SlotBase extends Slot {
 
     @Override
     public int getMaxStackSize() {
-        return inventory.getCapacityAsInt(this.index, ItemResource.EMPTY);
+        return inventory.getCapacityAsInt(this.index, ItemVariant.blank());
     }
 
     @Override
     public int getMaxStackSize(ItemStack stack) {
-        return Math.min(stack.getMaxStackSize(), inventory.getCapacityAsInt(this.index, ItemResource.of(stack)));
+        return Math.min(stack.getMaxStackSize(), inventory.getCapacityAsInt(this.index, ItemVariant.of(stack)));
     }
 
     @Override
     public boolean mayPickup(Player playerIn) {
         var resource = inventory.getResource(index);
-        if (resource.isEmpty()) {
+        if (resource.isBlank()) {
             return false;
         }
-        try (var tx = Transaction.openRoot()) {
+        try (var tx = Transaction.openOuter()) {
             return inventory.extract(index, resource, 1, tx) > 0;
         }
     }
@@ -70,17 +70,17 @@ public class SlotBase extends Slot {
     @Override
     public ItemStack remove(int amount) {
         var resource = inventory.getResource(index);
-        if (resource.isEmpty()) {
+        if (resource.isBlank()) {
             return ItemStack.EMPTY;
         }
-        try (var tx = Transaction.openRoot()) {
-            var result = resource.toStack(inventory.extract(index, resource, amount, tx));
+        try (var tx = Transaction.openOuter()) {
+            var result = resource.toStack((int) inventory.extract(index, resource, amount, tx));
             tx.commit();
             return result;
         }
     }
 
-    @Override
+    // В NeoForge это переопределение Slot#isSameInventory; в Fabric такого метода у Slot нет, оставляем как обычный метод.
     public boolean isSameInventory(Slot other) {
         return other instanceof SlotBase baseSlot && baseSlot.inventory == inventory;
     }

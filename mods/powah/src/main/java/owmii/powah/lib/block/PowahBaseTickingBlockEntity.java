@@ -1,23 +1,23 @@
 package owmii.powah.lib.block;
 
+import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
+import net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
 public class PowahBaseTickingBlockEntity<B extends PowahBaseBlock<B>> extends PowahBaseBlockEntity<B> {
     public int ticks;
     private int syncTicks;
-    private final SnapshotJournal<Integer> syncTicksJournal = new SnapshotJournal<>() {
+    private final SnapshotParticipant<Integer> syncTicksJournal = new SnapshotParticipant<>() {
         @Override
         protected Integer createSnapshot() {
             return syncTicks;
         }
 
         @Override
-        protected void revertToSnapshot(Integer snapshot) {
+        protected void readSnapshot(Integer snapshot) {
             syncTicks = snapshot;
         }
     };

@@ -6,11 +6,11 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.NavigableMap;
 import java.util.TreeMap;
+import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.loader.api.metadata.ModMetadata;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforgespi.language.IModInfo;
 import owmii.powah.lib.logistics.fluid.Tank;
 
 public class Util {
@@ -98,14 +98,14 @@ public class Util {
     }
 
     public static String getModName(String modId) {
-        return getModInfo(modId).getDisplayName();
+        return getModInfo(modId).getName();
     }
 
     public static String getModVersion(String modId) {
-        return getModInfo(modId).getVersion().toString();
+        return getModInfo(modId).getVersion().getFriendlyString();
     }
 
-    private static IModInfo getModInfo(String modId) {
-        return ModList.get().getModContainerById(modId).get().getModInfo();
+    private static ModMetadata getModInfo(String modId) {
+        return FabricLoader.getInstance().getModContainer(modId).orElseThrow().getMetadata();
     }
 }

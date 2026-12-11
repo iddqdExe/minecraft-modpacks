@@ -2,6 +2,7 @@ package owmii.powah.lib.block;
 
 import java.util.function.Consumer;
 import java.util.function.LongSupplier;
+import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,9 +18,6 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import org.jspecify.annotations.Nullable;
 import owmii.powah.api.energy.IEnergyConnector;
 import owmii.powah.block.Tier;
@@ -29,6 +27,7 @@ import owmii.powah.lib.item.IEnergyItemProvider;
 import owmii.powah.lib.logistics.Transfer;
 import owmii.powah.util.EnergyUtil;
 import owmii.powah.util.Util;
+import team.reborn.energy.api.EnergyStorage;
 
 public abstract class PowahBaseEnergyBlock<B extends PowahBaseEnergyBlock<B>> extends PowahBaseBlock<B> implements IEnergyItemProvider {
 
@@ -104,7 +103,7 @@ public abstract class PowahBaseEnergyBlock<B extends PowahBaseEnergyBlock<B>> ex
     @Override
     public void appendHoverText(ItemStack itemStack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> builder,
             TooltipFlag tooltipFlag) {
-        var energy = ItemAccess.forStack(itemStack).getCapability(Capabilities.Energy.ITEM);
+        var energy = ContainerItemContext.withConstant(itemStack).find(EnergyStorage.ITEM);
         if (energy != null) {
             addEnergyInfo(itemStack, energy, builder);
             addEnergyTransferInfo(itemStack, energy, builder);
@@ -112,16 +111,16 @@ public abstract class PowahBaseEnergyBlock<B extends PowahBaseEnergyBlock<B>> ex
         }
     }
 
-    public void addEnergyInfo(ItemStack stack, EnergyHandler storage, Consumer<Component> tooltip) {
-        if (storage.getCapacityAsLong() > 0)
+    public void addEnergyInfo(ItemStack stack, EnergyStorage storage, Consumer<Component> tooltip) {
+        if (storage.getCapacity() > 0)
             tooltip.accept(Component.translatable("info.lollipop.stored").withStyle(ChatFormatting.GRAY).append(Text.COLON)
                     .append(Component
-                            .translatable("info.lollipop.fe.stored", Util.addCommas(storage.getAmountAsLong()),
-                                    Util.numFormat(storage.getCapacityAsLong()))
+                            .translatable("info.lollipop.fe.stored", Util.addCommas(storage.getAmount()),
+                                    Util.numFormat(storage.getCapacity()))
                             .withStyle(ChatFormatting.DARK_GRAY)));
     }
 
-    public void addEnergyTransferInfo(ItemStack stack, EnergyHandler storage, Consumer<Component> tooltip) {
+    public void addEnergyTransferInfo(ItemStack stack, EnergyStorage storage, Consumer<Component> tooltip) {
         long ext = getTransferType().canExtract ? getEnergyTransfer() : 0;
         long re = getTransferType().canReceive ? getEnergyTransfer() : 0;
         if (ext + re > 0) {
@@ -142,6 +141,6 @@ public abstract class PowahBaseEnergyBlock<B extends PowahBaseEnergyBlock<B>> ex
         }
     }
 
-    public void additionalEnergyInfo(ItemStack stack, EnergyHandler energy, Consumer<Component> tooltip) {
+    public void additionalEnergyInfo(ItemStack stack, EnergyStorage energy, Consumer<Component> tooltip) {
     }
 }

@@ -1,7 +1,9 @@
 package owmii.powah.item;
 
-import com.google.common.primitives.Ints;
 import java.util.Objects;
+import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
+import net.fabricmc.fabric.api.transfer.v1.item.PlayerInventoryStorage;
+import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -11,9 +13,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.jspecify.annotations.Nullable;
 import owmii.powah.Powah;
 import owmii.powah.api.energy.endernetwork.IEnderExtender;
@@ -21,6 +20,7 @@ import owmii.powah.block.Tier;
 import owmii.powah.components.PowahComponents;
 import owmii.powah.lib.item.EnergyItem;
 import owmii.powah.util.ChargeUtil;
+import team.reborn.energy.api.EnergyStorage;
 
 public class BatteryItem extends EnergyItem implements IEnderExtender {
     public BatteryItem(Item.Properties properties, Tier tier) {
@@ -42,11 +42,11 @@ public class BatteryItem extends EnergyItem implements IEnderExtender {
         if (owner instanceof Player player && isCharging(itemStack)) {
             // Annoyingly we need to figure out where in the inventory we are, and same item/same components
             // is not enough, since we're about to modify.
-            ItemAccess ourAccess = null;
+            ContainerItemContext ourAccess = null;
             var playerInv = player.getInventory();
             for (int i = 0; i < playerInv.getContainerSize(); i++) {
                 if (playerInv.getItem(i) == itemStack) {
-                    ourAccess = ItemAccess.forPlayerSlot(player, i);
+                    ourAccess = ContainerItemContext.ofPlayerSlot(player, PlayerInventoryStorage.of(player).getSlot(i));
                     break;
                 }
             }
@@ -55,12 +55,12 @@ public class BatteryItem extends EnergyItem implements IEnderExtender {
                 return;
             }
 
-            var storage = ourAccess.getCapability(Capabilities.Energy.ITEM);
+            var storage = ourAccess.find(EnergyStorage.ITEM);
             if (storage != null) {
-                int maxExtract = Ints.saturatedCast(getEnergyTransfer());
-                try (var tx = Transaction.openRoot()) {
-                    int charged = Ints.saturatedCast(ChargeUtil.chargeItemsInPlayerInv(player, maxExtract, storage.getAmountAsInt(),
-                            s -> !(s.getItem() instanceof BatteryItem), tx));
+                long maxExtract = getEnergyTransfer();
+                try (var tx = Transaction.openOuter()) {
+                    long charged = ChargeUtil.chargeItemsInPlayerInv(player, maxExtract, storage.getAmount(),
+                            s -> !(s.getItem() instanceof BatteryItem), tx);
                     storage.extract(charged, tx);
                     tx.commit();
                 }

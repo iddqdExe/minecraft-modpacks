@@ -1,5 +1,6 @@
 package owmii.powah.block.hopper;
 
+import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.Container;
@@ -8,7 +9,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
 import owmii.powah.block.Tiles;
 import owmii.powah.lib.block.IInventoryHolder;
 import owmii.powah.lib.block.PowahBaseEnergyStorageBlockEntity;
@@ -26,7 +26,7 @@ public class EnergyHopperBlockEntity extends PowahBaseEnergyStorageBlockEntity<E
             Direction side = getBlockState().getValue(BlockStateProperties.FACING);
             BlockEntity tile = world.getBlockEntity(this.worldPosition.relative(side));
             if (tile instanceof Container container) {
-                try (var tx = Transaction.openRoot()) {
+                try (var tx = Transaction.openOuter()) {
                     extracted = ChargeUtil.chargeItemsInContainer(container, getBlock().getChargingRate(), getEnergy().getStored(), tx);
                     getEnergy().extractEnergy(extracted, tx);
                     tx.commit();
