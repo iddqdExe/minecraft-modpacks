@@ -316,6 +316,11 @@ hash = "891db603b7d8ddf15ff9b4fd9c53fc7f220e9d24d8a6034538c35d7611089b25"
 metafile = true
 
 [[files]]
+file = "mods/sbs-core.pw.toml"
+hash = "41fc77690ac88421f4bc854d0a8a02c111396413d0ed19bd67fc4aee48e56676"
+metafile = true
+
+[[files]]
 file = "mods/scalablelux.pw.toml"
 hash = "d8933d8214355ceb7022346c2fd97e08b2669271c9f8d4bc095f93426ceef4f7"
 metafile = true
