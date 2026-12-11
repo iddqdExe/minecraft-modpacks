@@ -35,6 +35,18 @@ file = "datapacks/sbs-core/data/minecraft/tags/function/tick.json"
 hash = "0c2b7b68bb0c9e8433d95479ac86b8617981a35b22748ca02cdaf875d4e3ef3a"
 
 [[files]]
+file = "datapacks/sbs-core/data/minecraft/worldgen/placed_feature/ore_iron_middle.json"
+hash = "1aa5cf12b761a81b2296859ef0bd83f6c3aad7f85bee705b4700e339ee61c736"
+
+[[files]]
+file = "datapacks/sbs-core/data/minecraft/worldgen/placed_feature/ore_iron_small.json"
+hash = "85153549ed1025bcad31434ce4e2e98ee190eb5505d68f2c5db4c6178ac553e4"
+
+[[files]]
+file = "datapacks/sbs-core/data/minecraft/worldgen/placed_feature/ore_iron_upper.json"
+hash = "f42fcbf7827e235a415243c3599705aaf5544b9d5aa5aa20ea3378f39799df10"
+
+[[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/hearts/apply.mcfunction"
 hash = "11f775dfbd1c7795857dc9c6577cb3e82cc8c62951f1dcd1f82d6d76ab085d82"
 
