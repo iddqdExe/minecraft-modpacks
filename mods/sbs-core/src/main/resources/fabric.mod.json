@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "sbs_core",
+	"version": "${version}",
+	"name": "SBS Core",
+	"description": "Rules of iddqdExe's modpack The Long Road that a datapack cannot do. Chest, archaeology and vault loot: iron and gold become copper, diamonds lapis, emeralds amethyst, netherite quartz; iron, chainmail, diamond and netherite gear becomes copper gear; golden apples become apples; enchantments are removed. Smithing Progression workshops are left as they are.",
+	"authors": [
+		"iddqdExe"
+	],
+	"contact": {
+		"sources": "https://github.com/iddqdExe/minecraft-modpacks/tree/main/mods/sbs-core",
+		"issues": "https://github.com/iddqdExe/minecraft-modpacks/issues"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"io.github.iddqdexe.sbscore.SbsCore"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-loot-api-v3": "*"
+	}
+}
