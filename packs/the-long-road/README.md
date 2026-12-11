@@ -1,8 +1,9 @@
-# Step By Step (рабочее название)
+# The Long Road (Долгий путь)
 
-Статус: packwiz-часть заведена 11.12.2026 (`pack/`, 68 файлов): фундамент + моды раннего этапа, Create Fly,
-Tech Reborn, книги квестов, `shared-lives` и наша заплатка `modpacks-compat`. На стенде (`sbs-dev`) стартует
-на Vulkan, новый мир создаётся без ошибок, механизмы Create с шейдером Ethereal рисуются правильно.
+Статус: packwiz-часть заведена 11.12.2026 (`pack/`, 72 файла): фундамент + моды раннего этапа, Create Fly,
+Tech Reborn, JustQuests, `shared-lives` и наша заплатка `modpacks-compat`. Правила раннего этапа настроены
+(11.12.2026). На стенде (`sbs-dev`) стартует на Vulkan, новый мир создаётся без ошибок, механизмы Create
+с шейдером Ethereal рисуются правильно. Прогрессия эпох (датапак `sbs-core`) ещё не сделана.
 Основа: фундамент хаба (`packs/_base`) + слой прогрессии ниже.
 
 ## Идея
@@ -36,13 +37,13 @@ Tech Reborn, книги квестов, `shared-lives` и наша заплат�
 
 | Мод | Версия | Что даёт | Лицензия | Заметки |
 |---|---|---|---|---|
-| Primity | 0.3.0-beta.2, закреплена | брёвна только топором; кремнёвые инструменты; деревянные и каменные убраны; кремень и палки лежат на земле; огниво; железо в обычной печи → чугун, чистое железо — в доменной; золото в обычной печи → самородок | Tonis MMC License | нужны YACL, Fabric Language Kotlin и Reliable Remover |
+| Primity | 0.3.0-beta.2, закреплена | брёвна только топором; кремень и палки лежат на земле; огниво; кремнёвый нож; баклер; железо в обычной печи → чугун, чистое железо — в доменной; золото в обычной печи → самородок | Tonis MMC License | нужны YACL, Fabric Language Kotlin и Reliable Remover. Его кремнёвые инструменты убраны: инструменты ведёт Smithing Progression |
 | Ignity | 0.1.2 | розжиг печей и костров | Tonis MMC License | рекомендован автором Primity |
-| Reliable Remover + Reliable Recipes | 3.10.1 / 3.9.1 | полностью убирает предметы по JSON-правилам | MIT | без него Primity не убирает деревянные и каменные инструменты; им же уберём дубли из Smithing Progression |
-| Smithing Progression | 1.21.110+26 (CurseForge) | knapping кремня; глиняный кильн на костре — после 25 обработок открывает печи; точильные камни, сито, коптильня, бинты; ступени снаряжения | см. ниже | берём кильн и knapping; кремнёвые инструменты и огниво-палочки — дубли Primity и Ignity |
+| Reliable Remover + Reliable Recipes | 3.10.1 / 3.9.1 | полностью убирает предметы по JSON-правилам | MIT | наше правило `config/reliable_remover/the_long_road.json`, см. «Настройки сборки» |
+| Loot Table Modifier | 2.5.0 (+ MonkeyLib538 5.5.0) | правка таблиц добычи без замены целиком | MIT | с ним Primity даёт палки из кустов; им же `sbs-core` будет чистить лут сундуков |
+| Smithing Progression | 1.21.110+26 (CurseForge) | knapping кремня; кремнёвые инструменты и лестница ступеней кремень → камень → медь → …; глиняный кильн на костре — после 25 обработок открывает печи; точильные камни, сито, коптильня, бинты; износ и ремонт; состояние «Downed» | см. ниже | ведёт инструменты и снаряжение; его огниво убрано (берём огниво Primity — оно работает с Ignity) |
 | Tech Reborn | 6.2.2 | электричество, машины и материалы эпох 6–9 | MIT | обязательная часть прогрессии |
-| Quest Plus | 1.1.8 (CurseForge) | книга квестов | — | ставим оба мода квестов, на стенде выбираем один |
-| JustQuests | 0.6.6 | книга квестов, командные квесты | GPL-3.0 | |
+| JustQuests | 0.6.6 | книга квестов (клавиша J), командные квесты, выбор награды | LGPL-3.0 | квесты храним в датапаке `sbs-core`; Quest Plus убран |
 | Create Fly | 6.0.9-3 | механическая энергия, жернова, дробление, промывка, смешивание, массовая плавка | CC0 | с шейдером — только вместе с `modpacks-compat` 1.1.0+, см. «Create на Vulkan» |
 | Modpacks Compat | 1.1.0+26.3 (релиз хаба) | наша заплатка: Smithing Progression × Not Enough Animations; Create × Aetherium | MIT | исходники — `mods/modpacks-compat`, см. «Конфликты» и «Create на Vulkan» |
 
@@ -58,19 +59,31 @@ Tech Reborn, книги квестов, `shared-lives` и наша заплат�
   Пока источники расходятся, считаем ARR: только ссылкой, jar не меняем и не перезаливаем.
 
 ## Настройки сборки
-- `config/baunilla/primity.json5`: `destroyTimeMultiplier: 1.0` — замедление добычи ×2 выключено (решение ниже).
-  Остальное как в Primity по умолчанию.
-- Правило Reliable Remover для инструментов Primity создаёт сам (`config/reliable_remover/primity.json`).
-- У Smithing Progression больше 80 настроек (`config/smithing_progression-server.json`). По умолчанию он
-  выключает естественную регенерацию (лечение бинтами), медленно тратит голод даже в покое, открывает мечи
-  после 25 убитых враждебных мобов, щиты — после 50, требует открывать каждую ступень снаряжения
-  и сохраняет сломанные вещи. Что из этого оставить, решаем вместе с дизайном здоровья (см. открытые вопросы).
+- `config/baunilla/primity.json5`: `destroyTimeMultiplier: 1.0` — замедление добычи ×2 выключено; `removeTools: false` —
+  Primity не убирает деревянные и каменные инструменты (каменная ступень нужна лестнице Smithing Progression).
+- `config/reliable_remover/primity.json` — пустое правило `[]`. Primity сам пишет туда правило удаления по тегу
+  `primity:replaced_tools` и при `removeTools: false` его не отключает (отключает только при сохранении настроек
+  из меню). Пустой файл из сборки перекрывает его и в новых, и в старых установках.
+- `config/reliable_remover/the_long_road.json` — наше правило, убирает 17 предметов вместе с рецептами:
+  деревянные инструменты (лопата, кирка, топор, мотыга, меч, копьё), кремнёвые инструменты Primity с наконечниками
+  (дубли Smithing Progression) и огниво Smithing Progression `fire_sticks` (дубль огнива Primity). В логе:
+  «Total items removed: 17».
+- `config/smithing_progression-server.json` — полный файл, отличается от умолчаний четырьмя ключами:
+  `natural_health_regeneration: true` (здоровье само восстанавливается при сытости, бинты — быстрое лечение),
+  `passive_hunger_drain: false` (голод в покое не тратится), `sword_combat_unlock: false`,
+  `shield_combat_unlock: false` (мечи и щиты доступны сразу). Лестница ступеней, износ и сохранение сломанных
+  вещей — по умолчанию. Естественную регенерацию мод задаёт игровым правилом мира при его создании:
+  в мирах, созданных до 11.12.2026 со старым конфигом, включать `/gamerule natural_health_regeneration true`.
+- Проверено на `sbs-dev` 11.12.2026: регенерация в новом мире идёт, голод в покое не тратится, меч доступен сразу;
+  каменная кирка делается только из кремнёвой кирки Smithing Progression на примитивном кузнечном столе
+  (рецепта в верстаке нет); огниво Primity разжигает потухший костёр; из кустов падают палки; JustQuests
+  открывается.
 
 ## Как собрана packwiz-часть
 Так заведена `pack/` 11.12.2026.
 ```
-cp -R packs/_base/pack packs/step-by-step/pack     # в pack.toml name = "Step By Step"
-cd packs/step-by-step/pack
+cp -R packs/_base/pack packs/the-long-road/pack    # в pack.toml name = "The Long Road"
+cd packs/the-long-road/pack
 packwiz mr add primity                              # + Fabric Language Kotlin, YACL
 packwiz pin primity
 packwiz mr add ignity
@@ -78,10 +91,11 @@ packwiz mr add reliable-remover                     # + Reliable Recipes
 packwiz mr add techreborn
 packwiz mr add justquests
 packwiz cf add smithing-progression
-packwiz cf add quest-plus
 packwiz mr add create-fly
+packwiz mr add loot-table-modifier                  # + MonkeyLib538
 packwiz url add "Modpacks Compat" https://github.com/iddqdExe/minecraft-modpacks/releases/download/modpacks-compat-1.1.0%2B26.3/modpacks-compat-1.1.0%2B26.3.jar
-# config/baunilla/primity.json5 — файлом, затем packwiz refresh
+# config/baunilla/primity.json5, config/reliable_remover/*.json, config/smithing_progression-server.json —
+# файлами, затем packwiz refresh
 cd ../../.. && bash tools/sync-datapacks.sh         # shared-lives → pack/datapacks/
 ```
 - Состав фундамента копируется один раз. Изменения фундамента переносим в сборку руками.
@@ -167,18 +181,26 @@ KubeJS под 26.3 нет, поэтому всё делаем датапакам
 - 11.12.2026: Create Fly 6.0.9-3 на Vulkan стартует, но с Ethereal подвижные части рисуются неправильно —
   в сборку не берём до форка. Задача форка уточнена: сопоставить пайплайны Create с программами Aetherium.
 - 11.12.2026: форк не понадобился — сопоставление сделано в `modpacks-compat` 1.1.0. Create Fly 6.0.9-3 в сборке.
+- 11.12.2026: решения раннего этапа. Лечение — естественная регенерация плюс бинты Smithing Progression; голод
+  в покое выключен; мечи и щиты без счётчика убийств; лестница ступеней снаряжения и износ остаются.
+  Инструменты ведёт Smithing Progression (кремень → камень → медь), кремнёвые инструменты Primity убраны;
+  это заменяет прежнее решение «Primity как основа». Огниво — Primity. Квесты — JustQuests, Quest Plus убран.
+  Loot Table Modifier берём.
+- 11.12.2026: сборка называется The Long Road (Долгий путь); папка `packs/the-long-road`. Дев-инстанс остаётся
+  `sbs-dev`, рабочие имена `sbs-core` и пространство имён `sbs_lives` в `shared-lives` не меняем.
 
 ## Открытые вопросы
-1. Мод для квестов: Quest Plus или JustQuests — выбираем на стенде. Quest Plus ставит свою готовую книгу:
-   252 квеста в 17 категориях (`config/questplus/default`), её придётся заменить своей.
-2. Название сборки.
-3. Create с шейдером: светящиеся части (`glowing`) рисуются программой блоков без полной яркости — проверить,
+1. Create с шейдером: светящиеся части (`glowing`) рисуются программой блоков без полной яркости — проверить,
    как они выглядят. И проверить FPS на больших движущихся постройках без ускорения Flywheel.
-4. Smithing Progression и дизайн здоровья: регенерация выключена, голод тратится в покое, мечи и щиты
-   открываются убийствами. Вместе со стартом на 3 сердцах это может быть слишком жёстко — решить, что оставить.
-5. Пересечения Smithing Progression с Primity и Ignity: кремнёвые инструменты и огниво-палочки — убрать
-   через Reliable Remover. Составить список предметов.
-6. Loot Table Modifier (MIT): с ним Primity даёт палки из кустов. Брать ли.
-7. Клавиша O в новом инстансе открывает друзей Essential, а не меню шейдеров Aetherium; в «Настройки →
+2. Состояние «Downed» из Smithing Progression: при смертельном уроне игрок около 50 секунд лежит, потом умирает
+   (на стенде после таймера встал, пул жизней не тронут). Как это сочетается с `shared-lives` вдвоём: может ли
+   товарищ поднять, когда списывается жизнь. Проверить с другом и решить, оставлять ли.
+3. Обучение Smithing Progression (панель «Survival Guide») на шаге 2 просит скрафтить его огниво, а оно убрано.
+   Проверить, не застревает ли обучение; если да — выключить подсказки в его клиентском конфиге
+   или заменить их своими квестами.
+4. Поиск во вкладке творческого инвентаря на стенде не нашёл даже ванильный кремень; JEI ищет. Проверить,
+   не сломан ли поиск в сборке.
+5. Клавиша O в новом инстансе открывает друзей Essential, а не меню шейдеров Aetherium; в «Настройки →
    Shader Packs» список паков пустой, хотя Ethereal лежит в `shaderpacks`. В `sbs-dev` Ethereal включён
-   через конфиг Aetherium. Разобраться и, возможно, положить конфиг Aetherium в фундамент.
+   через конфиг Aetherium. Разобраться и, возможно, положить конфиг Aetherium в фундамент. На O же висит
+   переключение панели JEI (`key.jei.toggleOverlay`).

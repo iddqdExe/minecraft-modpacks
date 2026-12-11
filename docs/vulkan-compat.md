@@ -16,13 +16,13 @@
 | Not Enough Animations | Modrinth | tr7zw Protective | ✅ | Проверен на стенде вместе с Punchy. Меняет позы модели игрока |
 | Entity Model Features + Entity Texture Features | Modrinth | LGPL-3.0 (EMF) | ✅ | Проверены на стенде с Fresh Animations и шейдером. Подменяют модели мобов; с ними Fresh Animations |
 | Essential | Modrinth, CurseForge | ARR | ⚠️ | Рисует косметику на модели игрока; Aetherium 0.1.2 исправлял её отрисовку. На стенде меню работает на Vulkan; хостинг с другом не проверен |
-| Smithing Progression | CurseForge, Modrinth | ARR на Modrinth, CC0 в jar | ⚠️ | Свои рендеры: фонари с подсветкой руд, пояс на модели игрока, анимации. На стенде (Step By Step) стартует на Vulkan, новый мир без ошибок; рендер отдельно не проверяли. С Not Enough Animations падает при запуске; в Step By Step исправлено нашей заплаткой `modpacks-compat` (см. packs/step-by-step/README.md) |
+| Smithing Progression | CurseForge, Modrinth | ARR на Modrinth, CC0 в jar | ⚠️ | Свои рендеры: фонари с подсветкой руд, пояс на модели игрока, анимации. На стенде (The Long Road) стартует на Vulkan, новый мир без ошибок; рендер отдельно не проверяли. С Not Enough Animations падает при запуске; в The Long Road исправлено нашей заплаткой `modpacks-compat` (см. packs/the-long-road/README.md) |
 | ImmediatelyFast | Modrinth | LGPL-3.0 | ⚠️ | Настройки завязаны на OpenGL (проверка ошибок GL, фреймбуферы) |
 | More Culling | Modrinth | GPL-3.0 | ⚠️ | Вмешивается в рендер блоков; требует Cloth Config |
 | Xaero's Minimap / World Map | Modrinth | ARR | ⚠️ | Свой рендер карты. Не ставить вместе с XaeroPlus |
 
 Правило: мод со своим рендером проверяем на Vulkan до включения в сборку и записываем результат сюда.
-Стенд для проверки — фундамент `packs/_base`, для модов Step By Step — `packs/step-by-step`.
+Стенд для проверки — фундамент `packs/_base`, для модов The Long Road — `packs/the-long-road`.
 
 ## Стенд
 Игровой ПК: Windows 11, NVIDIA GeForce RTX 4080 SUPER, драйвер 621.47 (Vulkan 1.4.357). Лаунчер — Modrinth App,

@@ -1,0 +1,24 @@
+[
+  {
+    "action": "remove",
+    "items": [
+      "minecraft:wooden_shovel",
+      "minecraft:wooden_pickaxe",
+      "minecraft:wooden_axe",
+      "minecraft:wooden_hoe",
+      "minecraft:wooden_sword",
+      "minecraft:wooden_spear",
+      "primity:flint_axe",
+      "primity:flint_axe_head",
+      "primity:flint_hoe",
+      "primity:flint_hoe_head",
+      "primity:flint_pickaxe",
+      "primity:flint_pickaxe_head",
+      "primity:flint_shovel",
+      "primity:flint_shovel_head",
+      "primity:flint_spear",
+      "primity:flint_sword",
+      "smithing_progression:fire_sticks"
+    ]
+  }
+]

@@ -15,7 +15,7 @@
 | Папка | Идея | Статус |
 |---|---|---|
 | [packs/_base](packs/_base/) | Фундамент: производительность, шейдеры, дальность прорисовки, мир без новых мобов, анимации, удобства — есть в каждой сборке | проверен на стенде |
-| [packs/step-by-step](packs/step-by-step/) | Step By Step: длинная прогрессия в духе Better Than Wolves и MITE | подбор модов |
+| [packs/the-long-road](packs/the-long-road/) | The Long Road: длинная прогрессия в духе Better Than Wolves и MITE | подбор модов |
 
 ## Как подключить сборку к инстансу (Modrinth App)
 

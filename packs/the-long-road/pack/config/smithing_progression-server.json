@@ -1,0 +1,391 @@
+{
+  "retained_gear_break_sound": true,
+  "hammer_tier_locks": true,
+  "tier_use_restrictions": true,
+  "restricted_branches": [
+    "armor",
+    "tools",
+    "weapons",
+    "shields",
+    "bows",
+    "crossbows",
+    "lanterns"
+  ],
+  "tier_order_and_upgrade_requirements": {},
+  "sword_combat_unlock": false,
+  "sword_kill_requirement": 25,
+  "shield_combat_unlock": false,
+  "shield_kill_requirement": 50,
+  "furnace_and_blast_furnace_lock": true,
+  "kiln_items_for_furnace_unlock": 25,
+  "primitive_smithing_station_restrictions": true,
+  "unbreakable_upgrade": true,
+  "retain_gear_when_broken": true,
+  "disable_broken_gear_functions": true,
+  "repair_needed_to_clear_broken_state": 1,
+  "items_that_break_normally": [
+    "smithing_progression:flint_grind_wheel_dresser",
+    "smithing_progression:diamond_grind_wheel_dresser",
+    "minecraft:flint_and_steel",
+    "minecraft:brush",
+    "smithing_progression:fire_sticks"
+  ],
+  "condition_based_weapon_damage": true,
+  "weapon_damage_floor": 0.25,
+  "condition_based_armor_protection": true,
+  "armor_condition_curve": [
+    [
+      0,
+      0.7
+    ],
+    [
+      0.1,
+      0.8
+    ],
+    [
+      0.2,
+      0.9
+    ],
+    [
+      0.3,
+      0.95
+    ],
+    [
+      0.4,
+      0.98
+    ],
+    [
+      0.5,
+      1
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "grindstone_physical_repair": true,
+  "anvil_physical_repair": true,
+  "anvil_repairable_gear": {
+    "include": [],
+    "exclude": [],
+    "armor": true,
+    "bows": true,
+    "crossbows": true,
+    "fishingRods": true,
+    "blockingItems": true
+  },
+  "grindstone_repairable_gear": {
+    "include": [],
+    "exclude": [],
+    "toolsAndWeapons": true,
+    "extras": [
+      "minecraft:trident",
+      "minecraft:shears",
+      "minecraft:flint_and_steel",
+      "minecraft:brush"
+    ]
+  },
+  "grindstone_base_repair_rate": 0.01,
+  "grindstone_cycle": 20,
+  "anvil_repair_amount": 0.05,
+  "hammer_wear_per_repair": 10,
+  "copper_hammer_cycle": 20,
+  "iron_hammer_cycle": 16,
+  "gold_hammer_cycle": 12,
+  "diamond_hammer_cycle": 10,
+  "netherite_hammer_cycle": 8,
+  "echo_hammer_cycle": 6,
+  "stored_anvil_equipment_ownership": true,
+  "dressing_system": true,
+  "flint_maximum_buff": 0.15,
+  "diamond_maximum_buff": 0.25,
+  "buff_gained_per_dressing_cycle": 0.01,
+  "dressing_cycle": 20,
+  "dresser_wear_per_cycle": 6,
+  "flint_dresser_durability": 84,
+  "diamond_dresser_durability": 288,
+  "successful_repairs_per_decay_point": 5,
+  "decay_amount": 0.01,
+  "idle_decay": false,
+  "portable_offhand_repairs": true,
+  "whetstone_menu_repairs": true,
+  "flint_repair_points": 100,
+  "flint_durability": 0,
+  "obsidian_repair_points": 100,
+  "obsidian_durability": 2000,
+  "diamond_repair_points": 200,
+  "diamond_durability": 3000,
+  "echo_repair_points": 300,
+  "echo_durability": 4000,
+  "durable_whetstone_wear": 100,
+  "portable_repair_cooldown": 4,
+  "gear_dismantling": true,
+  "maximum_material_refund": 0.9,
+  "flint_salvage_multiplier": 1,
+  "obsidian_salvage_multiplier": 1.5,
+  "diamond_salvage_multiplier": 1.75,
+  "echo_salvage_multiplier": 2,
+  "scale_refunds_by_remaining_durability": true,
+  "minimum_refund_units": 1,
+  "convert_metal_nuggets_to_ingots": true,
+  "material_values_and_supported_gear": {},
+  "custom_healing_system": true,
+  "natural_health_regeneration": true,
+  "passive_hunger_drain": false,
+  "passive_hunger_interval_seconds": 120,
+  "heal_other_entities": true,
+  "fiber_bandage_healing": 1,
+  "simple_bandage_healing": 2,
+  "bandage_healing": 4,
+  "herbal_bandage_healing": 6,
+  "honey_bandage_healing": 6,
+  "reinforced_bandage_healing": 8,
+  "golden_bandage_healing": 10,
+  "fortified_bandage_healing": 12,
+  "medicinal_bandage_healing": 14,
+  "cure_syringe_healing": 14,
+  "medkit_healing": 16,
+  "restorative_bandage_healing": 18,
+  "echo_salve_healing": 20,
+  "echo_bandage_healing": 30,
+  "poison_clearing_medicines": [
+    "honey_bandage",
+    "restorative_bandage",
+    "echo_bandage",
+    "medkit",
+    "echo_salve"
+  ],
+  "standard_bandage_use_time": 40,
+  "strong_medicine_use_time": 60,
+  "cure_syringe_treatment_time": 200,
+  "zombie_villager_conversion_delay": {
+    "min": 3600,
+    "max": 6000
+  },
+  "custom_villager_curing": true,
+  "campfire_comfort": true,
+  "comfort_radius": 5,
+  "comfort_healing_per_pulse": 1,
+  "comfort_pulse_interval": 80,
+  "allow_sleeping": false,
+  "night_bed_rest_resets_insomnia": true,
+  "knapping": true,
+  "plant_fiber_drops": true,
+  "fiber_drop_chance": 0.25,
+  "fiber_plant_eligibility": {
+    "include": [],
+    "exclude": [],
+    "builtInPlants": true
+  },
+  "sieve": true,
+  "sifting_work_clicks": 5,
+  "sieve_output_count": {
+    "min": 1,
+    "max": 1,
+    "empty_chance": 0.01,
+    "bonus_chance": 0.05
+  },
+  "sieve_input_and_output_map": {
+    "minecraft:gravel": "minecraft:flint",
+    "minecraft:dirt": "minecraft:clay_ball"
+  },
+  "fire_starter_use": true,
+  "fire_starter_durability": 10,
+  "fire_starter_charge_time": 40,
+  "campfire_ignition_chance": 0.6,
+  "tnt_ignition_chance": 0.1,
+  "wear_per_valid_attempt": 1,
+  "create_campfire_from_dropped_log": true,
+  "clay_kiln_processing": true,
+  "kiln_cooking_time_multiplier": 2,
+  "kiln_requires_lit_campfire": true,
+  "kiln_accepted_inputs": {
+    "include": [],
+    "exclude": [],
+    "builtInInputs": true
+  },
+  "smoker_rack": true,
+  "rotten_flesh_smoking_time": 6000,
+  "rack_smoking_recipe": {
+    "input": "minecraft:rotten_flesh",
+    "output": "smithing_progression:leather_scrap",
+    "count": 1
+  },
+  "armor_health_bonuses": true,
+  "armor_health_per_tier_per_piece": 0.625,
+  "echo_full_set_fire_protection": true,
+  "quiet_echo_boots": true,
+  "shield_passive_bonuses": true,
+  "shield_knockback_per_tier": 0.05,
+  "shield_projectile_reduction_per_tier": 0.025,
+  "shield_bash": true,
+  "bash_range": 3,
+  "ordinary_shield_bash_cooldown": 80,
+  "spiked_shield_bash_damage": {
+    "iron": 4,
+    "gold": 4,
+    "diamond": 4.5,
+    "netherite": 5,
+    "echo": 5.5
+  },
+  "echo_shield_resonance": true,
+  "resonance_cooldown": 160,
+  "resonance_block_window": {
+    "min": 5,
+    "max": 10
+  },
+  "hammer_area_mining": true,
+  "hammer_area_size": {
+    "width": 3,
+    "height": 3,
+    "layers": 1
+  },
+  "hammer_adjacent_hardness_multiplier": 3,
+  "per_tier_gear_statistics": {},
+  "zombie_reinforcement_calls": true,
+  "zombie_call_delay": 200,
+  "zombie_reinforcement_count": {
+    "min": 2,
+    "max": 3
+  },
+  "zombie_nearby_population_cap": 15,
+  "zombie_ally_and_player_radius": 32,
+  "expanded_phantom_encounters": true,
+  "phantom_group_size": {
+    "min": 5,
+    "max": 7
+  },
+  "one_phantom_wave_per_player_per_night": true,
+  "nearby_phantom_suppression_radius": 96,
+  "phantom_target_and_swoop_fixes": true,
+  "phantom_ground_recovery": true,
+  "phantom_ground_stuck_threshold": 40,
+  "phantom_ceiling_recovery": true,
+  "phantom_ceiling_stuck_threshold": 20,
+  "phantom_recovery_steering_duration": 100,
+  "natural_boar_spawning": true,
+  "boar_spawn_weight": 8,
+  "boar_spawn_group": {
+    "min": 1,
+    "max": 2
+  },
+  "boar_wild_health": 16,
+  "boar_tamed_health": 40,
+  "boar_attack_damage": 4,
+  "taming_food": [
+    "minecraft:chicken"
+  ],
+  "taming_chance": 0.3333333333333333,
+  "chicken_healing": 12,
+  "available_owner_modes": [
+    "FOLLOW",
+    "STAY",
+    "ROAM"
+  ],
+  "owner_following_and_catch_up_teleport": true,
+  "owner_defense": true,
+  "riding": true,
+  "ridden_walking_speed": 5,
+  "ridden_sprinting_speed": 6,
+  "ridden_step_height": 1,
+  "breeding_food": {
+    "include": [],
+    "exclude": [],
+    "eggs": true,
+    "babyPigFood": true
+  },
+  "natural_sculk_golem_spawning": true,
+  "sculk_golem_spawn_weight": 5,
+  "sculk_golem_attributes_and_attacks": {
+    "health": 160,
+    "damage": 18,
+    "speed": 0.3,
+    "followRange": 32
+  },
+  "warden_friendship": true,
+  "echo_pearl_teleport": true,
+  "echo_pearl_fuel": {
+    "item": "smithing_progression:unstable_eye",
+    "count": 1
+  },
+  "echo_pearl_success_cooldown": 600,
+  "echo_pearl_search_cooldown": 100,
+  "echo_pearl_movement_tolerance": 0.25,
+  "crying_obsidian_portal_support": true,
+  "extra_progression_core_mob_drops": true,
+  "custom_dragon_reward": true,
+  "core_reward_chances_and_counts": {},
+  "per_tier_detection_range": {
+    "flint": 3,
+    "stone": 4,
+    "copper": 5,
+    "iron": 6,
+    "gold": 7,
+    "diamond": 8,
+    "netherite": 9,
+    "echo": 10
+  },
+  "detectable_ores_and_colors": {
+    "include": {},
+    "exclude": [],
+    "builtInOres": true
+  },
+  "belt_lantern_functionality": true,
+  "per_tier_ore_limits": {
+    "flint": "basic",
+    "stone": "copper",
+    "copper": "iron",
+    "iron": "gold",
+    "gold": "diamond",
+    "diamond": "netherite",
+    "netherite": "netherite",
+    "echo": "all"
+  },
+  "attack_while_blocking": true,
+  "blocking_attack_cooldown_multiplier": 2,
+  "persistent_player_bodies": true,
+  "player_body_dragging": true,
+  "lifeblood_revival": true,
+  "lifeblood_syringe_use_time": 200,
+  "lifeblood_donor_debuff_time": 6000,
+  "armor_set_bonuses": true,
+  "per_tier_armor_set_bonuses": {
+    "leather": {
+      "movement": 0.1,
+      "exhaustion": 0.15,
+      "enabled": true
+    },
+    "chainmail": {
+      "projectileReduction": 0.15,
+      "enabled": true
+    },
+    "copper": {
+      "healingSpeed": 0.15,
+      "enabled": true
+    },
+    "iron": {
+      "knockback": 0.1,
+      "shieldWear": 0.15,
+      "enabled": true
+    },
+    "gold": {
+      "experience": 1.0,
+      "enabled": true
+    },
+    "diamond": {
+      "damageReduction": 0.1,
+      "enabled": true
+    },
+    "netherite": {
+      "fireReduction": 0.2,
+      "knockback": 0.15,
+      "armorWear": 0.15,
+      "enabled": true
+    },
+    "echo": {
+      "echoCooldownTicks": 6000,
+      "knockback": 0.25,
+      "enabled": true
+    }
+  }
+}

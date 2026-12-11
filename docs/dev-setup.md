@@ -59,7 +59,7 @@ git push
 | Сборка | Порт | dev-инстанс |
 |---|---|---|
 | Фундамент (`_base`) | 8080 | `base-dev`; `base-fresh` — для проверки первой установки |
-| Step By Step | 8081 | `sbs-dev` |
+| The Long Road | 8081 | `sbs-dev` |
 
 Инстансы лежат в `%APPDATA%\ModrinthApp\profiles\<инстанс>`.
 

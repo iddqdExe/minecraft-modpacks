@@ -2,7 +2,19 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/baunilla/primity.json5"
-hash = "7fdf357add39b68273fbb3ac335daaaf565e70d25737406085644caab80bb657"
+hash = "4705e53fb5f990aa60f4a1570132b997e577ad259ceb8a555d93a0b3a06f3113"
+
+[[files]]
+file = "config/reliable_remover/primity.json"
+hash = "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+
+[[files]]
+file = "config/reliable_remover/the_long_road.json"
+hash = "a28984ca86ea1556be88e8cebcc90134b0385d2fae944f50e7d1c664c8c0a585"
+
+[[files]]
+file = "config/smithing_progression-server.json"
+hash = "73b1e3cd64cd6e7b3778f556349361c70b97ac27e9a5e7cd8bdf177ade22f049"
 
 [[files]]
 file = "config/sodium-options.json"
@@ -72,7 +84,7 @@ hash = "9bda7ed27f5fd05cadcd2480151e8ceb9060329283c07ef5478a4b8a063b7d7b"
 
 [[files]]
 file = "datapacks/shared-lives/pack.mcmeta"
-hash = "78c19af719b4c9d1fce5a04a0ff3e63953398f43ea6b999d2bda795f2019d60e"
+hash = "6f4554098e74e83200ee325ba14656f47fc7f7e2e37703b09f0c48b5453f8c3a"
 
 [[files]]
 file = "global_packs/required_resources/fresh-animations.pw.toml"
@@ -205,6 +217,11 @@ hash = "94ab6e5087d2611affab953f3e7d368dcb860e99d6bcd4d360f7876101683ecf"
 metafile = true
 
 [[files]]
+file = "mods/loot-table-modifier.pw.toml"
+hash = "756e31a0e81ef47508a07d42f2b0b8671ec1721b7ba27d22077864e8601dc962"
+metafile = true
+
+[[files]]
 file = "mods/mezzconfig.pw.toml"
 hash = "f3a9e417455555742ecdfbd8b93ace320719625ad3d04338f4ac69590e381429"
 metafile = true
@@ -217,6 +234,11 @@ metafile = true
 [[files]]
 file = "mods/modpacks-compat.pw.toml"
 hash = "c98ab2d1a7cd4db11ca20479f15c6879a426645ec8950feb828ff5635700e6c2"
+metafile = true
+
+[[files]]
+file = "mods/monkeylib538.pw.toml"
+hash = "d7cd4bc5f42d0bac78aac56c1c0669ea10354741afe789d400a5e5c062c8d410"
 metafile = true
 
 [[files]]
@@ -257,11 +279,6 @@ metafile = true
 [[files]]
 file = "mods/punchy-fpa.pw.toml"
 hash = "7eebd0c934822a6261197528ca9ca31e7c1b126e67a43f41cf7a3d5e0e9e984b"
-metafile = true
-
-[[files]]
-file = "mods/quest-plus.pw.toml"
-hash = "03c46ab0d24f55581af50a0a9d094a9f08354eedec5b9535ca5698736340ffc2"
 metafile = true
 
 [[files]]

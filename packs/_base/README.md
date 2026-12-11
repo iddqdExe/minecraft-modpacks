@@ -148,7 +148,7 @@
 
 - Конфиг `config/global_packs.toml` мод создаёт сам и просит не трогать; нам хватает папок по умолчанию.
 - В `pack.toml` задано `datapack-folder = "datapacks"`: датапаки с Modrinth packwiz кладёт туда же.
-- Сюда же в сборках кладём свои датапаки — например, `shared-lives` и `sbs-core` для Step By Step.
+- Сюда же в сборках кладём свои датапаки — например, `shared-lives` и `sbs-core` для The Long Road.
 
 ## Настройки первой установки
 Эти файлы помечены в `index.toml` как `preserve = true`: packwiz-installer кладёт их только в новый инстанс

@@ -1,4 +1,4 @@
-name = "Step By Step"
+name = "The Long Road"
 author = "iddqdExe"
 version = "0.1.0"
 pack-format = "packwiz:1.1.0"
@@ -6,7 +6,7 @@ pack-format = "packwiz:1.1.0"
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "02bab115c8c21e347967fd11f6c639570178e3b8a80a2519ef8980a50509b4d8"
+hash = "5075471921c19e437d3de70e62cfb34d4d178130891aab882f92a89ec02d97b9"
 
 [versions]
 fabric = "0.20.1"

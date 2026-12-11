@@ -12,5 +12,5 @@
 	// Removes tools inside the primity:replaced_tools item tag.
 	// Default: true, Default Tag Content: Wooden and Stone tools.
 	// Requires: Reliable Remover mod.
-	removeTools: true
+	removeTools: false
 }
