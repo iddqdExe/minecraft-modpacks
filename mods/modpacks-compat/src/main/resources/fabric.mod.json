@@ -3,7 +3,7 @@
 	"id": "modpacks_compat",
 	"version": "${version}",
 	"name": "Modpacks Compat",
-	"description": "Compatibility fixes between mods in iddqdExe's modpacks. Smithing Progression × Not Enough Animations: replaces the outdated NEA lantern hook with one for NEA 1.12.",
+	"description": "Compatibility fixes between mods in iddqdExe's modpacks. Smithing Progression × Not Enough Animations: replaces the outdated NEA lantern hook with one for NEA 1.12. Create × Aetherium: draws Create's render pipelines with the shader pack's programs, as Create does for Iris.",
 	"authors": [
 		"iddqdExe"
 	],

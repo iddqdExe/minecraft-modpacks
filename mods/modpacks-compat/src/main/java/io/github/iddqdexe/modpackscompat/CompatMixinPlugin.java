@@ -27,6 +27,9 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
 		if (mixinClassName.startsWith(MIXIN_PACKAGE + "smithingprogression.")) {
 			return isLoaded("smithing_progression") && isLoaded("notenoughanimations");
 		}
+		if (mixinClassName.startsWith(MIXIN_PACKAGE + "create.")) {
+			return isLoaded("create") && isLoaded("aetherium");
+		}
 		return true;
 	}
 

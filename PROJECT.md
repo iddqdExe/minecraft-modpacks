@@ -114,6 +114,9 @@ packs/<сборка>/
   хаба. Play-инстанс и друг подключаются по ссылке на raw.githubusercontent.com. История переписана
   на адрес noreply GitHub, личные адреса из неё убраны. Первый мод — `modpacks-compat` (заплатка
   Smithing Progression × Not Enough Animations).
+- 11.12.2026: Create под шейдером Aetherium чиним не форком, а миксином в `modpacks-compat` 1.1.0: он дописывает
+  пайплайны Create в таблицу программ Aetherium, как Create сам делает для Iris. Форк Create Fly пока не нужен;
+  понадобится, если дойдём до хуков прогрессии или ускорения Flywheel.
 
 ## Открытые вопросы
 - Целевая машина: ОС, видеокарта.
