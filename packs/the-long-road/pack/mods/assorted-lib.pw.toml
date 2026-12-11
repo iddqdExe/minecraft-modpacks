@@ -1,0 +1,13 @@
+name = "Assorted Lib"
+filename = "assortedlib-fabric-26.3-5.0.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/KkmxwW72/versions/EOumw0ox/assortedlib-fabric-26.3-5.0.4.jar"
+hash-format = "sha512"
+hash = "5f7c31a39a56d4cbdb201da9a6e2708a8b766d05153ac4a38993fe9e930d4047f1f503427671d96104566c60589ade25ad35489e6d4c1f82a9f07704546248c7"
+
+[update]
+[update.modrinth]
+mod-id = "KkmxwW72"
+version = "EOumw0ox"

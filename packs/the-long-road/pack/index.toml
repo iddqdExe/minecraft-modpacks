@@ -143,6 +143,21 @@ hash = "ff675667f4c6924a9eaebc42dc2df5306dc5e8b005e931d9d8b73cebad67d5eb"
 metafile = true
 
 [[files]]
+file = "mods/assorted-chests.pw.toml"
+hash = "d4a9ebbd969a41140a6ede9848a1b0128de37246cd0e71f82e2e8686cbeec576"
+metafile = true
+
+[[files]]
+file = "mods/assorted-level-upgrades.pw.toml"
+hash = "f281a8c671cb60e0252158c1e6323234ed504bb135d3882eccebdc39aa35d4b7"
+metafile = true
+
+[[files]]
+file = "mods/assorted-lib.pw.toml"
+hash = "ccbdf9557e1b926f9499d8b35d87de82841dd8515a550c442fad5cdb75364f3f"
+metafile = true
+
+[[files]]
 file = "mods/better-advancements.pw.toml"
 hash = "1902870887f8aa75b3b1880bc7295d10312265dac408d361aad6019f2cb56872"
 metafile = true
@@ -150,6 +165,16 @@ metafile = true
 [[files]]
 file = "mods/c2me-fabric.pw.toml"
 hash = "21d83b437d13e672c12f4760320c0b487ab8fbc6bd5f5a4a051ef54a44ebea21"
+metafile = true
+
+[[files]]
+file = "mods/chunky.pw.toml"
+hash = "b6e76b7a0d0355c542e5a6fca02e4ef452f6d9c0610da3b02f8554177e3bec31"
+metafile = true
+
+[[files]]
+file = "mods/clumps.pw.toml"
+hash = "1b69e71b40598ff67a1c2afc5da4ebd02b0caec29a062fa1911b40ae3d868224"
 metafile = true
 
 [[files]]
@@ -170,6 +195,11 @@ metafile = true
 [[files]]
 file = "mods/dynamic-fps.pw.toml"
 hash = "4b17d4ef5dd3aece981665024cfeac12b88f869ca104ee276397543ef35b102b"
+metafile = true
+
+[[files]]
+file = "mods/endrem.pw.toml"
+hash = "d343f029d72824363db26370cd12b2c4fc7eecda58b45e1197a00902241dcf35"
 metafile = true
 
 [[files]]
@@ -308,6 +338,11 @@ hash = "4d3d2ad41a037af6f78e2a6c2908c4098bb0b5c03ad0d2711a0c0c6df5e7a172"
 metafile = true
 
 [[files]]
+file = "mods/polymorph_plus.pw.toml"
+hash = "dcd65addbb2bdae715e8fcb2a4ff873db84846c544c88f43b6114689cd411b49"
+metafile = true
+
+[[files]]
 file = "mods/primity.pw.toml"
 hash = "96ad9bceed33e11d14c95d8185516897f24ca7791bb8efab84bef30143990174"
 metafile = true
@@ -348,6 +383,11 @@ hash = "e98ff6ab9253c4f6555b56a64fda393a899551b18d8e5a52908e05ac2def1d49"
 metafile = true
 
 [[files]]
+file = "mods/spark.pw.toml"
+hash = "2c215241bffdedfaddc0ec02dd70be02010d5663b1a240e0dfb58fb1a5e1a0a5"
+metafile = true
+
+[[files]]
 file = "mods/techreborn.pw.toml"
 hash = "bbae25bd11dcdcaeadeb8633abdf976586f3b9f792212e9348034f5efca1398b"
 metafile = true
@@ -365,6 +405,11 @@ metafile = true
 [[files]]
 file = "mods/towns-and-towers.pw.toml"
 hash = "4e491951aa63bf70f11242b8165673e88fdb01e7b4510f4aa50d61d60dc3b266"
+metafile = true
+
+[[files]]
+file = "mods/true-ending.pw.toml"
+hash = "82066baf93a5d43997165c4bc7662fe730c90caa138c0be959f5319bc6c41f80"
 metafile = true
 
 [[files]]

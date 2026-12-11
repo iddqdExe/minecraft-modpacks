@@ -1,10 +1,10 @@
 # The Long Road (Долгий путь)
 
-Статус: packwiz-часть заведена 11.12.2026 (`pack/`, 82 файла): фундамент + моды раннего этапа, Create Fly,
-Tech Reborn, JustQuests, `shared-lives` и наша заплатка `modpacks-compat`. Правила раннего этапа настроены
-(11.12.2026). На стенде (`sbs-dev`) стартует на Vulkan, новый мир создаётся без ошибок, механизмы Create
-с шейдером Ethereal рисуются правильно. Наш слой `sbs-core` (12.12.2026): сердца по уровню и железо глубже (датапак),
-чистка лута сундуков и голод по уровню (мод); рецепты эпох — впереди.
+Статус: packwiz-часть заведена 11.12.2026 (`pack/`, 91 файл): фундамент + моды раннего этапа, Create Fly,
+Tech Reborn, JustQuests, `shared-lives`, наша заплатка `modpacks-compat` и моды из сборки друга (12.12.2026).
+Правила раннего этапа настроены (11.12.2026). На стенде (`sbs-dev`) стартует на Vulkan, новый мир создаётся
+без ошибок, механизмы Create с шейдером Ethereal рисуются правильно. Наш слой `sbs-core` (12.12.2026): сердца
+по уровню и железо глубже (датапак), чистка лута сундуков и голод по уровню (мод); рецепты эпох — впереди.
 Основа: фундамент хаба (`packs/_base`) + слой прогрессии ниже.
 
 ## Идея
@@ -22,8 +22,9 @@ Tech Reborn, JustQuests, `shared-lives` и наша заплатка `modpacks-c
 - Замедление добычи блоков из Primity (×2) выключено: темп задают рецепты, а не гринд.
 
 ## Принципы
-- Каждая эпоха открывает следующую; пропустить эпоху нельзя.
-- Create и Tech Reborn — обязательные последовательные эпохи, а не альтернативы.
+- Эпохи держит баланс, а не запреты: Незер и Энд открыты, предметы не выкидываются, рецепты по эпохам
+  не запираем (решение 12.12.2026).
+- После Create — техника Powah, Oritech и Mekanism: портируем их в хаб. До портов стоит Tech Reborn.
 - Никаких обходных путей к топовым ресурсам: ценный лут из сундуков убираем. Торговлю жителей не трогаем.
 - Прогрессию объясняют рецепты в JEI и книга квестов, а не вики.
 - Фундамент хаба остаётся: без новых мобов, мир на Terralith и Tectonic. MITE-оверхолы со своим миром целиком не берём.
@@ -31,7 +32,9 @@ Tech Reborn, JustQuests, `shared-lives` и наша заплатка `modpacks-c
 ## Прогрессия
 Полный дизайн — в [PROGRESSION.md](PROGRESSION.md). Коротко, эпохи:
 0 первобытная → 1 глина и огонь → 2 медь → 3 чугун → 4 механика (Create) → 5 доменная печь, Незер и латунь →
-6 электричество (TR) → 7 индустрия (TR) → 8 высокие технологии и Энд → 9 финал.
+6 электричество → 7 индустрия → 8 высокие технологии и Энд → 9 эндгейм.
+Эпохи пересматриваем (12.12.2026): техника после Create — порты Powah, Oritech и Mekanism, дракон Края —
+не финал, а вход в эндгейм. PROGRESSION.md перепишем вместе с эпохами; пока в нём старый план с Tech Reborn.
 
 ## Состав слоя прогрессии
 Поверх фундамента. Источник — Modrinth, если не сказано иное.
@@ -48,8 +51,13 @@ Tech Reborn, JustQuests, `shared-lives` и наша заплатка `modpacks-c
 | Create Fly | 6.0.9-3 | механическая энергия, жернова, дробление, промывка, смешивание, массовая плавка | CC0 | с шейдером — только вместе с `modpacks-compat` 1.1.0+, см. «Create на Vulkan» |
 | Modpacks Compat | 1.1.0+26.3 (релиз хаба) | наша заплатка: Smithing Progression × Not Enough Animations; Create × Aetherium | MIT | исходники — `mods/modpacks-compat`, см. «Конфликты» и «Create на Vulkan» |
 | SBS Core | 0.2.0+26.3 (релиз хаба) | наш мод: чистка лута сундуков, археологии и хранилищ; голод по уровню | MIT | исходники — `mods/sbs-core`, см. «Наш слой» |
+| Polymorph+ | 1.6.0 | выбор результата, когда у рецептов разных модов одинаковая раскладка | LGPL-3.0 | кнопка появляется только при конфликте рецептов |
+| End Remastered | 6.2.2 | вход в Энд через 16 видов особых глаз: сундуки ванильных структур, добыча с мобов, торговля священника | LGPL-3.0 | ванильное Око Эндера не активирует портал и не ищет крепость (конфиг по умолчанию); свои глаза бросаются и летят к крепости |
+| True Ending | 1.1.4d | усиленный дракон: 300 HP вместо 200, новые атаки и фазы | своя: в сборки можно, с указанием автора | автор — limesplatus; музыка боя не грузится, см. «Открытые вопросы» |
+| Assorted Chests + Assorted Level Upgrades | 2.0.0 (+ Assorted Lib 5.0.4) | сундуки по уровням материала, улучшение на месте без выгрузки, ванильные сундуки тоже | GPL-3.0 (Lib — LGPL-3.0) | уровни: 1 медь и железо · 2 аметист и изумруд · 3 золото · 4 алмаз · 5 незерит; медь → железо — не улучшение |
 
-- Lithium, Sodium, Aetherium, шейдер, структуры, Essential и остальное — из фундамента.
+- Lithium, Sodium, Aetherium, шейдер, структуры, Essential и остальное — из фундамента. Chunky, spark и Clumps
+  добавлены в фундамент 12.12.2026 и перенесены в сборку вместе с ним.
 - Not Enough Animations из фундамента работает вместе со Smithing Progression благодаря `modpacks-compat`, см. «Конфликты».
 - Smeltwise (только CurseForge) и Iron Furnaces (под 26.3 нет) не берём: дают только скорость печей.
 
@@ -98,6 +106,14 @@ packwiz mr add create-fly
 packwiz mr add loot-table-modifier                  # + MonkeyLib538
 packwiz url add "Modpacks Compat" https://github.com/iddqdExe/minecraft-modpacks/releases/download/modpacks-compat-1.1.0%2B26.3/modpacks-compat-1.1.0%2B26.3.jar
 packwiz url add "SBS Core" https://github.com/iddqdExe/minecraft-modpacks/releases/download/sbs-core-0.2.0%2B26.3/sbs-core-0.2.0%2B26.3.jar
+packwiz mr add chunky                               # chunky, spark, clumps — из фундамента (12.12.2026)
+packwiz mr add spark
+packwiz mr add clumps
+packwiz mr add polymorph_plus
+packwiz mr add endrem
+packwiz mr add true-ending                          # сторону packwiz не знает, ставит both
+packwiz mr add assorted-chests                      # + Assorted Lib
+packwiz mr add assorted-level-upgrades
 # config/baunilla/primity.json5, config/reliable_remover/*.json, config/smithing_progression-server.json —
 # файлами, затем packwiz refresh
 cd ../../.. && bash tools/sync-datapacks.sh         # shared-lives → pack/datapacks/
@@ -256,6 +272,12 @@ KubeJS под 26.3 нет.
 - 12.12.2026: Tech Reborn держим в сборке до портов. Уходит, когда в сборку встанет порт Powah (дальше Oritech
   и Mekanism): без него после Create техники не будет. Порт от TR не зависит — Team Reborn Energy вложен
   в его jar.
+- 12.12.2026: склейка со сборкой друга (Gradual Tech). Платформа остаётся Fabric 26.3. Хардлоков нет: Незер
+  и Энд открыты, предметы не выкидываются, рецепты по эпохам не запираем — эпохи держит баланс. Квесты берём
+  у друга: квест-врата ставит флаг эпохи на весь мир. Техника после Create — Powah, Oritech и Mekanism, портируем
+  в хаб в этом порядке. Рай — The Aether II, тоже портом. Дракон Края — вход в эндгейм. Эпохи продумываем заново.
+- 12.12.2026: моды из сборки друга. Chunky, spark и Clumps — в фундамент; Polymorph+, End Remastered, True Ending
+  и Assorted Chests с Level Upgrades — в сборку. Сундуки — Assorted, а не Tom's Simple Storage.
 
 ## Открытые вопросы
 1. Create с шейдером: светящиеся части (`glowing`) рисуются программой блоков без полной яркости — проверить,
@@ -276,3 +298,8 @@ KubeJS под 26.3 нет.
    от 12.12.2026. До тех пор его предметы в сундуках не трогаем. TR сам добавляет в 26 ванильных сундуков
    слитки (вплоть до иридия), машинные рамы и схемы всех уровней — если понадобится раньше, это выключается
    в `config/techreborn/world.cfg` (`enableOverworldLoot`, `enableNetherLoot`, `enableEndLoot`).
+7. True Ending 1.1.4d: музыка боя с драконом не грузится. В `pack.mcmeta` мода устаревшие для 26.3 ключи
+   (`Failed to read pack mr_true_ending metadata`), и его ресурспак игра не подключает. Данные работают:
+   у дракона 300 HP. Ждём обновления или сообщаем автору.
+8. End Remastered: проверить в выживании, сколько глаз нужно на портал и за сколько их реально собрать.
+   Наша чистка лута глаза не трогает.

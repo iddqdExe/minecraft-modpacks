@@ -1,0 +1,13 @@
+name = "Assorted Level Upgrades"
+filename = "assortedlevelupgrades-fabric-26.3-2.0.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ex5VMRRB/versions/GZkcBMcB/assortedlevelupgrades-fabric-26.3-2.0.0.jar"
+hash-format = "sha512"
+hash = "8c3d40e9d6268c3bd6fc0aff676add842119357d18e0555f584199bb2ebb5fbc8fe5b3ea7970a0493c3cf2d429b9d67f1259de55dfe38bcf6d3cc8813fa131b7"
+
+[update]
+[update.modrinth]
+mod-id = "ex5VMRRB"
+version = "GZkcBMcB"

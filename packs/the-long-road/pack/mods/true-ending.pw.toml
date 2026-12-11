@@ -1,0 +1,13 @@
+name = "True Ending - Ender Dragon Overhaul"
+filename = "tru.e-ending-1.1.4d.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/MCnBYP0b/versions/A6RPFMyf/tru.e-ending-1.1.4d.jar"
+hash-format = "sha512"
+hash = "3c448c037fb9c45c330c6c192650e203c40e0981519da487f6c936e4f9aacadb8f09c31c887ff43b9ff10069ee3aa1f30270e2822738a2fbc97bca2fe71427e8"
+
+[update]
+[update.modrinth]
+mod-id = "MCnBYP0b"
+version = "A6RPFMyf"

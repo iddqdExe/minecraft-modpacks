@@ -1,0 +1,13 @@
+name = "Assorted Chests"
+filename = "assortedchests-fabric-26.3-2.0.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/kVcsjKMB/versions/JoztPNUU/assortedchests-fabric-26.3-2.0.0.jar"
+hash-format = "sha512"
+hash = "23c04a1d1f573a7c5a9021206d2d11a16b5ab77db2025654091f8d5d70f0957d206b8a5a48bd6981fd3e0f9227805ffe445ab5f500c625f489b07b53d9e9beda"
+
+[update]
+[update.modrinth]
+mod-id = "kVcsjKMB"
+version = "JoztPNUU"
