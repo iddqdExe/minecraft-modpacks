@@ -23,7 +23,6 @@ public class CreativeTabs {
                 .title(Component.translatable("itemGroup.powah.tab"))
                 .icon(() -> new ItemStack(Blcks.ENERGY_CELL.get(Tier.BLAZING)))
                 .displayItems((params, output) -> {
-                    output.accept(Itms.BOOK.get());
                     output.accept(Itms.WRENCH.get());
                     output.accept(Itms.CAPACITOR_BASIC_TINY.get());
                     output.accept(Itms.CAPACITOR_BASIC.get());

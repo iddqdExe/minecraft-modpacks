@@ -10,8 +10,6 @@ import owmii.powah.lib.registry.TieredItemReg;
 public class Itms {
     public static final DeferredRegister.Items DR = DeferredRegister.createItems(Powah.MOD_ID);
 
-    public static final DeferredItem<PowahBookItem> BOOK = DR.registerItem("book",
-            props -> new PowahBookItem(props.stacksTo(1)));
     public static final DeferredItem<WrenchItem> WRENCH = DR.registerItem("wrench",
             props -> new WrenchItem(props.stacksTo(1)));
     public static final DeferredItem<CapacitorItem> CAPACITOR_BASIC_TINY = DR.registerItem("capacitor_basic_tiny",

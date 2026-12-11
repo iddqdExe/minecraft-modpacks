@@ -1,0 +1,42 @@
+{
+	"schemaVersion": 1,
+	"id": "powah",
+	"version": "${version}",
+	"name": "Powah",
+	"description": "Various ways to generate, store and transmit power. Unofficial Fabric port of Powah for Minecraft 26.3, energy via Team Reborn Energy.",
+	"authors": [
+		"owmii",
+		"Technici4n",
+		"shartte"
+	],
+	"contributors": [
+		"iddqdExe (Fabric 26.3 port)"
+	],
+	"contact": {
+		"homepage": "https://github.com/Technici4n/Powah",
+		"sources": "https://github.com/iddqdExe/minecraft-modpacks/tree/main/mods/powah",
+		"issues": "https://github.com/iddqdExe/minecraft-modpacks/issues"
+	},
+	"license": "LGPL-3.0-only",
+	"icon": "assets/powah/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"owmii.powah.Powah"
+		],
+		"client": [
+			"owmii.powah.client.PowahClient"
+		],
+		"jei_mod_plugin": [
+			"owmii.powah.compat.jei.PowahJEIPlugin"
+		]
+	},
+	"accessWidener": "powah.classtweaker",
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*",
+		"cloth-config": "*"
+	}
+}
