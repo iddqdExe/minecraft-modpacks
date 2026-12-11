@@ -5,17 +5,17 @@
 | Мод / пак | Источник | Лицензия | Статус | Заметки |
 |---|---|---|---|---|
 | Aetherium (SpxceBod) | CurseForge, GitHub | LGPL-3.0 | ✅ | Загрузчик шейдеров для встроенного Vulkan. Fabric и NeoForge, нужен Sodium 0.9.2+. В фундаменте 0.1.4 (закреплена). Шейдерпаки читает из папки `shaderpacks`; по описанию работает с Distant Horizons |
-| Ethereal – Vulkan Shader | только CurseForge | ARR | ✅ | Шейдерпак под Aetherium 0.1.1+. Опционально Distant Horizons 3.3.4. В Sodium выключить Use Fog Occlusion, иначе мир обрезается ~96 блоками в Незере и под водой. В публичный .mrpack не попадёт |
+| Ethereal – Vulkan Shader | только CurseForge | ARR | ✅ | Шейдерпак под Aetherium 0.1.1+. Проверен на стенде: профиль ENCHANTED, около 115 FPS в 2560×1417. Опционально Distant Horizons 3.3.4. В Sodium выключить Use Fog Occlusion, иначе мир обрезается ~96 блоками в Незере и под водой. В публичный .mrpack не попадёт |
 | Iris, OptiFine, другие шейдерные моды | — | — | ❌ | Не ставятся рядом с Aetherium |
 | Lunar Client | — | — | ❌ | Принудительно включает OpenGL |
 | Voxy | Modrinth | ARR | ❌ | Требует OpenGL 4.6 |
 | Create Fly (Create 6.0.9 на Fabric) | Modrinth, CurseForge | CC0 | ⚠️ | Своя копия Flywheel на прямом OpenGL; жёсткая привязка к OpenGL в перезагрузке ресурсов роняет игру на другом бэкенде. Готовый патч только под VulkanMod. С шейдерами Flywheel-ускорение отключается |
-| Distant Horizons | Modrinth | LGPL-3.0 | ⚠️ | По FAQ рисует через OpenGL или Vulkan; Ethereal заявляет поддержку 3.3.4. В фундаменте 3.3.4 закреплена, хотя на Modrinth уже 3.4.1 |
-| Entity Culling | Modrinth | tr7zw Protective | ⚠️ | Вмешивается в отрисовку сущностей; Create-шкивы — в белый список |
-| Punchy! | Modrinth, CurseForge | ARR | ⚠️ | Меняет отрисовку рук и предметов от первого лица |
-| Not Enough Animations | Modrinth | tr7zw Protective | ⚠️ | Меняет позы модели игрока |
-| Entity Model Features + Entity Texture Features | Modrinth | LGPL-3.0 (EMF) | ⚠️ | Подменяют модели мобов; с ними Fresh Animations |
-| Essential | Modrinth, CurseForge | ARR | ⚠️ | Рисует косметику на модели игрока; Aetherium 0.1.2 исправлял её отрисовку |
+| Distant Horizons | Modrinth | LGPL-3.0 | ✅ | Работает на Vulkan вместе с Ethereal, но выключает ванильный туман на границе прорисовки, и дальний мир обрывается резко. Ещё выключает облака, плавное появление чанков и улучшенную прозрачность. Из фундамента убран 11.12.2026 |
+| Entity Culling | Modrinth | tr7zw Protective | ✅ | Проверен на стенде: мобы и сундуки не пропадают. Вмешивается в отрисовку сущностей; Create-шкивы — в белый список |
+| Punchy! | Modrinth, CurseForge | ARR | ✅ | Проверен на стенде. Меняет отрисовку рук и предметов от первого лица |
+| Not Enough Animations | Modrinth | tr7zw Protective | ✅ | Проверен на стенде вместе с Punchy. Меняет позы модели игрока |
+| Entity Model Features + Entity Texture Features | Modrinth | LGPL-3.0 (EMF) | ✅ | Проверены на стенде с Fresh Animations и шейдером. Подменяют модели мобов; с ними Fresh Animations |
+| Essential | Modrinth, CurseForge | ARR | ⚠️ | Рисует косметику на модели игрока; Aetherium 0.1.2 исправлял её отрисовку. На стенде меню работает на Vulkan; хостинг с другом не проверен |
 | ImmediatelyFast | Modrinth | LGPL-3.0 | ⚠️ | Настройки завязаны на OpenGL (проверка ошибок GL, фреймбуферы) |
 | More Culling | Modrinth | GPL-3.0 | ⚠️ | Вмешивается в рендер блоков; требует Cloth Config |
 | Xaero's Minimap / World Map | Modrinth | ARR | ⚠️ | Свой рендер карты. Не ставить вместе с XaeroPlus |
@@ -30,5 +30,7 @@ dev-инстанс `base-dev` (см. docs/dev-setup.md).
 ## Прогоны
 | Дата | Что | Результат |
 |---|---|---|
-| 11.12.2026 | Фундамент целиком (37 файлов, 124 мода вместе с вложенными) — запуск до главного меню | На OpenGL и на Vulkan стартует без падений. Aetherium на Vulkan включает функции видеокарты. Мир, шейдер, DH и анимации ещё не проверяли |
+| 11.12.2026 | Фундамент целиком (37 файлов, 124 мода вместе с вложенными) — запуск до главного меню | На OpenGL и на Vulkan стартует без падений. Aetherium на Vulkan включает функции видеокарты. Мир, шейдер и анимации проверены отдельным прогоном ниже |
 | 11.12.2026 | Tectonic 3.1.0+beta3 + Terralith | ❌ не запускается: бета объявляет `breaks: terralith`. Релиз 3.0.32 работает |
+| 11.12.2026 | Фундамент в мире (`stand-1`, творческий режим): шейдер Ethereal, рельеф, структуры, Незер и Энд, анимации, Entity Culling, удобства | ✅ всё работает, падений нет. С Ethereal около 115 FPS в 2560×1417 при лимите 120. В логе: ошибки в структуре Hamlet от Dungeons and Taverns (опечатка в блоке, нет части `hamlet/jockey`); Lithium и Aetherium переписывают один метод `PalettedContainer` — проблем не замечено |
+| 11.12.2026 | Distant Horizons 3.3.4 с Ethereal | Работает, но без тумана на границе прорисовки дальний мир обрывается резко → DH убран из фундамента |
