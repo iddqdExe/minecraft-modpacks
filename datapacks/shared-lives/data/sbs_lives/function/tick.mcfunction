@@ -6,4 +6,6 @@ gamemode spectator @a[tag=sbs_lives.out,gamemode=!spectator]
 execute if score #over sbs_lives matches 1 run tag @a[tag=!sbs_lives.out] add sbs_lives.out
 # Все выбыли — конец игры
 execute if score #over sbs_lives matches 0 if entity @a unless entity @a[tag=!sbs_lives.out] run function sbs_lives:game_over
-bossbar set sbs_lives:pool players @a
+# /trigger lives: ответить и снова разрешить команду (trigger выключается после каждого использования)
+execute as @a[scores={lives=1..}] run function sbs_lives:status
+scoreboard players enable @a lives

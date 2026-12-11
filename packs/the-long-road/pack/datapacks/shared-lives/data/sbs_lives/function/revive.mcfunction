@@ -6,5 +6,4 @@ scoreboard players remove #pool sbs_lives 1
 tag @s remove sbs_lives.out
 tp @s @r[tag=!sbs_lives.out]
 gamemode survival @s
-function sbs_lives:update_bar
 tellraw @a [{selector:"@s",color:"green"},{text:" возвращается в игру. Осталось жизней: ",color:"green"},{score:{name:"#pool",objective:"sbs_lives"},color:"green",bold:true}]

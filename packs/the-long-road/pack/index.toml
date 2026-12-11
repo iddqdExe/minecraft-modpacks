@@ -36,7 +36,7 @@ hash = "e330f70b0e0569812f465c273081ac4f00b0bd05f5a2428c18542659080b4b00"
 
 [[files]]
 file = "datapacks/shared-lives/data/sbs_lives/function/add.mcfunction"
-hash = "95c4e30344257a4dc0f40417de44c490586bc29cdb3340c6b1a68a6ec638d403"
+hash = "31f52071d59a1414e0a5673fc0bba7f528904ee2662c32e72d9f5e74157028ff"
 
 [[files]]
 file = "datapacks/shared-lives/data/sbs_lives/function/eliminate.mcfunction"
@@ -47,40 +47,32 @@ file = "datapacks/shared-lives/data/sbs_lives/function/game_over.mcfunction"
 hash = "e9bb5d9200898d7fee8a484e28eacb83aeeeff13ca6722fb3bb88f400d29a514"
 
 [[files]]
-file = "datapacks/shared-lives/data/sbs_lives/function/hide.mcfunction"
-hash = "55a10ba0226114d70966bfde7637b471302a798b40043c7e6a171a183e305175"
-
-[[files]]
 file = "datapacks/shared-lives/data/sbs_lives/function/init.mcfunction"
 hash = "c42396185ac599cd082ce1efc03735d713675f77dd56c20bbaa07bbc811da36a"
 
 [[files]]
 file = "datapacks/shared-lives/data/sbs_lives/function/load.mcfunction"
-hash = "d00fb26bbc4579fa1f4e3a80156f7b627efd30d29847a4f00c3e545319e66b2b"
+hash = "faf83486b08dc93c2090209c35b25460dd59e60b69a3574abaf9df3d0ea7689a"
 
 [[files]]
 file = "datapacks/shared-lives/data/sbs_lives/function/on_death.mcfunction"
-hash = "3755690554b3465555280fb85b3c538ead3b2c961792a704e0c1957880f8e63f"
+hash = "f3a7251b0778127846aa833654a5f788c36dc7cde104833f77e0c375d0227e89"
 
 [[files]]
 file = "datapacks/shared-lives/data/sbs_lives/function/revive.mcfunction"
-hash = "913eabc054e8ad1c6b75e4bc608475a456b441ef80ab0712e8edcf2dbc4163c9"
+hash = "976bbba7559ccc11bce643043d14184d80a2a133f800959537970f83bebf1cc4"
 
 [[files]]
 file = "datapacks/shared-lives/data/sbs_lives/function/set.mcfunction"
-hash = "d77eace7013d1e8d5746ef97b4278795462c1d47540adeb9992614f5e495b1d0"
+hash = "3b280edd656d06976889152623c6f8d0b2a530aaea68760393d0ef4cc86722fd"
 
 [[files]]
-file = "datapacks/shared-lives/data/sbs_lives/function/show.mcfunction"
-hash = "331d94f6555e68ffa68a58f1e02eb1a79acce1b4b78e65b947963928ae65cfb7"
+file = "datapacks/shared-lives/data/sbs_lives/function/status.mcfunction"
+hash = "4d830a5166913b6f544c21764d47cbdeb89c1e1bb9f1b64a4c75b229499be459"
 
 [[files]]
 file = "datapacks/shared-lives/data/sbs_lives/function/tick.mcfunction"
-hash = "89efb76cfc6ff3afcd188e3d778d19c6f30687d330ac4ba4bab3c7a0eba3bf2b"
-
-[[files]]
-file = "datapacks/shared-lives/data/sbs_lives/function/update_bar.mcfunction"
-hash = "9bda7ed27f5fd05cadcd2480151e8ceb9060329283c07ef5478a4b8a063b7d7b"
+hash = "1caab30709639928f88093194e62fd551cf578cefd816996e9e2e136e3487008"
 
 [[files]]
 file = "datapacks/shared-lives/pack.mcmeta"
