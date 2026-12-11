@@ -14,19 +14,24 @@
 
 | Папка | Идея | Статус |
 |---|---|---|
-| [packs/_base](packs/_base/) | Фундамент: производительность, шейдеры, дальность прорисовки, мир без новых мобов, анимации, удобства — есть в каждой сборке | packwiz-часть заведена, в игре не проверен |
+| [packs/_base](packs/_base/) | Фундамент: производительность, шейдеры, дальность прорисовки, мир без новых мобов, анимации, удобства — есть в каждой сборке | стартует на Vulkan, в мире не проверен |
 | [packs/step-by-step](packs/step-by-step/) | Step By Step: длинная прогрессия в духе Better Than Wolves и MITE | подбор модов |
 
-## Как подключить сборку к инстансу (Prism Launcher)
+## Как подключить сборку к инстансу (Modrinth App)
 
-1. Создай инстанс: Minecraft и Fabric Loader тех версий, что указаны в `packs/<сборка>/pack/pack.toml`. Загрузчик packwiz сам не ставит.
-2. Скачай `packwiz-installer-bootstrap.jar` со страницы https://github.com/packwiz/packwiz-installer-bootstrap/releases и положи в папку `minecraft` инстанса.
-3. Настройки инстанса → Custom commands → Pre-launch command:
+1. Создай инстанс: «+» → Create instance → Custom setup, загрузчик Fabric, версии Minecraft и Fabric Loader —
+   как в `packs/<сборка>/pack/pack.toml` (версия загрузчика — в Loader version → Other). Загрузчик packwiz сам не ставит.
+2. Скачай `packwiz-installer-bootstrap.jar` со страницы https://github.com/packwiz/packwiz-installer-bootstrap/releases
+   и положи в папку инстанса: `%APPDATA%\ModrinthApp\profiles\<инстанс>\`.
+3. Инстанс → Settings → Launch hooks → Customize → Pre-launch (кавычки вокруг `$INST_JAVA` обязательны):
    ```
    "$INST_JAVA" -jar packwiz-installer-bootstrap.jar https://raw.githubusercontent.com/iddqdExe/minecraft-modpacks/main/packs/<сборка>/pack/pack.toml
    ```
-4. Запускай: перед каждым стартом моды и конфиги синхронизируются с репозиторием.
+4. Запускай: перед каждым стартом моды и конфиги синхронизируются с репозиторием. При первом запуске Aetherium
+   предложит переключиться на Vulkan — соглашайся и запусти игру ещё раз.
+5. Моды не обновляй и не удаляй через Modrinth App: составом управляет packwiz.
 
 Файлы с CurseForge, у которых автор запретил стороннюю загрузку, установщик попросит скачать вручную.
+В Prism Launcher схема та же: команда — в Settings → Custom commands → Pre-launch command, jar — в папку `minecraft` инстанса.
 
 Для разработки вместо ссылки на GitHub используем `http://localhost:8080/pack.toml` и `packwiz serve` — см. [docs/dev-setup.md](docs/dev-setup.md).

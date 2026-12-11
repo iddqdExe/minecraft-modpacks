@@ -5,7 +5,7 @@
 ## 1. Программы
 ```powershell
 winget install --id Git.Git -e
-winget install --id PrismLauncher.PrismLauncher -e
+winget install --id Modrinth.ModrinthApp -e
 winget install --id GoLang.Go -e
 ```
 packwiz ставим через Go — в **новом** окне терминала:
@@ -32,7 +32,7 @@ cd minecraft-modpacks
 На ПК у packwiz есть доступ к Modrinth и CurseForge, поэтому сборки заводим здесь.
 ```powershell
 cd packs\_base\pack
-# дальше — команды из packs\_base\README.md, раздел «Как завести packwiz-часть»
+# дальше — команды из packs\_base\README.md, раздел «Как собрана packwiz-часть»
 ```
 Готово — коммитим и пушим:
 ```powershell
@@ -42,7 +42,7 @@ git commit -m "Фундамент: packwiz-часть"
 git push
 ```
 
-## 4. Инстансы в Prism Launcher
+## 4. Инстансы в Modrinth App
 Держим два инстанса на сборку:
 
 | Инстанс | Ссылка для установщика | Зачем |
@@ -50,15 +50,29 @@ git push
 | dev | `http://localhost:8080/pack.toml` | видит правки сразу, без коммита |
 | play | `https://raw.githubusercontent.com/iddqdExe/minecraft-modpacks/main/packs/<сборка>/pack/pack.toml` | то, что уже в GitHub; так же подключается друг |
 
+Фундамент: dev-инстанс `base-dev` заведён 11.12.2026, папка `%APPDATA%\ModrinthApp\profiles\base-dev`.
+
 Настройка инстанса:
-1. Создать инстанс: Minecraft 26.3, загрузчик Fabric (версия из `pack.toml`). Java 25 Prism предложит скачать сам.
+1. «+» → Create instance → Custom setup: имя (например, `base-dev`), загрузчик Fabric, версия игры 26.3,
+   Loader version → Other → версия из `pack.toml`. Java 25 Modrinth App скачивает сам.
 2. Скачать `packwiz-installer-bootstrap.jar` со страницы
-   https://github.com/packwiz/packwiz-installer-bootstrap/releases и положить в папку `minecraft` инстанса.
-3. Настройки инстанса → Custom commands (Пользовательские команды) → Pre-launch command:
+   https://github.com/packwiz/packwiz-installer-bootstrap/releases и положить в папку инстанса
+   `%APPDATA%\ModrinthApp\profiles\<инстанс>\`.
+3. Инстанс → Settings → Launch hooks → Customize → поле Pre-launch:
    ```
    "$INST_JAVA" -jar packwiz-installer-bootstrap.jar <ссылка из таблицы>
    ```
-4. В игре: настройки графики → рендер Vulkan.
+   Кавычки вокруг `$INST_JAVA` обязательны. Modrinth App разбирает строку по правилам POSIX-оболочки,
+   и без кавычек обратные слэши в пути к Java пропадут. Хук запускается из папки инстанса,
+   а если он завершится с ошибкой, игра не стартует.
+4. Первый запуск: Aetherium покажет «Aetherium needs Vulkan» → Switch to Vulkan and Quit → запустить ещё раз.
+   Настройка сохраняется в `options.txt` (`preferredGraphicsBackend:"vulkan"`).
+
+- Моды в инстансе ставит и обновляет только packwiz. Кнопки обновления и удаления модов в Modrinth App не трогаем:
+  packwiz-installer при запуске вернёт свои файлы, а версия, поставленная через Modrinth App, останется рядом —
+  получатся дубли модов.
+- Запасной вариант — Prism Launcher (`winget install --id PrismLauncher.PrismLauncher -e`): та же команда
+  в Settings → Custom commands → Pre-launch command, jar — в папку `minecraft` инстанса.
 
 ## 5. Цикл разработки
 1. В папке `pack/` нужной сборки запускаем `packwiz serve` и держим окно открытым.

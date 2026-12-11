@@ -1,6 +1,7 @@
 # Фундамент (`_base`)
 
-Статус: packwiz-часть заведена 11.12.2026 (`pack/`, 37 файлов), в игре ещё не проверена.
+Статус: packwiz-часть заведена 11.12.2026 (`pack/`, 37 файлов). Запуск на Vulkan до главного меню проверен
+на стенде, в мире ещё не проверяли.
 
 Фундамент — моды, которые стоят в каждой сборке хаба. Новая сборка = копия `_base` + моды её направления.
 Сам по себе фундамент — это расширенная ваниль: быстрее, красивее, с дальней прорисовкой, живыми анимациями
@@ -72,6 +73,8 @@
 - Tectonic берём (решение 11.12.2026). 26.3 есть в списке версий, но официально автор поддерживает только 1.21.1
   и 26.1, поэтому на стенде генерируем несколько миров с Terralith и C2ME и смотрим на швы и ошибки.
   Решение окончательное до создания игрового мира: рельеф потом не поменять без швов на границах чанков.
+  Версия — релиз 3.0.32, закреплена. В бета-ветке 3.1.0 автор временно отключил совместимость с Terralith
+  (`breaks: terralith`), и игра с ней не запускается. Совместимость вернули в релизе 3.0.31.
 - Dungeons and Taverns берём только ради структур. Его ~18 чар отключаем датапаком Dungeons and Taverns
   Enchant Disabler (MIT, есть под 26.3): вместо них в сундуках будут ванильные чары. Это датапак, а не мод,
   поэтому нужен загрузчик глобальных датапаков — выберем при сборке стенда. Совместимость с DnT 6.x (в фундаменте 6.2.0) автор
@@ -164,7 +167,7 @@ packwiz mr add --project-id uCdwusMi --version-id TGgEbP9A   # Distant Horizons 
 
 # мир
 packwiz mr add terralith              # Lithostitched подтянется как зависимость
-packwiz mr add tectonic               # проверить генерацию на стенде
+packwiz mr add --project-id lWDHr9jE --version-id tRBGDcCT   # Tectonic 3.0.32: бета 3.1.0 несовместима с Terralith
 packwiz mr add OQAgZMH1               # Moog's Voyager Structures
 packwiz mr add dungeons-and-taverns
 # + Dungeons and Taverns Enchant Disabler — датапак, через загрузчик глобальных датапаков
@@ -194,8 +197,12 @@ packwiz pin sodium
 packwiz pin aetherium-vulkan-shader-mod
 packwiz pin ethereal-vulkan-shader
 packwiz pin distanthorizons
+packwiz pin tectonic
 ```
 - Остальные зависимости packwiz предлагает добавить сам.
+- `packwiz mr add` берёт самую свежую версию, даже если это бета или альфа. После добавления сверяем тип версии.
+  Под 26.3 только альфы и беты есть у C2ME, ScalableLux, Better Advancements и MezzConfig. У JEI стоит бета,
+  хотя есть релиз 31.24.0.132: JEI выпускает беты почти каждый день, запуску бета не мешает.
 - Ethereal объявляет зависимость Sodium с CurseForge. Если её принять, она перезапишет `mods/sodium.pw.toml`
   записью с CurseForge, и Sodium выпадет из открытого .mrpack. Если так вышло — повторить `packwiz mr add sodium`.
 - Без `--meta-folder shaderpacks` packwiz кладёт Ethereal в корень пакета: категорию шейдеров CurseForge он не знает.
@@ -214,9 +221,15 @@ packwiz pin distanthorizons
 - 11.12.2026: заведена packwiz-часть: 37 файлов (моды, зависимости, ресурспак, шейдерпак). Закреплены Sodium 0.9.4,
   Aetherium 0.1.4, Ethereal 1.0.2 и Distant Horizons 3.3.4. На Modrinth уже есть DH 3.4.1, но держим 3.3.4,
   пока Ethereal не подтвердит новую.
+- 11.12.2026: первый прогон на стенде (Modrinth App, dev-инстанс `base-dev`). Tectonic 3.1.0+beta3 не запускается
+  вместе с Terralith → перешли на релиз 3.0.32 и закрепили его. После этого фундамент целиком стартует на Vulkan
+  до главного меню: 124 мода вместе с вложенными, без падений. Единственная ошибка в логе — кнопка настроек
+  AppleSkin в Mod Menu требует Cloth Config.
 
 ## Открытые вопросы
 - Какой загрузчик глобальных датапаков взять для Enchant Disabler.
 - Нужен ли Advancement Plaques на 26.3 мод Forge Config API Port: packwiz его зависимостью не подтянул.
 - Fog Occlusion для Ethereal: положить в сборку конфиг Sodium или оставить ручной настройкой.
 - Fresh Animations: включить ресурспак через options.txt с флагом preserve.
+- Прогон в мире: шейдер Ethereal, Distant Horizons, Essential, анимации, швы рельефа Tectonic + Terralith + C2ME.
+- AppleSkin: добавить Cloth Config ради кнопки настроек в Mod Menu или оставить без неё.

@@ -162,7 +162,7 @@ metafile = true
 
 [[files]]
 file = "mods/tectonic.pw.toml"
-hash = "84267ab7d962c58be573737a4bd8a12fe53273cfa522d8323e7e0c2347ed059d"
+hash = "37f7d74ac4334f6d8765cf4267a0a21ed7528cb56253abe0c5d5fdf6ab83ebbc"
 metafile = true
 
 [[files]]
