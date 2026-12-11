@@ -16,6 +16,6 @@ public final class SbsCore implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		LootTableEvents.MODIFY_DROPS.register(ChestLoot::modifyDrops);
-		LOGGER.info("Правила лута сундуков The Long Road подключены");
+		LOGGER.info("Правила The Long Road подключены: лут сундуков, голод по уровню");
 	}
 }

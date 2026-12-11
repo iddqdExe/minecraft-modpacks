@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "io.github.iddqdexe.sbscore.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"FoodDataMixin",
+		"PlayerMixin"
+	],
+	"client": [
+		"client.HudMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

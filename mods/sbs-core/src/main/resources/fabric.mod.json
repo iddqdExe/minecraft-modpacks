@@ -3,7 +3,7 @@
 	"id": "sbs_core",
 	"version": "${version}",
 	"name": "SBS Core",
-	"description": "Rules of iddqdExe's modpack The Long Road that a datapack cannot do. Chest, archaeology and vault loot: iron and gold become copper, diamonds lapis, emeralds amethyst, netherite quartz; iron, chainmail, diamond and netherite gear becomes copper gear; golden apples become apples; enchantments are removed. Smithing Progression workshops are left as they are.",
+	"description": "Rules of iddqdExe's modpack The Long Road that a datapack cannot do. Chest, archaeology and vault loot: iron and gold become copper, diamonds lapis, emeralds amethyst, netherite quartz; iron, chainmail, diamond and netherite gear becomes copper gear; golden apples become apples; enchantments are removed. Smithing Progression workshops are left as they are. Hunger bar grows with level like health: 3 shanks at start, +1 per 5 levels, 10 at level 35; regeneration and sprint thresholds scale with the bar.",
 	"authors": [
 		"iddqdExe"
 	],
@@ -18,6 +18,13 @@
 			"io.github.iddqdexe.sbscore.SbsCore"
 		]
 	},
+	"mixins": [
+		"sbs_core.mixins.json",
+		{
+			"config": "sbs_core.appleskin.mixins.json",
+			"environment": "client"
+		}
+	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.3",
