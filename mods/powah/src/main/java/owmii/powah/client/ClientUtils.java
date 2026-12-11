@@ -1,29 +1,24 @@
 package owmii.powah.client;
 
+import net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRendering;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.world.level.material.FluidState;
-import net.neoforged.neoforge.client.fluid.FluidTintSource;
-import net.neoforged.neoforge.fluids.FluidStack;
 
 public final class ClientUtils {
     private ClientUtils() {
     }
 
-    public static TextureAtlasSprite getStillTexture(FluidStack fluidStack) {
-        FluidState fluidState = fluidStack.getFluid().defaultFluidState();
+    public static TextureAtlasSprite getStillTexture(FluidVariant fluid) {
+        FluidState fluidState = fluid.getFluid().defaultFluidState();
         FluidModel fluidModel = Minecraft.getInstance().getModelManager().getFluidStateModelSet().get(fluidState);
         return fluidModel.stillMaterial().sprite();
     }
 
-    public static int getFluidColor(FluidStack fluidStack) {
-        FluidState fluidState = fluidStack.getFluid().defaultFluidState();
-        FluidModel fluidModel = Minecraft.getInstance().getModelManager().getFluidStateModelSet().get(fluidState);
-        FluidTintSource fluidTintSource = fluidModel.fluidTintSource();
-        if (fluidTintSource != null)
-            return fluidTintSource.color(fluidStack.getFluid().defaultFluidState());
-        else
-            return 0xFFFFFFFF;
+    /** В NeoForge — FluidTintSource модели жидкости; в Fabric — обработчик рендера жидкости. */
+    public static int getFluidColor(FluidVariant fluid) {
+        return FluidVariantRendering.getColor(fluid);
     }
 }

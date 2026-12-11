@@ -13,7 +13,6 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import owmii.powah.Powah;
@@ -126,9 +125,10 @@ public class EnergizingRodRenderer implements BlockEntityRenderer<EnergizingRodB
         builder.addVertex(pose, x, y, z).setColor(r, g, b, 255).setUv(u, v);
     }
 
+    // В NeoForge границы задавал getRenderBoundingBox (луч до сферы в радиусе energizing_range).
+    // В ванили такой настройки нет: отключаем отсечение, чтобы луч не пропадал, когда стержень за краем экрана.
     @Override
-    public AABB getRenderBoundingBox(EnergizingRodBlockEntity blockEntity) {
-        int range = Powah.config().general.energizing_range;
-        return new AABB(blockEntity.getBlockPos()).inflate(range);
+    public boolean shouldRenderOffScreen() {
+        return true;
     }
 }

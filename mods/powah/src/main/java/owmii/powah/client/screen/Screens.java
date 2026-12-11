@@ -1,6 +1,6 @@
 package owmii.powah.client.screen;
 
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.minecraft.client.gui.screens.MenuScreens;
 import owmii.powah.client.screen.container.CableScreen;
 import owmii.powah.client.screen.container.DischargerScreen;
 import owmii.powah.client.screen.container.EnderCellScreen;
@@ -15,17 +15,17 @@ import owmii.powah.client.screen.container.ThermoScreen;
 import owmii.powah.inventory.Containers;
 
 public class Screens {
-    public static void register(RegisterMenuScreensEvent event) {
-        event.register(Containers.ENERGY_CELL.get(), EnergyCellScreen::new);
-        event.register(Containers.ENDER_CELL.get(), EnderCellScreen::new);
-        event.register(Containers.FURNATOR.get(), FurnatorScreen::new);
-        event.register(Containers.MAGMATOR.get(), MagmatorScreen::new);
-        event.register(Containers.PLAYER_TRANSMITTER.get(), PlayerTransmitterScreen::new);
-        event.register(Containers.ENERGY_HOPPER.get(), EnergyHopperScreen::new);
-        event.register(Containers.CABLE.get(), CableScreen::new);
-        event.register(Containers.REACTOR.get(), ReactorScreen::new);
-        event.register(Containers.SOLAR.get(), SolarScreen::new);
-        event.register(Containers.THERMO.get(), ThermoScreen::new);
-        event.register(Containers.DISCHARGER.get(), DischargerScreen::new);
+    public static void register() {
+        MenuScreens.register(Containers.ENERGY_CELL.get(), EnergyCellScreen::new);
+        MenuScreens.register(Containers.ENDER_CELL.get(), EnderCellScreen::new);
+        MenuScreens.register(Containers.FURNATOR.get(), FurnatorScreen::new);
+        MenuScreens.register(Containers.MAGMATOR.get(), MagmatorScreen::new);
+        MenuScreens.register(Containers.PLAYER_TRANSMITTER.get(), PlayerTransmitterScreen::new);
+        MenuScreens.register(Containers.ENERGY_HOPPER.get(), EnergyHopperScreen::new);
+        MenuScreens.register(Containers.CABLE.get(), CableScreen::new);
+        MenuScreens.register(Containers.REACTOR.get(), ReactorScreen::new);
+        MenuScreens.register(Containers.SOLAR.get(), SolarScreen::new);
+        MenuScreens.register(Containers.THERMO.get(), ThermoScreen::new);
+        MenuScreens.register(Containers.DISCHARGER.get(), DischargerScreen::new);
     }
 }

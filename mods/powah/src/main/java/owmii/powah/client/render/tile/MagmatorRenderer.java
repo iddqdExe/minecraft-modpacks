@@ -35,7 +35,7 @@ public class MagmatorRenderer implements BlockEntityRenderer<MagmatorBlockEntity
     @Override
     public void submit(MagmatorRendererState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
         var fluidStack = state.tank;
-        if (fluidStack.isEmpty()) {
+        if (fluidStack.isBlank()) {
             return;
         }
 

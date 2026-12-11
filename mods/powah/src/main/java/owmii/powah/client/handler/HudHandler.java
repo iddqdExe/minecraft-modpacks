@@ -1,5 +1,6 @@
 package owmii.powah.client.handler;
 
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
@@ -9,14 +10,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
-import net.neoforged.neoforge.common.NeoForge;
+import owmii.powah.Powah;
 import owmii.powah.client.PowahClient;
 
 public class HudHandler {
     public static void register(PowahClient powahClient) {
-        NeoForge.EVENT_BUS.addListener((RenderGuiEvent.Post event) -> {
-            var gui = event.getGuiGraphics();
+        // В NeoForge — RenderGuiEvent.Post: рисуем поверх остального HUD
+        HudElementRegistry.addLast(Powah.id("block_hud"), (gui, deltaTracker) -> {
             Minecraft mc = Minecraft.getInstance();
             if (mc.gui.screen() == null) {
                 Player player = mc.player;

@@ -9,7 +9,7 @@ import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.Block;
 import owmii.powah.api.FluidCoolantConfig;
 import owmii.powah.api.MagmatorFuelValue;
 import owmii.powah.api.PassiveHeatSourceConfig;
@@ -91,12 +91,13 @@ public class Powah implements ModInitializer {
 
     /**
      * В NeoForge — RegisterCapabilitiesEvent. Здесь провайдеры проверяют тип BlockEntity при запросе,
-     * поэтому подставные BlockEntity для определения класса не нужны.
+     * поэтому подставные BlockEntity для определения класса не нужны. Регистрируем по блокам Powah, а не по типам
+     * BlockEntity: у блоков реактора два типа (ядро и часть), и регистрация по типам давала дубли.
      */
     private static void registerTransfer() {
-        var types = Tiles.DR.getEntries().stream().map(entry -> (BlockEntityType<?>) entry.get()).toArray(BlockEntityType<?>[]::new);
+        var blocks = Blcks.DR.getEntries().stream().map(entry -> (Block) entry.get()).toArray(Block[]::new);
 
-        EnergyStorage.SIDED.registerForBlockEntities((be, side) -> {
+        EnergyStorage.SIDED.registerForBlocks((level, pos, state, be, side) -> {
             // Части реактора отдают энергию ядра, только если это выход энергии
             if (be instanceof ReactorPartBlockEntity part) {
                 return part.isExtractor() ? part.getCoreEnergyStorage() : null;
@@ -105,8 +106,8 @@ public class Powah implements ModInitializer {
                 return storage.getExternalStorage(side);
             }
             return null;
-        }, types);
-        ItemStorage.SIDED.registerForBlockEntities((be, side) -> {
+        }, blocks);
+        ItemStorage.SIDED.registerForBlocks((level, pos, state, be, side) -> {
             if (be instanceof ReactorPartBlockEntity part) {
                 return part.getCoreItemHandler();
             }
@@ -114,8 +115,8 @@ public class Powah implements ModInitializer {
                 return holder.getInventory();
             }
             return null;
-        }, types);
-        FluidStorage.SIDED.registerForBlockEntities((be, side) -> {
+        }, blocks);
+        FluidStorage.SIDED.registerForBlocks((level, pos, state, be, side) -> {
             if (be instanceof ReactorPartBlockEntity part) {
                 return part.getCoreFluidHandler();
             }
@@ -123,7 +124,7 @@ public class Powah implements ModInitializer {
                 return holder.getTank().asFabricStorage();
             }
             return null;
-        }, types);
+        }, blocks);
 
         for (var entry : Itms.DR.getEntries()) {
             if (entry.get() instanceof IEnergyContainingItem energyContainingItem) {

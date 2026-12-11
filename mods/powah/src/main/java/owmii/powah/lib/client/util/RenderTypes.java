@@ -15,7 +15,8 @@ import net.minecraft.resources.Identifier;
 import owmii.powah.Powah;
 
 public class RenderTypes {
-    public static final RenderPipeline GUI_TEXTURED_NOBLEND = RenderPipelines.GUI_TEXTURED.toBuilder()
+    // В NeoForge — RenderPipelines.GUI_TEXTURED.toBuilder(); ванильный GUI_TEXTURED собран из GUI_TEXTURED_SNIPPET
+    public static final RenderPipeline GUI_TEXTURED_NOBLEND = RenderPipeline.builder(RenderPipelines.GUI_TEXTURED_SNIPPET)
             .withColorTargetState(ColorTargetState.DEFAULT)
             .withLocation(Powah.id("gui_textured_noblend"))
             .build();
@@ -43,6 +44,13 @@ public class RenderTypes {
             .withPrimitiveTopology(PrimitiveTopology.QUADS)
             .withLocation(Powah.id("blended_no_depth"))
             .build();
+
+    /** В NeoForge — RegisterRenderPipelinesEvent. */
+    public static void registerPipelines() {
+        RenderPipelines.register(GUI_TEXTURED_NOBLEND);
+        RenderPipelines.register(REACTOR_OVERLAY);
+        RenderPipelines.register(BLENDED_NO_DEPTH);
+    }
 
     public static RenderType entityBlendedNoDepthWrite(Identifier location) {
         return RenderType.create("powah_blended_no_depth", RenderSetup.builder(BLENDED_NO_DEPTH)

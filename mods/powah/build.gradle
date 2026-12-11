@@ -65,13 +65,6 @@ sourceSets {
 		resources {
 			srcDir 'src/generated/resources'
 		}
-		// ВРЕМЕННО, на время порта: -PportOnly=<шаблоны> компилирует только перенесённые файлы,
-		// чтобы гонять тесты слоя передачи до конца порта. Убрать после задачи 3.
-		if (project.hasProperty('portOnly')) {
-			java {
-				project.property('portOnly').toString().split(',').each { include it.trim() }
-			}
-		}
 	}
 }
 

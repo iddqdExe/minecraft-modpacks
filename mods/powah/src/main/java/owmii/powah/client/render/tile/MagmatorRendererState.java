@@ -1,9 +1,9 @@
 package owmii.powah.client.render.tile;
 
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
-import net.neoforged.neoforge.fluids.FluidStack;
 
 public class MagmatorRendererState extends BlockEntityRenderState {
-    public FluidStack tank = FluidStack.EMPTY;
+    public FluidVariant tank = FluidVariant.blank();
     public float fill;
 }

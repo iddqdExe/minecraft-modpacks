@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.LightCoordsUtil;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import owmii.powah.Powah;
@@ -78,8 +77,4 @@ public class ReactorRenderer implements BlockEntityRenderer<ReactorBlockEntity, 
         return true;
     }
 
-    @Override
-    public AABB getRenderBoundingBox(ReactorBlockEntity blockEntity) {
-        return new AABB(blockEntity.getBlockPos()).inflate(1.0D, 3.0D, 1.0D);
-    }
 }

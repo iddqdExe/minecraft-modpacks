@@ -27,7 +27,7 @@
 			"owmii.powah.client.PowahClient"
 		],
 		"jei_mod_plugin": [
-			"owmii.powah.compat.jei.PowahJEIPlugin"
+			"owmii.powah.compat.jei.PowahJeiPlugin"
 		]
 	},
 	"accessWidener": "powah.classtweaker",

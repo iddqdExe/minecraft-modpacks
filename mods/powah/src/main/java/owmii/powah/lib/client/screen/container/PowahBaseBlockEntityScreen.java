@@ -5,13 +5,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.fluids.FluidStack;
 import owmii.powah.client.ClientUtils;
 import owmii.powah.lib.block.IInventoryHolder;
 import owmii.powah.lib.block.PowahBaseBlockEntity;
@@ -45,7 +46,7 @@ public class PowahBaseBlockEntityScreen<T extends PowahBaseBlockEntity<?> & IInv
                 List<Component> list = new ArrayList<>();
                 if (!tank.isEmpty()) {
                     list.add(Component.translatable(tankArea.purposeTranslationKey()).withStyle(ChatFormatting.GRAY).append(Text.COLON)
-                            .append(tank.getFluid().getHoverName().plainCopy().withStyle(ChatFormatting.AQUA)));
+                            .append(FluidVariantAttributes.getName(tank.getFluid()).plainCopy().withStyle(ChatFormatting.AQUA)));
                     list.add(Component.translatable("info.lollipop.stored").withStyle(ChatFormatting.GRAY).append(Text.COLON)
                             .append(Util.formatTankContent(tank)));
                     tankArea.extraInfoSupplier().accept(tank.getFluid(), list);
@@ -76,14 +77,14 @@ public class PowahBaseBlockEntityScreen<T extends PowahBaseBlockEntity<?> & IInv
     }
 
     protected record TankArea(Supplier<Tank> tank, int x, int y, int width, int height, String purposeTranslationKey,
-            BiConsumer<FluidStack, List<Component>> extraInfoSupplier) {
+            BiConsumer<FluidVariant, List<Component>> extraInfoSupplier) {
         boolean contains(double x, double y) {
             return x >= this.x && y >= this.y && x < this.x + width && y < this.y + height;
         }
     }
 
     protected final void addTankArea(Supplier<Tank> tank, int x, int y, int width, int height, String purposeTranslationKey,
-            BiConsumer<FluidStack, List<Component>> extraInfoSupplier) {
+            BiConsumer<FluidVariant, List<Component>> extraInfoSupplier) {
         tankAreas.add(new TankArea(tank, x, y, width, height, purposeTranslationKey, extraInfoSupplier));
     }
 
