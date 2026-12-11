@@ -5,3 +5,9 @@
 *.mrpack
 *.zip
 dist/
+# сборка модов из mods/
+mods/*/build/
+mods/*/.gradle/
+mods/*/run/
+mods/*/out/
+mods/*/.kotlin/

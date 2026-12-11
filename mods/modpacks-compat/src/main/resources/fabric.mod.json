@@ -1,0 +1,32 @@
+{
+	"schemaVersion": 1,
+	"id": "modpacks_compat",
+	"version": "${version}",
+	"name": "Modpacks Compat",
+	"description": "Compatibility fixes between mods in iddqdExe's modpacks. Smithing Progression × Not Enough Animations: replaces the outdated NEA lantern hook with one for NEA 1.12.",
+	"authors": [
+		"iddqdExe"
+	],
+	"contact": {
+		"sources": "https://github.com/iddqdExe/minecraft-modpacks/tree/main/mods/modpacks-compat",
+		"issues": "https://github.com/iddqdExe/minecraft-modpacks/issues"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"mixinsquared": [
+			"io.github.iddqdexe.modpackscompat.CompatMixinCanceller"
+		]
+	},
+	"mixins": [
+		{
+			"config": "modpacks_compat.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25"
+	}
+}

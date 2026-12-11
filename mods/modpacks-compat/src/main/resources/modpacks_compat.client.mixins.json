@@ -1,0 +1,13 @@
+{
+	"required": false,
+	"minVersion": "0.8",
+	"package": "io.github.iddqdexe.modpackscompat.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"plugin": "io.github.iddqdexe.modpackscompat.CompatMixinPlugin",
+	"client": [
+		"smithingprogression.NeaLanternAnimationMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
