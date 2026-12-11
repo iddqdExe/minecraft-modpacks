@@ -211,7 +211,7 @@
     "output": "smithing_progression:leather_scrap",
     "count": 1
   },
-  "armor_health_bonuses": true,
+  "armor_health_bonuses": false,
   "armor_health_per_tier_per_piece": 0.625,
   "echo_full_set_fire_protection": true,
   "quiet_echo_boots": true,

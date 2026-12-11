@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Правила сборки The Long Road",
+    "min_format": 119,
+    "max_format": 130
+  }
+}

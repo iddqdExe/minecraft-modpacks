@@ -14,7 +14,7 @@ hash = "a28984ca86ea1556be88e8cebcc90134b0385d2fae944f50e7d1c664c8c0a585"
 
 [[files]]
 file = "config/smithing_progression-server.json"
-hash = "73b1e3cd64cd6e7b3778f556349361c70b97ac27e9a5e7cd8bdf177ade22f049"
+hash = "59d294ea0c1de06fe86bb73a71bc3271687a87b7de9fd700e923204bb94916a0"
 
 [[files]]
 file = "config/sodium-options.json"
@@ -25,6 +25,38 @@ preserve = true
 file = "datapacks/dnt-enchant-disabler.pw.toml"
 hash = "44d490da6fb9fcd6f464a6f69b7ee6cfcb3365ab9893dfeb6ac5c6f7771801b6"
 metafile = true
+
+[[files]]
+file = "datapacks/sbs-core/data/minecraft/tags/function/load.json"
+hash = "884a7670917a91a86d0a18fda5044b62bf7be17da7295232630005bb5c792706"
+
+[[files]]
+file = "datapacks/sbs-core/data/minecraft/tags/function/tick.json"
+hash = "0c2b7b68bb0c9e8433d95479ac86b8617981a35b22748ca02cdaf875d4e3ef3a"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/function/hearts/apply.mcfunction"
+hash = "11f775dfbd1c7795857dc9c6577cb3e82cc8c62951f1dcd1f82d6d76ab085d82"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/function/hearts/check.mcfunction"
+hash = "56ed64204cff39d0615b25872658d1225ea3e8f87791135bfce12aa1cf2ccbe9"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/function/hearts/set.mcfunction"
+hash = "4b2c52c67ab79c8cf96da8b4f1512d206629f9dc425c8c25193a38515001198d"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/function/load.mcfunction"
+hash = "0dcf57fef099a27a9c0491e184adaf1d3332c382d3336aa118bf264926896fe2"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/function/tick.mcfunction"
+hash = "a87397408a9deda85e53ef5fb0700e079be4a913de1f796e39fe81db6c69b9f8"
+
+[[files]]
+file = "datapacks/sbs-core/pack.mcmeta"
+hash = "e66795e15beea668bfae885d208300a9a14e82fb396e417b2418b77d103ec5b5"
 
 [[files]]
 file = "datapacks/shared-lives/data/minecraft/tags/function/load.json"
