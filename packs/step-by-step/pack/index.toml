@@ -210,6 +210,11 @@ hash = "96af9f932b4186b74202536db0b44e96f77acf71f328a453bb1d6e7cea1c21b4"
 metafile = true
 
 [[files]]
+file = "mods/modpacks-compat.pw.toml"
+hash = "dec9179ab3f4d9853a555e7566aed3b939f1fa6ce003d6f8ff3179076aac6a4e"
+metafile = true
+
+[[files]]
 file = "mods/moogs-structure-lib.pw.toml"
 hash = "8b68c532108d5cdfb74064065640b3bfa46c631de7286dcd05f66a641bdd1514"
 metafile = true
@@ -222,6 +227,11 @@ metafile = true
 [[files]]
 file = "mods/mouse-tweaks.pw.toml"
 hash = "d9f809b321cdd117600e45f92215c8e750ed0b65641c18d394bb4c111019581d"
+metafile = true
+
+[[files]]
+file = "mods/not-enough-animations.pw.toml"
+hash = "7172be35fa0b668edcb0599e6f507e92b14f13f3d90d2c99028e456fb2994a07"
 metafile = true
 
 [[files]]

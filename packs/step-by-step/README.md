@@ -1,9 +1,8 @@
 # Step By Step (рабочее название)
 
-Статус: packwiz-часть заведена 11.12.2026 (`pack/`, 65 файлов): фундамент + моды раннего этапа, Tech Reborn,
-книги квестов и `shared-lives`. На стенде (`sbs-dev`) стартует на Vulkan, новый мир создаётся без ошибок.
-Not Enough Animations пока убран (конфликт со Smithing Progression). Create не добавлен: с шейдером
-его подвижные части рисуются неправильно, ждёт форка.
+Статус: packwiz-часть заведена 11.12.2026 (`pack/`, 67 файлов): фундамент + моды раннего этапа, Tech Reborn,
+книги квестов, `shared-lives` и наша заплатка `modpacks-compat`. На стенде (`sbs-dev`) стартует на Vulkan,
+новый мир создаётся без ошибок. Create не добавлен: с шейдером его подвижные части рисуются неправильно, ждёт форка.
 Основа: фундамент хаба (`packs/_base`) + слой прогрессии ниже.
 
 ## Идея
@@ -44,10 +43,11 @@ Not Enough Animations пока убран (конфликт со Smithing Progre
 | Tech Reborn | 6.2.2 | электричество, машины и материалы эпох 6–9 | MIT | обязательная часть прогрессии |
 | Quest Plus | 1.1.8 (CurseForge) | книга квестов | — | ставим оба мода квестов, на стенде выбираем один |
 | JustQuests | 0.6.6 | книга квестов, командные квесты | GPL-3.0 | |
+| Modpacks Compat | 1.0.0+26.3 (релиз хаба) | наша заплатка: Smithing Progression × Not Enough Animations | MIT | исходники — `mods/modpacks-compat`, см. «Конфликты» |
 | Create Fly | — | механическая энергия, жернова, дробление, промывка, смешивание, массовая плавка | CC0 | не в сборке до форка, см. «Create на Vulkan» |
 
 - Lithium, Sodium, Aetherium, шейдер, структуры, Essential и остальное — из фундамента.
-- Not Enough Animations из фундамента в этой сборке убран, см. «Конфликты».
+- Not Enough Animations из фундамента работает вместе со Smithing Progression благодаря `modpacks-compat`, см. «Конфликты».
 - Smeltwise (только CurseForge) и Iron Furnaces (под 26.3 нет) не берём: дают только скорость печей.
 
 ### Лицензии
@@ -71,7 +71,6 @@ Not Enough Animations пока убран (конфликт со Smithing Progre
 ```
 cp -R packs/_base/pack packs/step-by-step/pack     # в pack.toml name = "Step By Step"
 cd packs/step-by-step/pack
-packwiz remove not-enough-animations                # конфликт со Smithing Progression
 packwiz mr add primity                              # + Fabric Language Kotlin, YACL
 packwiz pin primity
 packwiz mr add ignity
@@ -80,6 +79,7 @@ packwiz mr add techreborn
 packwiz mr add justquests
 packwiz cf add smithing-progression
 packwiz cf add quest-plus
+packwiz url add "Modpacks Compat" https://github.com/iddqdExe/minecraft-modpacks/releases/download/modpacks-compat-1.0.0%2B26.3/modpacks-compat-1.0.0%2B26.3.jar
 # config/baunilla/primity.json5 — файлом, затем packwiz refresh
 cd ../../.. && bash tools/sync-datapacks.sh         # shared-lives → pack/datapacks/
 ```
@@ -88,11 +88,15 @@ cd ../../.. && bash tools/sync-datapacks.sh         # shared-lives → pack/data
   и закрепили. У остальных модов слоя самая свежая версия под 26.3 — релиз.
 
 ## Конфликты
-- Smithing Progression + Not Enough Animations: игра падает при запуске. В Smithing Progression есть
-  совместимость с NEA (`NeaLanternMixin`, `NeaHoldingMixin`), написанная под старый NEA: ни в одной версии NEA
-  под 26.3 (1.12.5–1.12.8) нет полей `lanternItems` и `holdingItems`. Плагин совместимости включает эти миксины,
-  когда NEA установлен, без проверки версии. Решение 11.12.2026: NEA пока убран, делаем свою мод-заплатку,
-  которая отключает эту совместимость; после неё NEA возвращаем.
+- Smithing Progression + Not Enough Animations: без заплатки игра падает при запуске. В Smithing Progression
+  есть совместимость с NEA: `NeaLanternMixin` (фонари руды в руке) и `NeaHoldingMixin` (компасы).
+  `NeaLanternMixin` ищет поле `lanternItems` в `HeldItemHandler`, а в NEA 1.12 оно переехало в
+  `animations.held.LanternAnimation`. `NeaHoldingMixin` своё поле находит и работает. Плагин совместимости
+  включает эти миксины, когда NEA установлен, без проверки версии.
+- Решено 11.12.2026 нашей заплаткой `modpacks-compat` (`mods/modpacks-compat`): через MixinSquared она отменяет
+  `NeaLanternMixin` и повторяет его на `LanternAnimation` — фонари Smithing Progression держатся как фонари NEA.
+  Проверено на `sbs-dev`: игра стартует, в логе «Отменён миксин …NeaLanternMixin» и «Фонари Smithing Progression
+  добавлены в анимацию NEA: 8». Если Smithing Progression обновится, проверить, не исправил ли автор это сам.
 
 ## Create на Vulkan
 - 11.12.2026, стенд: Create Fly 6.0.9-3 стартует на встроенном Vulkan. Flywheel не находит OpenGL и работает
@@ -151,6 +155,7 @@ KubeJS под 26.3 нет, поэтому всё делаем датапакам
   Добавлены Ignity и Reliable Remover. Квесты: на стенде оба мода, выберем один.
 - 11.12.2026: общие датапаки копируем в сборку скриптом `tools/sync-datapacks.sh` по списку `datapacks.txt`.
 - 11.12.2026: Smithing Progression конфликтует с Not Enough Animations — NEA убран до нашей мод-заплатки.
+- 11.12.2026: заплатка `modpacks-compat` 1.0.0 подключена из релиза хаба, NEA вернули.
 - 11.12.2026: Create Fly 6.0.9-3 на Vulkan стартует, но с Ethereal подвижные части рисуются неправильно —
   в сборку не берём до форка. Задача форка уточнена: сопоставить пайплайны Create с программами Aetherium.
 
@@ -160,12 +165,11 @@ KubeJS под 26.3 нет, поэтому всё делаем датапакам
 2. Название сборки.
 3. Форк Create Fly: есть ли у Aetherium API для сопоставления сторонних пайплайнов с программами шейдера,
    или это надо просить у автора Aetherium.
-4. Мод-заплатка для Smithing Progression + NEA: отдельный репозиторий, запись в `ports/README.md`.
-5. Smithing Progression и дизайн здоровья: регенерация выключена, голод тратится в покое, мечи и щиты
+4. Smithing Progression и дизайн здоровья: регенерация выключена, голод тратится в покое, мечи и щиты
    открываются убийствами. Вместе со стартом на 3 сердцах это может быть слишком жёстко — решить, что оставить.
-6. Пересечения Smithing Progression с Primity и Ignity: кремнёвые инструменты и огниво-палочки — убрать
+5. Пересечения Smithing Progression с Primity и Ignity: кремнёвые инструменты и огниво-палочки — убрать
    через Reliable Remover. Составить список предметов.
-7. Loot Table Modifier (MIT): с ним Primity даёт палки из кустов. Брать ли.
-8. Клавиша O в новом инстансе открывает друзей Essential, а не меню шейдеров Aetherium; в «Настройки →
+6. Loot Table Modifier (MIT): с ним Primity даёт палки из кустов. Брать ли.
+7. Клавиша O в новом инстансе открывает друзей Essential, а не меню шейдеров Aetherium; в «Настройки →
    Shader Packs» список паков пустой, хотя Ethereal лежит в `shaderpacks`. В `sbs-dev` Ethereal включён
    через конфиг Aetherium. Разобраться и, возможно, положить конфиг Aetherium в фундамент.

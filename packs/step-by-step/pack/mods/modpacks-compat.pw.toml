@@ -1,0 +1,8 @@
+name = "Modpacks Compat"
+filename = "modpacks-compat-1.0.0+26.3.jar"
+side = "both"
+
+[download]
+url = "https://github.com/iddqdExe/minecraft-modpacks/releases/download/modpacks-compat-1.0.0%2B26.3/modpacks-compat-1.0.0%2B26.3.jar"
+hash-format = "sha256"
+hash = "8e814a5108d769273c323982206798974e5b8bf6b88754df5bbd8cbc5b152c97"
