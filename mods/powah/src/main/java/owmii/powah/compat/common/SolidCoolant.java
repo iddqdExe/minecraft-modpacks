@@ -13,7 +13,7 @@ public record SolidCoolant(Identifier id, Item item, int amount, int temperature
     public static List<SolidCoolant> getAll() {
         List<SolidCoolant> result = new ArrayList<>();
 
-        for (var entry : BuiltInRegistries.ITEM.getDataMap(SolidCoolantConfig.DATA_MAP_TYPE).entrySet()) {
+        for (var entry : SolidCoolantConfig.DATA_MAP_TYPE.asMap().entrySet()) {
             var id = entry.getKey().identifier();
             int amount = entry.getValue().amount();
             int coldness = entry.getValue().temperature();

@@ -54,7 +54,7 @@ public class JeiReactorFuelCategory extends AbstractCategory<JeiReactorFuelCateg
 
     public static List<Recipe> createRecipes() {
         List<Recipe> recipes = new ArrayList<>();
-        for (var entry : BuiltInRegistries.ITEM.getDataMap(ReactorFuel.DATA_MAP_TYPE).entrySet()) {
+        for (var entry : ReactorFuel.DATA_MAP_TYPE.asMap().entrySet()) {
             var key = entry.getKey();
             var item = BuiltInRegistries.ITEM.getOptional(key).orElse(null);
             if (item != null) {

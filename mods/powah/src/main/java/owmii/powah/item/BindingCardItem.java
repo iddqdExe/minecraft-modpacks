@@ -40,7 +40,7 @@ public class BindingCardItem extends PowahBaseItem {
                     if (!playerIn.level().isClientSide()) {
                         ItemStack stack1 = playerIn.getItemInHand(hand);
                         ItemStack stack2 = new ItemStack(Itms.BINDING_CARD_DIM.get());
-                        stack2.copyFrom(stack1, PowahComponents.BOUND_PLAYER);
+                        stack2.set(PowahComponents.BOUND_PLAYER, stack1.get(PowahComponents.BOUND_PLAYER));
                         playerIn.setItemInHand(hand, stack2);
                         target.playSound(SoundEvents.ENDERMAN_DEATH, 0.5F, 1.0F);
                         target.remove(Entity.RemovalReason.KILLED);

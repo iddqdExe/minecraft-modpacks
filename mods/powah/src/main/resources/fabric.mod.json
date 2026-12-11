@@ -18,7 +18,6 @@
 		"issues": "https://github.com/iddqdExe/minecraft-modpacks/issues"
 	},
 	"license": "LGPL-3.0-only",
-	"icon": "assets/powah/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [

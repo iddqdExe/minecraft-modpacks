@@ -1,16 +1,16 @@
 package owmii.powah.recipe;
 
 import java.util.function.Supplier;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import owmii.powah.Powah;
 import owmii.powah.block.energizing.EnergizingRecipe;
+import owmii.powah.lib.registry.Registrar;
 
 public class Recipes {
-    public static final DeferredRegister<RecipeSerializer<?>> DR_SERIALIZER = DeferredRegister.create(Registries.RECIPE_SERIALIZER, Powah.MOD_ID);
-    public static final DeferredRegister<RecipeType<?>> DR_TYPE = DeferredRegister.create(Registries.RECIPE_TYPE, Powah.MOD_ID);
+    public static final Registrar<RecipeSerializer<?>> DR_SERIALIZER = Registrar.create(BuiltInRegistries.RECIPE_SERIALIZER, Powah.MOD_ID);
+    public static final Registrar<RecipeType<?>> DR_TYPE = Registrar.create(BuiltInRegistries.RECIPE_TYPE, Powah.MOD_ID);
 
     public static final Supplier<RecipeSerializer<EnergizingRecipe>> ENERGIZING_SERIALIZER = DR_SERIALIZER.register("energizing",
             () -> new RecipeSerializer<>(EnergizingRecipe.CODEC, EnergizingRecipe.STREAM_CODEC));

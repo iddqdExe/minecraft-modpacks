@@ -16,7 +16,7 @@ public record FluidCoolant(Identifier id, Fluid fluid, Set<BucketItem> buckets, 
     public static List<FluidCoolant> getAll() {
         List<FluidCoolant> result = new ArrayList<>();
 
-        var dataMap = BuiltInRegistries.FLUID.getDataMap(FluidCoolantConfig.DATA_MAP_TYPE);
+        var dataMap = FluidCoolantConfig.DATA_MAP_TYPE.asMap();
         for (var entry : dataMap.entrySet()) {
             var id = entry.getKey().identifier();
             var heat = entry.getValue();

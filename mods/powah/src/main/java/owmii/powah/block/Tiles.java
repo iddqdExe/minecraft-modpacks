@@ -1,12 +1,12 @@
 package owmii.powah.block;
 
 import java.util.List;
+import java.util.Set;
 import java.util.function.Supplier;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import owmii.powah.Powah;
 import owmii.powah.block.cable.CableBlockEntity;
 import owmii.powah.block.discharger.EnergyDischargerBlockEntity;
@@ -23,13 +23,14 @@ import owmii.powah.block.reactor.ReactorPartBlockEntity;
 import owmii.powah.block.solar.SolarBlockEntity;
 import owmii.powah.block.thermo.ThermoBlockEntity;
 import owmii.powah.block.transmitter.PlayerTransmitterBlockEntity;
+import owmii.powah.lib.registry.Registrar;
 
 public class Tiles {
-    public static final DeferredRegister<BlockEntityType<?>> DR = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Powah.MOD_ID);
+    public static final Registrar<BlockEntityType<?>> DR = Registrar.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, Powah.MOD_ID);
 
     private static <BE extends BlockEntity> Supplier<BlockEntityType<BE>> register(String path, BlockEntityType.BlockEntitySupplier<BE> supplier,
             Supplier<List<? extends Block>> blocks) {
-        return DR.register(path, () -> new BlockEntityType<>(supplier, blocks.get().toArray(Block[]::new)));
+        return DR.register(path, () -> new BlockEntityType<BE>(supplier, Set.copyOf(blocks.get())));
     }
 
     public static final Supplier<BlockEntityType<EnergyCellBlockEntity>> ENERGY_CELL = register("energy_cell", EnergyCellBlockEntity::new,

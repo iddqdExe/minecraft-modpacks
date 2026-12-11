@@ -9,8 +9,6 @@ import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import owmii.powah.Powah;
 import owmii.powah.block.cable.CableBlock;
 import owmii.powah.block.discharger.EnergyDischargerBlock;
@@ -30,11 +28,12 @@ import owmii.powah.item.CreativeTabs;
 import owmii.powah.item.Itms;
 import owmii.powah.lib.block.PowahBaseBlock;
 import owmii.powah.lib.item.PowahBlockItem;
+import owmii.powah.lib.registry.Registrar;
 import owmii.powah.lib.registry.TieredBlockReg;
 
 public class Blcks {
 
-    public static final DeferredRegister.Blocks DR = DeferredRegister.createBlocks(Powah.MOD_ID);
+    public static final Registrar.Blocks DR = Registrar.createBlocks(Powah.MOD_ID);
 
     public static final TieredBlockReg ENERGY_CELL = new TieredBlockReg(DR, "energy_cell",
             (variant, props) -> new EnergyCellBlock(metalNoSolid(props, 2.0f, 20.0f), variant), Tier.values());
@@ -44,7 +43,7 @@ public class Blcks {
             (variant, props) -> new CableBlock(metalNoSolid(props, 2.0f, 20.0f).noCollision(), variant), Tier.getNormalVariants());
     public static final TieredBlockReg ENDER_GATE = new TieredBlockReg(DR, "ender_gate",
             (variant, props) -> new EnderGateBlock(metalNoSolid(props, 2.0f, 20.0f).noCollision().noLootTable(), variant), Tier.getNormalVariants());
-    public static final DeferredBlock<Block> ENERGIZING_ORB = DR.registerBlock("energizing_orb",
+    public static final Registrar.Entry<Block> ENERGIZING_ORB = DR.registerBlock("energizing_orb",
             props -> new EnergizingOrbBlock(metalNoSolid(props, 2.0f, 20.0f)));
     public static final TieredBlockReg ENERGIZING_ROD = new TieredBlockReg(DR, "energizing_rod",
             (variant, props) -> new EnergizingRodBlock(metalNoSolid(props, 2.0f, 20.0f).noCollision().noLootTable(), variant),
@@ -65,28 +64,28 @@ public class Blcks {
             (variant, props) -> new EnergyHopperBlock(metalNoSolid(props, 2.0f, 20.0f), variant), Tier.getNormalVariants());
     public static final TieredBlockReg ENERGY_DISCHARGER = new TieredBlockReg(DR, "energy_discharger",
             (variant, props) -> new EnergyDischargerBlock(metalNoSolid(props, 2.0f, 20.0f), variant), Tier.getNormalVariants());
-    public static final DeferredBlock<Block> ENERGIZED_STEEL = DR.registerBlock("energized_steel_block",
+    public static final Registrar.Entry<Block> ENERGIZED_STEEL = DR.registerBlock("energized_steel_block",
             props -> new Block(metal(props, 2.0f, 20.0f)));
-    public static final DeferredBlock<Block> BLAZING_CRYSTAL = DR.registerBlock("blazing_crystal_block",
+    public static final Registrar.Entry<Block> BLAZING_CRYSTAL = DR.registerBlock("blazing_crystal_block",
             props -> new Block(metal(props, 2.0f, 20.0f)));
-    public static final DeferredBlock<Block> NIOTIC_CRYSTAL = DR.registerBlock("niotic_crystal_block", props -> new Block(metal(props, 2.0f, 20.0f)));
-    public static final DeferredBlock<Block> SPIRITED_CRYSTAL = DR.registerBlock("spirited_crystal_block",
+    public static final Registrar.Entry<Block> NIOTIC_CRYSTAL = DR.registerBlock("niotic_crystal_block", props -> new Block(metal(props, 2.0f, 20.0f)));
+    public static final Registrar.Entry<Block> SPIRITED_CRYSTAL = DR.registerBlock("spirited_crystal_block",
             props -> new Block(metal(props, 2.0f, 20.0f)));
-    public static final DeferredBlock<Block> NITRO_CRYSTAL = DR.registerBlock("nitro_crystal_block", props -> new Block(metal(props, 2.0f, 20.0f)));
-    public static final DeferredBlock<Block> URANINITE = DR.registerBlock("uraninite_block", props -> new Block(metal(props, 2.0f, 20.0f)));
-    public static final DeferredBlock<Block> DEEPSLATE_URANINITE_ORE_POOR = DR.registerBlock("deepslate_uraninite_ore_poor",
+    public static final Registrar.Entry<Block> NITRO_CRYSTAL = DR.registerBlock("nitro_crystal_block", props -> new Block(metal(props, 2.0f, 20.0f)));
+    public static final Registrar.Entry<Block> URANINITE = DR.registerBlock("uraninite_block", props -> new Block(metal(props, 2.0f, 20.0f)));
+    public static final Registrar.Entry<Block> DEEPSLATE_URANINITE_ORE_POOR = DR.registerBlock("deepslate_uraninite_ore_poor",
             props -> new DropExperienceBlock(ConstantInt.of(0), deepslate(props)));
-    public static final DeferredBlock<Block> DEEPSLATE_URANINITE_ORE = DR.registerBlock("deepslate_uraninite_ore",
+    public static final Registrar.Entry<Block> DEEPSLATE_URANINITE_ORE = DR.registerBlock("deepslate_uraninite_ore",
             props -> new DropExperienceBlock(ConstantInt.of(0), deepslate(props)));
-    public static final DeferredBlock<Block> DEEPSLATE_URANINITE_ORE_DENSE = DR.registerBlock("deepslate_uraninite_ore_dense",
+    public static final Registrar.Entry<Block> DEEPSLATE_URANINITE_ORE_DENSE = DR.registerBlock("deepslate_uraninite_ore_dense",
             props -> new DropExperienceBlock(ConstantInt.of(0), deepslate(props)));
-    public static final DeferredBlock<Block> URANINITE_ORE_POOR = DR.registerBlock("uraninite_ore_poor",
+    public static final Registrar.Entry<Block> URANINITE_ORE_POOR = DR.registerBlock("uraninite_ore_poor",
             props -> new DropExperienceBlock(ConstantInt.of(0), rock(props, 3.0f, 8.0f)));
-    public static final DeferredBlock<Block> URANINITE_ORE = DR.registerBlock("uraninite_ore",
+    public static final Registrar.Entry<Block> URANINITE_ORE = DR.registerBlock("uraninite_ore",
             props -> new DropExperienceBlock(ConstantInt.of(0), rock(props, 3.2f, 8.0f)));
-    public static final DeferredBlock<Block> URANINITE_ORE_DENSE = DR.registerBlock("uraninite_ore_dense",
+    public static final Registrar.Entry<Block> URANINITE_ORE_DENSE = DR.registerBlock("uraninite_ore_dense",
             props -> new DropExperienceBlock(ConstantInt.of(0), rock(props, 4.0f, 8.0f)));
-    public static final DeferredBlock<Block> DRY_ICE = DR.registerBlock("dry_ice", props -> new Block(rock(props, 2.0f, 8.0f)));
+    public static final Registrar.Entry<Block> DRY_ICE = DR.registerBlock("dry_ice", props -> new Block(rock(props, 2.0f, 8.0f)));
 
     static {
         for (var entry : DR.getEntries()) {

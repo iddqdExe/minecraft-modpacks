@@ -50,7 +50,9 @@ public class EnergizingRecipe implements Recipe<RecipeInput> {
     public EnergizingRecipe(ItemStackTemplate output, long energy, List<Ingredient> ingredients) {
         this.output = output;
         this.energy = energy;
-        this.ingredients = NonNullList.copyOf(ingredients);
+        NonNullList<Ingredient> list = NonNullList.createWithCapacity(ingredients.size());
+        list.addAll(ingredients);
+        this.ingredients = list;
     }
 
     @Override

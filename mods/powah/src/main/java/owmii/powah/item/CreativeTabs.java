@@ -1,25 +1,27 @@
 package owmii.powah.item;
 
 import java.util.stream.Collectors;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import owmii.powah.Powah;
 import owmii.powah.block.Blcks;
 import owmii.powah.block.Tier;
 import owmii.powah.lib.item.PowahBlockItem;
+import owmii.powah.lib.registry.Registrar;
 
 public class CreativeTabs {
     public static ResourceKey<CreativeModeTab> MAIN_KEY = ResourceKey.create(Registries.CREATIVE_MODE_TAB, Powah.id("tab"));
 
-    public static final DeferredRegister<CreativeModeTab> DR = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Powah.MOD_ID);
+    public static final Registrar<CreativeModeTab> DR = Registrar.create(BuiltInRegistries.CREATIVE_MODE_TAB, Powah.MOD_ID);
 
     static {
-        DR.register(MAIN_KEY.identifier().getPath(), () -> CreativeModeTab.builder()
+        DR.register(MAIN_KEY.identifier().getPath(), () -> FabricCreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.powah.tab"))
                 .icon(() -> new ItemStack(Blcks.ENERGY_CELL.get(Tier.BLAZING)))
                 .displayItems((params, output) -> {

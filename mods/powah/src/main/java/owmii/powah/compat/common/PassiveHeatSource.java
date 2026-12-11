@@ -15,7 +15,7 @@ public record PassiveHeatSource(Identifier id, @Nullable Block block, @Nullable 
     public static List<PassiveHeatSource> getAll() {
         var result = new ArrayList<PassiveHeatSource>();
 
-        for (var entry : BuiltInRegistries.BLOCK.getDataMap(PassiveHeatSourceConfig.BLOCK_DATA_MAP).entrySet()) {
+        for (var entry : PassiveHeatSourceConfig.BLOCK_DATA_MAP.asMap().entrySet()) {
             var id = entry.getKey().identifier();
             int heat = entry.getValue().temperature();
 
@@ -24,7 +24,7 @@ public record PassiveHeatSource(Identifier id, @Nullable Block block, @Nullable 
             result.add(new PassiveHeatSource(recipeId, block, null, heat));
         }
 
-        for (var entry : BuiltInRegistries.FLUID.getDataMap(PassiveHeatSourceConfig.FLUID_DATA_MAP).entrySet()) {
+        for (var entry : PassiveHeatSourceConfig.FLUID_DATA_MAP.asMap().entrySet()) {
             var id = entry.getKey().identifier();
             int heat = entry.getValue().temperature();
             var fluid = BuiltInRegistries.FLUID.getValue(id);

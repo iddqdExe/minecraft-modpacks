@@ -8,18 +8,15 @@ import java.util.Map;
 import java.util.Set;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import owmii.powah.block.Tier;
 
 public class TieredItemReg {
     private final String name;
     private final EnumSet<Tier> tiers;
 
-    private final Map<Tier, DeferredItem<Item>> all = new EnumMap<>(Tier.class);
+    private final Map<Tier, Registrar.Entry<Item>> all = new EnumMap<>(Tier.class);
 
-    public TieredItemReg(DeferredRegister.Items dr, String name, Factory factory, Tier[] variants) {
+    public TieredItemReg(Registrar.Items dr, String name, Factory factory, Tier[] variants) {
         this.name = name;
         this.tiers = EnumSet.noneOf(Tier.class);
         for (Tier tier : variants) {
@@ -34,11 +31,11 @@ public class TieredItemReg {
     }
 
     public List<Item> getAll() {
-        return all.values().stream().map(DeferredHolder::get).toList();
+        return all.values().stream().map(Registrar.Entry::get).toList();
     }
 
     public List<ResourceKey<Item>> getAllResourceKeys() {
-        return all.values().stream().map(DeferredHolder::key).toList();
+        return all.values().stream().map(entry -> entry.<Item>key()).toList();
     }
 
     public Set<Tier> getTiers() {

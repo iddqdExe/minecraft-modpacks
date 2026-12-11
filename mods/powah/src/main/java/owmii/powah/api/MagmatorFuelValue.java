@@ -4,9 +4,9 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
 import owmii.powah.Powah;
 import owmii.powah.block.magmator.MagmatorBlockEntity;
+import owmii.powah.lib.datamap.DataMapType;
 
 /**
  * Fuel for the {@link MagmatorBlockEntity}.

@@ -1,7 +1,6 @@
 package owmii.powah.api;
 
 import java.util.OptionalInt;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -19,7 +18,7 @@ public class PowahAPI {
      * @return the heat value;
      **/
     public static int getMagmaticFluidEnergyProduced(Fluid fluid) {
-        var config = BuiltInRegistries.FLUID.getData(MagmatorFuelValue.DATA_MAP_TYPE, fluid.builtInRegistryHolder().key());
+        var config = MagmatorFuelValue.DATA_MAP_TYPE.get(fluid);
         if (config == null) {
             return 0;
         }
@@ -33,7 +32,7 @@ public class PowahAPI {
      * @return the coldness value;
      **/
     public static OptionalInt getCoolant(Fluid fluid) {
-        var config = BuiltInRegistries.FLUID.getData(FluidCoolantConfig.DATA_MAP_TYPE, fluid.builtInRegistryHolder().key());
+        var config = FluidCoolantConfig.DATA_MAP_TYPE.get(fluid);
         if (config == null) {
             return OptionalInt.empty();
         }
@@ -47,7 +46,7 @@ public class PowahAPI {
      * @return the heat of the block;
      **/
     public static int getHeatSource(Block block) {
-        var config = BuiltInRegistries.BLOCK.getData(PassiveHeatSourceConfig.BLOCK_DATA_MAP, BuiltInRegistries.BLOCK.wrapAsHolder(block).keyOrNull());
+        var config = PassiveHeatSourceConfig.BLOCK_DATA_MAP.get(block);
         if (config == null) {
             return 0;
         }
@@ -61,7 +60,7 @@ public class PowahAPI {
      * @return the heat of the block;
      **/
     public static int getHeatSource(Fluid fluid) {
-        var config = BuiltInRegistries.FLUID.getData(PassiveHeatSourceConfig.FLUID_DATA_MAP, BuiltInRegistries.FLUID.wrapAsHolder(fluid).keyOrNull());
+        var config = PassiveHeatSourceConfig.FLUID_DATA_MAP.get(fluid);
         if (config == null) {
             return 0;
         }
@@ -71,7 +70,7 @@ public class PowahAPI {
     public static int getHeatSource(BlockState blockState) {
         var heatFromBlock = 0;
         var heatFromFluid = 0;
-        if (!blockState.isEmpty()) {
+        if (!blockState.isAir()) {
             heatFromBlock = getHeatSource(blockState.getBlock());
         }
         var fluidState = blockState.getFluidState();
@@ -88,7 +87,7 @@ public class PowahAPI {
      * @return the coldness value;
      **/
     public static SolidCoolantConfig getSolidCoolant(ItemLike item) {
-        var config = BuiltInRegistries.ITEM.getData(SolidCoolantConfig.DATA_MAP_TYPE, item.asItem().builtInRegistryHolder().key());
+        var config = SolidCoolantConfig.DATA_MAP_TYPE.get(item.asItem());
         if (config == null) {
             return new SolidCoolantConfig(0, 0);
         }

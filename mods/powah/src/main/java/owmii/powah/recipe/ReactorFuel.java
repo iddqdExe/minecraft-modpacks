@@ -5,9 +5,9 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
 import org.jspecify.annotations.Nullable;
 import owmii.powah.Powah;
+import owmii.powah.lib.datamap.DataMapType;
 
 public record ReactorFuel(int fuelAmount, int temperature) {
     private static final Codec<ReactorFuel> CODEC = RecordCodecBuilder.create(builder -> builder.group(
@@ -21,6 +21,6 @@ public record ReactorFuel(int fuelAmount, int temperature) {
 
     @Nullable
     public static ReactorFuel getFuel(ItemLike item) {
-        return item.asItem().builtInRegistryHolder().getData(DATA_MAP_TYPE);
+        return DATA_MAP_TYPE.get(item.asItem());
     }
 }

@@ -22,10 +22,10 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import org.jspecify.annotations.Nullable;
 import owmii.powah.lib.block.IInventoryHolder;
 import owmii.powah.lib.block.PowahBaseBlockEntity;
+import owmii.powah.network.Network;
 import owmii.powah.network.packet.InteractWithTankPacket;
 
 public abstract class BaseBlockEntityMenu<T extends PowahBaseBlockEntity<?> & IInventoryHolder> extends BaseMenu {
@@ -94,7 +94,7 @@ public abstract class BaseBlockEntityMenu<T extends PowahBaseBlockEntity<?> & II
     public void interactWithTank(boolean drain) {
         var level = player.level();
         if (level.isClientSide()) {
-            ClientPacketDistributor.sendToServer(new InteractWithTankPacket(containerId, drain));
+            Network.toServer(new InteractWithTankPacket(containerId, drain));
             return;
         }
 

@@ -4,8 +4,8 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
 import owmii.powah.Powah;
+import owmii.powah.lib.datamap.DataMapType;
 
 public record FluidCoolantConfig(int temperature) {
     public static final Codec<FluidCoolantConfig> CODEC = RecordCodecBuilder.create(builder -> builder

@@ -1,8 +1,7 @@
 package owmii.powah.data;
 
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -37,11 +36,11 @@ public class ITags {
         public static final TagKey<Block> ENERGY_DISCHARGERS = powah("energy_dischargers");
 
         private static TagKey<Block> tag(String name) {
-            return BlockTags.create(Identifier.fromNamespaceAndPath("c", name));
+            return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", name));
         }
 
         private static TagKey<Block> powah(String name) {
-            return BlockTags.create(Powah.id(name));
+            return TagKey.create(Registries.BLOCK, Powah.id(name));
         }
     }
 
@@ -77,11 +76,11 @@ public class ITags {
         public static final TagKey<Item> ENERGY_DISCHARGERS = powah("energy_dischargers");
 
         private static TagKey<Item> tag(String name) {
-            return ItemTags.create(Identifier.fromNamespaceAndPath("c", name));
+            return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", name));
         }
 
         private static TagKey<Item> powah(String name) {
-            return ItemTags.create(Powah.id(name));
+            return TagKey.create(Registries.ITEM, Powah.id(name));
         }
     }
 }

@@ -2,7 +2,8 @@ package owmii.powah.world.gen;
 
 import java.util.List;
 import java.util.function.Supplier;
-import net.minecraft.core.HolderSet;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.OrePlacements;
@@ -20,9 +21,6 @@ import net.minecraft.world.level.levelgen.feature.OreFeature;
 import net.minecraft.world.level.levelgen.placement.HeightRangePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
-import net.neoforged.neoforge.common.world.BiomeModifier;
-import net.neoforged.neoforge.common.world.BiomeModifiers;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import owmii.powah.Powah;
 import owmii.powah.block.Blcks;
 
@@ -96,31 +94,15 @@ public class Features {
         bootstrap.register(key, placed);
     }
 
-    public static void initBiomeModifiers(BootstrapContext<BiomeModifier> bootstrap) {
-        var biomes = bootstrap.lookup(Registries.BIOME);
-        var overworldBiomes = biomes.getOrThrow(BiomeTags.IS_OVERWORLD);
-        addFeatureToBiomes(bootstrap, overworldBiomes, PLACED_URANINITE_POOR, GenerationStep.Decoration.UNDERGROUND_ORES);
-        addFeatureToBiomes(bootstrap, overworldBiomes, PLACED_URANINITE, GenerationStep.Decoration.UNDERGROUND_ORES);
-        addFeatureToBiomes(bootstrap, overworldBiomes, PLACED_URANINITE_DENSE, GenerationStep.Decoration.UNDERGROUND_ORES);
-
-        var dryIceBiomes = biomes.getOrThrow(DRY_ICE_BIOME);
-        addFeatureToBiomes(bootstrap, dryIceBiomes, PLACED_DRY_ICE, GenerationStep.Decoration.UNDERGROUND_ORES);
-    }
-
-    private static void addFeatureToBiomes(BootstrapContext<BiomeModifier> bootstrap,
-            HolderSet<Biome> biomes,
-            ResourceKey<PlacedFeature> featureKey,
-            GenerationStep.Decoration step) {
-
-        // Just name the modifier the same as the feature
-        var modifierKey = ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, featureKey.identifier());
-
-        var features = bootstrap.lookup(Registries.PLACED_FEATURE);
-        var modifier = new BiomeModifiers.AddFeaturesBiomeModifier(
-                biomes,
-                HolderSet.direct(features.getOrThrow(featureKey)),
-                step);
-
-        bootstrap.register(modifierKey, modifier);
+    /**
+     * В NeoForge-версии это были biome modifier'ы (data/powah/neoforge/biome_modifier). В Fabric — BiomeModifications;
+     * сами фичи (worldgen/feature, worldgen/placed_feature) остаются в данных.
+     */
+    public static void registerBiomeModifications() {
+        var overworld = BiomeSelectors.tag(BiomeTags.IS_OVERWORLD);
+        BiomeModifications.addFeature(overworld, GenerationStep.Decoration.UNDERGROUND_ORES, PLACED_URANINITE_POOR);
+        BiomeModifications.addFeature(overworld, GenerationStep.Decoration.UNDERGROUND_ORES, PLACED_URANINITE);
+        BiomeModifications.addFeature(overworld, GenerationStep.Decoration.UNDERGROUND_ORES, PLACED_URANINITE_DENSE);
+        BiomeModifications.addFeature(BiomeSelectors.tag(DRY_ICE_BIOME), GenerationStep.Decoration.UNDERGROUND_ORES, PLACED_DRY_ICE);
     }
 }

@@ -1,5 +1,6 @@
 package owmii.powah.block.reactor;
 
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -10,7 +11,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.common.Tags;
 import org.jspecify.annotations.Nullable;
 import owmii.powah.api.PowahAPI;
 import owmii.powah.block.Tiles;
@@ -253,9 +253,9 @@ public class ReactorBlockEntity extends PowahBaseGeneratorBlockEntity<ReactorBlo
         boolean flag = false;
         if (this.redstone.isEmpty()) {
             ItemStack stack = this.inv.getStackInSlot(3);
-            if (stack.is(Tags.Items.DUSTS_REDSTONE)) {
+            if (stack.is(ConventionalItemTags.REDSTONE_DUSTS)) {
                 this.redstone.setAll(18);
-            } else if (stack.is(Tags.BlockItems.STORAGE_BLOCKS_REDSTONE.item())) {
+            } else if (stack.is(ConventionalItemTags.STORAGE_BLOCKS_REDSTONE)) {
                 this.redstone.setAll(162);
             }
             this.redstoneTemp = 120;
@@ -353,7 +353,7 @@ public class ReactorBlockEntity extends PowahBaseGeneratorBlockEntity<ReactorBlo
         } else if (slot == 2) {
             return FuelUtil.isFuel(stack) && stack.getCraftingRemainder() == null;
         } else if (slot == 3) {
-            return stack.is(Tags.Items.DUSTS_REDSTONE) || stack.is(Tags.BlockItems.STORAGE_BLOCKS_REDSTONE.item());
+            return stack.is(ConventionalItemTags.REDSTONE_DUSTS) || stack.is(ConventionalItemTags.STORAGE_BLOCKS_REDSTONE);
         } else if (slot == 4) {
             var coolant = PowahAPI.getSolidCoolant(stack.getItem());
             return coolant.amount() > 0 && coolant.temperature() < 2;

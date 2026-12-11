@@ -50,6 +50,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 import owmii.powah.lib.item.PowahBlockItem;
 import owmii.powah.lib.logistics.inventory.BaseMenu;
+import owmii.powah.lib.menu.PowahMenus;
 
 public abstract class PowahBaseBlock<B extends PowahBaseBlock<B>> extends Block implements net.minecraft.world.level.block.EntityBlock {
     protected final Map<Direction, VoxelShape> shapes = new HashMap<>();
@@ -164,7 +165,7 @@ public abstract class PowahBaseBlock<B extends PowahBaseBlock<B>> extends Block 
             AbstractContainerMenu container = provider.createMenu(0, player.getInventory(), player);
             if (container != null) {
                 if (player instanceof ServerPlayer serverPlayer) {
-                    serverPlayer.openMenu(provider, buffer -> {
+                    PowahMenus.open(serverPlayer, provider, buffer -> {
                         buffer.writeBlockPos(pos);
                         additionalGuiData(buffer, state, world, pos, player, result);
                     });

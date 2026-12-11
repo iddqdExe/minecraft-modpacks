@@ -1,41 +1,41 @@
 package owmii.powah.network;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import owmii.powah.Powah;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import owmii.powah.network.packet.InteractWithTankPacket;
 import owmii.powah.network.packet.NextEnergyConfigPacket;
 import owmii.powah.network.packet.NextRedstoneModePacket;
 import owmii.powah.network.packet.SetChannelPacket;
 import owmii.powah.network.packet.SwitchGenModePacket;
 
+/**
+ * Пакеты Powah на Fabric Networking API. Все пять — от клиента к серверу;
+ * обработчики Fabric уже выполняются в потоке сервера.
+ */
 public final class Network {
-    public static void register(RegisterPayloadHandlersEvent event) {
-        var registrar = event.registrar(Powah.MOD_ID);
-
-        registrar.playToServer(NextEnergyConfigPacket.TYPE, NextEnergyConfigPacket.STREAM_CODEC, Network::handleServerbound);
-        registrar.playToServer(NextRedstoneModePacket.TYPE, NextRedstoneModePacket.STREAM_CODEC, Network::handleServerbound);
-        registrar.playToServer(SetChannelPacket.TYPE, SetChannelPacket.STREAM_CODEC, Network::handleServerbound);
-        registrar.playToServer(SwitchGenModePacket.TYPE, SwitchGenModePacket.STREAM_CODEC, Network::handleServerbound);
-        registrar.playToServer(InteractWithTankPacket.TYPE, InteractWithTankPacket.STREAM_CODEC, Network::handleServerbound);
+    private Network() {
     }
 
-    private static void handleServerbound(ServerboundPacket packet, IPayloadContext context) {
-        if (!context.flow().isServerbound()) {
-            throw new IllegalArgumentException("Trying to handle a serverbound packet on the client: " + packet);
-        }
-
-        if (context.player() instanceof ServerPlayer serverPlayer) {
-            context.enqueueWork(() -> packet.handleOnServer(serverPlayer));
-        }
+    public static void register() {
+        registerServerbound(NextEnergyConfigPacket.TYPE, NextEnergyConfigPacket.STREAM_CODEC);
+        registerServerbound(NextRedstoneModePacket.TYPE, NextRedstoneModePacket.STREAM_CODEC);
+        registerServerbound(SetChannelPacket.TYPE, SetChannelPacket.STREAM_CODEC);
+        registerServerbound(SwitchGenModePacket.TYPE, SwitchGenModePacket.STREAM_CODEC);
+        registerServerbound(InteractWithTankPacket.TYPE, InteractWithTankPacket.STREAM_CODEC);
     }
 
+    private static <T extends ServerboundPacket> void registerServerbound(CustomPacketPayload.Type<T> type,
+            StreamCodec<? super RegistryFriendlyByteBuf, T> codec) {
+        PayloadTypeRegistry.serverboundPlay().register(type, codec);
+        ServerPlayNetworking.registerGlobalReceiver(type, (packet, context) -> packet.handleOnServer(context.player()));
+    }
+
+    /** Только на клиенте. */
     public static void toServer(ServerboundPacket packet) {
-        var connection = Minecraft.getInstance().getConnection();
-        if (connection != null) {
-            connection.send(packet);
-        }
+        ClientPlayNetworking.send(packet);
     }
 }

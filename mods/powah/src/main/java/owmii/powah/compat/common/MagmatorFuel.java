@@ -16,7 +16,7 @@ public record MagmatorFuel(Identifier id, Fluid fluid, Set<BucketItem> buckets, 
     public static List<MagmatorFuel> getAll() {
         List<MagmatorFuel> result = new ArrayList<>();
 
-        var dataMap = BuiltInRegistries.FLUID.getDataMap(MagmatorFuelValue.DATA_MAP_TYPE);
+        var dataMap = MagmatorFuelValue.DATA_MAP_TYPE.asMap();
         for (var entry : dataMap.entrySet()) {
             var id = entry.getKey().identifier();
             var heat = entry.getValue();
