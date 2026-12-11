@@ -105,6 +105,11 @@ hash = "21d83b437d13e672c12f4760320c0b487ab8fbc6bd5f5a4a051ef54a44ebea21"
 metafile = true
 
 [[files]]
+file = "mods/create-fly.pw.toml"
+hash = "9b7a4584bae9ed1306176a5f30b4fdd865245babf4453c1348037549d737108c"
+metafile = true
+
+[[files]]
 file = "mods/cristel-lib.pw.toml"
 hash = "26d1ab497ef70c80f9a429872faa0efcc308c36db4e8f42c78325a46b7f4c58c"
 metafile = true
@@ -211,7 +216,7 @@ metafile = true
 
 [[files]]
 file = "mods/modpacks-compat.pw.toml"
-hash = "dec9179ab3f4d9853a555e7566aed3b939f1fa6ce003d6f8ff3179076aac6a4e"
+hash = "c98ab2d1a7cd4db11ca20479f15c6879a426645ec8950feb828ff5635700e6c2"
 metafile = true
 
 [[files]]

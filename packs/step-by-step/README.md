@@ -1,8 +1,8 @@
 # Step By Step (рабочее название)
 
-Статус: packwiz-часть заведена 11.12.2026 (`pack/`, 67 файлов): фундамент + моды раннего этапа, Tech Reborn,
-книги квестов, `shared-lives` и наша заплатка `modpacks-compat`. На стенде (`sbs-dev`) стартует на Vulkan,
-новый мир создаётся без ошибок. Create не добавлен: с шейдером его подвижные части рисуются неправильно, ждёт форка.
+Статус: packwiz-часть заведена 11.12.2026 (`pack/`, 68 файлов): фундамент + моды раннего этапа, Create Fly,
+Tech Reborn, книги квестов, `shared-lives` и наша заплатка `modpacks-compat`. На стенде (`sbs-dev`) стартует
+на Vulkan, новый мир создаётся без ошибок, механизмы Create с шейдером Ethereal рисуются правильно.
 Основа: фундамент хаба (`packs/_base`) + слой прогрессии ниже.
 
 ## Идея
@@ -43,8 +43,8 @@
 | Tech Reborn | 6.2.2 | электричество, машины и материалы эпох 6–9 | MIT | обязательная часть прогрессии |
 | Quest Plus | 1.1.8 (CurseForge) | книга квестов | — | ставим оба мода квестов, на стенде выбираем один |
 | JustQuests | 0.6.6 | книга квестов, командные квесты | GPL-3.0 | |
-| Modpacks Compat | 1.0.0+26.3 (релиз хаба) | наша заплатка: Smithing Progression × Not Enough Animations | MIT | исходники — `mods/modpacks-compat`, см. «Конфликты» |
-| Create Fly | — | механическая энергия, жернова, дробление, промывка, смешивание, массовая плавка | CC0 | не в сборке до форка, см. «Create на Vulkan» |
+| Create Fly | 6.0.9-3 | механическая энергия, жернова, дробление, промывка, смешивание, массовая плавка | CC0 | с шейдером — только вместе с `modpacks-compat` 1.1.0+, см. «Create на Vulkan» |
+| Modpacks Compat | 1.1.0+26.3 (релиз хаба) | наша заплатка: Smithing Progression × Not Enough Animations; Create × Aetherium | MIT | исходники — `mods/modpacks-compat`, см. «Конфликты» и «Create на Vulkan» |
 
 - Lithium, Sodium, Aetherium, шейдер, структуры, Essential и остальное — из фундамента.
 - Not Enough Animations из фундамента работает вместе со Smithing Progression благодаря `modpacks-compat`, см. «Конфликты».
@@ -79,7 +79,8 @@ packwiz mr add techreborn
 packwiz mr add justquests
 packwiz cf add smithing-progression
 packwiz cf add quest-plus
-packwiz url add "Modpacks Compat" https://github.com/iddqdExe/minecraft-modpacks/releases/download/modpacks-compat-1.0.0%2B26.3/modpacks-compat-1.0.0%2B26.3.jar
+packwiz mr add create-fly
+packwiz url add "Modpacks Compat" https://github.com/iddqdExe/minecraft-modpacks/releases/download/modpacks-compat-1.1.0%2B26.3/modpacks-compat-1.1.0%2B26.3.jar
 # config/baunilla/primity.json5 — файлом, затем packwiz refresh
 cd ../../.. && bash tools/sync-datapacks.sh         # shared-lives → pack/datapacks/
 ```
@@ -112,6 +113,13 @@ cd ../../.. && bash tools/sync-datapacks.sh         # shared-lives → pack/data
   Детали рисуются мимо G-буфера Ethereal.
 - Решение 11.12.2026: Create в сборку не берём, пока форк не сопоставит эти пайплайны с программами Aetherium
   (см. `ports/README.md`).
+- Решено 11.12.2026 без форка: `modpacks-compat` 1.1.0 миксином дописывает 18 пайплайнов Create в таблицу программ
+  Aetherium — каждому программу похожего пайплайна игры, как Create делает для Iris. Проверено в том же мире
+  владельца с Ethereal: шестерни и валы непрозрачные на фоне неба и земли, отбрасывают тени; движущаяся постройка
+  на подшипнике рисуется правильно. Create Fly вернули в сборку.
+- Ускорение Flywheel на Vulkan по-прежнему выключено: большие движущиеся постройки рисуются силами процессора.
+- После обновления Aetherium проверять в логе строку «Пайплайны Create сопоставлены с программами Aetherium:
+  18 из 18» — заплатка опирается на его закрытые поля.
 
 ## Не берём целиком / кандидаты на порт
 | Мод | Что это | Версии | Лицензия | Решение |
@@ -158,13 +166,14 @@ KubeJS под 26.3 нет, поэтому всё делаем датапакам
 - 11.12.2026: заплатка `modpacks-compat` 1.0.0 подключена из релиза хаба, NEA вернули.
 - 11.12.2026: Create Fly 6.0.9-3 на Vulkan стартует, но с Ethereal подвижные части рисуются неправильно —
   в сборку не берём до форка. Задача форка уточнена: сопоставить пайплайны Create с программами Aetherium.
+- 11.12.2026: форк не понадобился — сопоставление сделано в `modpacks-compat` 1.1.0. Create Fly 6.0.9-3 в сборке.
 
 ## Открытые вопросы
 1. Мод для квестов: Quest Plus или JustQuests — выбираем на стенде. Quest Plus ставит свою готовую книгу:
    252 квеста в 17 категориях (`config/questplus/default`), её придётся заменить своей.
 2. Название сборки.
-3. Форк Create Fly: есть ли у Aetherium API для сопоставления сторонних пайплайнов с программами шейдера,
-   или это надо просить у автора Aetherium.
+3. Create с шейдером: светящиеся части (`glowing`) рисуются программой блоков без полной яркости — проверить,
+   как они выглядят. И проверить FPS на больших движущихся постройках без ускорения Flywheel.
 4. Smithing Progression и дизайн здоровья: регенерация выключена, голод тратится в покое, мечи и щиты
    открываются убийствами. Вместе со стартом на 3 сердцах это может быть слишком жёстко — решить, что оставить.
 5. Пересечения Smithing Progression с Primity и Ignity: кремнёвые инструменты и огниво-палочки — убрать
