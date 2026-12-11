@@ -50,6 +50,8 @@ git push
 | dev | `http://localhost:8080/pack.toml` | видит правки сразу, без коммита |
 | play | `https://raw.githubusercontent.com/iddqdExe/minecraft-modpacks/main/packs/<сборка>/pack/pack.toml` | то, что уже в GitHub; так же подключается друг |
 
+Play-инстанс пока не заводим: репозиторий приватный, и ссылка на GitHub отдаёт 404 (решение и варианты — в PROJECT.md).
+
 Фундамент: dev-инстанс `base-dev` заведён 11.12.2026, папка `%APPDATA%\ModrinthApp\profiles\base-dev`.
 
 Настройка инстанса:
