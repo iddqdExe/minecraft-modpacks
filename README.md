@@ -19,9 +19,6 @@
 
 ## Как подключить сборку к инстансу (Modrinth App)
 
-> Репозиторий приватный, поэтому ссылка на raw.githubusercontent.com ниже сейчас отдаёт 404. Пока работает только
-> dev-инстанс через `packwiz serve`. Способ раздачи сборки другу — открытый вопрос в [PROJECT.md](PROJECT.md).
-
 1. Создай инстанс: «+» → Create instance → Custom setup, загрузчик Fabric, версии Minecraft и Fabric Loader —
    как в `packs/<сборка>/pack/pack.toml` (версия загрузчика — в Loader version → Other). Загрузчик packwiz сам не ставит.
 2. Скачай `packwiz-installer-bootstrap.jar` со страницы https://github.com/packwiz/packwiz-installer-bootstrap/releases

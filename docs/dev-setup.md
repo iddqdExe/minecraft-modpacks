@@ -18,12 +18,14 @@ packwiz --help
 
 ## 2. Репозиторий
 ```powershell
-git config --global user.name "Твоё имя"
-git config --global user.email "почта@от.github"
 mkdir $HOME\Projects -Force; cd $HOME\Projects
 git clone https://github.com/iddqdExe/minecraft-modpacks.git
 cd minecraft-modpacks
+git config user.name iddqdExe
+git config user.email 216099119+iddqdExe@users.noreply.github.com
 ```
+- Репозиторий публичный: автор коммитов — адрес noreply GitHub, задаём его только для этого репозитория.
+  Личная почта в историю попасть не должна.
 - Не клонируй в «Документы» или на «Рабочий стол», если их синхронизирует OneDrive.
 - При первом `git push` Git for Windows сам откроет окно входа в GitHub.
 - Переводы строк не трогаем: `.gitattributes` уже запрещает git их менять, иначе ломаются хэши packwiz.
@@ -50,7 +52,7 @@ git push
 | dev | `http://localhost:<порт>/pack.toml` | видит правки сразу, без коммита |
 | play | `https://raw.githubusercontent.com/iddqdExe/minecraft-modpacks/main/packs/<сборка>/pack/pack.toml` | то, что уже в GitHub; так же подключается друг |
 
-Play-инстанс пока не заводим: репозиторий приватный, и ссылка на GitHub отдаёт 404 (решение и варианты — в PROJECT.md).
+Репозиторий публичный, поэтому ссылка на GitHub работает без входа. Play-инстанс видит только то, что уже запушено.
 
 Порт у каждой сборки свой, чтобы `packwiz serve` нескольких сборок работали одновременно:
 
@@ -102,9 +104,28 @@ bash tools/sync-datapacks.sh
 
 Проверка shared-lives: в `sbs-dev` создать мир «Выживание», «Сложно» — датапак подключится сам.
 
-## 7. Claude на ПК
-- Сессия Claude Code в папке репозитория: читает `CLAUDE.md`, может запускать packwiz, git и Gradle
-  (Gradle понадобится для форка Create Fly). Для разработки — самый удобный вариант.
+## 7. Свои моды (`mods/`)
+Каждый мод — отдельный Gradle-проект в `mods/<мод>/` (пример — `mods/modpacks-compat`).
+1. В папке мода: `./gradlew build`. В первый раз Gradle скачает себя, JDK 25 (Temurin, в `~/.gradle/jdks`)
+   и файлы Minecraft — несколько минут. Ставить Java руками не нужно, хватит любой Java 17+ для запуска wrapper.
+2. Готовый jar — в `mods/<мод>/build/libs/`. Для проверки до релиза кладём его прямо в `mods` dev-инстанса:
+   packwiz-installer не трогает файлы, которых нет в его индексе.
+3. Релиз: GitHub Release хаба с тегом `<мод>-<версия>` и jar, затем в сборке `packwiz url add <ссылка на jar>`.
+- Если wrapper обрывает загрузку по таймауту (медленная сеть), архив Gradle можно докачать curl с продолжения
+  в `~/.gradle/wrapper/dists/...` и сверить с `.sha256` на services.gradle.org.
+
+## 8. Claude на ПК
+- Сессия Claude Code в папке репозитория: читает `CLAUDE.md`, может запускать packwiz, git и Gradle.
+  Для разработки — самый удобный вариант.
 - Или чат в приложении Claude на ПК с подключённой папкой репозитория.
 
-Папка на Mac после переезда устаревает. Если вернёшься к ней — сначала `git pull`.
+Папка на Mac после переезда устаревает. 11.12.2026 история хаба переписана (адреса авторов заменены на noreply),
+поэтому на Mac один раз:
+```
+git fetch origin
+git reset --hard origin/main
+git config user.name iddqdExe
+git config user.email 216099119+iddqdExe@users.noreply.github.com
+```
+`reset --hard` выбрасывает незакоммиченные правки на Mac — если они есть, сначала сохрани их отдельно.
+Дальше перед работой — `git pull`.
