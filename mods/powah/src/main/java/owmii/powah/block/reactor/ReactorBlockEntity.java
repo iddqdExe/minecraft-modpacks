@@ -147,7 +147,7 @@ public class ReactorBlockEntity extends PowahBaseGeneratorBlockEntity<ReactorBlo
                     BlockPos pos = this.worldPosition.relative(direction,
                             direction.getAxis().isHorizontal() ? 2 : direction.equals(Direction.UP) ? 4 : 1);
                     long received = EnergyUtil.pushEnergy(world, pos, direction.getOpposite(), amount, tx);
-                    extracted += extractEnergy((int) received, tx, direction);
+                    extracted += extractEnergy(received, tx, direction);
                 }
             }
             tx.commit();

@@ -6,7 +6,6 @@ import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import owmii.powah.util.Util;
 
 public class Energy extends SnapshotParticipant<Long> {
     public static final Codec<Energy> STORAGE_CODEC = RecordCodecBuilder.create(builder -> builder.group(
@@ -107,7 +106,7 @@ public class Energy extends SnapshotParticipant<Long> {
         long received = Math.min(this.capacity - this.stored, Math.min(this.maxReceive, maxReceive));
         updateSnapshots(tx);
         produce(received);
-        return Util.safeInt(received);
+        return received;
     }
 
     public long extractEnergy(long maxExtract, TransactionContext tx) {
@@ -116,7 +115,7 @@ public class Energy extends SnapshotParticipant<Long> {
         long extracted = Math.min(this.stored, Math.min(this.maxExtract, maxExtract));
         updateSnapshots(tx);
         consume(extracted);
-        return Util.safeInt(extracted);
+        return extracted;
     }
 
     public void addCapacity(long amount) {

@@ -39,6 +39,29 @@ class EnergyTest {
     }
 
     @Test
+    void amountsAboveIntRangeAreReportedExactly() {
+        // Fabric и TR Energy работают с long; в NeoForge-версии суммы обрезались до int ещё до вызова
+        var energy = Energy.create(10_000_000_000L);
+        long moved = 3_000_000_000L;
+
+        long inserted;
+        long extracted;
+        try (var tx = Transaction.openOuter()) {
+            inserted = energy.insertEnergy(moved, tx);
+            tx.commit();
+        }
+        assertEquals(moved, inserted);
+        assertEquals(moved, energy.getStored());
+
+        try (var tx = Transaction.openOuter()) {
+            extracted = energy.extractEnergy(moved, tx);
+            tx.commit();
+        }
+        assertEquals(moved, extracted);
+        assertEquals(0, energy.getStored());
+    }
+
+    @Test
     void abortedTransactionRevertsEnergy() {
         var energy = Energy.create(1000);
         energy.setStored(600);
