@@ -5,7 +5,7 @@
 | Мод / пак | Источник | Лицензия | Статус | Заметки |
 |---|---|---|---|---|
 | Aetherium (SpxceBod) | CurseForge, GitHub | LGPL-3.0 | ✅ | Загрузчик шейдеров для встроенного Vulkan. Fabric и NeoForge, нужен Sodium 0.9.2+. В фундаменте 0.1.4 (закреплена). Шейдерпаки читает из папки `shaderpacks`; по описанию работает с Distant Horizons |
-| Ethereal – Vulkan Shader | только CurseForge | ARR | ✅ | Шейдерпак под Aetherium 0.1.1+. Проверен на стенде: профиль ENCHANTED, около 115 FPS в 2560×1417. Опционально Distant Horizons 3.3.4. В Sodium выключить Use Fog Occlusion, иначе мир обрезается ~96 блоками в Незере и под водой. В публичный .mrpack не попадёт |
+| Ethereal – Vulkan Shader | только CurseForge | ARR | ✅ | Шейдерпак под Aetherium 0.1.1+. Проверен на стенде: профиль ENCHANTED, около 115 FPS в 2560×1417. Опционально Distant Horizons 3.3.4. В Sodium выключить Use Fog Occlusion, иначе мир обрезается ~96 блоками в Незере и под водой (фундамент делает это конфигом при первой установке). В публичный .mrpack не попадёт |
 | Iris, OptiFine, другие шейдерные моды | — | — | ❌ | Не ставятся рядом с Aetherium |
 | Lunar Client | — | — | ❌ | Принудительно включает OpenGL |
 | Voxy | Modrinth | ARR | ❌ | Требует OpenGL 4.6 |

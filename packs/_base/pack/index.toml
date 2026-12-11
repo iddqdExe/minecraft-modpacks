@@ -1,6 +1,21 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/sodium-options.json"
+hash = "b13939455b06ff90ade9f021a17e437ced12f6af0dab2e2335b6f3c5b5855f06"
+preserve = true
+
+[[files]]
+file = "datapacks/dnt-enchant-disabler.pw.toml"
+hash = "44d490da6fb9fcd6f464a6f69b7ee6cfcb3365ab9893dfeb6ac5c6f7771801b6"
+metafile = true
+
+[[files]]
+file = "global_packs/required_resources/fresh-animations.pw.toml"
+hash = "817c682d213e4d8ef43a4b1c674c17970b2368dee45b793f53e009f4f4a95384"
+metafile = true
+
+[[files]]
 file = "mods/advancement-plaques.pw.toml"
 hash = "e221dad5ee1680148c05ed4e1f9dff963861b2a5844c6a24a9699f03e5aac394"
 metafile = true
@@ -73,6 +88,11 @@ metafile = true
 [[files]]
 file = "mods/ferrite-core.pw.toml"
 hash = "069d81cab53c0141459ad4d70bcf3e10f17652f24cc62d3b4a0fc2cd2b700871"
+metafile = true
+
+[[files]]
+file = "mods/globalpacks.pw.toml"
+hash = "0ce66b214634ef9f9c673ceed8898cc7273475aae836e7ce696cf1b264b70f0b"
 metafile = true
 
 [[files]]
@@ -171,9 +191,9 @@ hash = "4e491951aa63bf70f11242b8165673e88fdb01e7b4510f4aa50d61d60dc3b266"
 metafile = true
 
 [[files]]
-file = "resourcepacks/fresh-animations.pw.toml"
-hash = "817c682d213e4d8ef43a4b1c674c17970b2368dee45b793f53e009f4f4a95384"
-metafile = true
+file = "options.txt"
+hash = "7652fd3524121f78762b38b2a82d74ab4539080dd898e4adb191a1b773e0c3d1"
+preserve = true
 
 [[files]]
 file = "shaderpacks/ethereal-vulkan-shader.pw.toml"

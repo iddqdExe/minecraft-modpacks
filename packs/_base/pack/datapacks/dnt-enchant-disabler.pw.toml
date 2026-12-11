@@ -1,0 +1,13 @@
+name = "Dungeons and Taverns Enchant Disabler"
+filename = "Enchant Disabler for DnT 6.0.zip"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/jr7t09l6/versions/I1LiTjeh/Enchant%20Disabler%20for%20DnT%206.0.zip"
+hash-format = "sha512"
+hash = "62a35fc65d27d71ca8ebe9aa3657251d31a931212595b9df35da81ecf6047eee8e930cfc46c679415e6ee4c64106c3a078fcf7505c1c7d9671b1cfe7ebd077d7"
+
+[update]
+[update.modrinth]
+mod-id = "jr7t09l6"
+version = "I1LiTjeh"
