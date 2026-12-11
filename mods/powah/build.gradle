@@ -94,6 +94,18 @@ test {
 	useJUnitPlatform()
 }
 
+// GameTest: серверные тесты машин и клиентский тест с миром и скриншотом (src/gametest).
+// eula = true — согласие владельца с EULA Minecraft для тестового сервера, дано в чате 12.12.2026.
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "powah_gametest"
+		enableGameTests = true
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
 jar {
 	def projectName = project.name
 	inputs.property 'projectName', projectName
