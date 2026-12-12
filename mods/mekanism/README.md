@@ -90,6 +90,7 @@
 | --- | --- | --- | --- |
 | `TransactionHelper.openTransactionSafe` | Вложение во внешнюю транзакцию Fabric | `StorageTest`, `TransferBridgeTest` | Совместимость с другими кабелями |
 | `TagsUpdatedEvent` и пустой химикат | `ChemicalLifecycle`, сервер, теги и отключение | `ChemicalLifecycleTest`, `MekanismDataTest` | Одиночная игра, удалённое подключение и Essential |
+| `BlockBounding.getExplosionResistance` | `BoundingResistanceMixin`, сопротивление основной позиции | `GeneratorsStructuresTests.boundingResistance` | Специальные калькуляторы других модов |
 | `BlockCapabilityCache`, bounding | `BlockApiCache`, наблюдатели до потери валидности | `cachedHandlesRespectDisabledSides` | Проверить многоблочные машины |
 | `onLoad`, выгрузка чанка | События загрузки блочных сущностей обеих сторон и выгрузки чанка сервера | `reloadIntermediary`, `inaccessibleNotUnloaded`, `persistentWorld` | Клиентская проверка |
 | `IEventBus`, отмена и приоритет | Фазы Fabric, проверка подписчиков | `EventBusTest`, `EventCoverageTest` | Девять обработчиков из списка выше |
@@ -102,7 +103,7 @@
 - Генерация руд не работает. Шесть файлов `data/mekanism/neoforge/biome_modifier/*.json`
   (осмий, олово, свинец, уран, флюорит, соль) на Fabric не действуют.
 - Data maps пока загружаются только на сервере. До клиентского стенда требуется синхронизация.
-- Без замены остаются `BlockBounding.getExplosionResistance`, `BlockMekanism.getPistonPushReaction`
+- Без замены остаются `BlockMekanism.getPistonPushReaction`
   (Create сможет двигать машины), `BlockMekanism.rotate(state, level, pos, rot)`,
   `BlockBase.getBlockPathType`, `EntityRobit.onDamageTaken`, `IStateFluidLoggable.getPickupSound`.
 - Временно общие с печью настройки книги рецептов. Состояние кнопок и категории нужно разделить
