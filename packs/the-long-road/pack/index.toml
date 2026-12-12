@@ -103,6 +103,26 @@ file = "datapacks/sbs-core/data/create/tags/block/non_breakable.json"
 hash = "fbd70931b616617ba55dc434fab64e3f7cfc749ce141ec0936df14eb82b1aefe"
 
 [[files]]
+file = "datapacks/sbs-core/data/minecraft/advancement/recipes/misc/diamond_from_blasting_deepslate_diamond_ore.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/minecraft/advancement/recipes/misc/diamond_from_blasting_diamond_ore.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/minecraft/advancement/recipes/misc/diamond_from_smelting_deepslate_diamond_ore.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/minecraft/advancement/recipes/misc/diamond_from_smelting_diamond_ore.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/minecraft/advancement/recipes/misc/netherite_scrap.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
 file = "datapacks/sbs-core/data/minecraft/loot_table/blocks/deepslate_diamond_ore.json"
 hash = "a279840ff4a372250a69e1dae16fc8bf4ac13f01b3d70a7d0229a4d115ab6820"
 
@@ -510,7 +530,7 @@ metafile = true
 
 [[files]]
 file = "mods/sbs-core.pw.toml"
-hash = "33fd03c1a38a1d8d06a578abf7a29cfefa06189610ebb138bf6275ff064a51d4"
+hash = "e20eb6c23ed45057c36c3e82b301b3bf2a810537f973bed52d3b9b4c1e1800a7"
 metafile = true
 
 [[files]]

@@ -3,7 +3,10 @@
 //   1) каждый JSON парсится;
 //   2) переопределённый рецепт или таблица добычи (data/<ns>/recipe|loot_table/..., ns ≠ sbs_core) перекрывает
 //      файл, который есть в каком-то jar, — иначе мод переименовал рецепт и наше правило молча не действует;
-//   3) каждый упомянутый предмет существует (assets/<ns>/items/<id>.json в каком-то jar).
+//   3) каждый упомянутый предмет существует (assets/<ns>/items/<id>.json в каком-то jar);
+//   4) убранный рецепт (файл-удалитель) убран вместе со своим рецептным достижением
+//      data/<ns>/advancement/recipes/<группа>/<рецепт>.json: в 26.3 рецепты и достижения — реестры,
+//      и ссылка из достижения на убранный рецепт ломает загрузку мира («Unbound values»).
 // Запуск: node tools/check-datapack.mjs <датапак> <папка mods> <jar ванили> [доп. jar...]
 // Jar читаются через unzip (есть в Git Bash). Вложенные jar не разбираются.
 import { execFileSync } from 'node:child_process';
@@ -30,7 +33,7 @@ const knownItems = new Set();
 for (const jar of jars) {
 	const entries = execFileSync('unzip', ['-Z1', jar], { encoding: 'utf8', maxBuffer: 1 << 28 }).split(/\r?\n/);
 	for (const entry of entries) {
-		if (/^data\/[^/]+\/(recipe|loot_table)\/.+\.json$/.test(entry)) upstreamData.add(entry);
+		if (/^data\/[^/]+\/(recipe|loot_table|advancement)\/.+\.json$/.test(entry)) upstreamData.add(entry);
 		const item = /^assets\/([^/]+)\/items\/(.+)\.json$/.exec(entry);
 		if (item) knownItems.add(`${item[1]}:${item[2]}`);
 	}
@@ -38,6 +41,7 @@ for (const jar of jars) {
 
 const errors = [];
 let checked = 0;
+const ownFiles = new Map(); // путь в датапаке → разобранный JSON
 
 for (const file of listJson(join(datapack, 'data'))) {
 	const rel = relative(datapack, file).split('\\').join('/');
@@ -49,13 +53,28 @@ for (const file of listJson(join(datapack, 'data'))) {
 		errors.push(`ERROR ${rel}: invalid json (${e.message})`);
 		continue;
 	}
-	const override = /^data\/([^/]+)\/(recipe|loot_table)\/.+\.json$/.exec(rel);
+	ownFiles.set(rel, json);
+	const override = /^data\/([^/]+)\/(recipe|loot_table|advancement)\/.+\.json$/.exec(rel);
 	if (override && override[1] !== OWN_NAMESPACE && !upstreamData.has(rel)) {
 		errors.push(`ERROR ${rel}: override target missing (нет такого файла ни в одном jar)`);
 	}
 	if (isRemover(json)) continue;
 	for (const id of referencedItems(json, null, null)) {
 		if (!knownItems.has(id)) errors.push(`ERROR ${rel}: unknown item ${id}`);
+	}
+}
+
+for (const [rel, json] of ownFiles) {
+	const removed = /^data\/([^/]+)\/recipe\/(.+)\.json$/.exec(rel);
+	if (!removed || !isRemover(json)) continue;
+	const [, ns, path] = removed;
+	const prefix = `data/${ns}/advancement/recipes/`;
+	for (const adv of upstreamData) {
+		const rest = adv.startsWith(prefix) ? adv.slice(prefix.length) : '';
+		const isItsAdvancement = rest.slice(rest.indexOf('/') + 1) === `${path}.json` && rest.indexOf('/') > 0;
+		if (isItsAdvancement && !isRemover(ownFiles.get(adv))) {
+			errors.push(`ERROR ${rel}: recipe advancement still references ${ns}:${path} (${adv} — убрать тоже)`);
+		}
 	}
 }
 
