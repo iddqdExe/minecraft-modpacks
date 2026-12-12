@@ -1,0 +1,40 @@
+def suite = providers.gradleProperty('portalTests').get()
+def scenarios = [both: 'PortalTests', aether: 'AetherOnlyTests', mekanism: 'NoAetherTests', none: 'NoAetherTests']
+if (!scenarios.containsKey(suite)) throw new GradleException("Неизвестный набор: ${suite}")
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'sbs_portal_tests'
+		enableGameTests = true
+		enableClientGameTests = false
+		eula = providers.gradleProperty('acceptGameTestEula').map { it.toBoolean() }.getOrElse(false)
+	}
+}
+
+def tests = [scenarios[suite]]
+if (suite == 'both') tests.add('CoreRecipeTest')
+def entries = groovy.json.JsonOutput.toJson(tests.collect { "io.github.iddqdexe.sbscore.portal.test.${it}" })
+tasks.named('processGametestResources') {
+	inputs.property 'suite', suite
+	filesMatching('fabric.mod.json') {
+		filter { line -> line.replace('"TESTS"', entries) }
+	}
+}
+
+def jars = providers.gradleProperty('portalMods').getOrElse('').tokenize(File.pathSeparator)
+dependencies {
+	gametestImplementation files(jars)
+}
+if (suite != 'both') sourceSets.gametest.java.exclude '**/CoreRecipeTest.java', '**/PortalTests.java'
+
+def original = providers.systemProperty('aether.original').orNull
+loom.runs.named('gameTest') {
+	runDir "build/portal/${suite}"
+	vmArg '-Djava.awt.headless=true'
+	vmArg '-Dnitrogen.offline=true'
+	vmArg "-Dsbs.portalTests=${suite}"
+	vmArg '-Xmx2G'
+	vmArg '-Dfabric-api.gametest.report-file=reports/results.xml'
+	if (original) vmArg "-Daether.original=${file(original).absolutePath}"
+}
