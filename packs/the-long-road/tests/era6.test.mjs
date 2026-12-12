@@ -69,3 +69,10 @@ test('уранинит из блока руды в сфере Powah — ×2 к �
     assert.deepEqual(r.result, { count, id: 'powah:uraninite' }, name);
   }
 });
+
+const REMOVER = { 'fabric:load_conditions': [{ condition: 'fabric:false' }] };
+
+test('нет пути ×6–9 через нефтезавод и литейного незерита: рецепты убраны', () => {
+  for (const m of METALS) assert.deepEqual(recipe('oritech', `refinery/rawsheol/${m}`), REMOVER, m);
+  assert.deepEqual(recipe('oritech', 'foundry/alloy/netherite'), REMOVER);
+});

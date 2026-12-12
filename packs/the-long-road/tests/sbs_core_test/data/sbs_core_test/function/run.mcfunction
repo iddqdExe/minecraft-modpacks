@@ -12,6 +12,7 @@ function sbs_core_test:fan
 function sbs_core_test:millstone
 function sbs_core_test:era
 function sbs_core_test:pulverizer
+function sbs_core_test:recipes_absent
 schedule function sbs_core_test:furnaces/check 300t
 schedule function sbs_core_test:drill_check 600t
 schedule function sbs_core_test:millstone_check 400t

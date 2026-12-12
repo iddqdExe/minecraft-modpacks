@@ -203,6 +203,10 @@ file = "datapacks/sbs-core/data/minecraft/worldgen/placed_feature/ore_iron_upper
 hash = "f42fcbf7827e235a415243c3599705aaf5544b9d5aa5aa20ea3378f39799df10"
 
 [[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/foundry/alloy/netherite.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/pulverizer/diamondore.json"
 hash = "aa1cecdda556861fc4da242a54ff3f755b389fb48597511e9b78c65b81af6558"
 
@@ -245,6 +249,26 @@ hash = "da3915c5b1ea114f3af9e4d80843154e9346bc6b7f55b35680ffee98c0b53f24"
 [[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/pulverizer/raw/platinum.json"
 hash = "bc0ea885b3f5fcd92429ad9e6b98849aabc9afcb70fbfb7921701aaa2a367f51"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/refinery/rawsheol/copper.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/refinery/rawsheol/gold.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/refinery/rawsheol/iron.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/refinery/rawsheol/nickel.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/refinery/rawsheol/platinum.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
 
 [[files]]
 file = "datapacks/sbs-core/data/powah/recipe/energizing/uraninite_from_ore.json"
