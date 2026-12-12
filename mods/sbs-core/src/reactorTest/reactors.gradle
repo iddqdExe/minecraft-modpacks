@@ -1,0 +1,56 @@
+// Отдельный сервер на каждый вариант. В build/reactor-mods/<вариант> кладём
+// локальные jar выбранного порта и его зависимостей. В основной мод они не входят.
+def mode = project.reactorTest
+if (!(mode in ['none', 'powah', 'oritech', 'mekanism']) || project.hasProperty('smithingJar')) {
+	throw new GradleException('Отдельный прогон -PreactorTest=none|powah|oritech|mekanism')
+}
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'sbs_reactors_test'
+		enableGameTests = true
+		enableClientGameTests = false
+		eula = true
+	}
+}
+def suite = mode.capitalize() + 'GameTest'
+sourceSets.gametest.java {
+	setSrcDirs(['src/reactorTest/java'])
+	include "**/${suite}.java", '**/ReactorChecks.java'
+}
+sourceSets.gametest.resources.setSrcDirs(['src/reactorTest/resources'])
+tasks.named('processGametestResources') {
+	inputs.property 'suite', suite
+	filesMatching('fabric.mod.json') { expand suite: suite }
+}
+if (mode != 'none') {
+	dependencies {
+		gametestImplementation fileTree("build/reactor-mods/${mode}") { include '*.jar' }
+	}
+}
+def resume = project.hasProperty('reactorResume')
+def root = "build/reactor-server/${mode}"
+def report = "reports/${resume ? 'resume' : 'run'}.xml"
+loom.runs.named('gameTest') {
+	runDir root
+	vmArg '-Djava.awt.headless=true'
+	vmArg "-Dsbs.reactor.resume=${resume}"
+	vmArg "-Dfabric-api.gametest.report-file=${report}"
+}
+tasks.named('runGameTest') {
+	def propertiesFile = file("${root}/server.properties")
+	def xml = file("${root}/${report}")
+	doFirst {
+		propertiesFile.parentFile.mkdirs()
+		if (!propertiesFile.exists()) propertiesFile.text = 'server-ip=127.0.0.1\n'
+		xml.delete()
+	}
+	doLast {
+		// Ванильный always_pass проходит и при незагруженном тестовом моде.
+		def tests = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder()
+				.parse(xml).getElementsByTagName('testcase')
+		if (!(0..<tests.length).any { tests.item(it).getAttribute('name').startsWith('sbs_reactors_test:') }) {
+			throw new GradleException("Сценарий реактора не запустился. См. ${xml}")
+		}
+	}
+}
