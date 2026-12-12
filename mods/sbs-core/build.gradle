@@ -52,22 +52,26 @@ if (project.hasProperty('smithingJar')) {
 	def smithing = files(zipTree(file(project.smithingJar)).matching {
 		include 'META-INF/jars/smithing-progression-26.3.jar'
 	}.singleFile)
+	def withSmithing = !project.hasProperty('withoutSmithing')
 	dependencies {
 		gametestCompileOnly smithing
-		if (!project.hasProperty('withoutSmithing')) {
-			gametestRuntimeOnly smithing
-		}
+		if (withSmithing) gametestRuntimeOnly smithing
 	}
 	tasks.named('processGametestResources') {
 		from('../../datapacks/shared-lives') { include 'data/**' }
 	}
-	def testConfig = tasks.register('copySmithingConfig', Copy) {
-		from '../../packs/the-long-road/pack/config/smithing_progression-server.json'
-		into layout.buildDirectory.dir('run/gameTest/config')
+	if (withSmithing) {
+		def testConfig = tasks.register('copySmithingConfig', Copy) {
+			from '../../packs/the-long-road/pack/config/smithing_progression-server.json'
+			into layout.buildDirectory.dir('run/gameTest/config')
+		}
+		tasks.named('runGameTest') { dependsOn testConfig }
+	} else {
+		// В мире основного прогона остаются сущности Smithing.
+		loom.runs.gameTest.runDir 'build/run/gameTest-control'
 	}
 	tasks.named('runGameTest') {
-		dependsOn testConfig
-		systemProperty 'sbs.test.smithing', !project.hasProperty('withoutSmithing')
+		systemProperty 'sbs.test.smithing', withSmithing
 	}
 }
 
