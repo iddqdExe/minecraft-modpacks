@@ -11,5 +11,8 @@ public final class Lightning {
         RenderTickHandler.renderBolt(renderer, bolt, gameTime);
     }
 
-    static void reset() { RenderTickHandler.clearQueued(); }
+    static void reset() {
+        RenderTickHandler.clearQueued();
+        mekanism.client.render.tileentity.RenderSPS.clearBoltRenderers();
+    }
 }

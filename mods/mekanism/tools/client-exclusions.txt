@@ -157,16 +157,3 @@ mekanism/client/render/item/TransmitterTypeDecorator.java
 mekanism/client/render/layer/MekanismArmorLayer.java
 mekanism/client/render/lib/QuickHash.java
 mekanism/client/render/outline/LineDrawer.java
-mekanism/client/render/tileentity/RenderBin.java
-mekanism/client/render/tileentity/RenderDigitalMiner.java
-mekanism/client/render/tileentity/RenderDimensionalStabilizer.java
-mekanism/client/render/tileentity/RenderDynamicTank.java
-mekanism/client/render/tileentity/RenderIndustrialAlarm.java
-mekanism/client/render/tileentity/RenderNutritionalLiquifier.java
-mekanism/client/render/tileentity/RenderPersonalChest.java
-mekanism/client/render/tileentity/RenderPigmentMixer.java
-mekanism/client/render/tileentity/RenderSPS.java
-mekanism/client/render/tileentity/RenderSeismicVibrator.java
-mekanism/client/render/tileentity/RenderTeleporter.java
-mekanism/client/render/tileentity/RenderThermalEvaporationPlant.java
-mekanism/client/render/tileentity/RenderThermoelectricBoiler.java

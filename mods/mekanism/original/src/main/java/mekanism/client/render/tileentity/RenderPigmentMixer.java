@@ -5,7 +5,7 @@ import com.mojang.math.Axis;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
-import mekanism.client.model.MekanismModelCache;
+import mekanism.port.core.client.WorldRenderers;
 import mekanism.client.render.outline.IWireFrameRenderer;
 import mekanism.client.render.outline.Outlines;
 import mekanism.client.render.outline.Outlines.Line;
@@ -63,7 +63,7 @@ public class RenderPigmentMixer extends MekanismTileEntityRenderer<TileEntityPig
         poseStack.translate(shift, 0, shift);
         poseStack.rotateDegrees(Axis.YN, state.rotation);
         poseStack.translate(-shift, 0, -shift);
-        submitBreakableBlockModel(nodeCollector, poseStack, Sheets.cutoutBlockItemSheet(), MekanismModelCache.INSTANCE.PIGMENT_MIXER_SHAFT, state);
+        submitBreakableBlockModel(nodeCollector, poseStack, Sheets.cutoutBlockItemSheet(), WorldRenderers.PIGMENT_MIXER_SHAFT, state);
         poseStack.popPose();
     }
 
@@ -83,7 +83,7 @@ public class RenderPigmentMixer extends MekanismTileEntityRenderer<TileEntityPig
         if (!(tile instanceof TileEntityPigmentMixer mixer)) {
             return Collections.emptyList();
         } else if (lines == null) {
-            lines = Outlines.extract(MekanismModelCache.INSTANCE.PIGMENT_MIXER_SHAFT.getBakedModel());
+            lines = Outlines.extract(WorldRenderers.PIGMENT_MIXER_SHAFT.getBakedModel());
         }
         switch (mixer.getDirection()) {
             case NORTH -> poseStack.translate(7 / 16F, 0, 6 / 16F);

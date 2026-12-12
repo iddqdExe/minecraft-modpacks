@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import mekanism.api.math.MathUtils;
-import mekanism.client.model.MekanismModelCache;
+import mekanism.port.core.client.WorldRenderers;
 import mekanism.client.render.MekanismRenderer;
 import mekanism.client.render.MekanismRenderer.FluidTextureType;
 import mekanism.client.render.ModelRenderer;
@@ -136,7 +136,7 @@ public class RenderNutritionalLiquifier extends MekanismTileEntityRenderer<TileE
             poseStack.translate(0.5, 0.5, 0.5);
             poseStack.rotateDegrees(Axis.YP, state.bladeRotation);
             poseStack.translate(-0.5, -0.5, -0.5);
-            submitBreakableBlockModel(nodeCollector, poseStack, Sheets.cutoutBlockItemSheet(), MekanismModelCache.INSTANCE.LIQUIFIER_BLADE, state);
+            submitBreakableBlockModel(nodeCollector, poseStack, Sheets.cutoutBlockItemSheet(), WorldRenderers.LIQUIFIER_BLADE, state);
             poseStack.popPose();
         }
         //Render the item and particle

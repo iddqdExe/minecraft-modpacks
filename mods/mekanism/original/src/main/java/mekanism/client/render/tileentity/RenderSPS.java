@@ -35,12 +35,12 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.Util;
 import net.minecraft.world.phys.Vec3;
-import mekanism.port.neo.client.submit.RenderPhaseKeys;
+import net.fabricmc.fabric.api.client.rendering.v1.SubmitRenderPhases;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
-public class RenderSPS extends MultiblockTileEntityRenderer<SPSMultiblockData, TileEntitySPSCasing, SPSRenderState> {
+public class RenderSPS<T extends TileEntitySPSCasing> extends MultiblockTileEntityRenderer<SPSMultiblockData, T, SPSRenderState> {
 
     private static final RenderType CORE_RENDER_TYPE = MekanismRenderType.SPS.apply(Mekanism.rl("render/energy_effect.png"));
     private static final Map<UUID, BoltRenderer> boltRendererMap = new HashMap<>();
@@ -57,7 +57,7 @@ public class RenderSPS extends MultiblockTileEntityRenderer<SPSMultiblockData, T
     }
 
     @Override
-    public void extractRenderState(TileEntitySPSCasing sps, SPSMultiblockData multiblock, SPSRenderState state, float partialTick, Vec3 cameraPosition,
+    public void extractRenderState(T sps, SPSMultiblockData multiblock, SPSRenderState state, float partialTick, Vec3 cameraPosition,
           ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         state.setProcessed(multiblock.lastProcessed);
 
@@ -140,7 +140,7 @@ public class RenderSPS extends MultiblockTileEntityRenderer<SPSMultiblockData, T
         if (!state.boltRenderStates.isEmpty()) {
             Pose pose = poseStack.last().copy();
             for (BoltRenderState boltRenderState : state.boltRenderStates) {
-                nodeCollector.submitSpecial(RenderPhaseKeys.TRANSLUCENT_CUSTOM_GEOMETRY, new BoltFeatureRenderer.Submit(pose, boltRenderState));
+                nodeCollector.submitCustom(SubmitRenderPhases.TRANSLUCENT_CUSTOM_GEOMETRY, new BoltFeatureRenderer.Submit(pose, boltRenderState));
             }
         }
     }
@@ -149,7 +149,7 @@ public class RenderSPS extends MultiblockTileEntityRenderer<SPSMultiblockData, T
         poseStack.pushPose();
         poseStack.translate(state.pos.x(), state.pos.y(), state.pos.z());
         poseStack.scale(state.scale, state.scale, state.scale);
-        nodeCollector.submitSpecial(RenderPhaseKeys.AFTER_TERRAIN, new BillboardingEffectFeatureRenderer.Submit(poseStack.last().copy(), renderType, state));
+        nodeCollector.submitCustom(SubmitRenderPhases.AFTER_TERRAIN, new BillboardingEffectFeatureRenderer.Submit(poseStack.last().copy(), renderType, state));
         poseStack.popPose();
     }
 
