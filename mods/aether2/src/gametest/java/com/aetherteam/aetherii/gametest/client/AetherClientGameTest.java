@@ -1,5 +1,13 @@
 package com.aetherteam.aetherii.gametest.client;
 
+import com.aetherteam.aetherii.block.natural.OrangeTreeBlock;
+import com.aetherteam.aetherii.entity.AetherIIEntityTypes;
+import com.aetherteam.aetherii.entity.passive.Sheepuff;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.state.properties.BedPart;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.Items;
+import com.aetherteam.aetherii.client.event.listeners.RenderingChecks;
 import com.aetherteam.aetherii.block.AetherIIBlocks;
 import com.aetherteam.aetherii.block.portal.AetherPortalForcer;
 import com.aetherteam.aetherii.client.AetherIIAtlases;
@@ -60,6 +68,7 @@ public class AetherClientGameTest implements FabricClientGameTest {
             var server = world.getServer();
             connection.waitForChunksRender();
             context.runOnClient(AetherClientGameTest::checkAssets);
+            context.runOnClient(RenderingChecks::verify);
 
             // Секция с травой уже могла отрисоваться до установки светокамня.
             var before = context.computeOnClient(mc -> mc.levelRenderer.visibleSections().stream()
@@ -126,7 +135,45 @@ public class AetherClientGameTest implements FabricClientGameTest {
                 while (mc.level.getBlockState(bottom.west()).is(AetherIIBlocks.AETHER_PORTAL)) bottom = bottom.west();
                 return bottom;
             });
+            // Выходим за рамку, иначе эффект портала закрывает и рамку, и следующую сцену.
+            server.runOnServer(s -> {
+                var player = s.getPlayerList().getPlayers().getFirst();
+                var stand = exitFrame.west(4);
+                var level = player.level();
+                level.setBlockAndUpdate(stand.below(), AetherIIBlocks.HOLYSTONE.defaultBlockState());
+                level.setBlockAndUpdate(stand, Blocks.AIR.defaultBlockState());
+                level.setBlockAndUpdate(stand.above(), Blocks.AIR.defaultBlockState());
+                check(player.teleportTo(level, stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5,
+                        Set.of(), 0, 0, true), "Не удалось выйти из рамки");
+            });
+            connection.waitForClientboundPackets();
             photographPortal(context, exitFrame, List.of(), "aether-holy-isles");
+
+            var plot = exitFrame.above(12);
+            int sheepId = server.computeOnServer(s -> pasture(s, plot));
+            connection.waitForClientboundPackets();
+            context.waitFor(mc -> mc.level.getEntity(sheepId) instanceof Sheepuff sheep
+                    && sheep.getColor() == Sheepuff.SheepuffColor.CYAN && sheep.getPuffed()
+                    && mc.level.getBlockState(plot.west(2).above()).is(AetherIIBlocks.ORANGE_TREE)
+                    && mc.level.getBlockState(plot.east(2)).is(AetherIIBlocks.SKYROOT_BED), 400);
+            photographPasture(context, plot);
+            for (int layer = 1; layer <= 2; layer++) {
+                server.runOnServer(s -> {
+                    var player = s.getPlayerList().getPlayers().getFirst();
+                    var sheep = (Sheepuff) player.level().getEntity(sheepId);
+                    var hand = InteractionHand.OFF_HAND;
+                    var held = player.getItemInHand(hand);
+                    try {
+                        player.setItemInHand(hand, Items.SHEARS.getDefaultInstance());
+                        sheep.mobInteract(player, hand);
+                    } finally {
+                        player.setItemInHand(hand, held);
+                    }
+                });
+                boolean shorn = layer == 2;
+                context.waitFor(mc -> mc.level.getEntity(sheepId) instanceof Sheepuff sheep
+                        && !sheep.getPuffed() && sheep.isSheared() == shorn, 200);
+            }
 
             server.runOnServer(s -> {
                 var player = s.getPlayerList().getPlayers().getFirst();
@@ -148,6 +195,44 @@ public class AetherClientGameTest implements FabricClientGameTest {
                         "Возврат мимо исходной рамки");
                 check(player.getInventory().countItem(AetherIIItems.GOLDEN_AMBER) == 3, "Изменился инвентарь при возврате");
             });
+        }
+    }
+
+    private static int pasture(MinecraftServer server, BlockPos center) {
+        var world = server.getLevel(AETHER_HOLY_ISLES_LEVEL);
+        for (var p : BlockPos.betweenClosed(center.offset(-3, -1, -2), center.offset(3, -1, 2))) {
+            boolean rim = Math.abs(p.getX() - center.getX()) == 3;
+            world.setBlockAndUpdate(p, (rim ? AetherIIBlocks.COLD_AERCLOUD : AetherIIBlocks.AETHER_GRASS_BLOCK).defaultBlockState());
+        }
+        OrangeTreeBlock.placeAt(world, AetherIIBlocks.ORANGE_TREE.defaultBlockState().setValue(OrangeTreeBlock.AGE, 4),
+                center.west(2), Block.UPDATE_CLIENTS);
+        var bed = AetherIIBlocks.SKYROOT_BED.defaultBlockState().setValue(BedBlock.FACING, Direction.SOUTH);
+        world.setBlock(center.east(2), bed.setValue(BedBlock.PART, BedPart.FOOT), Block.UPDATE_CLIENTS);
+        world.setBlock(center.east(2).south(), bed.setValue(BedBlock.PART, BedPart.HEAD), Block.UPDATE_CLIENTS);
+        var sheep = new Sheepuff(AetherIIEntityTypes.SHEEPUFF, world);
+        sheep.snapTo(center, 150, 0);
+        sheep.setNoAi(true);
+        sheep.setColor(Sheepuff.SheepuffColor.CYAN);
+        sheep.ate();
+        sheep.ate();
+        check(world.addFreshEntity(sheep), "Не удалось создать Sheepuff");
+        return sheep.getId();
+    }
+
+    private static void photographPasture(ClientGameTestContext context, BlockPos plot) {
+        var previous = context.computeOnClient(Minecraft::getCameraEntity);
+        try {
+            context.runOnClient(mc -> {
+                var camera = new Marker(EntityTypes.MARKER, mc.level);
+                var view = Vec3.atCenterOf(plot).add(0, 2.5, -6);
+                camera.snapTo(view.x, view.y - camera.getEyeHeight(), view.z, 0, 21);
+                mc.setCameraEntity(camera);
+            });
+            context.waitFor(mc -> mc.levelRenderer.isSectionCompiledAndVisible(plot, 0), 400);
+            context.waitTicks(45);
+            context.takeScreenshot("aether-pasture");
+        } finally {
+            context.runOnClient(mc -> mc.setCameraEntity(previous));
         }
     }
 
