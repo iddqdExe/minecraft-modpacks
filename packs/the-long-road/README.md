@@ -1,7 +1,8 @@
 # The Long Road (Долгий путь)
 
 Статус: packwiz-часть заведена 11.12.2026 (`pack/`, 91 файл): фундамент + моды раннего этапа, Create Fly,
-Tech Reborn, JustQuests, `shared-lives`, наша заплатка `modpacks-compat` и моды из сборки друга (12.12.2026).
+наш порт Powah (вместо Tech Reborn с 12.12.2026), JustQuests, `shared-lives`, наша заплатка `modpacks-compat`
+и моды из сборки друга (12.12.2026).
 Правила раннего этапа настроены (11.12.2026). На стенде (`sbs-dev`) стартует на Vulkan, новый мир создаётся
 без ошибок, механизмы Create с шейдером Ethereal рисуются правильно. Наш слой `sbs-core` (12.12.2026): сердца
 по уровню и железо глубже (датапак), чистка лута сундуков и голод по уровню (мод); рецепты эпох — впереди.
@@ -24,7 +25,8 @@ Tech Reborn, JustQuests, `shared-lives`, наша заплатка `modpacks-com
 ## Принципы
 - Эпохи держит баланс, а не запреты: Незер и Энд открыты, предметы не выкидываются, рецепты по эпохам
   не запираем (решение 12.12.2026).
-- После Create — техника Powah, Oritech и Mekanism: портируем их в хаб. До портов стоит Tech Reborn.
+- После Create — техника Powah, Oritech и Mekanism: портируем их в хаб. Powah уже в сборке (12.12.2026),
+  Tech Reborn убран вместе с его подключением.
 - Никаких обходных путей к топовым ресурсам: ценный лут из сундуков убираем. Торговлю жителей не трогаем.
 - Прогрессию объясняют рецепты в JEI и книга квестов, а не вики.
 - Фундамент хаба остаётся: без новых мобов, мир на Terralith и Tectonic. MITE-оверхолы со своим миром целиком не берём.
@@ -46,7 +48,8 @@ Tech Reborn, JustQuests, `shared-lives`, наша заплатка `modpacks-com
 | Reliable Remover + Reliable Recipes | 3.10.1 / 3.9.1 | полностью убирает предметы по JSON-правилам | MIT | наше правило `config/reliable_remover/the_long_road.json`, см. «Настройки сборки» |
 | Loot Table Modifier | 2.5.0 (+ MonkeyLib538 5.5.0) | правка таблиц добычи без замены целиком | MIT | с ним Primity даёт палки из кустов. Лут сундуков чистит не он, а мод `sbs-core`: LTM не снимает чары |
 | Smithing Progression | 1.21.110+26 (CurseForge) | knapping кремня; кремнёвые инструменты и лестница ступеней кремень → камень → медь → …; глиняный кильн на костре — после 25 обработок открывает печи; точильные камни, сито, коптильня, бинты; износ и ремонт; состояние «Downed» | см. ниже | ведёт инструменты и снаряжение; его огниво убрано (берём огниво Primity — оно работает с Ignity) |
-| Tech Reborn | 6.2.2 | электричество, машины и материалы эпох 6–9 | MIT | обязательная часть прогрессии |
+| Powah | 26.3.0-alpha+fabric.1 (релиз хаба) | электричество: генераторы, реактор, энергоячейки и кабели, сфера энергизации, Ender-сеть, зарядка предметов | LGPL-3.0 | наш порт с NeoForge, исходники — `mods/powah`. Вместо Tech Reborn с 12.12.2026. Рецепты пока оригинальные |
+| Cloth Config API | 26.3.161+fabric | библиотека настроек | LGPL-3.0 | нужна Powah |
 | JustQuests | 0.6.6 | книга квестов (клавиша J), командные квесты, выбор награды | LGPL-3.0 | квесты храним в датапаке `sbs-core`; Quest Plus убран |
 | Create Fly | 6.0.9-3 | механическая энергия, жернова, дробление, промывка, смешивание, массовая плавка | CC0 | с шейдером — только вместе с `modpacks-compat` 1.1.0+, см. «Create на Vulkan» |
 | Modpacks Compat | 1.1.0+26.3 (релиз хаба) | наша заплатка: Smithing Progression × Not Enough Animations; Create × Aetherium | MIT | исходники — `mods/modpacks-compat`, см. «Конфликты» и «Create на Vulkan» |
@@ -114,6 +117,9 @@ packwiz mr add endrem
 packwiz mr add true-ending                          # сторону packwiz не знает, ставит both
 packwiz mr add assorted-chests                      # + Assorted Lib
 packwiz mr add assorted-level-upgrades
+packwiz url add "Powah" https://github.com/iddqdExe/minecraft-modpacks/releases/download/powah-26.3.0-alpha%2Bfabric.1/powah-fabric-26.3.0-alpha%2Bfabric.1.jar
+packwiz mr add https://modrinth.com/mod/cloth-config/version/26.3.161+fabric   # нужна Powah
+packwiz remove techreborn                           # 12.12.2026: уходит вместе с подключением Powah
 # config/baunilla/primity.json5, config/reliable_remover/*.json, config/smithing_progression-server.json —
 # файлами, затем packwiz refresh
 cd ../../.. && bash tools/sync-datapacks.sh         # shared-lives → pack/datapacks/
@@ -278,6 +284,9 @@ KubeJS под 26.3 нет.
   в хаб в этом порядке. Рай — The Aether II, тоже портом. Дракон Края — вход в эндгейм. Эпохи продумываем заново.
 - 12.12.2026: моды из сборки друга. Chunky, spark и Clumps — в фундамент; Polymorph+, End Remastered, True Ending
   и Assorted Chests с Level Upgrades — в сборку. Сундуки — Assorted, а не Tom's Simple Storage.
+- 12.12.2026: в сборке наш порт Powah 26.3.0-alpha+fabric.1 (с ним Cloth Config 26.3.161+fabric), Tech Reborn
+  убран. Рецепты Powah пока оригинальные: место в эпохах решаем вместе с новыми эпохами. В мирах, где стояли
+  блоки и лежали предметы Tech Reborn, они пропадут.
 
 ## Открытые вопросы
 1. Create с шейдером: светящиеся части (`glowing`) рисуются программой блоков без полной яркости — проверить,
@@ -294,10 +303,9 @@ KubeJS под 26.3 нет.
    Shader Packs» список паков пустой, хотя Ethereal лежит в `shaderpacks`. В `sbs-dev` Ethereal включён
    через конфиг Aetherium. Разобраться и, возможно, положить конфиг Aetherium в фундамент. На O же висит
    переключение панели JEI (`key.jei.toggleOverlay`).
-6. Tech Reborn уходит из сборки вместе с подключением порта Powah (дальше — Oritech и Mekanism), см. решение
-   от 12.12.2026. До тех пор его предметы в сундуках не трогаем. TR сам добавляет в 26 ванильных сундуков
-   слитки (вплоть до иридия), машинные рамы и схемы всех уровней — если понадобится раньше, это выключается
-   в `config/techreborn/world.cfg` (`enableOverworldLoot`, `enableNetherLoot`, `enableEndLoot`).
+6. Powah в эпохах: рецепты пока оригинальные, книги-руководства нет (в оригинале она на NeoForge-библиотеке
+   GuideME). Решить, на каких эпохах встают генераторы, реактор и Ender-сеть, и объяснить их квестами.
+   Генерация уранинита и сухого льда включена, как в оригинале; в мире на стенде её ещё не смотрели.
 7. True Ending 1.1.4d: музыка боя с драконом не грузится. В `pack.mcmeta` мода устаревшие для 26.3 ключи
    (`Failed to read pack mr_true_ending metadata`), и его ресурспак игра не подключает. Данные работают:
    у дракона 300 HP. Ждём обновления или сообщаем автору.

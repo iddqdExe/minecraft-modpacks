@@ -1,0 +1,8 @@
+name = "Powah"
+filename = "powah-fabric-26.3.0-alpha+fabric.1.jar"
+side = "both"
+
+[download]
+url = "https://github.com/iddqdExe/minecraft-modpacks/releases/download/powah-26.3.0-alpha%2Bfabric.1/powah-fabric-26.3.0-alpha%2Bfabric.1.jar"
+hash-format = "sha256"
+hash = "629c6bbed8e81e4190a9d9828fffa8a4c4744ef0f948b65fba36c6da8f123538"
