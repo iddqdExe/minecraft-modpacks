@@ -16,7 +16,8 @@
 	"accessWidener": "sbs_core.navigation.classtweaker",
 	"entrypoints": {
 		"main": [
-			"io.github.iddqdexe.sbscore.SbsCore"
+			"io.github.iddqdexe.sbscore.SbsCore",
+			"io.github.iddqdexe.sbscore.navigation.TravelCompass"
 		]
 	},
 	"mixins": [
