@@ -70,7 +70,7 @@ public class GeneratorsDataTests {
                   test.assertValueEqual(energy.getAmountAsLong(), 17L, "Новая выработка");
                   test.assertValueEqual(tile.getGeneratedLastTick(), 17, "Выработка для меню");
                   pack.reload("""
-                        {"remove":["mekanism:ethene"]}
+                        {"values":{},"remove":["mekanism:ethene"]}
                         """);
               })
               .thenWaitUntil(() -> pack.ready(test))
@@ -84,10 +84,19 @@ public class GeneratorsDataTests {
                   test.assertValueEqual(tile.getUsed(), 0, "Расход удалённого топлива");
                   test.assertValueEqual(tank.amountAsLong(), remainder.get(), "Остаток газа");
                   test.assertValueEqual(energy.getAmountAsLong(), 0L, "Энергия удалённого топлива");
-                  pack.reload("{}");
+                  pack.reload("""
+                        {"values":{}}
+                        """);
               })
               .thenWaitUntil(() -> pack.ready(test))
               .thenWaitUntil(() -> test.assertTrue(tile.getUsed() > 1, "Не восстановилась исходная выработка"))
+              .thenExecute(() -> {
+                  var restored = fuel.getFuel(test.getLevel().registryAccess());
+                  test.assertTrue(restored != null, "Не восстановлена запись этилена");
+                  test.assertValueEqual(restored.energyDensity(), 8, "Исходная плотность этилена");
+                  test.assertValueEqual(restored.maxBurnPerTick(), 10, "Исходный предел расхода");
+                  test.assertValueEqual(tile.getGeneratedLastTick(), tile.getUsed() * 8, "Выработка после восстановления");
+              })
               .thenSucceed();
     }
 

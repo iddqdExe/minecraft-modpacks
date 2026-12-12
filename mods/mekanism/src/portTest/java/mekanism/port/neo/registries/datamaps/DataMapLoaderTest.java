@@ -122,6 +122,8 @@ class DataMapLoaderTest {
         for (String invalid : List.of("""
                 {"replace":true, "valuse":{}}
                 """, """
+                {"remove":["test:a"]}
+                """, """
                 {"replace":true, "values":[]}
                 """, """
                 {"replace":"true", "values":{}}
