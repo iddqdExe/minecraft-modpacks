@@ -111,16 +111,34 @@ sourceSets {
 			exclude '**/*.bbmodel'
 			exclude '**/.cache'
 		}
+		// ВРЕМЕННО, на время порта: -PportOnly=<шаблоны> компилирует только перенесённые файлы,
+		// чтобы гонять тесты слоя передачи до конца порта. Убрать после задачи 3.
+		if (project.hasProperty('portOnly')) {
+			java {
+				project.property('portOnly').toString().split(',').each { include it.trim() }
+			}
+		}
 	}
 }
 
 processResources {
 	def version = project.version
 	inputs.property 'version', version
+	// ВРЕМЕННО, вместе с -PportOnly: миксины ссылаются на ещё не собранные классы клиента,
+	// а сломанный конфиг миксинов в тестах выключает и миксины Fabric API. Убрать после задачи 3.
+	def portOnly = project.hasProperty('portOnly')
+	inputs.property 'portOnly', portOnly
 
 	filesMatching('fabric.mod.json') {
 		expand 'version': version
+		if (portOnly) {
+			filter { line -> line.contains('"oritech.mixins.json"') ? '' : line }
+			filter { line -> line.contains('"mixins": [') ? '"mixins": [' : line }
+		}
 	}
+	// 43 файла (blockstates, модели) есть и в src/main/resources, и в src/generated/resources.
+	// Как в оригинале: берётся первый — рукописный из src/main/resources.
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
 java {

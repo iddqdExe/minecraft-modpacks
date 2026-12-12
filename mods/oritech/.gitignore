@@ -7,6 +7,8 @@ classes/
 # запуски и логи (run, runClient, junit)
 /run/
 /logs/
+# кэш fabric-loader из юнит-тестов (вложенные jar)
+/.fabric/
 
 # eclipse
 bin/

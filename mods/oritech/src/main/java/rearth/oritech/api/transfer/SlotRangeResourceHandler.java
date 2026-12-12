@@ -1,8 +1,8 @@
 package rearth.oritech.api.transfer;
 
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.resource.Resource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.resource.Resource;
+import rearth.oritech.port.neo.transfer.transaction.TransactionContext;
 
 /**
  * An index-remapped view over a fixed, contiguous slot range {@code [start, start + count)} of a backing

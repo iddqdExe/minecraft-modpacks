@@ -1,9 +1,9 @@
 package rearth.oritech.api.transfer.item;
 
-import net.neoforged.neoforge.transfer.DelegatingResourceHandler;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import rearth.oritech.port.neo.transfer.DelegatingResourceHandler;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.transaction.TransactionContext;
 import rearth.oritech.api.transfer.SlotRangeResourceHandler;
 import rearth.oritech.util.ContainerSlotAssignment;
 

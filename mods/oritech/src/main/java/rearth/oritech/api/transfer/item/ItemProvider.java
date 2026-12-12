@@ -1,8 +1,8 @@
 package rearth.oritech.api.transfer.item;
 
 import net.minecraft.core.Direction;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
 import org.jetbrains.annotations.Nullable;
 
 public interface ItemProvider {

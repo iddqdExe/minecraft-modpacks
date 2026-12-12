@@ -6,12 +6,12 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.transfer.DelegatingResourceHandler;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.fluid.FluidStacksResourceHandler;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import rearth.oritech.port.neo.fluids.FluidStack;
+import rearth.oritech.port.neo.transfer.DelegatingResourceHandler;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.fluid.FluidResource;
+import rearth.oritech.port.neo.transfer.fluid.FluidStacksResourceHandler;
+import rearth.oritech.port.neo.transfer.transaction.TransactionContext;
 import rearth.oritech.api.networking.SyncType;
 import rearth.oritech.api.networking.UpdatableField;
 import rearth.oritech.api.transfer.SlotRangeResourceHandler;
@@ -136,7 +136,7 @@ public class InOutFluidStorage extends FluidStacksResourceHandler implements Upd
 
     @Override
     public void handleDeltaUpdate(List<FluidStack> updatedData) {
-        this.setStacks(NonNullList.copyOf(updatedData));
+        this.setStacks(NonNullList.of(FluidStack.EMPTY, updatedData.toArray(FluidStack[]::new)));
     }
 
     public void serialize(ValueOutput output) {

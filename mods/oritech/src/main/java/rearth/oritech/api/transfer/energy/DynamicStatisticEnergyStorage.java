@@ -1,9 +1,9 @@
 package rearth.oritech.api.transfer.energy;
 
-import net.neoforged.neoforge.transfer.energy.DelegatingEnergyHandler;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import rearth.oritech.port.neo.transfer.energy.DelegatingEnergyHandler;
+import rearth.oritech.port.neo.transfer.energy.EnergyHandler;
+import rearth.oritech.port.neo.transfer.transaction.SnapshotJournal;
+import rearth.oritech.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.NotNull;
 import rearth.oritech.api.networking.SyncType;
 
