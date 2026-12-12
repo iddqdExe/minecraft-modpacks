@@ -11,6 +11,7 @@
     "common.MobCategoryMixin",
     "common.RarityMixin",
     "common.RecipeBookTypeMixin",
+    "common.RecipeBookSettingsMixin",
     "common.RepairItemRecipeMixin",
     "common.StructureTemplateMixin",
     "common.PlayerAdvancementsMixin",

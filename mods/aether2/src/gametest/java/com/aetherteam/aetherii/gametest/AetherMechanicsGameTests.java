@@ -7,6 +7,7 @@ import com.aetherteam.aetherii.blockentity.AlkahestPurifierBlockEntity;
 import com.aetherteam.aetherii.blockentity.AltarBlockEntity;
 import com.aetherteam.aetherii.blockentity.AmberHourglassBlockEntity;
 import com.aetherteam.aetherii.inventory.menu.ArkeniumForgeMenu;
+import com.aetherteam.aetherii.inventory.AetherIIRecipeBookTypes;
 import com.aetherteam.aetherii.item.AetherIIItems;
 import com.aetherteam.aetherii.item.components.AetherIIDataComponents;
 import com.aetherteam.aetherii.item.components.ReinforcementTier;
@@ -15,6 +16,9 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.stats.RecipeBookSettings;
+import net.minecraft.world.inventory.RecipeBookType;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.item.ItemStack;
@@ -26,6 +30,38 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 
 public class AetherMechanicsGameTests {
+    @GameTest
+    public void independentRecipeBooks(GameTestHelper helper) {
+        var altar = AetherIIRecipeBookTypes.ALTAR;
+        var hourglass = AetherIIRecipeBookTypes.AMBER_HOURGLASS;
+        var purifier = AetherIIRecipeBookTypes.ALKAHEST_PURIFIER;
+        var books = new RecipeBookSettings();
+        helper.assertTrue(!books.isOpen(altar), "Altar starts open");
+        books.setOpen(altar, true);
+        books.setFiltering(hourglass, true);
+        books.setOpen(purifier, true);
+        books.setFiltering(purifier, true);
+        books.setFiltering(RecipeBookType.FURNACE, true);
+        var copy = books.copy();
+        books.setOpen(altar, false);
+        var saved = RecipeBookSettings.MAP_CODEC.codec();
+        var ops = com.mojang.serialization.JsonOps.INSTANCE;
+        var loaded = saved.parse(ops, saved.encodeStart(ops, copy).getOrThrow()).getOrThrow();
+        var buf = new FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+        try {
+            RecipeBookSettings.STREAM_CODEC.encode(buf, loaded);
+            books.replaceFrom(RecipeBookSettings.STREAM_CODEC.decode(buf));
+            helper.assertTrue(!buf.isReadable(), "Trailing book settings");
+        } finally {
+            buf.release();
+        }
+        helper.assertTrue(books.isOpen(altar) && !books.isFiltering(altar), "Altar settings");
+        helper.assertTrue(!books.isOpen(hourglass) && books.isFiltering(hourglass), "Hourglass settings");
+        helper.assertTrue(books.isOpen(purifier) && books.isFiltering(purifier), "Purifier settings");
+        helper.assertTrue(!books.isOpen(RecipeBookType.FURNACE) && books.isFiltering(RecipeBookType.FURNACE), "Furnace settings");
+        helper.succeed();
+    }
+
     @GameTest
     public void waterOpensPortalX(GameTestHelper helper) {
         checkPortal(helper, Direction.EAST);
