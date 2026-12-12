@@ -1,0 +1,269 @@
+package io.github.iddqdexe.sbscore.eyes.test;
+
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.levelgen.LegacyRandomSource;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.structures.StrongholdPieces;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
+
+import static net.minecraft.world.InteractionHand.MAIN_HAND;
+import static net.minecraft.world.level.block.EndPortalFrameBlock.FACING;
+import static net.minecraft.world.level.block.EndPortalFrameBlock.HAS_EYE;
+
+public class EyesGameTests {
+	static final boolean ENDREM = FabricLoader.getInstance().isModLoaded("endrem");
+	static final boolean AETHER = FabricLoader.getInstance().isModLoaded("aether_ii");
+	static final boolean ACTIVE = ENDREM && AETHER;
+	static final String REQUIRED = "exotic_eye";
+	static final List<String> OTHERS = List.of("old_eye", "nether_eye", "cold_eye", "rogue_eye",
+			"black_eye", "magical_eye", "lost_eye", "corrupted_eye", "wither_eye", "witch_eye",
+			"evil_eye", "guardian_eye", "undead_eye", "cursed_eye", "cryptic_eye");
+
+	static ItemStack item(String id) {
+		return new ItemStack(BuiltInRegistries.ITEM.get(Identifier.parse(id)).orElseThrow().value());
+	}
+
+	static ItemStack eye(String name) {
+		return item("endrem:" + name);
+	}
+
+	@SuppressWarnings("removal") // Нужен ServerPlayer с игровым режимом и соединением в памяти.
+	static ServerPlayer player(GameTestHelper h) {
+		ServerPlayer player = h.makeMockServerPlayerInLevel();
+		player.setGameMode(GameType.SURVIVAL);
+		return player;
+	}
+
+	@GameTest
+	public void expectedMods(GameTestHelper h) {
+		String actual = ENDREM ? (AETHER ? "both" : "endrem") : (AETHER ? "aether" : "none");
+		h.assertValueEqual(actual, System.getProperty("eyes.expect"), "Состав стенда");
+		if (ENDREM) {
+			h.assertValueEqual(FabricLoader.getInstance().getModContainer("endrem").orElseThrow()
+					.getMetadata().getVersion().getFriendlyString(), "6.2.2", "Версия End Remastered");
+		}
+		h.succeed();
+	}
+
+	@GameTest
+	public void onlyRewardRecipe(GameTestHelper h) {
+		var level = h.getLevel();
+		var recipes = level.getServer().getRecipeManager();
+		for (String name : List.of(REQUIRED, "undead_eye", "witch_eye")) {
+			boolean present = recipes.byKey(ResourceKey.create(Registries.RECIPE, Identifier.parse("endrem:" + name))).isPresent();
+			h.assertValueEqual(present, ENDREM && (!ACTIVE || !REQUIRED.equals(name)), name);
+		}
+		var input = CraftingInput.of(3, 3, Stream.of(Items.BUBBLE_CORAL, Items.CONDUIT, Items.FIRE_CORAL,
+				Items.GLOW_INK_SAC, Items.ENDER_EYE, Items.GLOW_INK_SAC, Items.HORN_CORAL, Items.CONDUIT,
+				Items.TUBE_CORAL).map(ItemStack::new).toList());
+		h.assertValueEqual(recipes.getRecipeFor(RecipeType.CRAFTING, input, level).isPresent(),
+				ENDREM && !AETHER, "Крафт из кораллов");
+		h.succeed();
+	}
+
+	@GameTest
+	public void vanillaFrame(GameTestHelper h) {
+		var ring = new Ring(h);
+		var user = player(h);
+		for (int i = 0; i < 12; i++) {
+			ring.click(user, i, new ItemStack(Items.ENDER_EYE));
+			h.assertValueEqual(user.getMainHandItem().isEmpty(), !ENDREM, "Расход ванильного глаза");
+		}
+		ring.assertPortal(!ENDREM);
+		h.succeed();
+	}
+
+	@GameTest
+	public void prefilledStronghold(GameTestHelper h) {
+		var level = h.getLevel();
+		var start = h.absolutePos(new BlockPos(0, 30, 0));
+		var end = start.offset(10, 7, 15);
+		var bounds = BoundingBox.fromCorners(start, end);
+		var room = new StrongholdPieces.PortalRoom(1, bounds, Direction.SOUTH);
+		// Воспроизводим редчайший вариант генерации с 12 заполненными рамками.
+		var random = new LegacyRandomSource(1) {
+			@Override public float nextFloat() { return 0.99f; }
+		};
+		room.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), random,
+				bounds, new ChunkPos(start.getX() >> 4, start.getZ() >> 4), start);
+		int frames = 0;
+		int opened = 0;
+		for (var pos : BlockPos.betweenClosed(start, end)) {
+			var state = level.getBlockState(pos);
+			if (state.is(Blocks.END_PORTAL_FRAME)) frames++;
+			if (state.is(Blocks.END_PORTAL)) opened++;
+		}
+		h.assertValueEqual(frames, 12, "Генерация крепости");
+		h.assertValueEqual(opened, ENDREM ? 0 : 9, "Самооткрытие портала");
+		h.succeed();
+	}
+
+	@GameTest
+	public void twelfthWithoutVictory(GameTestHelper h) {
+		if (ENDREM) {
+			var ring = new Ring(h);
+			var user = player(h);
+			for (int i = 0; i < 11; i++) ring.insert(user, i, eye(OTHERS.get(i)));
+			ring.assertPortal(false);
+			var stack = eye(OTHERS.get(11)).copyWithCount(2);
+			var result = ring.click(user, 11, stack);
+			ring.assertPortal(!ACTIVE);
+			h.assertValueEqual(stack.getCount(), ACTIVE ? 2 : 1, "Расход двенадцатого глаза без победы");
+			h.assertValueEqual(ring.filled(11), !ACTIVE, "Последняя рамка");
+			if (ACTIVE) h.assertTrue(result == InteractionResult.FAIL, "Нужен явный отказ");
+		}
+		h.succeed();
+	}
+
+	@GameTest
+	public void unearnedEye(GameTestHelper h) {
+		if (ACTIVE) {
+			var ring = new Ring(h);
+			var user = player(h);
+			for (GameType type : List.of(GameType.SURVIVAL, GameType.CREATIVE)) {
+				user.setGameMode(type);
+				ring.click(user, 0, eye(REQUIRED));
+				h.assertTrue(!ring.filled(0) && !user.getMainHandItem().isEmpty(), "Засчитано обычное око " + type);
+			}
+		}
+		h.succeed();
+	}
+
+	@GameTest
+	public void duplicateAndRemoval(GameTestHelper h) {
+		if (ENDREM) {
+			var ring = new Ring(h);
+			var user = player(h);
+			var pos = ring.slots.getFirst();
+			ring.level.setBlockAndUpdate(pos, ring.level.getBlockState(pos).setValue(HAS_EYE, true));
+			ring.click(user, 0, eye("old_eye"));
+			h.assertTrue(!ring.filled(0) && !user.getMainHandItem().isEmpty(), "Снятие ванильного глаза");
+			ring.insert(user, 0, eye("old_eye"));
+			ring.click(user, 1, eye("old_eye"));
+			h.assertTrue(!ring.filled(1) && !user.getMainHandItem().isEmpty(), "Повтор глаза");
+			ring.click(user, 0, eye("cold_eye"));
+			h.assertTrue(ring.filled(0) && !user.getMainHandItem().isEmpty(), "Замена вставленного глаза");
+		}
+		h.succeed();
+	}
+
+	@GameTest
+	public void malformed(GameTestHelper h) {
+		if (ENDREM) {
+			var ring = new Ring(h);
+			var user = player(h);
+			var pos = ring.slots.getLast();
+			ring.level.setBlockAndUpdate(pos, ring.level.getBlockState(pos).setValue(FACING, Direction.SOUTH));
+			ring.click(user, 0, eye("old_eye"));
+			h.assertTrue(!ring.filled(0) && !user.getMainHandItem().isEmpty(), "Рамка смотрит наружу");
+			ring.assertPortal(false);
+		}
+		h.succeed();
+	}
+
+	@GameTest
+	public void unrelatedRingAbove(GameTestHelper h) {
+		if (ACTIVE) {
+			var ring = new Ring(h);
+			var user = player(h);
+			new Ring(h, ring.center.above(3));
+			ring.level.removeBlock(ring.slots.getLast(), false);
+			ring.click(user, 0, eye("old_eye"));
+			h.assertTrue(!ring.filled(0) && !user.getMainHandItem().isEmpty(), "Чужая рамка разрешила вставку");
+		}
+		h.succeed();
+	}
+
+	@GameTest
+	public void cornerDoesNotCount(GameTestHelper h) {
+		if (ACTIVE) {
+			var ring = new Ring(h);
+			var user = player(h);
+			ring.insert(user, 0, eye("old_eye"));
+			ring.moveToCorner(0);
+			ring.insert(user, 1, eye("old_eye"));
+		}
+		h.succeed();
+	}
+
+	static final class Ring {
+		final GameTestHelper h;
+		final ServerLevel level;
+		final BlockPos center;
+		final List<BlockPos> slots = new ArrayList<>();
+
+		Ring(GameTestHelper h) {
+			this(h, h.absolutePos(new BlockPos(3, 2, 3)));
+		}
+
+		Ring(GameTestHelper h, BlockPos center) {
+			this.h = h;
+			this.level = h.getLevel();
+			this.center = center;
+			for (Direction side : List.of(Direction.NORTH, Direction.EAST, Direction.WEST, Direction.SOUTH)) {
+				for (int n = -1; n <= 1; n++) {
+					var pos = center.relative(side, 2).relative(side.getClockWise(), n);
+					slots.add(pos);
+					level.setBlockAndUpdate(pos, Blocks.END_PORTAL_FRAME.defaultBlockState().setValue(FACING, side.getOpposite()));
+				}
+			}
+		}
+
+		boolean filled(int slot) {
+			return level.getBlockState(slots.get(slot)).getValue(HAS_EYE);
+		}
+
+		void moveToCorner(int slot) {
+			var source = slots.get(slot);
+			var target = center.offset(2, 0, 2);
+			var state = level.getBlockState(source);
+			var tag = level.getBlockEntity(source).saveWithFullMetadata(level.registryAccess());
+			level.setBlockAndUpdate(target, state);
+			level.setBlockEntity(BlockEntity.loadStatic(target, state, tag, level.registryAccess()));
+			level.setBlockAndUpdate(source, Blocks.END_PORTAL_FRAME.defaultBlockState().setValue(FACING, state.getValue(FACING)));
+		}
+
+		InteractionResult click(ServerPlayer player, int slot, ItemStack stack) {
+			var pos = slots.get(slot);
+			player.setPos(Vec3.atCenterOf(pos.above()));
+			player.setItemInHand(MAIN_HAND, stack);
+			var hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
+			return player.gameMode.useItemOn(player, level, stack, MAIN_HAND, hit);
+		}
+
+		void insert(ServerPlayer player, int slot, ItemStack stack) {
+			click(player, slot, stack);
+			h.assertTrue(filled(slot) && player.getMainHandItem().isEmpty(), "Не вставлено око " + (slot + 1));
+		}
+
+		void assertPortal(boolean open) {
+			for (var pos : BlockPos.betweenClosed(center.offset(-1, 0, -1), center.offset(1, 0, 1))) {
+				h.assertValueEqual(level.getBlockState(pos).is(Blocks.END_PORTAL), open, "Поле портала " + pos);
+			}
+		}
+	}
+}

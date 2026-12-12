@@ -45,3 +45,30 @@ jar {
 		rename { "${it}_$projectName" }
 	}
 }
+
+// Только серверный стенд. В обычной сборке внешние файлы не нужны.
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'sbs_eyes_gametest'
+		enableGameTests = true
+		eula = providers.gradleProperty('eyesEula').map { it.toBoolean() }.getOrElse(false)
+	}
+}
+
+def eyeMods = providers.gradleProperty('eyesMods').orElse('')
+def original = providers.gradleProperty('eyesOriginal')
+if (eyeMods.get()) {
+	dependencies {
+		gametestRuntimeOnly files(eyeMods.get().split(File.pathSeparator))
+	}
+}
+
+tasks.named('runGameTest') {
+	systemProperty 'java.awt.headless', 'true'
+	systemProperty 'nitrogen.offline', 'true'
+	if (original.isPresent()) systemProperty 'aether.original', file(original.get()).absolutePath
+	systemProperty 'eyes.expect', providers.gradleProperty('eyesExpect').getOrElse('none')
+	systemProperty 'fabric-api.gametest.report-file', layout.buildDirectory.file('eyes/server.xml').get().asFile.absolutePath
+	maxHeapSize = '2g'
+}

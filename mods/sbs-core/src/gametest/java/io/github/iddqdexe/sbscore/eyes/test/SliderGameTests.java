@@ -1,0 +1,164 @@
+package io.github.iddqdexe.sbscore.eyes.test;
+
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.ProblemReporter;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EndPortalFrameBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.world.phys.AABB;
+
+import java.util.Set;
+
+import static io.github.iddqdexe.sbscore.eyes.test.EyesGameTests.*;
+import static net.minecraft.world.InteractionHand.MAIN_HAND;
+
+public class SliderGameTests {
+	private static ServerLevel isles(GameTestHelper h) {
+		var level = h.getLevel().getServer().getLevel(ResourceKey.create(Registries.DIMENSION,
+				Identifier.parse("aether_ii:aether_holy_isles")));
+		h.assertTrue(level != null, "Нет измерения Holy Isles");
+		return level;
+	}
+
+	// Шаблон и список процессоров из оригинальных данных. Самого босса,
+	// его Dungeon и выпадение награды тест не создаёт.
+	private static LivingEntity room(GameTestHelper h, ServerLevel level, int x) {
+		var pos = level == h.getLevel() ? h.absolutePos(new BlockPos(0, 100, 0)) : new BlockPos(x, 120, 0);
+		var template = level.getStructureTemplateManager().get(Identifier.parse("aether_ii:sentry_ruins/boss_room")).orElseThrow();
+		var settings = new StructurePlaceSettings().setFinalizeEntities(true);
+		level.registryAccess().lookupOrThrow(Registries.PROCESSOR_LIST)
+				.getOrThrow(ResourceKey.create(Registries.PROCESSOR_LIST, Identifier.parse("aether_ii:sentry_ruins_boss_room")))
+				.value().list().forEach(settings::addProcessor);
+		h.assertTrue(template.placeInWorld(level, pos, pos, settings, level.getRandom(), 2), "Нет комнаты");
+		var bounds = AABB.of(template.getBoundingBox(settings, pos));
+		var bosses = level.getEntitiesOfClass(LivingEntity.class, bounds,
+				mob -> BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType()).toString().equals("aether_ii:slider"));
+		h.assertValueEqual(bosses.size(), 1, "Slider в комнате");
+		var boss = bosses.getFirst();
+		var data = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, level.registryAccess());
+		boss.saveWithoutId(data);
+		h.assertTrue(data.buildResult().contains("Dungeon"), "Нет привязки к комнате");
+		return boss;
+	}
+
+	private static void fight(GameTestHelper h, ServerLevel level, LivingEntity boss, ServerPlayer player) {
+		h.assertTrue(player.teleportTo(level, boss.getX() + 2, boss.getY(), boss.getZ(), Set.of(), 0, 0, true), "Вход в зал");
+		player.setItemInHand(MAIN_HAND, item("aether_ii:zanite_pickaxe"));
+		var source = level.damageSources().playerAttack(player);
+		boss.hurtServer(level, source, 5);
+		h.assertTrue(boss.isAlive(), "Slider погиб до начала боя");
+		boss.hurtServer(level, source, 1000);
+		h.assertTrue(boss.isDeadOrDying(), "Не удалось победить Slider");
+	}
+
+	private static int drops(ServerLevel level, LivingEntity boss) {
+		return level.getEntitiesOfClass(ItemEntity.class, boss.getBoundingBox().inflate(10)).stream()
+				.map(ItemEntity::getItem).filter(s -> s.is(eye(REQUIRED).getItem())).mapToInt(ItemStack::getCount).sum();
+	}
+
+	@GameTest
+	public void rewardFirstAndLast(GameTestHelper h) {
+		if (ACTIVE) {
+			var level = isles(h);
+			var winner = player(h);
+			var partner = player(h);
+			for (int slot : new int[]{0, 11}) {
+				var boss = room(h, level, slot == 0 ? 0 : 48);
+				fight(h, level, boss, winner);
+				var inventory = winner.getInventory();
+				var rewardItem = eye(REQUIRED).getItem();
+				h.assertValueEqual(inventory.countItem(rewardItem), 1, "Гарантированная награда в инвентаре");
+				h.assertValueEqual(drops(level, boss), 0, "Второй дроп");
+				var reward = inventory.getNonEquipmentItems().stream().filter(s -> s.is(rewardItem)).findFirst().orElseThrow().split(1);
+				var ops = level.registryAccess().createSerializationContext(NbtOps.INSTANCE);
+				var saved = ItemStack.CODEC.encodeStart(ops, reward).getOrThrow();
+				var restored = ItemStack.CODEC.parse(ops, saved).getOrThrow();
+				var ring = new Ring(h, h.absolutePos(new BlockPos(3, slot == 0 ? 2 : 7, 3)));
+				for (int i = 0; i < 12; i++) {
+					ring.insert(partner, i, i == slot ? restored : eye(OTHERS.get(i)));
+					if (i == slot && slot == 0) {
+						var pos = ring.slots.getFirst();
+						var state = ring.level.getBlockState(pos);
+						var access = ring.level.registryAccess();
+						var tag = ring.level.getBlockEntity(pos).saveWithFullMetadata(access);
+						ring.level.removeBlockEntity(pos);
+						ring.level.setBlockEntity(BlockEntity.loadStatic(pos, state, tag, access));
+					}
+					ring.assertPortal(i == 11);
+				}
+				// После потери поля и замены одной рамки награда в другом блоке остаётся действительной.
+				var pos = ring.slots.get(1);
+				ring.level.setBlockAndUpdate(pos, Blocks.END_PORTAL_FRAME.defaultBlockState()
+						.setValue(EndPortalFrameBlock.FACING, net.minecraft.core.Direction.SOUTH));
+				ring.level.removeBlock(ring.center, false);
+				ring.insert(partner, 1, eye(OTHERS.get(1)));
+				ring.assertPortal(true);
+
+				var other = new Ring(h, ring.center.above(10));
+				other.click(partner, 0, ItemStack.CODEC.parse(ops, saved).getOrThrow());
+				h.assertTrue(!other.filled(0), "Повторно засчитана копия награды");
+				for (int i = 0; i < 11; i++) other.insert(partner, i, eye(OTHERS.get(i)));
+				other.click(partner, 11, eye("cryptic_eye"));
+				h.assertTrue(!other.filled(11), "Засчитано око из другого портала");
+				other.assertPortal(false);
+			}
+		}
+		h.succeed();
+	}
+
+	@GameTest
+	public void noSpawnEggReward(GameTestHelper h) {
+		if (ACTIVE) {
+			var level = isles(h);
+			var user = player(h);
+			var type = BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse("aether_ii:slider")).orElseThrow().value();
+			var boss = (LivingEntity) type.create(level, EntitySpawnReason.SPAWN_ITEM_USE);
+			boss.setPos(20, 200, 20);
+			h.assertTrue(level.addFreshEntity(boss), "Не создался Slider без комнаты");
+			fight(h, level, boss, user);
+			h.assertValueEqual(user.getInventory().countItem(eye(REQUIRED).getItem()) + drops(level, boss), 0, "Призванный босс");
+		}
+		h.succeed();
+	}
+
+	@GameTest
+	public void noOverworldReward(GameTestHelper h) {
+		if (ACTIVE) {
+			var level = h.getLevel();
+			var user = player(h);
+			var boss = room(h, level, 0);
+			fight(h, level, boss, user);
+			h.assertValueEqual(user.getInventory().countItem(eye(REQUIRED).getItem()) + drops(level, boss), 0, "Вне Holy Isles");
+		}
+		h.succeed();
+	}
+
+	@GameTest
+	public void noCreativeVictory(GameTestHelper h) {
+		if (ACTIVE) {
+			var level = isles(h);
+			var user = player(h);
+			var boss = room(h, level, 96);
+			user.setGameMode(GameType.CREATIVE);
+			fight(h, level, boss, user);
+			h.assertValueEqual(user.getInventory().countItem(eye(REQUIRED).getItem()) + drops(level, boss), 0, "Креатив");
+		}
+		h.succeed();
+	}
+}
