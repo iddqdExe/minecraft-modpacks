@@ -1,0 +1,11 @@
+{
+    "schemaVersion": 1,
+    "id": "mekanism_gametest",
+    "version": "1.0.0",
+    "name": "Mekanism · игровые события",
+    "license": "MIT",
+    "environment": "server",
+    "entrypoints": { "fabric-gametest": ["mekanism.port.tests.GameplayTests"] },
+    "mixins": ["event-tests.mixins.json"],
+    "depends": { "mekanism": "*" }
+}

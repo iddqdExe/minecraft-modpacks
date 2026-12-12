@@ -244,6 +244,15 @@ def checkWorldgen = providers.gradleProperty('worldgenGameTest').isPresent()
 def checkLine = providers.gradleProperty('lineGameTest').isPresent()
 def generatorsSuite = providers.gradleProperty('generatorsGameTest').orNull
 def checkScreens = providers.gradleProperty('screenGameTest').isPresent()
+def checkEvents = providers.gradleProperty('eventGameTest').isPresent()
+if (checkEvents) {
+    if (checkLine || checkData || checkUpstream || checkWorldgen || checkScreens || checkpoint != null ||
+            generatorsSuite != null || providers.gradleProperty('generatorsClientTest').isPresent()) {
+        throw new GradleException('Игровые события проверяются отдельно')
+    }
+    sourceSets.gametest.java.setSrcDirs(['src/eventGameTest/java'])
+    sourceSets.gametest.resources.setSrcDirs(['src/eventGameTest/resources'])
+}
 if (checkScreens) {
     if (checkLine || checkData || checkUpstream || checkWorldgen || checkpoint != null ||
             generatorsSuite != null || providers.gradleProperty('generatorsClientTest').isPresent()) {
@@ -290,6 +299,7 @@ if (generatorsSuite != null && (!generatorsTests.containsKey(generatorsSuite) ||
 }
 // У каждой проверки генерации свой мир, иначе повтор проверял бы старые чанки.
 def testRoot = generatorsSuite ? "gametest/generators-${generatorsSuite}" : checkLine ? 'gametest/line' : checkWorldgen ? "gametest/worldgen/${UUID.randomUUID()}" : checkUpstream ? 'gametest/upstream' : checkData ? 'gametest/data' : 'gametest/server'
+if (checkEvents) testRoot = 'gametest/events'
 def report = "reports/${checkpoint ?: 'results'}.xml"
 loom.runs.named('gameTest') {
     runDir "build/${testRoot}"
@@ -298,7 +308,7 @@ loom.runs.named('gameTest') {
     vmArg "-Dfabric-api.gametest.report-file=${report}"
     if (checkpoint != null) vmArg "-Dmekanism.test.checkpoint=${checkpoint}"
 }
-if (!checkUpstream && !checkWorldgen && !checkScreens && !generatorsSuite) {
+if (!checkEvents && !checkUpstream && !checkWorldgen && !checkScreens && !generatorsSuite) {
     dependencies { gametestRuntimeOnly files(prepareFixtures) }
 }
 
@@ -328,7 +338,7 @@ tasks.named('runGameTest') {
                 throw new GradleException("Не все сценарии авторов и регрессии порта запущены. См. ${xml}")
             }
         }
-        if (count != (generatorsSuite ? generatorsTests[generatorsSuite] : checkLine ? 19 : checkUpstream ? 75 : (checkData || checkWorldgen) ? 1 : checkpoint != null ? 21 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
+        if (count != (checkEvents ? 8 : generatorsSuite ? generatorsTests[generatorsSuite] : checkLine ? 19 : checkUpstream ? 75 : (checkData || checkWorldgen) ? 1 : checkpoint != null ? 21 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
             throw new GradleException("Неполный прогон GameTest. См. ${xml}")
         }
         logger.lifecycle("Mekanism GameTest — ${count} пройдено (${xml})")
