@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -18,6 +19,7 @@ public class NoAetherTests {
 		h.assertTrue(!loader.isModLoaded("aether_ii") && loader.isModLoaded("mekanism") == mekanism
 				&& loader.isModLoaded("sbs_core"), "Состав модов");
 		var player = h.makeMockServerPlayerInLevel();
+		player.setGameMode(GameType.SURVIVAL);
 		var pos = h.absolutePos(new BlockPos(3, 1, 3));
 		var level = h.getLevel();
 		PortalFixture.frame(level, pos, Direction.EAST, Blocks.GLOWSTONE);

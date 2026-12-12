@@ -27,10 +27,14 @@ public final class PortalFixture {
 	final Block portal = BuiltInRegistries.BLOCK.get(Identifier.parse("aether_ii:aether_portal")).orElseThrow().value();
 
 	PortalFixture(GameTestHelper h) {
+		this(h, 0);
+	}
+
+	PortalFixture(GameTestHelper h, int offset) {
 		level = h.getLevel();
 		player = h.makeMockServerPlayerInLevel();
 		player.setGameMode(GameType.SURVIVAL);
-		base = h.absolutePos(new BlockPos(3, 1, 3));
+		base = h.absolutePos(new BlockPos(3, 1, 3)).east(offset);
 		player.setPos(Vec3.atCenterOf(base.south(2).above()));
 	}
 

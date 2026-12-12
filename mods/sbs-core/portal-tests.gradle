@@ -17,6 +17,7 @@ if (suite == 'both') tests.add('CoreRecipeTest')
 def entries = groovy.json.JsonOutput.toJson(tests.collect { "io.github.iddqdexe.sbscore.portal.test.${it}" })
 tasks.named('processGametestResources') {
 	inputs.property 'suite', suite
+	if (suite != 'both' && suite != 'aether') exclude 'data/aether_ii/**'
 	filesMatching('fabric.mod.json') {
 		filter { line -> line.replace('"TESTS"', entries) }
 	}
@@ -37,4 +38,19 @@ loom.runs.named('gameTest') {
 	vmArg '-Xmx2G'
 	vmArg '-Dfabric-api.gametest.report-file=reports/results.xml'
 	if (original) vmArg "-Daether.original=${file(original).absolutePath}"
+}
+
+// Ванильный always_pass проходит, даже если наш тестовый мод не загрузился.
+tasks.named('runGameTest') {
+	def report = layout.buildDirectory.file("portal/${suite}/reports/results.xml").get().asFile
+	doFirst { report.delete() }
+	doLast {
+		def xml = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(report)
+		def cases = xml.getElementsByTagName('testcase')
+		def count = (0..<cases.length).count { cases.item(it).getAttribute('name').startsWith('sbs_portal_tests:') }
+		if (!count || ['failure', 'error', 'skipped'].any { xml.getElementsByTagName(it).length }) {
+			throw new GradleException("Не пройдены проверки портала: ${report}")
+		}
+		logger.lifecycle("Проверки портала (${suite}) — пройдено ${count}")
+	}
 }

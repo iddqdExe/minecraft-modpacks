@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -104,14 +103,18 @@ public class PortalTests {
 	@GameTest
 	public void waterClick(GameTestHelper h) {
 		var f = new PortalFixture(h);
-		f.frame();
 		var water = new ItemStack(Items.WATER_BUCKET);
-		PortalFixture.lastOverlay = null;
-		h.assertTrue(f.use(water).consumesAction(), "Нет ответа на попытку открыть водой");
-		Component lastOverlay = PortalFixture.lastOverlay;
-		h.assertTrue(lastOverlay != null && lastOverlay.getContents() instanceof TranslatableContents text
-				&& text.getKey().equals("message.sbs_core.aether_core"), "Не показана подсказка о ядре");
-		h.assertTrue(!f.open() && water.is(Items.WATER_BUCKET), "Вода открыла портал или потрачена");
+		f.level.setBlockAndUpdate(f.base, Blocks.GLOWSTONE.defaultBlockState());
+		h.assertTrue(!f.use(water).consumesAction(), "Заблокировано ведро вне рамки");
+		f.frame();
+		for (var bucket : new ItemStack[] { water, stack("aether_ii:skyroot_water_bucket", 1) }) {
+			PortalFixture.lastOverlay = null;
+			h.assertTrue(f.use(bucket).consumesAction(), "Нет ответа на попытку открыть водой");
+			var lastOverlay = PortalFixture.lastOverlay;
+			h.assertTrue(lastOverlay != null && lastOverlay.getContents() instanceof TranslatableContents text
+					&& text.getKey().equals("message.sbs_core.aether_core"), "Не показана подсказка о ядре");
+			h.assertTrue(!f.open() && bucket.getCount() == 1 && f.level.isEmptyBlock(f.base.above()), "Ведро потрачено");
+		}
 		h.succeed();
 	}
 
@@ -163,31 +166,39 @@ public class PortalTests {
 		PortalFixture.frame(isles, pos, Direction.EAST, Blocks.GLOWSTONE);
 		isles.setBlockAndUpdate(pos.above(), Blocks.WATER.defaultBlockState());
 		h.assertTrue(isles.getBlockState(pos.above()).is(f.portal), "Вода на островах должна открывать портал");
+		isles.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+		h.assertTrue(!isles.getBlockState(pos.above()).is(f.portal), "Разрушение выхода на островах");
+		isles.setBlockAndUpdate(pos, Blocks.GLOWSTONE.defaultBlockState());
+		isles.setBlockAndUpdate(pos.above(), Blocks.WATER.defaultBlockState());
+		h.assertTrue(isles.getBlockState(pos.above()).is(f.portal), "Восстановление выхода водой");
 		h.succeed();
 	}
 
 	@GameTest
 	public void replaceDestroyedExit(GameTestHelper h) {
-		var f = new PortalFixture(h);
+		// В радиус поиска (128 блоков) не должны попасть порталы из соседних тестов.
+		var f = new PortalFixture(h, 400);
 		f.frame();
 		f.use(cores(1));
 		h.assertTrue(f.open(), "Нет портала для перехода");
 		var portal = (Portal) f.portal;
 		var inside = f.base.above();
-		f.player.setPos(Vec3.atBottomCenterOf(inside));
-		var there = portal.getPortalDestination(f.level, f.player, inside);
+		var visitor = h.makeMockServerPlayerInLevel();
+		visitor.setGameMode(GameType.SURVIVAL);
+		visitor.setPos(Vec3.atBottomCenterOf(inside));
+		var there = portal.getPortalDestination(f.level, visitor, inside);
 		h.assertTrue(there != null && there.newLevel().dimension().identifier().toString().equals("aether_ii:aether_holy_isles"),
 				"Нет перехода на острова");
-		f.player.teleport(there);
+		visitor.teleport(there);
 		var isles = there.newLevel();
-		var exit = f.player.blockPosition();
-		h.assertTrue(f.player.level() == isles && isles.getBlockState(exit).is(f.portal), "Нет встречного портала");
+		var exit = visitor.blockPosition();
+		h.assertTrue(visitor.level() == isles && isles.getBlockState(exit).is(f.portal), "Нет встречного портала");
 		f.level.setBlockAndUpdate(f.base, Blocks.AIR.defaultBlockState());
 		h.assertTrue(!f.open(), "Сломанная рамка осталась активной");
-		var back = portal.getPortalDestination(isles, f.player, exit);
+		var back = portal.getPortalDestination(isles, visitor, exit);
 		h.assertTrue(back != null && back.newLevel() == f.level, "Нет пути домой");
-		f.player.teleport(back);
-		h.assertTrue(f.player.level() == f.level && f.level.getBlockState(f.player.blockPosition()).is(f.portal),
+		visitor.teleport(back);
+		h.assertTrue(visitor.level() == f.level && f.level.getBlockState(visitor.blockPosition()).is(f.portal),
 				"Выход после разрушения не восстановился");
 		h.succeed();
 	}
