@@ -123,7 +123,7 @@ public final class BlockStateRecipeUtil {
                     for (String propertyName : tag.keySet()) {
                         Property<?> property = block.getStateDefinition().getProperty(propertyName);
                         if (property != null) {
-                            Optional<Comparable<?>> comparable = (Optional<Comparable<?>>) property.getValue(propertyName);
+                            Optional<Comparable<?>> comparable = (Optional<Comparable<?>>) property.getValue(tag.getStringOr(propertyName, ""));
                             comparable.ifPresent(value -> properties.add(new Property.Value(property, value)));
                         }
                     }

@@ -33,7 +33,7 @@ allprojects {
     }
     if (modId != 'cumulus_menus') {
         loom.accessWidenerPath = file("src/main/resources/${modId}.classtweaker")
-        apply from: rootProject.file('pinned-sources.gradle')
+        if (modId == 'aether_ii') apply from: rootProject.file('pinned-sources.gradle')
     }
     dependencies {
         minecraft "com.mojang:minecraft:${minecraft_version}"
