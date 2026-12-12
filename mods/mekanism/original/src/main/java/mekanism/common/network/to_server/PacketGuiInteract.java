@@ -139,7 +139,7 @@ public record PacketGuiInteract(GuiInteraction interaction, BlockPos pos, int ex
             }
         }),
         DUMP_BUTTON((_, tile, player, _) -> {
-            if (tile instanceof IHasDumpButton hasDumpButton && PacketUtils.isMenuTarget(player, tile)) {
+            if (tile instanceof IHasDumpButton hasDumpButton) {
                 hasDumpButton.dump();
             }
         }),

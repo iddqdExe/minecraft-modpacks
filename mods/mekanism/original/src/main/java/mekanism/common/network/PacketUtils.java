@@ -96,13 +96,13 @@ public class PacketUtils {
     @Nullable
     public static TileComponentConfig config(IPayloadContext context, BlockPos pos) {
         BlockEntity tile = blockEntity(context, pos);
-        if (tile instanceof ISideConfiguration sideConfig && isMenuTarget(context.player(), tile)) {
+        if (tile instanceof ISideConfiguration sideConfig) {
             return sideConfig.getConfig();
         }
         return null;
     }
 
-    public static boolean isMenuTarget(Player player, BlockEntity tile) {
+    private static boolean isMenuTarget(Player player, BlockEntity tile) {
         return player.containerMenu instanceof MekanismTileContainer<?> menu && menu.getTileEntity() == tile
               && tile.getLevel() == player.level() && menu.stillValid(player) && Container.stillValidBlockEntity(tile, player);
     }
@@ -119,7 +119,7 @@ public class PacketUtils {
     public static BlockEntity blockEntity(IPayloadContext context, BlockPos pos) {
         Player player = context.player();
         BlockEntity blockEntity = WorldUtils.getTileEntity(player.level(), pos);
-        if (blockEntity != null && IBlockSecurityUtils.INSTANCE.canAccess(player, player.level(), pos, blockEntity)) {
+        if (blockEntity != null && isMenuTarget(player, blockEntity) && IBlockSecurityUtils.INSTANCE.canAccess(player, player.level(), pos, blockEntity)) {
             return blockEntity;
         }
         return null;

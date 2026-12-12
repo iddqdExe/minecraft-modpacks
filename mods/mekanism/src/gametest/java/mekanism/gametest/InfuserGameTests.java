@@ -18,6 +18,7 @@ import mekanism.api.recipes.vanilla_input.SingleItemChemicalRecipeInput;
 import mekanism.common.inventory.container.TileContainerProvider;
 import mekanism.common.inventory.container.tile.MekanismTileContainer;
 import mekanism.common.lib.transmitter.TransmissionType;
+import mekanism.common.network.PacketUtils;
 import mekanism.common.network.to_client.container.PacketUpdateContainer;
 import mekanism.common.network.to_server.PacketGuiInteract;
 import mekanism.common.network.to_server.configuration_update.PacketEjectConfiguration;
@@ -534,6 +535,7 @@ public class InfuserGameTests {
         test.assertValueEqual(1, getItem(be, OUTPUT).getCount(), "Shift-клик пополнил закрытый выход");
         test.assertFalse(menu.clickMenuButton(player, 21), "Принята неизвестная команда");
         test.assertFalse(ejecting(be), "Неизвестная команда изменила автовыдачу");
+        test.assertTrue(PacketUtils.ejector(context, pos) != null, "Нет доступа к автовыдаче из открытого меню");
         eject.handle(context);
         test.assertTrue(ejecting(be), "Автоматическая выдача осталась выключена");
         var redstone = chemical(test, "redstone");
@@ -553,12 +555,14 @@ public class InfuserGameTests {
         player.setPos(Vec3.atCenterOf(pos.north(40)));
         eject.handle(context);
         test.assertTrue(ejecting(be), "Принята команда издалека");
+        test.assertTrue(PacketUtils.ejector(context, pos) == null, "Удалённый доступ к автовыдаче");
         player.setPos(Vec3.atCenterOf(pos.north()));
         test.setBlock(POS, Blocks.AIR);
         var replacement = place(test);
         test.assertFalse(menu.stillValid(player), "Старое меню привязалось к заменённой машине");
         eject.handle(context);
         test.assertFalse(ejecting(replacement), "Принята команда для старого экземпляра");
+        test.assertTrue(PacketUtils.blockEntity(context, pos) == null, "Старое меню получило новую машину");
         test.succeed();
     }
 
