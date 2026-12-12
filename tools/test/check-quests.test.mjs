@@ -66,6 +66,8 @@ test('командный финал девятой главы требует в�
   b['era_9/islands'] = { team: true, requires: ['sbs_core:era_8/gate'], objectives: [have('minecraft:end_stone')] };
   b['era_9/finish'] = { team: true, requires: ['sbs_core:era_9/islands'], objectives: [have('minecraft:chorus_fruit')] };
   assert.deepEqual(run(b), []);
+  b['era_9/finish'].category = 'team';
+  b['era_9/islands'].category = 'team';
   b['era_9/finish'].rewards = [open(10)];
   has(run(b), 'final chapter');
   delete b['era_9/islands'].requires;

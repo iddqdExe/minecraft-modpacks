@@ -39,7 +39,10 @@ function loadQuests(datapack) {
     for (const file of questFiles(root)) {
       const rel = path.relative(root, file).split(path.sep).join('/').replace(/\.json$/, '');
       const quest = JSON.parse(fs.readFileSync(file, 'utf8'));
-      quests.set(`${ns}:${rel}`, { quest, chapter: quest.category ?? (rel.includes('/') ? rel.split('/')[0] : 'datapack') });
+      const directory = rel.includes('/') ? rel.split('/')[0] : 'datapack';
+      // В JustQuests 0.6.6 служебная категория team сохраняет главу из пути файла.
+      const chapter = quest.category === 'team' ? directory : quest.category ?? directory;
+      quests.set(`${ns}:${rel}`, { quest, chapter });
     }
   }
   return quests;
