@@ -1,6 +1,8 @@
 package mekanism.port.mixin;
 
+import mekanism.api.security.SecurityMode;
 import mekanism.common.inventory.container.QIOItemViewerContainer;
+import mekanism.common.lib.security.SecurityUtils;
 import mekanism.common.network.to_server.qio.PacketQIOItemViewerSlotPlace;
 import mekanism.common.network.to_server.qio.PacketQIOItemViewerSlotShiftTake;
 import mekanism.common.network.to_server.qio.PacketQIOItemViewerSlotTake;
@@ -23,7 +25,9 @@ abstract class QIOTransferMixin {
                 return;
             }
             var frequency = menu.getFrequency();
-            if (frequency == null || !frequency.isValid() || frequency.isRemoved()) {
+            if (frequency == null || !frequency.isValid() || frequency.isRemoved() ||
+                    (frequency.getSecurity() == SecurityMode.TRUSTED && !frequency.ownerMatches(player.getUUID()) &&
+                            !SecurityUtils.get().isTrusted(SecurityMode.TRUSTED, frequency.getOwner(), player.getUUID()))) {
                 ci.cancel();
             }
         }
