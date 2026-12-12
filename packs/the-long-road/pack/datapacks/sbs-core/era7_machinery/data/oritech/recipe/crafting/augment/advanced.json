@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": "oritech:centrifuge",
+    "c": "oritech:flux_gate",
+    "f": "oritech:duratium_ingot",
+    "s": "#oritech:plating",
+    "M": "mekanism:ultimate_control_circuit"
+  },
+  "pattern": [
+    "Mff",
+    "fcf",
+    "sbs"
+  ],
+  "result": {
+    "id": "oritech:quantum_research_station"
+  }
+}

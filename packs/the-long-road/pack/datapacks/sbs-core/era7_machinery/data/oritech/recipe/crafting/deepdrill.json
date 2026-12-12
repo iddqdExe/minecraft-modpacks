@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": "#oritech:plating",
+    "c": "oritech:heisenberg_compensator",
+    "f": "oritech:duratium_ingot",
+    "m": "oritech:motor",
+    "s": "oritech:overcharged_crystal",
+    "M": "mekanism:ultimate_control_circuit"
+  },
+  "pattern": [
+    "fsf",
+    "mcm",
+    "Mbb"
+  ],
+  "result": {
+    "id": "oritech:bedrock_extractor"
+  }
+}

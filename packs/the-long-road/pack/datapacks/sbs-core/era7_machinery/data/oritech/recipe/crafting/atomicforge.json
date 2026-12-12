@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": "#oritech:plating",
+    "c": "oritech:enderic_compound",
+    "f": "oritech:flux_gate",
+    "m": "#c:plates/plastic",
+    "s": "oritech:duratium_ingot",
+    "M": "mekanism:ultimate_control_circuit"
+  },
+  "pattern": [
+    "fsf",
+    "mcm",
+    "Mbb"
+  ],
+  "result": {
+    "id": "oritech:atomic_forge"
+  }
+}

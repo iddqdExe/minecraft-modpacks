@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": "oritech:superconductor",
+    "s": "oritech:prometheum_ingot",
+    "M": "mekanism:alloy_atomic"
+  },
+  "pattern": [
+    "Mss",
+    "scs",
+    "sss"
+  ],
+  "result": {
+    "id": "oritech:machine_core_7"
+  }
+}

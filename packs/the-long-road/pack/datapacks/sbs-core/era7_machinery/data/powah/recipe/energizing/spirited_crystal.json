@@ -1,0 +1,12 @@
+{
+  "type": "powah:energizing",
+  "energy": 1000000,
+  "ingredients": [
+    "#c:gems/emerald",
+    "mekanism:elite_control_circuit",
+    "powah:crystal_niotic"
+  ],
+  "result": {
+    "id": "powah:crystal_spirited"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": "oritech:dubious_container",
+    "s": "oritech:duratium_ingot",
+    "M": "mekanism:ultimate_control_circuit"
+  },
+  "pattern": [
+    "Mss",
+    "scs",
+    "sss"
+  ],
+  "result": {
+    "id": "oritech:machine_core_6"
+  }
+}
