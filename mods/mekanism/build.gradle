@@ -230,6 +230,12 @@ if (checkpoint != null) {
 }
 def checkUpstream = providers.gradleProperty('upstreamGameTest').isPresent()
 def checkWorldgen = providers.gradleProperty('worldgenGameTest').isPresent()
+def checkLine = providers.gradleProperty('lineGameTest').isPresent()
+if (checkLine) {
+    if (checkData || checkUpstream || checkWorldgen || checkpoint != null) throw new GradleException('Линия проверяется отдельно')
+    sourceSets.gametest.java.setSrcDirs(['src/lineGameTest/java'])
+    sourceSets.gametest.resources.setSrcDirs(['src/lineGameTest/resources'])
+}
 if (checkWorldgen) {
     if (checkData || checkUpstream || checkpoint != null) throw new GradleException('Мир руд проверяется отдельно')
     sourceSets.gametest.java.setSrcDirs(['src/worldgenGameTest/java'])
@@ -244,7 +250,7 @@ if (checkData) {
     sourceSets.gametest.resources.setSrcDirs(['src/dataCheck/resources'])
 }
 // У каждой проверки генерации свой мир, иначе повтор проверял бы старые чанки.
-def testRoot = checkWorldgen ? "gametest/worldgen/${UUID.randomUUID()}" : checkUpstream ? 'gametest/upstream' : checkData ? 'gametest/data' : 'gametest/server'
+def testRoot = checkLine ? 'gametest/line' : checkWorldgen ? "gametest/worldgen/${UUID.randomUUID()}" : checkUpstream ? 'gametest/upstream' : checkData ? 'gametest/data' : 'gametest/server'
 def report = "reports/${checkpoint ?: 'results'}.xml"
 loom.runs.named('gameTest') {
     runDir "build/${testRoot}"
@@ -279,7 +285,7 @@ tasks.named('runGameTest') {
                 throw new GradleException("Не все сценарии авторов и регрессии порта запущены. См. ${xml}")
             }
         }
-        if (count != (checkUpstream ? 73 : (checkData || checkWorldgen) ? 1 : checkpoint != null ? 21 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
+        if (count != (checkLine ? 7 : checkUpstream ? 73 : (checkData || checkWorldgen) ? 1 : checkpoint != null ? 21 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
             throw new GradleException("Неполный прогон GameTest. См. ${xml}")
         }
         logger.lifecycle("Mekanism GameTest — ${count} пройдено (${xml})")
