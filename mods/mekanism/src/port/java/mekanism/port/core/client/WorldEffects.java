@@ -41,6 +41,7 @@ final class WorldEffects {
         particles.register(MekanismParticleTypes.SCUBA_BUBBLE.get(), ScubaBubbleParticle.Factory::new);
         particles.register(MekanismParticleTypes.RADIATION.get(), RadiationParticle.Factory::new);
         var handler = new RenderTickHandler();
+        OutlineFrame.register(handler);
         ClientTickEvents.END_CLIENT_TICK.register(handler::tickEnd);
         LevelRenderEvents.COLLECT_SUBMITS.register(handler::submitCustomGeometry);
     }

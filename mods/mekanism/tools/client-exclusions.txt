@@ -142,7 +142,6 @@ mekanism/client/recipe_viewer/color/PaintingColorDetails.java
 mekanism/client/recipe_viewer/color/PigmentExtractorColorDetails.java
 mekanism/client/recipe_viewer/color/PigmentMixerColorDetails.java
 mekanism/client/recipe_viewer/color/RecipeViewerColorDetails.java
-mekanism/client/render/ConfiguratorOverlayHandler.java
 mekanism/client/render/RenderPropertiesProvider.java
 mekanism/client/render/armor/ChestArmor.java
 mekanism/client/render/armor/FreeRunnerArmor.java
@@ -157,13 +156,7 @@ mekanism/client/render/item/MekaSuitBarDecorator.java
 mekanism/client/render/item/TransmitterTypeDecorator.java
 mekanism/client/render/layer/MekanismArmorLayer.java
 mekanism/client/render/lib/QuickHash.java
-mekanism/client/render/outline/IWireFrameRenderer.java
-mekanism/client/render/outline/IWireframeRendererHandler.java
 mekanism/client/render/outline/LineDrawer.java
-mekanism/client/render/outline/MekanismOutlineFeatureRender.java
-mekanism/client/render/outline/MekanismOutlineRenderer.java
-mekanism/client/render/outline/Outlines.java
-mekanism/client/render/outline/ProxyOutlineRenderer.java
 mekanism/client/render/tileentity/RenderBin.java
 mekanism/client/render/tileentity/RenderDigitalMiner.java
 mekanism/client/render/tileentity/RenderDimensionalStabilizer.java
