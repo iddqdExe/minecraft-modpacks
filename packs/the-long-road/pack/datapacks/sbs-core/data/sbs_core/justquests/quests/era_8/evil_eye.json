@@ -1,0 +1,34 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism",
+        "aether_ii",
+        "endrem",
+        "mr_true_ending",
+        "sbs_core"
+      ]
+    }
+  ],
+  "title": "Зловещее Око",
+  "description": "Испытание на выбор\nПоставь горелку всполоха Create, на неё — чашу. Оставь над чашей один блок воздуха.\nПодкорми горелку углём для обычного нагрева. Пока она горит, последним поставь механический смешиватель над зазором. Без топлива или при перегреве испытание не засчитается.",
+  "icon": "minecraft:blaze_powder",
+  "sort": 90,
+  "requires": [
+    "sbs_core:era_7/gate"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:gain_advancement",
+      "advancement": "sbs_core:era_8/evil_eye",
+      "label": "Собрать смеситель с обычным нагревом"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 20
+    }
+  ]
+}

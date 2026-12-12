@@ -1,0 +1,34 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism",
+        "aether_ii",
+        "endrem",
+        "mr_true_ending",
+        "sbs_core"
+      ]
+    }
+  ],
+  "title": "Проклятое Око",
+  "description": "Испытание на выбор\nСпустись в подземную палату испытаний и найди рассадник вихрей. Дождись появления вихря и добей его в самой палате.\nУводить его на поверхность не стоит. За победу снаружи Око не дадут. Открывать хранилище не нужно.",
+  "icon": "minecraft:breeze_rod",
+  "sort": 170,
+  "requires": [
+    "sbs_core:era_7/gate"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:gain_advancement",
+      "advancement": "sbs_core:era_8/cursed_eye",
+      "label": "Победить вихря внутри палаты испытаний"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 20
+    }
+  ]
+}

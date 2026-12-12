@@ -1,0 +1,39 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism",
+        "aether_ii",
+        "endrem",
+        "mr_true_ending",
+        "sbs_core"
+      ]
+    }
+  ],
+  "title": "Око Стража",
+  "description": "Обязательная победа\nВозьмите зелья подводного дыхания и ночного зрения. Найдите подводный монумент и загляните в боковые крылья или в верхнюю комнату.\nИщите Древнего стража. Он крупнее и светлее остальных. Последний удар должен нанести игрок. Обычные стражи не подойдут.",
+  "icon": "minecraft:prismarine_shard",
+  "sort": 40,
+  "requires": [
+    "sbs_core:era_7/gate"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:gain_advancement",
+      "advancement": "sbs_core:era_8/guardian_eye",
+      "label": "Победить Древнего стража"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 45
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:cooked_porkchop",
+      "count": 6
+    }
+  ]
+}
