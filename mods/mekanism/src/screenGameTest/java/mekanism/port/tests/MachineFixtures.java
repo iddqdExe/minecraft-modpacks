@@ -15,8 +15,12 @@ import mekanism.common.tile.machine.TileEntityChemicalDissolutionChamber;
 import mekanism.common.tile.machine.TileEntityChemicalInfuser;
 import mekanism.common.tile.machine.TileEntityChemicalInjectionChamber;
 import mekanism.common.tile.machine.TileEntityChemicalWasher;
+import mekanism.common.tile.machine.TileEntityPigmentExtractor;
+import mekanism.common.tile.machine.TileEntityPigmentMixer;
+import mekanism.port.neo.transfer.item.ItemResource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -96,6 +100,16 @@ final class MachineFixtures {
             case TileEntityChemicalInfuser t -> {
                 tank(t, t.leftTank, "hydrogen", fill);
                 tank(t, t.rightTank, "chlorine", fill);
+            }
+            case TileEntityPigmentExtractor t -> {
+                var wool = BuiltInRegistries.ITEM.getOptional(Identifier.withDefaultNamespace("red_wool")).orElseThrow();
+                if (fill) t.getInputSlot().setContents(ItemResource.of(new ItemStack(wool)), 1, null);
+                else if (t.getRecipe(0) == null) throw new AssertionError("Нет рецепта извлечения красного пигмента");
+            }
+            case TileEntityPigmentMixer t -> {
+                tank(t, t.leftInputTank, "blue", fill);
+                tank(t, t.rightInputTank, "red", fill);
+                if (!fill && t.getRecipe(0) == null) throw new AssertionError("Нет рецепта смешивания пигментов");
             }
             default -> {}
         }
