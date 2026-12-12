@@ -1,0 +1,12 @@
+{
+  "mainQuests": false,
+  "generatedQuests": false,
+  "discordWelcome": false,
+  "questFileFields": {
+    "enabled": false,
+    "quest": true,
+    "goals": false,
+    "rewards": false,
+    "skip": []
+  }
+}

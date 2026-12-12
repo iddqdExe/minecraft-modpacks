@@ -9,6 +9,9 @@ function sbs_core_test:loot
 function sbs_core_test:xp
 function sbs_core_test:drill
 function sbs_core_test:fan
+function sbs_core_test:millstone
+function sbs_core_test:era
 schedule function sbs_core_test:furnaces/check 300t
 schedule function sbs_core_test:drill_check 600t
+schedule function sbs_core_test:millstone_check 400t
 tellraw @a "SBS-TEST start: печи проверятся через 15 секунд, бур — через 30"

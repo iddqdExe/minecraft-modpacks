@@ -5,3 +5,6 @@ scoreboard objectives add sbs_core.hp_cur dummy
 scoreboard objectives add sbs_core.const dummy
 scoreboard players set #2 sbs_core.const 2
 scoreboard players set #5 sbs_core.const 5
+# Флаг эпохи мира (#world sbs_core.era, ставят врата) и общая команда игроков для командных квестов JustQuests
+scoreboard objectives add sbs_core.era dummy
+team add sbs_road
