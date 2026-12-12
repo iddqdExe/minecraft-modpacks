@@ -82,6 +82,15 @@ function condition(expr) {
 
 /** Путь от корня ресурсов. Неизменённые файлы сохраняют исходные байты, включая пробелы и переводы строк. */
 export function convertData(path, sourceText) {
+  if (path === 'assets/mekanism/lang/ru_ru.json') {
+    const translations = JSON.parse(sourceText);
+    const overlay = JSON.parse(readFileSync(new URL('./infuser-lang/ru_ru.json', import.meta.url), 'utf8'));
+    for (const [key, value] of Object.entries(overlay)) {
+      if (!key.startsWith('tag.item.') || !value) throw new Error('Недопустимый перевод ' + key);
+      translations[key] ??= value;
+    }
+    return JSON.stringify(translations, null, 2) + '\n';
+  }
   if (!path.endsWith('.json') || !sourceText.includes('"neoforge:')) return sourceText;
   const parts = path.replaceAll('\\', '/');
   if (!/(^|\/)data\/[^/]+\//.test(parts)) return sourceText;
@@ -139,5 +148,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     if (!bytes.equals(original)) converted++;
     files++;
   }
+  const lang = 'assets/mekanism/lang/ru_ru.json';
+  mkdirSync(dirname(join(output, lang)), { recursive: true });
+  writeFileSync(join(output, lang), convertData(lang, readFileSync(join(reference, 'src/main/resources', lang), 'utf8')));
   console.log({ files, converted });
 }

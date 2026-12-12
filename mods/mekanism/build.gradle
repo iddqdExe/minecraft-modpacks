@@ -77,6 +77,8 @@ tasks.withType(JavaCompile).configureEach {
 def fabricData = layout.buildDirectory.dir('converted-data')
 def convertData = tasks.register('convertMekanismData', Exec) {
     inputs.file('tools/convert-data.mjs')
+    inputs.file('tools/infuser-lang/ru_ru.json')
+    inputs.file('original/src/main/resources/assets/mekanism/lang/ru_ru.json')
     inputs.dir('original/src/datagen/generated/mekanism/data')
     outputs.dir(fabricData)
     commandLine 'node', 'tools/convert-data.mjs', '--reference', 'original', '--output', fabricData.get().asFile
@@ -89,7 +91,10 @@ tasks.register('verifyMekanismData', Exec) {
 processResources {
     dependsOn convertData
     from(fabricData)
-    from('original/src/main/resources') { include 'assets/**', 'META-INF/services/**' }
+    from('original/src/main/resources') {
+        include 'assets/**', 'META-INF/services/**'
+        exclude 'assets/mekanism/lang/ru_ru.json'
+    }
     from('original/src/datagen/generated/mekanism') { include 'assets/**' }
     inputs.property 'version', project.version
     filesMatching('fabric.mod.json') { expand(version: project.version) }

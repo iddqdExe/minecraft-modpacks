@@ -99,8 +99,8 @@ function verifyPort() {
         result = Buffer.from(text);
       }
       hash = sha(result);
-      if (hash !== originalHash) changedData++;
-      if (converted && path.startsWith('data/')) assert.equal(sha(readFileSync(join(converted, path))), hash, path);
+      if (path.startsWith('data/') && hash !== originalHash) changedData++;
+      if (converted && (path.startsWith('data/') || path === 'assets/mekanism/lang/ru_ru.json')) assert.equal(sha(readFileSync(join(converted, path))), hash, path);
     }
     lines.push([kind, id, hash, originalHash, source, path].join('\t'));
   }
