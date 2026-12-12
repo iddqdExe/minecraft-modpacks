@@ -11,7 +11,8 @@
 			"owmii.powah.gametest.PowahGameTests"
 		],
 		"fabric-client-gametest": [
-			"owmii.powah.gametest.PowahClientGameTests"
+			"owmii.powah.gametest.PowahClientGameTests",
+			"owmii.powah.gametest.PowahMultiplayerClientGameTest"
 		]
 	},
 	"depends": {
