@@ -247,7 +247,14 @@ tasks.named('runGameTest') {
         def result = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(xml)
         def tests = result.getElementsByTagName('testcase')
         def count = (0..<tests.length).count { tests.item(it).getAttribute('name').startsWith('mekanism_gametest:') }
-        if (count != (checkUpstream ? 71 : checkData ? 1 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
+        if (checkUpstream) {
+            def names = (0..<tests.length).collect { tests.item(it).getAttribute('name') } as Set
+            if (names.count { it.startsWith('mekanism_gametest:upstream_game_tests_') } != 71 ||
+                    !names.contains('mekanism_gametest:port_regression_tests_deferred_item_identity')) {
+                throw new GradleException("Не все сценарии авторов и регрессии порта запущены. См. ${xml}")
+            }
+        }
+        if (count != (checkUpstream ? 72 : checkData ? 1 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
             throw new GradleException("Неполный прогон GameTest. См. ${xml}")
         }
         logger.lifecycle("Mekanism GameTest — ${count} пройдено (${xml})")

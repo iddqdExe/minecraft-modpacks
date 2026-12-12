@@ -11,6 +11,7 @@
     "MekanismPiglinMixin",
     "MekanismServerUseMixin",
     "MekanismSnowMixin",
+    "TypedInstanceMixin",
     "ResultSlotMixin",
     "BlockEntityMixin"
   ],
