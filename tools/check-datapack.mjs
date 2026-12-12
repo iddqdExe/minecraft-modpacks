@@ -12,10 +12,9 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { checkItems } from './datapack-items.mjs';
 
 const OWN_NAMESPACE = 'sbs_core';
-const ITEM_KEYS = new Set(['id', 'name', 'item', 'ingredient', 'ingredients']);
-const ID_PATTERN = /^[a-z0-9_.-]+:[a-z0-9_./-]+$/;
 
 const [datapack, modsDir, vanillaJar, ...extraJars] = process.argv.slice(2);
 if (!datapack || !modsDir || !vanillaJar) {
@@ -59,9 +58,7 @@ for (const file of listJson(join(datapack, 'data'))) {
 		errors.push(`ERROR ${rel}: override target missing (нет такого файла ни в одном jar)`);
 	}
 	if (isRemover(json)) continue;
-	for (const id of referencedItems(json, null, null)) {
-		if (!knownItems.has(id)) errors.push(`ERROR ${rel}: unknown item ${id}`);
-	}
+	errors.push(...checkItems(rel, json, knownItems));
 }
 
 for (const [rel, json] of ownFiles) {
@@ -105,25 +102,4 @@ function listJson(dir) {
 function isRemover(json) {
 	return json && typeof json === 'object' && !Array.isArray(json)
 		&& Object.keys(json).length === 1 && 'fabric:load_conditions' in json;
-}
-
-/** Id предметов под ключами ITEM_KEYS; поддеревья жидкостей и имена тегов пропускаем. */
-function referencedItems(node, parent, parentKey) {
-	const found = [];
-	if (Array.isArray(node)) {
-		for (const child of node) found.push(...referencedItems(child, parent, parentKey));
-		return found;
-	}
-	if (typeof node === 'string') {
-		const isTagName = parentKey === 'name' && parent && parent.type === 'minecraft:tag';
-		if (ITEM_KEYS.has(parentKey) && !isTagName && !node.startsWith('#') && ID_PATTERN.test(node)) found.push(node);
-		return found;
-	}
-	if (node && typeof node === 'object') {
-		for (const [key, value] of Object.entries(node)) {
-			if (/fluid/.test(key)) continue;
-			found.push(...referencedItems(value, node, key));
-		}
-	}
-	return found;
 }
