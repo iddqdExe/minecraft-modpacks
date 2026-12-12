@@ -1,0 +1,34 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism",
+        "aether_ii",
+        "endrem",
+        "mr_true_ending",
+        "sbs_core"
+      ]
+    }
+  ],
+  "title": "Ледяное Око",
+  "description": "Испытание на выбор\nВ обычном мире поставь сноп сена, а прямо на него — обычный костёр. Сам костёр должен оказаться на высоте Y = 160 или выше.\nЕсли поблизости нет гор, построй башню и положи сено на отметке Y = 159.",
+  "icon": "minecraft:campfire",
+  "sort": 60,
+  "requires": [
+    "sbs_core:era_7/gate"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:gain_advancement",
+      "advancement": "sbs_core:era_8/cold_eye",
+      "label": "Поставить костёр на сено на высоте 160 или выше"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 20
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism",
+        "aether_ii",
+        "endrem",
+        "mr_true_ending",
+        "sbs_core"
+      ]
+    }
+  ],
+  "title": "Потерянное Око",
+  "description": "Испытание на выбор\nСпустись в шахту в обычном мире. На высоте Y = −41 или ниже уложи резной глубинный сланец. Поставь на него обычный фонарь, чтобы сам фонарь оказался на Y = −40 или ниже.\nПодвешенный фонарь и фонарь душ не подойдут.",
+  "icon": "minecraft:lantern",
+  "sort": 70,
+  "requires": [
+    "sbs_core:era_7/gate"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:gain_advancement",
+      "advancement": "sbs_core:era_8/lost_eye",
+      "label": "Поставить фонарь на резной глубинный сланец на Y = −40 или ниже"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 20
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:baked_potato",
+      "count": 6
+    }
+  ]
+}

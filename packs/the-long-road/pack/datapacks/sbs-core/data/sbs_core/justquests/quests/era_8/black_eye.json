@@ -1,0 +1,34 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism",
+        "aether_ii",
+        "endrem",
+        "mr_true_ending",
+        "sbs_core"
+      ]
+    }
+  ],
+  "title": "Чёрное Око",
+  "description": "Испытание на выбор\nНа линии ×5 отключи автоматическую выгрузку из химического кристаллизатора Mekanism. Направь в него очищенную взвесь железа.\nКогда в выходной ячейке появится железный кристалл, оставь его внутри и поставь железный блок прямо под кристаллизатором. Теперь можно снова включить выгрузку.",
+  "icon": "minecraft:iron_block",
+  "sort": 120,
+  "requires": [
+    "sbs_core:era_7/gate"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:gain_advancement",
+      "advancement": "sbs_core:era_8/black_eye",
+      "label": "Поставить железный блок под кристаллизатором с кристаллом железа"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 20
+    }
+  ]
+}

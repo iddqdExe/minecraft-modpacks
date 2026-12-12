@@ -9,3 +9,5 @@ scoreboard players set #5 sbs_core.const 5
 scoreboard objectives add sbs_core.era dummy
 team add sbs_road
 schedule function sbs_core:era_7/sync 5s replace
+# Дождаться загрузки правил Ок перед первой сверкой книги.
+schedule function sbs_core:era_8/watch 1s replace

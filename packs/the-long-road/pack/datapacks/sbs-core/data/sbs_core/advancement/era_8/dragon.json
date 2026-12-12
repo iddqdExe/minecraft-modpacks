@@ -1,0 +1,5 @@
+{
+  "criteria": {
+    "world": { "trigger": "minecraft:impossible" }
+  }
+}

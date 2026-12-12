@@ -1,0 +1,39 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism",
+        "aether_ii",
+        "endrem",
+        "mr_true_ending",
+        "sbs_core"
+      ]
+    }
+  ],
+  "title": "Экзотическое Око",
+  "description": "Обязательная победа\nСоберите рамку из светокамня и откройте её ядром телепортации. Для первого открытия команда должна получить пять слитков из блока железной руды на полной линии ×5 в Mekanism и запустить один реактор на выбор — Powah, Oritech или реактор деления Mekanism.\nОдно ядро уйдёт на открытие. Остановить машины можно, а для возвращения второе ядро не понадобится.\nВ Aether найдите острова Holy Isles. Отыщите там руины Sentry Ruins и победите их хозяина Slider.",
+  "icon": "minecraft:glowstone",
+  "sort": 20,
+  "requires": [
+    "sbs_core:era_7/gate"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:gain_advancement",
+      "advancement": "sbs_core:era_8/exotic_eye",
+      "label": "Победить Slider в Aether"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 45
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:cooked_beef",
+      "count": 6
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism",
+        "aether_ii",
+        "endrem",
+        "mr_true_ending",
+        "sbs_core"
+      ]
+    }
+  ],
+  "title": "Загадочное Око",
+  "description": "Испытание на выбор\nНа верстаке улучши усиленный зарядоотвод Powah до пламенного. В центре положи диэлектрический корпус, слева и справа — по пламенному конденсатору, сверху — кварцевый блок, снизу — усиленный зарядоотвод.\nЗабери результат с верстака сам. Автоматическая сборка и передача готового блока не засчитаются.",
+  "icon": "minecraft:quartz_block",
+  "sort": 110,
+  "requires": [
+    "sbs_core:era_7/gate"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:gain_advancement",
+      "advancement": "sbs_core:era_8/cryptic_eye",
+      "label": "Вручную собрать пламенный зарядоотвод"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 20
+    }
+  ]
+}

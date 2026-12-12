@@ -535,6 +535,82 @@ file = "datapacks/sbs-core/data/sbs_core/advancement/era_7/reactor.json"
 hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
 
 [[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_8/black_eye.json"
+hash = "90f77561512fb7bbb4b8262a563871b78d802297325d8f5cb7254a7f3dce5816"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_8/cold_eye.json"
+hash = "90f77561512fb7bbb4b8262a563871b78d802297325d8f5cb7254a7f3dce5816"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_8/corrupted_eye.json"
+hash = "90f77561512fb7bbb4b8262a563871b78d802297325d8f5cb7254a7f3dce5816"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_8/cryptic_eye.json"
+hash = "90f77561512fb7bbb4b8262a563871b78d802297325d8f5cb7254a7f3dce5816"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_8/cursed_eye.json"
+hash = "90f77561512fb7bbb4b8262a563871b78d802297325d8f5cb7254a7f3dce5816"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_8/dragon.json"
+hash = "90f77561512fb7bbb4b8262a563871b78d802297325d8f5cb7254a7f3dce5816"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_8/evil_eye.json"
+hash = "90f77561512fb7bbb4b8262a563871b78d802297325d8f5cb7254a7f3dce5816"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_8/exotic_eye.json"
+hash = "90f77561512fb7bbb4b8262a563871b78d802297325d8f5cb7254a7f3dce5816"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_8/eyes.json"
+hash = "90f77561512fb7bbb4b8262a563871b78d802297325d8f5cb7254a7f3dce5816"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_8/guardian_eye.json"
+hash = "90f77561512fb7bbb4b8262a563871b78d802297325d8f5cb7254a7f3dce5816"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_8/kill.json"
+hash = "e87bff1e771919773fa0c93e416da3ad70b39d306ed4311ae3e08f1ba700067e"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_8/lost_eye.json"
+hash = "90f77561512fb7bbb4b8262a563871b78d802297325d8f5cb7254a7f3dce5816"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_8/magical_eye.json"
+hash = "90f77561512fb7bbb4b8262a563871b78d802297325d8f5cb7254a7f3dce5816"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_8/nether_eye.json"
+hash = "90f77561512fb7bbb4b8262a563871b78d802297325d8f5cb7254a7f3dce5816"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_8/old_eye.json"
+hash = "90f77561512fb7bbb4b8262a563871b78d802297325d8f5cb7254a7f3dce5816"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_8/rogue_eye.json"
+hash = "90f77561512fb7bbb4b8262a563871b78d802297325d8f5cb7254a7f3dce5816"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_8/undead_eye.json"
+hash = "90f77561512fb7bbb4b8262a563871b78d802297325d8f5cb7254a7f3dce5816"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_8/witch_eye.json"
+hash = "90f77561512fb7bbb4b8262a563871b78d802297325d8f5cb7254a7f3dce5816"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_8/wither_eye.json"
+hash = "90f77561512fb7bbb4b8262a563871b78d802297325d8f5cb7254a7f3dce5816"
+
+[[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/bosses/guardian_eye.mcfunction"
 hash = "3d9235702917cf4136d449b2e32e17d18b5a819d2c0699dbfd024aaf92974755"
 
@@ -579,12 +655,28 @@ file = "datapacks/sbs-core/data/sbs_core/function/era/open_8.mcfunction"
 hash = "b810f7d618154bbaa620d36d44e8353d80eb3afc651f5cf4f2abb6da6cb86685"
 
 [[files]]
+file = "datapacks/sbs-core/data/sbs_core/function/era/open_9.mcfunction"
+hash = "16dbf4ff56a444d5cc3c1367f2df3c94f0c835610ce38b7692471bcce0dc993c"
+
+[[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/era/set.mcfunction"
 hash = "fbe3ae75aa87234b2fb72c681af0d53f92eb82eee0aa95798029e37c07d5c9f5"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/era_7/sync.mcfunction"
 hash = "1dd2fa76b07715feb217ca9756294dc05e0249643cc2bece22875974f35d49c4"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/function/era_8/remember.mcfunction"
+hash = "ba1129d1b120bf4d440d45f65be3d3ddb334d2b33be8771a997532830ad82d86"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/function/era_8/sync.mcfunction"
+hash = "086d5f886fe6b8dde3fb8e0edbed6d525fe11097ef64529125fcbce35cb1b3cb"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/function/era_8/watch.mcfunction"
+hash = "15ae5fef9dcaf1cf60022ca377aab108ffd6ea32912c449dc7eb4c00921a9c04"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/hearts/apply.mcfunction"
@@ -600,7 +692,7 @@ hash = "4b2c52c67ab79c8cf96da8b4f1512d206629f9dc425c8c25193a38515001198d"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/load.mcfunction"
-hash = "d61d92d01d55b50962144317ef4f17192d080538689bee6b8289ed84a7e332d3"
+hash = "79f1d48ed8821c6523a49413319df61dfa815b2deece23ea57792cda07c3cca4"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/tick.mcfunction"
@@ -939,12 +1031,92 @@ file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_7/triple.json"
 hash = "426c9b21e4fc29a6886339af8a5e0f51d6b63323e457069797fe69136ebc1c63"
 
 [[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/black_eye.json"
+hash = "0453a1ef6bb2b2c0301f924d6f81ced22df5f17d6fa3b8cee8abebf08e10ff2d"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/cold_eye.json"
+hash = "f137a187708875048127f670d34b35b2e951305a0b09fbf9847f0ede488f97a7"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/corrupted_eye.json"
+hash = "b2482421cd45504a3a54ef809c980fae6a040ed5c4065555b2cff59568f127cb"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/cryptic_eye.json"
+hash = "f25108b0bfcffc4373c30bf49ac0609c880e55790482f8464105da412e514c31"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/cursed_eye.json"
+hash = "01776793debabb9cd085e1d477e78e15662634c9735974eaafde16badc7c4097"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/dragon.json"
+hash = "a604eda6ed41dcb0b40366083ab5bfa711a7581968cf00a385575ddc4c7861d6"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/evil_eye.json"
+hash = "a23c337877a70445385a301d079277a65e08553cc3c90d4152ab984e62ce58e4"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/exotic_eye.json"
+hash = "6b8a684038b754efbfd7fe6b46708ecda008efdaca5d0ff5c5fa334aada9f18e"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/eyes.json"
+hash = "b87b756e0eccc8d0b2076463b6626fd478769123dce4aeb0ea37502ac50f0dc2"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/gate.json"
+hash = "45603868dd57ca35dd36dbd19464b21a93634ee51a8eed71da0424cfa26d9cc8"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/guardian_eye.json"
+hash = "822c93358c7fe48a5bcd89cfa573421942e9c84516557ebb70d9a95a153f843e"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/lost_eye.json"
+hash = "3e5adbc5d0840b8d349f98a70ec823c6bdce910fb11e19d8dce42d3ac4072e48"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/magical_eye.json"
+hash = "e1d56d95c996b4231dd1dc64e13a175af2a52630f265f42ca4abe5139c3694e3"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/nether_eye.json"
+hash = "e3c118a628370d98f7f19cadda164563e8301f4634f90372d67e8918b988f872"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/old_eye.json"
+hash = "db410082900b8ab4b0ee3859a3185bcec0d60f6da9da2bed27c79664f2e6ec7b"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/rogue_eye.json"
+hash = "aa8902ff4f62a9a675ddbdb0e5fd5ea9c074c38404ebe80f83caef137a5d09b8"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/undead_eye.json"
+hash = "2e04c24b1186d9c5103ef79ceb167b95eba7bfc69951b664c1f52da23d1f0b59"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/witch_eye.json"
+hash = "6b8b0f2666104bd1fe2f589e9d4b422af464007e4e1b618eece869c80684723f"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/wither_eye.json"
+hash = "7f46137145fe1e360142661861c8ee424da14756b5f31650d4e0d203fea5505e"
+
+[[files]]
 file = "datapacks/sbs-core/data/sbs_core/predicate/era_7/five.json"
 hash = "b96ed7c96417725abca9f1aef98e143bdc95f32642625d087682bf8c522f59bd"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/predicate/era_7/reactor.json"
 hash = "d182b0e5c375320021da3180d5da5aa761ed37424d4c1576e1e0b0f6d4c4fd15"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/predicate/era_8/enabled.json"
+hash = "d9b38077c827b18c8c3f721dfe3090febf782cd5a82eef1a99b820380880e325"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/recipe/diamond_from_dust.json"

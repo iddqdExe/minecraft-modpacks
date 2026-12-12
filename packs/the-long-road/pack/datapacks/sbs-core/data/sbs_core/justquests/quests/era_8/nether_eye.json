@@ -1,0 +1,34 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism",
+        "aether_ii",
+        "endrem",
+        "mr_true_ending",
+        "sbs_core"
+      ]
+    }
+  ],
+  "title": "Око Ада",
+  "description": "Испытание на выбор\nДождись выстрела гаста. Отбей летящий огненный шар обратно в него.\nИменно возвращённый шар должен убить гаста. Если после попадания добить его стрелой, Око не достанется.",
+  "icon": "minecraft:fire_charge",
+  "sort": 150,
+  "requires": [
+    "sbs_core:era_7/gate"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:gain_advancement",
+      "advancement": "sbs_core:era_8/nether_eye",
+      "label": "Победить гаста отражённым огненным шаром"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 20
+    }
+  ]
+}

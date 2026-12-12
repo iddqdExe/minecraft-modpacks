@@ -1,0 +1,39 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism",
+        "aether_ii",
+        "endrem",
+        "mr_true_ending",
+        "sbs_core"
+      ]
+    }
+  ],
+  "title": "Око Нежити",
+  "description": "Испытание на выбор\nУкрой зомби-жителя от солнца и других зомби. Брось в него взрывное зелье слабости, затем дай ему обычное золотое яблоко.\nДождись, пока он снова станет жителем. Тот, кто дал яблоко, должен быть в игре в момент выздоровления.",
+  "icon": "minecraft:golden_apple",
+  "sort": 160,
+  "requires": [
+    "sbs_core:era_7/gate"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:gain_advancement",
+      "advancement": "sbs_core:era_8/undead_eye",
+      "label": "Вылечить зомби-жителя"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 20
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:baked_potato",
+      "count": 6
+    }
+  ]
+}
