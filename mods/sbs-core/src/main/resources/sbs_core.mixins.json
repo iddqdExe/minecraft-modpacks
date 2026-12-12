@@ -4,6 +4,7 @@
 	"package": "io.github.iddqdexe.sbscore.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"BlockMixin",
 		"FoodDataMixin",
 		"PlayerMixin"
 	],

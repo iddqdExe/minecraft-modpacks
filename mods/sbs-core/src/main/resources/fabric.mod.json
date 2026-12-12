@@ -3,7 +3,7 @@
 	"id": "sbs_core",
 	"version": "${version}",
 	"name": "SBS Core",
-	"description": "Rules of iddqdExe's modpack The Long Road that a datapack cannot do. Chest, archaeology and vault loot: iron and gold become copper, diamonds lapis, emeralds amethyst, netherite quartz; iron, chainmail, diamond and netherite gear becomes copper gear; golden apples become apples; enchantments are removed. Smithing Progression workshops are left as they are. Hunger bar grows with level like health: 3 shanks at start, +1 per 5 levels, 10 at level 35; regeneration and sprint thresholds scale with the bar. Adds diamond dust: Create crushing wheels turn diamond ore into it, and the pack's datapack sinters it into diamonds over a superheated blaze burner.",
+	"description": "Rules of iddqdExe's modpack The Long Road that a datapack cannot do. Chest, archaeology and vault loot: iron and gold become copper, diamonds lapis, emeralds amethyst, netherite quartz; iron, chainmail, diamond and netherite gear becomes copper gear; golden apples become apples; enchantments are removed. Smithing Progression workshops are left as they are. Hunger bar grows with level like health: 3 shanks at start, +1 per 5 levels, 10 at level 35; regeneration and sprint thresholds scale with the bar. Adds diamond dust: Create crushing wheels turn diamond ore into it, and the pack's datapack sinters it into diamonds over a superheated blaze burner. Diamond dust and diamond ore are fire resistant, so a Create fan over lava does not burn them. Blocks in the tag sbs_core:no_block_experience drop no experience when broken.",
 	"authors": [
 		"iddqdExe"
 	],
@@ -30,6 +30,7 @@
 		"minecraft": "~26.3",
 		"java": ">=25",
 		"fabric-loot-api-v3": "*",
-		"fabric-creative-tab-api-v1": "*"
+		"fabric-creative-tab-api-v1": "*",
+		"fabric-item-api-v1": "*"
 	}
 }

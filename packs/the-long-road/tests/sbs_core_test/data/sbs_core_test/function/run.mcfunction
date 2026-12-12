@@ -6,6 +6,7 @@ execute at @e[type=marker,tag=sbs_test,limit=1] run fill ~ ~-1 ~2 ~15 ~-1 ~12 mi
 execute at @e[type=marker,tag=sbs_test,limit=1] run fill ~ ~ ~2 ~15 ~3 ~12 minecraft:air
 function sbs_core_test:furnaces/setup
 function sbs_core_test:loot
+function sbs_core_test:xp
 function sbs_core_test:drill
 function sbs_core_test:fan
 schedule function sbs_core_test:furnaces/check 300t

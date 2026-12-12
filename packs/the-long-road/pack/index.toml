@@ -223,6 +223,10 @@ file = "datapacks/sbs-core/data/sbs_core/recipe/diamond_from_dust.json"
 hash = "7467b512fe16d779ab56f647fc4203abeca7067202202f1d197273493f4155a6"
 
 [[files]]
+file = "datapacks/sbs-core/data/sbs_core/tags/block/no_block_experience.json"
+hash = "6cecf9524c06761bc89cebe726e9d580f3a2f1b7378a21b6a52b7c5e216d860f"
+
+[[files]]
 file = "datapacks/sbs-core/pack.mcmeta"
 hash = "e66795e15beea668bfae885d208300a9a14e82fb396e417b2418b77d103ec5b5"
 
