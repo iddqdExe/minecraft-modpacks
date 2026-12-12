@@ -7,9 +7,12 @@
     "environment": "server",
     "entrypoints": {
         "main": ["mekanism.port.tests.Rig"],
-        "fabric-gametest": ["mekanism.port.tests.DeepEvaporationTests",
+        "fabric-gametest": [
+            "mekanism.port.tests.DeepEvaporationTests",
             "mekanism.port.tests.DeepLineTests",
-            "mekanism.port.tests.DeepAlloyTests"]
+            "mekanism.port.tests.DeepAlloyTests",
+            "mekanism.port.tests.DeepShortageTests"
+        ]
     },
     "depends": { "mekanism": "*" },
     "breaks": { "mekanismgenerators": "*" }

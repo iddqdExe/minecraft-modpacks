@@ -13,6 +13,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.GameTestSequence;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import org.jspecify.annotations.Nullable;
 
 import static mekanism.common.lib.transmitter.TransmissionType.*;
 import static mekanism.common.registries.MekanismBlocks.*;
@@ -43,7 +44,18 @@ final class DeepSlurryLine extends DeepLine {
         side(crystallizer, CHEMICAL, WEST, INPUT);
     }
 
-    private void produceAcid(GameTestSequence sequence) {
+    void continuousDissolution() {
+        eject(chamber, CHEMICAL, EAST, OUTPUT);
+        eject(washer, CHEMICAL, EAST, OUTPUT);
+        eject(crystallizer, ITEM, EAST, OUTPUT);
+        continuous(5, () -> {
+            produceAcid(null);
+            water(WASH, 5_000);
+            supply(DISSOLVE, UP, Items.DEEPSLATE_IRON_ORE, 1);
+        });
+    }
+
+    private void produceAcid(@Nullable GameTestSequence sequence) {
         BlockPos mix = DISSOLVE.south(2);
         var crusher = machine(mix.west(2), CRUSHER.value(), TileEntityCrusher.class);
         side(crusher, ITEM, UP, INPUT);
@@ -64,6 +76,15 @@ final class DeepSlurryLine extends DeepLine {
         supply(mix.west(2), UP, Items.SULFUR, 1);
         water(mix.east(), 400);
         water(mix.north().east(), 400);
+        if (sequence == null) {
+            eject(crusher, ITEM, EAST, OUTPUT);
+            eject(oxidizer, CHEMICAL, EAST, OUTPUT);
+            eject(oxygen, CHEMICAL, WEST, OUTPUT_2);
+            eject(trioxide, CHEMICAL, NORTH, OUTPUT);
+            eject(rotary, CHEMICAL, WEST, OUTPUT);
+            eject(acid, CHEMICAL, NORTH, OUTPUT);
+            return;
+        }
         release(sequence, crusher, "dust_sulfur", 4);
         sequence.thenWaitUntil(() -> {
             gas(oxidizer.gasTank, "sulfur_dioxide", 400);
@@ -133,7 +154,7 @@ final class DeepSlurryLine extends DeepLine {
     void dissolve(Item ore, int count, int slurry, int waterMb, int crystals) {
         var sequence = wash(ore, count, slurry, waterMb);
         sequence.thenWaitUntil(() -> batch(crystallizer, item("crystal_iron"), 1))
-          .thenExecute(() -> gas(crystallizer.inputTank, "clean_iron", slurry - 200));
+                .thenExecute(() -> gas(crystallizer.inputTank, "clean_iron", slurry - 200));
         release(sequence, crystallizer, "crystal_iron", crystals);
         sequence.thenExecute(() -> {
             test.assertTrue(washer.outputTank.isEmpty() && crystallizer.inputTank.isEmpty(), "Остаток чистой суспензии");

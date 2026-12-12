@@ -36,4 +36,14 @@ public class DeepLineTests {
     public void dissolveBlock(GameTestHelper test) {
         new DeepSlurryLine(test).dissolve(Items.RAW_IRON_BLOCK, 1, 6_000, 30_000, 30);
     }
+
+    @GameTest(structure = ROOM, maxTicks = 5_000)
+    public void continuousInjection(GameTestHelper test) {
+        new DeepLine(test).continuousInjection();
+    }
+
+    @GameTest(structure = ROOM, maxTicks = 7_000)
+    public void continuousDissolution(GameTestHelper test) {
+        new DeepSlurryLine(test).continuousDissolution();
+    }
 }

@@ -79,11 +79,43 @@ class DeepLine extends DeepRig {
         finish(prepare(), ore, count, ingots);
     }
 
+    // При непрерывной работе все выходы открыты до подачи сырья. Тест только наблюдает за бочкой.
+    void continuousInjection() {
+        continuous(4, () -> supply(INJECT, WEST, Items.DEEPSLATE_IRON_ORE, 1));
+    }
+
+    void continuous(int ingots, Runnable start) {
+        water.getConfig().getConfig(CHEMICAL).setEjecting(true);
+        eject(chloride, CHEMICAL, SOUTH, OUTPUT);
+        for (var tile : new TileEntityConfigurableMachine[]{injector, purifier, crusher, enricher, furnace}) {
+            eject(tile, ITEM, EAST, OUTPUT);
+        }
+        test.startSequence().thenWaitUntil(tower::formed).thenExecute(() -> {
+            startTower();
+            water(INJECT.north().east(), 2_000);
+            start.run();
+        }).thenWaitUntil(() -> test.assertValueEqual(barrel.countItem(Items.IRON_INGOT), ingots, "Непрерывная линия"))
+          .thenExecuteAfter(250, () -> {
+              empty(injector);
+              empty(purifier);
+              empty(crusher);
+              empty(enricher);
+              empty(furnace);
+              test.assertValueEqual(barrel.countItem(Items.IRON_INGOT), ingots, "Лишние слитки");
+              gas(brine.leftTank, "sodium", 1_000);
+              System.out.println("Deep continuous deepslate -> " + ingots + " iron, ticks=" + test.getTick());
+          }).thenSucceed();
+    }
+
+    private void startTower() {
+        tower.water(100_000);
+        tower.connect();
+        for (int tick = 1; tick <= 250; tick++) test.runAfterDelay(tick, tower::heat);
+    }
+
     GameTestSequence prepare() {
         return test.startSequence().thenWaitUntil(tower::formed).thenExecute(() -> {
-            tower.water(100_000);
-            tower.connect();
-            for (int tick = 1; tick <= 250; tick++) test.runAfterDelay(tick, tower::heat);
+            startTower();
             water(INJECT.north().east(), 2);
         }).thenWaitUntil(() -> {
             gas(water.leftTank, "hydrogen", 2);
