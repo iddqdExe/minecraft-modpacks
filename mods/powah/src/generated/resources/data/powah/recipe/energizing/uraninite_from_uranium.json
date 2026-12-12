@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:tags_populated",
+      "registry": "minecraft:item",
+      "values": [
+        "c:ingots/uranium"
+      ]
+    }
+  ],
+  "type": "powah:energizing",
+  "energy": 30000,
+  "ingredients": [
+    "#c:ingots/uranium"
+  ],
+  "result": {
+    "id": "powah:uraninite"
+  }
+}

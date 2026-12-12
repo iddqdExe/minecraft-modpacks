@@ -1,0 +1,7 @@
+classTweaker v1 official
+
+# Перенесено из accesstransformer.cfg NeoForge-версии Powah
+accessible field net/minecraft/world/inventory/AbstractContainerMenu stateId I
+accessible method net/minecraft/data/worldgen/placement/OrePlacements commonOrePlacement (ILnet/minecraft/world/level/levelgen/placement/PlacementModifier;)Ljava/util/List;
+# NeoForge делает поле публичным; Powah читает жидкость ведра для JEI
+accessible field net/minecraft/world/item/BucketItem content Lnet/minecraft/world/level/material/Fluid;

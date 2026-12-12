@@ -1,0 +1,33 @@
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# idea
+out
+*.ipr
+*.iws
+*.iml
+.idea
+
+# vscode
+.vscode
+
+# gradle
+build
+.gradle
+
+# other
+eclipse
+/run
+# логи Minecraft из юнит-тестов (fabric-loader-junit пишет их в папку проекта)
+/logs
+jars
+
+# Files from Forge MDK
+forge*changelog.txt
+
+.cache
