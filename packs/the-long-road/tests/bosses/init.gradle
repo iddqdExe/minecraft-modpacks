@@ -1,11 +1,17 @@
-// Из mods/sbs-core: gradlew runGameTest --no-configuration-cache -PacceptGameTestEula=true -I ../../packs/the-long-road/tests/bosses/init.gradle
+// Запуск из mods/sbs-core через -I. Параметры обоих режимов см. в README.md рядом.
 // В jar мода и в pack/ обвязка не попадает.
 beforeProject { project ->
 	if (project.name != 'sbs-core') return
 	project.afterEvaluate {
 		def tests = project.file('../../packs/the-long-road/tests/bosses')
-		def suite = 'regression'
-		def mod = 'tlr_bosses_test'
+		def party = project.hasProperty('bossParty')
+		def suite = party ? 'party' : 'regression'
+		def mod = party ? 'tlr_party_test' : 'tlr_bosses_test'
+		def source = party ? new File(tests, 'party') : tests
+		def original = project.providers.systemProperty('aether.original').orNull
+		if (party && (!original || !project.file(original).isFile())) {
+			throw new GradleException('Для -PbossParty нужен оригинал Aether II через -Daether.original=<путь к jar>')
+		}
 		def run = "build/bosses/${suite}-${UUID.randomUUID().toString().take(8)}"
 		def report = project.file("$run/server.xml")
 		def mods = project.providers.gradleProperty('bossMods').orElse('').get().tokenize(File.pathSeparator)
@@ -20,8 +26,8 @@ beforeProject { project ->
 			eula = project.providers.gradleProperty('acceptGameTestEula').map { it.toBoolean() }.getOrElse(false)
 		}
 		project.sourceSets.gametest {
-			java.setSrcDirs([new File(tests, 'shared'), new File(tests, 'java')])
-			resources.setSrcDirs([new File(tests, 'resources')])
+			java.setSrcDirs([new File(tests, 'shared'), new File(source, 'java')])
+			resources.setSrcDirs([new File(source, 'resources')])
 			java.destinationDirectory.set(project.layout.buildDirectory.dir("classes/java/bosses/$suite"))
 			output.resourcesDir = project.file("build/resources/bosses/$suite")
 		}
@@ -36,6 +42,7 @@ beforeProject { project ->
 			runDir run
 			vmArg '-Djava.awt.headless=true'
 			vmArg '-Dnitrogen.offline=true'
+			if (original) vmArg '-Daether.original=' + project.file(original).absolutePath
 		}
 		project.tasks.named('runGameTest') {
 			systemProperty 'fabric-api.gametest.report-file', report.absolutePath
@@ -50,7 +57,7 @@ beforeProject { project ->
 				def xml = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(report)
 				def cases = xml.getElementsByTagName('testcase')
 				def count = (0..<cases.length).count { cases.item(it).getAttribute('name').startsWith(mod + ':') }
-				if (count != 6 || ['failure', 'error', 'skipped'].any { xml.getElementsByTagName(it).length }) {
+				if (count != (party ? 1 : 6) || ['failure', 'error', 'skipped'].any { xml.getElementsByTagName(it).length }) {
 					throw new GradleException("Проверьте результаты GameTest: $report")
 				}
 				logger.lifecycle("Пройдено тестов $mod — $count")
