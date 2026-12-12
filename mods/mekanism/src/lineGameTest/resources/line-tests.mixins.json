@@ -2,6 +2,6 @@
   "required": true,
   "package": "mekanism.port.tests.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": ["NeighborProbeMixin"],
+  "mixins": ["NeighborProbeMixin", "BucketRefusalMixin", "PickupSoundMixin"],
   "injectors": { "defaultRequire": 1 }
 }

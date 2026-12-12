@@ -7,7 +7,7 @@
     "environment": "server",
     "entrypoints": {
         "main": ["mekanism.port.tests.Rig"],
-        "fabric-gametest": ["mekanism.port.tests.NetworkTests", "mekanism.port.tests.ProductionTests"]
+        "fabric-gametest": ["mekanism.port.tests.NetworkTests", "mekanism.port.tests.ProductionTests", "mekanism.port.tests.PickupTests"]
     },
     "mixins": ["line-tests.mixins.json"],
     "depends": { "mekanism": "*", "powah": "*" }
