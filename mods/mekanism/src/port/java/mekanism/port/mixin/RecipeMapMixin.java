@@ -1,17 +1,16 @@
 package mekanism.port.mixin;
 
-import mekanism.port.core.RecipeSerializersPayload;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeMap;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.gen.Accessor;
 
-@Mixin(RecipeMap.class)
-abstract class RecipeMapMixin {
-    // Fabric строит индекс по сериализаторам на выходе из RecipeMap.create, после конструктора.
-    @Inject(method = "<init>", at = @At("RETURN"))
-    private void mekanism$selectRecipes(CallbackInfo ci) {
-        RecipeSerializersPayload.from(((RecipeMap) (Object) this).values()).enableKnownSerializers();
-    }
+// Fabric Recipe API строит индекс до SERVER_STARTING и до конца /reload.
+@Mixin(value = RecipeMap.class, priority = 1100)
+public interface RecipeMapMixin {
+    @Accessor("bySyncedSerializer")
+    Map<RecipeSerializer<?>, List<RecipeHolder<?>>> mekanism$serializerIndex();
 }

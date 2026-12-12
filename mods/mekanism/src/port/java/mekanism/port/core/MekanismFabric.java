@@ -23,8 +23,6 @@ import mekanism.port.neo.registries.datamaps.RegisterDataMapTypesEvent;
 import mekanism.port.neo.server.ServerLifecycleHooks;
 import mekanism.port.neo.server.permission.events.PermissionGatherEvent;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
-import net.minecraft.core.registries.BuiltInRegistries;
 
 public final class MekanismFabric implements ModInitializer {
     @Override
@@ -54,18 +52,7 @@ public final class MekanismFabric implements ModInitializer {
         ServerEvents.register();
         RegisterPayloadHandlersEvent.register(bus);
         RecipeSerializersPayload.register();
-        synchronizeRecipes();
         bus.post(new FMLCommonSetupEvent()).runTasks();
         bus.post(new InterModEnqueueEvent());
-    }
-
-    private static void synchronizeRecipes() {
-        // CRAFTING и SMELTING выбираются по типу в RecipeMapMixin.
-        BuiltInRegistries.RECIPE_SERIALIZER.entrySet().forEach(entry -> {
-            var id = entry.getKey().identifier();
-            if (id.getNamespace().equals(Mekanism.MODID)) {
-                RecipeSynchronization.synchronizeRecipeSerializer(entry.getValue());
-            }
-        });
     }
 }
