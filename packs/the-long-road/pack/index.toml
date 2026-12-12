@@ -627,6 +627,10 @@ file = "datapacks/sbs-core/data/sbs_core/advancement/era_9/survey.json"
 hash = "242784e106f07368d17ea2ca0a850531c006bc3b61298031c69d5a16dd4f6391"
 
 [[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_9/upgrade.json"
+hash = "d8cc7194b8e7e8d521e96fd72efa8c0afad19d58e9ae89733f1591122bb443f5"
+
+[[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/bosses/guardian_eye.mcfunction"
 hash = "3d9235702917cf4136d449b2e32e17d18b5a819d2c0699dbfd024aaf92974755"
 
@@ -1124,7 +1128,7 @@ hash = "7f46137145fe1e360142661861c8ee424da14756b5f31650d4e0d203fea5505e"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_9/ingot.json"
-hash = "9cb7fbeeb844165e1365b1fc35ce2885a707310b0f9174a7e1a38e406d41f58a"
+hash = "7300b1a883e08cc938a7fe76def4c4931a4b2f4ba9815ea1c8f38ef549ecab5e"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_9/islands.json"
@@ -1132,7 +1136,7 @@ hash = "374ca590864abf6192bf6a6cbaa726f64efa7eadfdb9e6999af91b27a6eabd01"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_9/ore.json"
-hash = "6e62c950a75743e8b5022c686924c4085936e0ba529c2ddf0d69d754839d8ee1"
+hash = "b115175c4df746e92764f8d74c4d6b1f39e43b1c3ca4baa0f326ceccc75a11ea"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_9/scrap.json"
@@ -1141,6 +1145,10 @@ hash = "ee66c841de0eb283bb60edc4cd531f37b26f60afe2787451c530e7134e463dbc"
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_9/survey.json"
 hash = "ecc5c3919732a5edc54e60cf524ce499d3a1a2aa40a5252037a179baface8ae5"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_9/upgrade.json"
+hash = "03a2f59fef02735ee28359009ad946c351c8207eda25e6306dd5dff776f5cfa2"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/predicate/era_7/five.json"

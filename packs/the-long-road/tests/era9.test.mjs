@@ -17,7 +17,9 @@ const route = {
   ore: [id('islands'), id('ore')],
   scrap: [id('ore'), 'enderitemod:enderite_scrap'],
   ingot: [id('scrap'), 'enderitemod:obtain_enderite_ingot'],
+  upgrade: [id('ingot'), id('upgrade')],
 };
+const hidden = ['islands', 'survey', 'ore', 'upgrade'];
 
 test('врата после дракона ведут на острова без обещания будущей главы', () => {
   assert.doesNotMatch(gate.description, /появятся в обновлении/);
@@ -61,10 +63,10 @@ test('командный финал без десятых врат, развед
 test('все ресурсы финала условны, в том числе отметки с предметами и структурами модов', () => {
   const required = [...gate['fabric:load_conditions'][0].values,
     'justquests', 'smithing_progression', 'stellarity', 'enderitemod'];
-  for (const entry of [...Object.keys(route).map(quest), ...['islands', 'survey', 'ore'].map(mark)]) {
+  for (const entry of [...Object.keys(route).map(quest), ...hidden.map(mark)]) {
     assert.deepEqual(entry['fabric:load_conditions'], [{ condition: 'fabric:all_mods_loaded', values: required }]);
   }
-  for (const name of ['islands', 'survey', 'ore']) {
+  for (const name of hidden) {
     assert.equal(mark(name).display, undefined);
     assert.equal(mark(name).rewards, undefined);
   }
@@ -97,6 +99,21 @@ test('добыча треснувшей руды, плавильная печь 
   assert.deepEqual(collect.conditions.items, [{ items: 'enderitemod:cracked_enderite_ore' }]);
   assert.match(quest('ore').description, /взрыв/i);
   assert.match(quest('ore').description, /незеритов[а-яё]* кирк/i);
+  assert.match(quest('ore').description, /алмазную или незеритовую кирку/);
   assert.match(quest('scrap').description, /плавильн[а-яё]* печ/i);
   assert.match(quest('ingot').description, /4 куска эндеритового лома и 4 алмаза/);
+});
+
+test('кузнечный эпилог после слитка принимает одну вещь на выбор и не требует разведку', () => {
+  const { collect } = mark('upgrade').criteria;
+  assert.equal(collect.trigger, 'minecraft:inventory_changed');
+  const bases = ['pickaxe', 'axe', 'shovel', 'hoe', 'sword', 'spear', 'helmet', 'chestplate', 'leggings', 'boots'];
+  assert.deepEqual(collect.conditions.items, [{ items: bases.map(base => 'enderitemod:enderite_' + base) }]);
+  const { description } = quest('upgrade');
+  assert.match(description, /необязательно/i);
+  assert.match(description, /шаблон.*город[а-яё]* Края.*не в каждом/i);
+  assert.match(description, /шаблон, незеритовую кирку и эндеритовый слиток/);
+  assert.match(description, /ступен[ьи]/);
+  assert.match(quest('ingot').description, /Netherite Pickaxe Upgrade Template, алмазную кирку и Netherforged Core/);
+  assert.doesNotMatch(quest('ingot').description, /последний этап/);
 });
