@@ -1,1 +1,6 @@
-{ "values": ["sbs_core:load"] }
+{
+  "values": [
+    "sbs_core:load",
+    { "id": "sbs_core:dragon/load", "required": false }
+  ]
+}
