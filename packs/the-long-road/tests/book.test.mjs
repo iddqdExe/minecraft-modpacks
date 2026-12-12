@@ -36,6 +36,7 @@ test('медная броня — улучшение кожаной (врата 
 test('приветствие не приписывает другу все квесты глав', () => {
   assert.doesNotMatch(text('era_0/welcome'), /написал WurfilaXDD/);
   assert.match(text('era_0/welcome'), /основаны/);
+  assert.match(text('era_0/welcome'), /глав 0–6.*WurfilaXDD/);
 });
 
 // Глава 6 «Энергия» (эпоха 6): квесты друга по Oritech и Powah под эту сборку.
@@ -142,6 +143,59 @@ test('руды ×2: 2 пыли с сырого металла и алмазна�
 test('мотор руками — из чугуна и точного механизма', () => {
   assert.match(text('era_6/motor'), /чугун/i);
   assert.match(text('era_6/motor'), /точн[а-яё]* механизм/i);
+});
+
+test('первая катушка и латунный корпус доступны до стали', () => {
+  const coil = text('era_6/nickel_coil');
+  assert.match(coil, /6 слитков никеля.*3 слитка чугуна.*4 катушки/i);
+  assert.match(coil, /генератор.*электропеч.*латунн[а-яё]* корпус/i);
+});
+
+test('ядра ставятся по одному ПКМ, для проверки сборки нужен ещё один щелчок', () => {
+  const cores = text('era_6/cores');
+  assert.match(cores, /ядр[а-яё]*.*ПКМ по главному блоку/i);
+  assert.match(cores, /ещё раз.*ПКМ.*провер/i);
+  assert.doesNotMatch(cores, /появятся полупрозрачные/);
+});
+
+test('при layeredExtenders = false лимит расширителей общий для всех сторон', () => {
+  const config = fs.readFileSync(path.join(here, '../pack/config/oritech-common.toml'), 'utf8');
+  assert.match(config, /^\s*layeredExtenders\s*=\s*false\s*$/m);
+  for (const id of ['era_6/cores', 'era_6/addons']) {
+    assert.match(text(id), /средн[а-яё]* качеств[а-яё]* ядер.*вниз/i);
+    assert.doesNotMatch(text(id), /сло[яёе]/i);
+  }
+  assert.match(text('era_6/addons'), /разн[а-яё]* сторон[а-яё]*.*два места/i);
+});
+
+test('Powah требует Furnator и ячейку Basic, затем сферу и два стержня Basic', () => {
+  const gen = quest('era_6/powah_gen');
+  assert.deepEqual(gen.objectives, [have('powah:furnator_basic', 1), have('powah:energy_cell_basic', 1)]);
+  assert.match(gen.description, /задания.*Furnator \(Basic\).*Energy Cell \(Basic\)/i);
+  assert.match(gen.description, /термогенератор.*не засчит/i);
+  const orb = quest('era_6/powah_orb');
+  assert.deepEqual(orb.objectives, [have('powah:energizing_orb', 1), have('powah:energizing_rod_basic', 2)]);
+  assert.match(orb.description, /два стержня.*Energizing Rod \(Basic\)/i);
+});
+
+test('сталь идёт в моторы из сборщика, НПЗ и ускорение', () => {
+  const steel = text('era_6/unified_steel');
+  assert.match(steel, /мотор[а-яё]* в сборщике.*НПЗ.*Speed Addon/i);
+  assert.doesNotMatch(steel, /сталь нужна сборщику|нужна.*центрифуге/i);
+});
+
+test('джетпак можно собрать с редстоуном и заправить турботопливом', () => {
+  const jetpack = text('era_6/jetpack');
+  assert.match(jetpack, /батаре[а-яё]*.*порох/i);
+  assert.match(jetpack, /блок редстоуна.*два огненных порошка/i);
+  assert.match(jetpack, /турботоплив[а-яё]*.*энерги/i);
+});
+
+test('врата объясняют зачёт каждой четвёрки и получение награды', () => {
+  const gate = text('era_6/gate');
+  assert.match(gate, /каждую четвёрку.*один игрок/i);
+  assert.match(gate, /разные четвёрки.*разных игроков/i);
+  assert.match(gate, /заберите награду/i);
 });
 
 test('врата 5 не обещают главу энергии «вместе с портами»: она уже в книге', () => {
