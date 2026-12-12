@@ -1,5 +1,6 @@
 package io.github.iddqdexe.sbscore.eyes.test;
 
+import com.google.gson.JsonParser;
 import com.mojang.authlib.GameProfile;
 import io.netty.channel.embedded.EmbeddedChannel;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -10,6 +11,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -34,6 +37,8 @@ import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
+import java.io.IOException;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -60,18 +65,18 @@ public class EyesGameTests {
 		return item("endrem:" + name);
 	}
 
-	static ServerPlayer player(GameTestHelper h) {
+	static TestPlayer player(GameTestHelper h) {
 		var id = UUID.randomUUID();
 		return connect(h, new GameProfile(id, "Eyes" + id.toString().substring(0, 8)));
 	}
 
 	// У makeMockServerPlayerInLevel в 26.3 gameMode() всегда CREATIVE.
 	// Подключаем обычного ServerPlayer к игровому серверу через канал в памяти.
-	static ServerPlayer connect(GameTestHelper h, GameProfile profile) {
+	static TestPlayer connect(GameTestHelper h, GameProfile profile) {
 		var level = h.getLevel();
 		var server = level.getServer();
 		var login = CommonListenerCookie.createInitial(profile, false);
-		var player = new ServerPlayer(server, level, profile, login.clientInformation());
+		var player = new TestPlayer(level, login);
 		server.getPlayerList().loadPlayerData(new NameAndId(profile)).ifPresent(tag ->
 				player.load(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), tag)));
 		var connection = new Connection(PacketFlow.SERVERBOUND);
@@ -80,6 +85,20 @@ public class EyesGameTests {
 		player.setGameMode(GameType.SURVIVAL);
 		h.assertTrue(!player.isCreative() && !player.isSpectator(), "Не удалось включить выживание");
 		return player;
+	}
+
+	static final class TestPlayer extends ServerPlayer {
+		private Component overlay;
+
+		TestPlayer(ServerLevel level, CommonListenerCookie login) {
+			super(level.getServer(), level, login.gameProfile(), login.clientInformation());
+		}
+
+		@Override
+		public void sendOverlayMessage(Component message) {
+			overlay = message;
+			super.sendOverlayMessage(message);
+		}
 	}
 
 	@GameTest
@@ -147,7 +166,7 @@ public class EyesGameTests {
 	}
 
 	@GameTest
-	public void twelfthWithoutVictory(GameTestHelper h) {
+	public void twelfthWithoutVictory(GameTestHelper h) throws IOException {
 		if (ENDREM) {
 			var ring = new Ring(h);
 			var user = player(h);
@@ -158,7 +177,19 @@ public class EyesGameTests {
 			ring.assertPortal(!ACTIVE);
 			h.assertValueEqual(stack.getCount(), ACTIVE ? 2 : 1, "Расход двенадцатого глаза без победы");
 			h.assertValueEqual(ring.filled(11), !ACTIVE, "Последняя рамка");
-			if (ACTIVE) h.assertTrue(result == InteractionResult.FAIL, "Нужен явный отказ");
+			if (ACTIVE) {
+				h.assertTrue(result == InteractionResult.FAIL, "Нужен явный отказ");
+				h.assertTrue(user.overlay != null && user.overlay.getContents() instanceof TranslatableContents,
+						"Нет переводимой подсказки");
+				var hint = (TranslatableContents) user.overlay.getContents();
+				h.assertValueEqual(hint.getArgs().length, 1, "Название ока в подсказке");
+				var core = FabricLoader.getInstance().getModContainer("sbs_core").orElseThrow();
+				for (String lang : List.of("ru_ru", "en_us")) {
+					var path = core.findPath("assets/sbs_core/lang/" + lang + ".json").orElseThrow();
+					var text = JsonParser.parseString(Files.readString(path)).getAsJsonObject().get(hint.getKey()).getAsString();
+					h.assertTrue(text.contains("%s") && text.contains(lang.equals("ru_ru") ? "Слайдер" : "Slider"), lang);
+				}
+			}
 		}
 		h.succeed();
 	}
