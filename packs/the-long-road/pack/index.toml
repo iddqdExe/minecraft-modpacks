@@ -699,12 +699,80 @@ file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/unified_steel.j
 hash = "7037d42e54a445111ab605927129c16485682b36c53d289ce958991cbc7ff768"
 
 [[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_7/acid.json"
+hash = "c95eff7272aca75310cf852c46a4640bfa2e5515d432de4dc0188f2726e610e7"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_7/atomic.json"
+hash = "bc91117b4d1ba85fef7f4024ff28f70e8a63cc3b9b243c28304cb1c3904b348c"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_7/brine.json"
+hash = "aac59add6a57c3fb5221c7286db2df484422fb92de4bae88177538e20230b2c4"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_7/casings.json"
+hash = "659941de16ff9f0111f8f89a758118d9c3f2a7c808b5ce75ef4c61cd1817a849"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_7/circuits.json"
+hash = "849f3199200a292a2d19769ea41796eaa5ae05239e896d01b2b25e14dac9e456"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_7/core.json"
+hash = "72d51f4d0e0784417243c8858eb3f9e6a44ff8984e569e02693ab81f053ac981"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_7/crystallizer.json"
+hash = "db03f8f161c8b1616890e001039b32bf736e43faf3f793ec14a7f4d509b73449"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_7/crystals.json"
+hash = "006875afd19d06d3e8b832a88d6a9c74002082b0b3c65d683856fd34f868e3b2"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_7/elite.json"
+hash = "1b9ee16818ec21ffc07b1f1960af616df759eace44c58a8392505cf58ce959fd"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_7/five.json"
+hash = "5b8fa3c40e1ff6860389bf7ca1639c5de1082739dcdf07aaa366ffe6c1bde223"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_7/gate.json"
+hash = "036363ffa8add607921b1eb6189801cfee196ac851e3ef548ed605cec3799d49"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_7/infuser.json"
+hash = "a46b457e37298a8729a14e13f9866a640688a0ae5cdab296930b7247cdd2763e"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_7/osmium.json"
+hash = "be21787eaad18862da0fd1404604f1d33e0045ddb208138451e543695a67ff70"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_7/quad.json"
+hash = "95d054dd5f443226cb28525849c36d6f37f4ab9226d15c6ce65ff26de361c295"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_7/reactor.json"
+hash = "44d99603443a4fc0b7cd1615ca9ca70a681da379b6e062c52f6bdafe23f6d985"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_7/separator.json"
+hash = "50c1366340c755120d4b6fad53baf14fecdb636d0c3774c13fa1da57f1b94d7e"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_7/triple.json"
+hash = "426c9b21e4fc29a6886339af8a5e0f51d6b63323e457069797fe69136ebc1c63"
+
+[[files]]
 file = "datapacks/sbs-core/data/sbs_core/predicate/era_7/five.json"
-hash = "c3581cb5176f1281314c5e4df8676b661f29220b0a2772d35ccf91825212ece8"
+hash = "b96ed7c96417725abca9f1aef98e143bdc95f32642625d087682bf8c522f59bd"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/predicate/era_7/reactor.json"
-hash = "6d4b41ccbd3c58fab80ade9767767a01cbad980379a258e2bb51daa528f1b44a"
+hash = "d182b0e5c375320021da3180d5da5aa761ed37424d4c1576e1e0b0f6d4c4fd15"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/recipe/diamond_from_dust.json"

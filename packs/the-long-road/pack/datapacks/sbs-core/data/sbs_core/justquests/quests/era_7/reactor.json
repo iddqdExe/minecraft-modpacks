@@ -1,0 +1,35 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism"
+      ]
+    }
+  ],
+  "title": "Реактор под нагрузкой",
+  "description": "Какой реактор выбрать\nЗапусти на выбор реактор Powah, ядерный реактор Oritech или реактор деления Mekanism. Дождись, пока реактор начнёт расходовать топливо.\nПроще всего начать с Powah. Из диэлектрического корпуса, четырёх небольших основных конденсаторов и четырёх порций уранинита получишь 4 блока начального реактора. Собери 36 одинаковых блоков в одном инвентаре. Освободи над площадкой 3×3 четыре блока в высоту и поставь первый блок в центре основания.\nПоложи ещё немного уранинита в отсек топлива и подключи к реактору пустую ячейку энергии. Проверь, что она заряжается.",
+  "icon": "minecraft:redstone_block",
+  "sort": 150,
+  "requires": [
+    "sbs_core:era_6/gate"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:gain_advancement",
+      "advancement": "sbs_core:era_7/reactor",
+      "label": "Запустить один реактор"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 85
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:cooked_beef",
+      "count": 6
+    }
+  ]
+}

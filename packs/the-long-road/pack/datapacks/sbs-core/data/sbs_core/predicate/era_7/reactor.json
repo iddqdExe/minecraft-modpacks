@@ -1,9 +1,9 @@
 {
-  "condition": "minecraft:int_value_check",
+  "type": "minecraft:int_value_check",
   "value": {
     "type": "minecraft:score",
     "target": { "type": "minecraft:fixed", "name": "#reactor" },
     "score": "tlr_tech"
   },
-  "range": 1
+  "test": 1
 }

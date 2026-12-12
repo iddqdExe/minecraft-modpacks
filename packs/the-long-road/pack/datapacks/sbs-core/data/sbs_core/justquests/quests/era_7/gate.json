@@ -1,0 +1,50 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism"
+      ]
+    }
+  ],
+  "title": "ВРАТА ЭПОХИ 8 · Дракон",
+  "description": "Дорога в Aether\nПримите командное задание кнопкой в чате. Проведите железную руду по полной линии ×5 до слитков и запустите один реактор на выбор. Подойдут Powah, Oritech или реактор деления Mekanism.\nМожно разделить работу и запускать установки в любом порядке. Мир помнит оба запуска, даже если вы остановили машины или взяли задание позже. Дайте книге несколько секунд на проверку.\nЗаберите награду, чтобы открыть главу «Эпоха 8 · Дракон». Возьмите ядро телепортации к рамке из светокамня. За ней вас ждут острова Aether.",
+  "icon": "minecraft:glowstone",
+  "sort": 170,
+  "team": true,
+  "requires": [
+    "sbs_core:era_6/gate"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:gain_advancement",
+      "advancement": "sbs_core:era_7/five",
+      "label": "Запустить полную линию ×5"
+    },
+    {
+      "type": "justquests:gain_advancement",
+      "advancement": "sbs_core:era_7/reactor",
+      "label": "Запустить один реактор"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 100
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:cooked_beef",
+      "count": 12
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "mekanism:basic_pressurized_tube",
+      "count": 16
+    },
+    {
+      "type": "justquests:command",
+      "command": "function sbs_core:era/open_8"
+    }
+  ]
+}
