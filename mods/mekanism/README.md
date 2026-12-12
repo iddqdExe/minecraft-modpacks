@@ -1,11 +1,13 @@
 # Mekanism 10.8.0 alpha · Fabric 26.3
 
-Порт ядра для эпохи 7 The Long Road в ветке `port/mekanism-generators`. В сборку не добавлен.
-Отдельный [модуль Generators](generators/README.md) совмещён с ядром шага 4 (`d23eca9d`).
-На 12.12.2026 внесены исправления по ревью шага 4. Серверные проверки охватывают [металлургический наполнитель](original/src/main/java/mekanism/common/tile/machine/TileEntityMetallurgicInfuser.java),
-генерацию руд, сети и автоматическую переработку железной руды ×3 на исходных машинах и фабриках.
-В `runClient` на Vulkan проверены открытие 11 экранов шага 4 и смена рецептов по сети.
-Стенд The Long Road с шейдером не проверен.
+Порт ядра для эпохи 7 The Long Road. В сборку не добавлен. Ветка `codex/mek-combined`
+объединяет шаг 4 и отдельный [модуль Generators](generators/README.md) с исправлением
+перезагрузки топлива (`49ac6018`), [переработку ×4 и ×5](src/deepGameTest/README.md) (`31534aee`),
+игровые события (`bb47cb56`), [хранилища](src/storageGameTest) (`bb8871b1`) и [JEI](#jei) (`057174bd`).
+Серверные проверки также охватывают [металлургический наполнитель](original/src/main/java/mekanism/common/tile/machine/TileEntityMetallurgicInfuser.java),
+генерацию руд, сети и линию ×3 на исходных машинах и фабриках.
+На шаге 4 в `runClient` на Vulkan проверены открытие 11 экранов и смена рецептов по сети.
+Оконная проверка объединённой версии и стенд The Long Road с шейдером отложены.
 
 ## Происхождение
 
@@ -17,7 +19,7 @@
 - Шимы из Oritech под CC0, коммит `b9c8afe0`. [Происхождение всех 73 файлов](tools/oritech.tsv)
   с хешами до и после смены имён. [Загрузчик data maps](src/port/java/mekanism/port/neo/registries/datamaps)
   написан для этого порта. Изменения хаба под [MIT](LICENSE).
-- Источники Gradle — `original/src/api/java`, `original/src/main/java`, `src/port/java`.
+- Источники Gradle — `original/src/api/java`, `original/src/main/java`, `src/port/java`, `src/jei/java`.
   После приёмки 3d прототип удалён. Источник ревизии для jar хранится в [tools/REVISION](tools/REVISION).
 - Оригинальные компоненты, меню и рецепты остаются в ядре. [Примечания к рецептам и сети](tools/recipe-port.md).
   [Преобразователь](tools/convert-data.mjs) пишет в `build/converted-data` без изменения исходных ресурсов.
@@ -78,10 +80,15 @@
 При наличии сети их готовит `prepareJeiTestMods -PjeiGameTest`.
 
 ```powershell
-.\gradlew.bat jeiCodecTest -PjeiGameTest
+.\gradlew.bat jeiGameTestJar jeiCodecTest -PjeiGameTest
 .\gradlew.bat runGameTest -PjeiGameTest
+.\gradlew.bat runGameTest -PcheckWorldData -PjeiGameTest
 .\gradlew.bat runClient -PjeiGameTest
 ```
+
+Параметр `-PjeiGameTest` добавляет JEI и MezzConfig на тестовый сервер с теми же сценариями.
+Миры и XML этого сервера лежат отдельно в `build/jei/build/gametest`, в том числе `server` и `data`.
+Первые три команды работают без окна. Обычный `test` проверяет изоляцию ядра без JEI.
 
 Оконный тест подключает отдельный наблюдающий плагин в `build/gametest/jei`.
 Он сверяет клиентские рецепты с поиском JEI, создаёт макеты, повторяет сценарий `LateRecipe`
@@ -195,7 +202,13 @@ node tools/verify-upstream.mjs
 .\gradlew.bat runGameTest -PcheckWorldData
 .\gradlew.bat runGameTest -PworldgenGameTest
 .\gradlew.bat runGameTest -PlineGameTest
+.\gradlew.bat runGameTest -PdeepGameTest
+.\gradlew.bat runGameTest -PdeepGameTest -Pcheckpoint=save
+.\gradlew.bat runGameTest -PdeepGameTest -Pcheckpoint=resume
 .\gradlew.bat runGameTest -PeventGameTest
+.\gradlew.bat runGameTest -PstorageGameTest
+.\gradlew.bat runGameTest -PstorageGameTest=save
+.\gradlew.bat runGameTest -PstorageGameTest=resume
 .\gradlew.bat test upstreamTest jar verifyInfuserJar
 .\gradlew.bat runGameTest -PupstreamGameTest
 .\gradlew.bat runGameTest
@@ -206,8 +219,19 @@ node tools/verify-upstream.mjs
 `test` проверяет 16 приёмочных и 9 новых сценариев, `portTest` — 24 проверки адаптеров.
 Полный `build` включает оба набора, `upstreamTest`, обычные 20 GameTest и проверку содержимого jar
 (7 319 исходных ресурсов, включая преобразованные, два для вёдер и служба JEI, всего 7 322).
-Все серверные прогоны изолированы под `build/gametest`.
+Без JEI серверы используют отдельные миры под `build/gametest`. Для каждой пары `save` и `resume`
+нужны один и тот же чистый HEAD, каталог мира и набор модов. У каждого запуска свой XML в `reports`.
+Клиентские тесты без запуска игры компилируют `gametestClasses -PscreenGameTest`,
+`generatorsClientTestJar -PgeneratorsClientTest` и `jeiGameTestJar -PjeiGameTest` по отдельности.
 
+- `deep` запускает [11 проверок глубокой переработки](src/deepGameTest/README.md) без Generators
+  и Powah. В `deep-checkpoint` две JVM проверяют паузу в середине кристаллизации и выход
+  пяти слитков после повторной загрузки мира.
+- `storage` запускает [14 проверок хранилищ](src/storageGameTest/java/mekanism/port/storage),
+  включая диски QIO, права, маршрутизацию, выгрузку чанка, личный сундук, бак и матрицу.
+  В `storage-world` [отдельный сценарий](src/storageGameTest/java/mekanism/port/storage/WorldTests.java)
+  сохраняет и заново загружает частоты и содержимое, включая 4 294 967 297 предметов одного типа.
+  Фазу задаёт значение `-PstorageGameTest`, добавлять `-Pcheckpoint` не нужно.
 - `events` запускает [восемь проверок игровых событий](src/eventGameTest/java/mekanism/port/tests/GameplayTests.java)
   с обработчиками ядра и без дополнительных модов стенда. Тестовый миксин считает реальные вызовы
   `RadiationEntity.update` без подмены выдачи дозы. `ClientUseMixinTest` проверяет только загрузку
