@@ -4,7 +4,8 @@
 // Печатает «ERROR <квест>: <что не так>», затем «OK <N> quests» или «FAILED <M> errors» (код 1).
 //
 // Правила глав era_N (эпохи сборки The Long Road):
-// - ровно одни врата — квест "team": true, в наградах команда function sbs_core:era/open_{N+1};
+// - в главах 0–8 ровно одни врата с "team": true и командой function sbs_core:era/open_{N+1};
+// - финальная глава 9 допускает совместные задания без перехода в следующую эпоху;
 // - каждый квест главы N>0 прямо или через цепочку requires требует врата главы N−1;
 // - сумма опыта наград (очки) — в пределах ±10 % от бюджета эпохи (XP_BUDGET; глава без бюджета не проверяется).
 // Для всех квестов: есть цели с count > 0; requires ссылаются на существующие квесты; награды не дают
@@ -98,7 +99,13 @@ export function checkQuests(datapack, { removed = [] } = {}) {
   const gates = new Map();
   for (const [n, list] of [...chapters].sort((a, b) => a[0] - b[0])) {
     const gateList = list.filter(([, q]) => q.team === true);
-    if (gateList.length !== 1) { err(`era_${n}`, `era_${n}: ${gateList.length} gates, need 1`); }
+    if (n === 9) {
+      for (const [id, q] of list) {
+        if ((q.rewards ?? []).some((r) => r.type === 'justquests:command' && /^\/?function\s+sbs_core:era\/open_/.test(String(r.command).trim()))) {
+          err(id, 'final chapter must not open another era');
+        }
+      }
+    } else if (gateList.length !== 1) { err(`era_${n}`, `era_${n}: ${gateList.length} gates, need 1`); }
     else {
       const [gid, gate] = gateList[0];
       gates.set(n, gid);

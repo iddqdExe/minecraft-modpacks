@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { checkQuests } from '../check-quests.mjs';
+import { checkQuests, XP_BUDGET } from '../check-quests.mjs';
 
 const xp = (amount) => ({ type: 'justquests:xp', amount });
 const have = (item, count = 1) => ({ type: 'justquests:have_item', item, count });
@@ -53,6 +53,23 @@ test('requires на несуществующий квест', () => {
 test('глава без врат', () => {
   const b = cleanBook(); delete b['era_1/gate'].team;
   has(run(b), 'era_1: 0 gates');
+});
+
+test('командный финал девятой главы требует врат восьмой и не открывает десятую', () => {
+  const b = cleanBook();
+  for (let n = 2; n < 9; n++) {
+    b[`era_${n}/gate`] = {
+      requires: [`sbs_core:era_${n - 1}/gate`], team: true,
+      objectives: [have('minecraft:stone')], rewards: [open(n + 1), xp(XP_BUDGET[n] ?? 10)],
+    };
+  }
+  b['era_9/islands'] = { team: true, requires: ['sbs_core:era_8/gate'], objectives: [have('minecraft:end_stone')] };
+  b['era_9/finish'] = { team: true, requires: ['sbs_core:era_9/islands'], objectives: [have('minecraft:chorus_fruit')] };
+  assert.deepEqual(run(b), []);
+  b['era_9/finish'].rewards = [open(10)];
+  has(run(b), 'final chapter');
+  delete b['era_9/islands'].requires;
+  has(run(b), 'does not require sbs_core:era_8/gate');
 });
 
 test('глава с двумя вратами', () => {
