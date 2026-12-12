@@ -131,6 +131,7 @@ public class AetherIIRenderers {
     public static void registerEntityRenderers() {
         // Blocks
         BlockEntityRendererRegistry.register(AetherIIBlockEntityTypes.SKYROOT_CHEST, SkyrootChestRenderer::new);
+        BlockEntityRendererRegistry.register(AetherIIBlockEntityTypes.SKYROOT_BED, SkyrootBedBlockEntityRenderer::new);
         BlockEntityRendererRegistry.register(AetherIIBlockEntityTypes.MOA_EGG, MoaEggRenderer::new);
         BlockEntityRendererRegistry.register(AetherIIBlockEntityTypes.ALTAR, AltarRenderer::new);
         BlockEntityRendererRegistry.register(AetherIIBlockEntityTypes.ARKENIUM_FORGE, ArkeniumForgeRenderer::new);

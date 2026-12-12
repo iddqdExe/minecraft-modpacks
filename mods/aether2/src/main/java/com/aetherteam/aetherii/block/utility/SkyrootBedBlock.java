@@ -1,5 +1,6 @@
 package com.aetherteam.aetherii.block.utility;
 
+import com.aetherteam.aetherii.blockentity.SkyrootBedBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Util;
@@ -7,7 +8,8 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -16,7 +18,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.Map;
 
-public class SkyrootBedBlock extends BedBlock {
+public class SkyrootBedBlock extends BedBlock implements EntityBlock {
     private static final Map<Direction, VoxelShape> HEAD_SHAPES = Util.make(() -> {
         VoxelShape headboard1 = Block.box(0.0F, 3.0F, 0.0F, 16.0F, 13.0F, 2.0F);
         VoxelShape headboard2 = Block.box(1.0F, 13.0F, 0.0F, 15.0F, 15.0F, 2.0F);
@@ -35,6 +37,17 @@ public class SkyrootBedBlock extends BedBlock {
         this.registerDefaultState(this.getStateDefinition().any().setValue(PART, BedPart.FOOT).setValue(OCCUPIED, false));
     }
 
+    @Override
+    public SkyrootBedBlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new SkyrootBedBlockEntity(pos, state);
+    }
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.INVISIBLE;
+    }
+
+    @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         if (state.getValue(PART) == BedPart.HEAD) {
             return HEAD_SHAPES.get(getConnectedDirection(state).getOpposite());

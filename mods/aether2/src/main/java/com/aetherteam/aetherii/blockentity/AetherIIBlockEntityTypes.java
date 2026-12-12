@@ -43,6 +43,16 @@ public class AetherIIBlockEntityTypes {
     public static final BlockEntityType<AmbrosiumCampfireBlockEntity> AMBROSIUM_CAMPFIRE = register("ambrosium_campfire", AmbrosiumCampfireBlockEntity::new,
             AetherIIBlocks.AMBROSIUM_CAMPFIRE);
 
+    public static final BlockEntityType<SkyrootBedBlockEntity> SKYROOT_BED = register("skyroot_bed", SkyrootBedBlockEntity::new,
+            AetherIIBlocks.SKYROOT_BED,
+            AetherIIBlocks.WHITE_SKYROOT_BED, AetherIIBlocks.ORANGE_SKYROOT_BED,
+            AetherIIBlocks.MAGENTA_SKYROOT_BED, AetherIIBlocks.LIGHT_BLUE_SKYROOT_BED,
+            AetherIIBlocks.YELLOW_SKYROOT_BED, AetherIIBlocks.LIME_SKYROOT_BED,
+            AetherIIBlocks.PINK_SKYROOT_BED, AetherIIBlocks.GRAY_SKYROOT_BED,
+            AetherIIBlocks.LIGHT_GRAY_SKYROOT_BED, AetherIIBlocks.CYAN_SKYROOT_BED,
+            AetherIIBlocks.PURPLE_SKYROOT_BED, AetherIIBlocks.BLUE_SKYROOT_BED,
+            AetherIIBlocks.BROWN_SKYROOT_BED, AetherIIBlocks.GREEN_SKYROOT_BED,
+            AetherIIBlocks.RED_SKYROOT_BED, AetherIIBlocks.BLACK_SKYROOT_BED);
 
     public static final BlockEntityType<AnimalStashBlockEntity> ANIMAL_STASH = register("animal_stash", AnimalStashBlockEntity::new,
             AetherIIBlocks.ANIMAL_STASH);
