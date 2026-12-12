@@ -18,6 +18,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -142,23 +143,22 @@ public class InteractionGameTests {
         var local = h.absolutePos(new BlockPos(2, 1, 2));
         // Координаты структур GameTest случайны. Отдельная площадка гарантирует обе отрицательные оси.
         var negative = new BlockPos(-1032, local.getY(), -1032);
-        int cx = negative.getX() >> 4;
-        int cz = negative.getZ() >> 4;
+        var chunk = ChunkPos.containing(negative);
         var level = h.getLevel();
-        boolean forced = level.setChunkForced(cx, cz, true);
-        level.getChunkAt(negative);
-        h.runAfterDelay(5, () -> {
+        boolean forced = level.setChunkForced(chunk.x(), chunk.z(), true);
+        // Загрузка блоков не гарантирует, что сущности уже попадают в выборку сервера.
+        h.startSequence().thenWaitUntil(() -> h.assertTrue(level.isPositionTickingWithEntitiesLoaded(chunk.pack())
+                && level.isPositionEntityTicking(negative), "Не загружены сущности " + chunk)).thenExecute(() -> {
             try {
                 for (var mode : new GameType[]{GameType.SURVIVAL, GameType.CREATIVE}) {
                     var player = TestPlayers.inMode(h, mode);
                     sliderUse(h, player, local);
                     sliderUse(h, player, negative);
                 }
-                h.succeed();
             } finally {
-                if (forced) level.setChunkForced(cx, cz, false);
+                if (forced) level.setChunkForced(chunk.x(), chunk.z(), false);
             }
-        });
+        }).thenSucceed();
     }
 
     private static void sliderUse(GameTestHelper h, ServerPlayer player, BlockPos pos) {
