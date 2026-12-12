@@ -71,6 +71,10 @@ if (project.hasProperty('smithingJar')) {
 	}
 }
 
+if (project.hasProperty('fiveGameTest')) {
+	apply from: 'src/fiveGameTest/five.gradle'
+}
+
 jar {
 	def projectName = project.name
 	inputs.property "projectName", projectName
