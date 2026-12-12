@@ -119,13 +119,14 @@ public class SliderGameTests {
 
 	@GameTest
 	public void rewardFirstAndLast(GameTestHelper h) throws IOException {
-		if (ACTIVE) {
+		if (ACTIVE) try (var team = Team.opened(h)) {
 			var level = isles(h);
 			var winner = player(h);
 			var partner = player(h);
 			for (int slot : new int[]{0, 5, 11}) {
 				var boss = slot == 0 ? naturalBoss(h, level) : room(h, level, slot == 5 ? 0 : 48);
 				fight(h, level, boss, winner);
+				h.assertValueEqual(team.score(REQUIRED), 1, "Командная победа Slider");
 				var inventory = winner.getInventory();
 				var rewardItem = eye(REQUIRED).getItem();
 				h.assertValueEqual(inventory.countItem(rewardItem), 1, "Гарантированная награда в инвентаре");
@@ -138,11 +139,12 @@ public class SliderGameTests {
 				var profile = partner.getGameProfile();
 				level.getServer().getPlayerList().remove(partner);
 				partner = connect(h, profile);
+				h.assertValueEqual(team.score(REQUIRED), 1, "Открытие после перезахода");
 				var restored = partner.getMainHandItem().split(1);
 				h.assertTrue(restored.is(rewardItem), "Око не пережило перезаход напарника");
 				var ring = new Ring(h, h.absolutePos(new BlockPos(3, 2 + slot, 3)));
 				for (int i = 0; i < 12; i++) {
-					ring.insert(partner, i, i == slot ? restored : eye(OTHERS.get(i)));
+					ring.insert(partner, i, i == slot ? restored : eye(OTHERS.get(i < slot ? i : i - 1)));
 					if (i == slot && slot == 0) {
 						var pos = ring.slots.getFirst();
 						var state = ring.level.getBlockState(pos);
@@ -159,7 +161,7 @@ public class SliderGameTests {
 				ring.level.setBlockAndUpdate(pos, Blocks.END_PORTAL_FRAME.defaultBlockState()
 						.setValue(EndPortalFrameBlock.FACING, Direction.SOUTH));
 				ring.level.removeBlock(ring.center, false);
-				ring.insert(partner, 1, eye(OTHERS.get(1)));
+				ring.insert(partner, 1, eye("cryptic_eye"));
 				ring.assertPortal(true);
 
 				var other = new Ring(h, ring.center.above(16));
@@ -201,7 +203,7 @@ public class SliderGameTests {
 
 	@GameTest
 	public void fullInventory(GameTestHelper h) {
-		if (ACTIVE) {
+		if (ACTIVE) try (var team = Team.opened(h)) {
 			var level = isles(h);
 			var user = player(h);
 			var boss = room(h, level, 144);
@@ -215,7 +217,7 @@ public class SliderGameTests {
 
 	@GameTest
 	public void lethalFirstHit(GameTestHelper h) {
-		if (ACTIVE) {
+		if (ACTIVE) try (var team = Team.opened(h)) {
 			var level = isles(h);
 			var user = player(h);
 			var boss = room(h, level, 192);
@@ -230,7 +232,7 @@ public class SliderGameTests {
 
 	@GameTest
 	public void commandAfterHit(GameTestHelper h) {
-		if (ACTIVE) {
+		if (ACTIVE) try (var team = Team.opened(h)) {
 			var level = isles(h);
 			var user = player(h);
 			var boss = room(h, level, 240);
@@ -239,13 +241,14 @@ public class SliderGameTests {
 			boss.hurtServer(level, level.damageSources().genericKill(), Float.MAX_VALUE);
 			h.assertTrue(boss.isDeadOrDying(), "Не выполнена команда убийства");
 			h.assertValueEqual(user.getInventory().countItem(eye(REQUIRED).getItem()) + drops(level, boss), 0, "Командное убийство");
+			h.assertValueEqual(team.score(REQUIRED), 0, "Ложный командный флаг");
 		}
 		h.succeed();
 	}
 
 	@GameTest
 	public void noSpawnEggReward(GameTestHelper h) {
-		if (ACTIVE) {
+		if (ACTIVE) try (var team = Team.opened(h)) {
 			var level = isles(h);
 			var user = player(h);
 			var type = BuiltInRegistries.ENTITY_TYPE.get(Identifier.parse("aether_ii:slider")).orElseThrow().value();
@@ -254,31 +257,34 @@ public class SliderGameTests {
 			h.assertTrue(level.addFreshEntity(boss), "Не создался Slider без комнаты");
 			fight(h, level, boss, user);
 			h.assertValueEqual(user.getInventory().countItem(eye(REQUIRED).getItem()) + drops(level, boss), 0, "Призванный босс");
+			h.assertValueEqual(team.score(REQUIRED), 0, "Ложный командный флаг");
 		}
 		h.succeed();
 	}
 
 	@GameTest
 	public void noOverworldReward(GameTestHelper h) {
-		if (ACTIVE) {
+		if (ACTIVE) try (var team = Team.opened(h)) {
 			var level = h.getLevel();
 			var user = player(h);
 			var boss = room(h, level, 0);
 			fight(h, level, boss, user);
 			h.assertValueEqual(user.getInventory().countItem(eye(REQUIRED).getItem()) + drops(level, boss), 0, "Вне Holy Isles");
+			h.assertValueEqual(team.score(REQUIRED), 0, "Ложный командный флаг");
 		}
 		h.succeed();
 	}
 
 	@GameTest
 	public void noCreativeVictory(GameTestHelper h) {
-		if (ACTIVE) {
+		if (ACTIVE) try (var team = Team.opened(h)) {
 			var level = isles(h);
 			var user = player(h);
 			var boss = room(h, level, 96);
 			user.setGameMode(GameType.CREATIVE);
 			fight(h, level, boss, user);
 			h.assertValueEqual(user.getInventory().countItem(eye(REQUIRED).getItem()) + drops(level, boss), 0, "Креатив");
+			h.assertValueEqual(team.score(REQUIRED), 0, "Ложный командный флаг");
 		}
 		h.succeed();
 	}

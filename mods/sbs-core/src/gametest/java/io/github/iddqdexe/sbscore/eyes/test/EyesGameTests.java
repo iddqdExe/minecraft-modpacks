@@ -51,11 +51,12 @@ import static net.minecraft.world.level.block.EndPortalFrameBlock.HAS_EYE;
 public class EyesGameTests {
 	static final boolean ENDREM = FabricLoader.getInstance().isModLoaded("endrem");
 	static final boolean AETHER = FabricLoader.getInstance().isModLoaded("aether_ii");
-	static final boolean ACTIVE = ENDREM && AETHER;
+	static final boolean MEKANISM = FabricLoader.getInstance().isModLoaded("mekanism");
+	static final boolean ACTIVE = ENDREM && AETHER && MEKANISM;
 	static final String REQUIRED = "exotic_eye";
 	static final List<String> OTHERS = List.of("old_eye", "nether_eye", "cold_eye", "rogue_eye",
 			"black_eye", "magical_eye", "lost_eye", "corrupted_eye", "wither_eye", "witch_eye",
-			"evil_eye", "guardian_eye", "undead_eye", "cursed_eye", "cryptic_eye");
+			"guardian_eye", "evil_eye", "undead_eye", "cursed_eye", "cryptic_eye");
 
 	static ItemStack item(String id) {
 		return new ItemStack(BuiltInRegistries.ITEM.get(Identifier.parse(id)).orElseThrow().value());
@@ -105,6 +106,7 @@ public class EyesGameTests {
 	public void expectedMods(GameTestHelper h) {
 		String actual = ENDREM ? (AETHER ? "both" : "endrem") : (AETHER ? "aether" : "none");
 		h.assertValueEqual(actual, System.getProperty("eyes.expect"), "Состав стенда");
+		if (Boolean.getBoolean("eyes.testMarker")) h.assertTrue(MEKANISM, "Нет тестовой записи Mekanism");
 		if (ENDREM) {
 			h.assertValueEqual(FabricLoader.getInstance().getModContainer("endrem").orElseThrow()
 					.getMetadata().getVersion().getFriendlyString(), "6.2.2", "Версия End Remastered");
@@ -124,50 +126,54 @@ public class EyesGameTests {
 				Items.GLOW_INK_SAC, Items.ENDER_EYE, Items.GLOW_INK_SAC, Items.HORN_CORAL, Items.CONDUIT,
 				Items.TUBE_CORAL).map(ItemStack::new).toList());
 		h.assertValueEqual(recipes.getRecipeFor(RecipeType.CRAFTING, input, level).isPresent(),
-				ENDREM && !AETHER, "Крафт из кораллов");
+				ENDREM && !ACTIVE, "Крафт из кораллов");
 		h.succeed();
 	}
 
 	@GameTest
 	public void vanillaFrame(GameTestHelper h) {
-		var ring = new Ring(h);
-		var user = player(h);
-		for (int i = 0; i < 12; i++) {
-			ring.click(user, i, new ItemStack(Items.ENDER_EYE));
-			h.assertValueEqual(user.getMainHandItem().isEmpty(), !ENDREM, "Расход ванильного глаза");
+		try (var team = new Team(h)) {
+			var ring = new Ring(h);
+			var user = player(h);
+			for (int i = 0; i < 12; i++) {
+				ring.click(user, i, new ItemStack(Items.ENDER_EYE));
+				h.assertValueEqual(user.getMainHandItem().isEmpty(), !ENDREM, "Расход ванильного глаза");
+			}
+			ring.assertPortal(!ENDREM);
 		}
-		ring.assertPortal(!ENDREM);
 		h.succeed();
 	}
 
 	@GameTest
 	public void prefilledStronghold(GameTestHelper h) {
-		var level = h.getLevel();
-		var start = h.absolutePos(new BlockPos(0, 30, 0));
-		var end = start.offset(10, 7, 15);
-		var bounds = BoundingBox.fromCorners(start, end);
-		var room = new StrongholdPieces.PortalRoom(1, bounds, Direction.SOUTH);
-		// Воспроизводим редчайший вариант генерации с 12 заполненными рамками.
-		var random = new LegacyRandomSource(1) {
-			@Override public float nextFloat() { return 0.99f; }
-		};
-		room.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), random,
-				bounds, new ChunkPos(start.getX() >> 4, start.getZ() >> 4), start);
-		int frames = 0;
-		int opened = 0;
-		for (var pos : BlockPos.betweenClosed(start, end)) {
-			var state = level.getBlockState(pos);
-			if (state.is(Blocks.END_PORTAL_FRAME)) frames++;
-			if (state.is(Blocks.END_PORTAL)) opened++;
+		try (var team = new Team(h)) {
+			var level = h.getLevel();
+			var start = h.absolutePos(new BlockPos(0, 30, 0));
+			var end = start.offset(10, 7, 15);
+			var bounds = BoundingBox.fromCorners(start, end);
+			var room = new StrongholdPieces.PortalRoom(1, bounds, Direction.SOUTH);
+			// Воспроизводим редчайший вариант генерации с 12 заполненными рамками.
+			var random = new LegacyRandomSource(1) {
+				@Override public float nextFloat() { return 0.99f; }
+			};
+			room.postProcess(level, level.structureManager(), level.getChunkSource().getGenerator(), random,
+					bounds, new ChunkPos(start.getX() >> 4, start.getZ() >> 4), start);
+			int frames = 0;
+			int opened = 0;
+			for (var pos : BlockPos.betweenClosed(start, end)) {
+				var state = level.getBlockState(pos);
+				if (state.is(Blocks.END_PORTAL_FRAME)) frames++;
+				if (state.is(Blocks.END_PORTAL)) opened++;
+			}
+			h.assertValueEqual(frames, 12, "Генерация крепости");
+			h.assertValueEqual(opened, ENDREM ? 0 : 9, "Самооткрытие портала");
 		}
-		h.assertValueEqual(frames, 12, "Генерация крепости");
-		h.assertValueEqual(opened, ENDREM ? 0 : 9, "Самооткрытие портала");
 		h.succeed();
 	}
 
 	@GameTest
 	public void twelfthWithoutVictory(GameTestHelper h) throws IOException {
-		if (ENDREM) {
+		if (ENDREM) try (var team = Team.opened(h)) {
 			var ring = new Ring(h);
 			var user = player(h);
 			for (int i = 0; i < 11; i++) ring.insert(user, i, eye(OTHERS.get(i)));
@@ -196,9 +202,10 @@ public class EyesGameTests {
 
 	@GameTest
 	public void unearnedEye(GameTestHelper h) {
-		if (ACTIVE) {
+		if (ACTIVE) try (var team = Team.opened(h)) {
 			var ring = new Ring(h);
 			var user = player(h);
+			team.set(REQUIRED, 1);
 			for (GameType type : List.of(GameType.SURVIVAL, GameType.CREATIVE)) {
 				user.setGameMode(type);
 				ring.click(user, 0, eye(REQUIRED));
@@ -210,7 +217,7 @@ public class EyesGameTests {
 
 	@GameTest
 	public void duplicateAndRemoval(GameTestHelper h) {
-		if (ENDREM) {
+		if (ENDREM) try (var team = Team.opened(h)) {
 			var ring = new Ring(h);
 			var user = player(h);
 			var pos = ring.slots.getFirst();
@@ -228,7 +235,7 @@ public class EyesGameTests {
 
 	@GameTest
 	public void malformed(GameTestHelper h) {
-		if (ENDREM) {
+		if (ENDREM) try (var team = Team.opened(h)) {
 			var ring = new Ring(h);
 			var user = player(h);
 			var pos = ring.slots.getLast();
@@ -242,7 +249,7 @@ public class EyesGameTests {
 
 	@GameTest
 	public void unrelatedRingAbove(GameTestHelper h) {
-		if (ACTIVE) {
+		if (ACTIVE) try (var team = Team.opened(h)) {
 			var ring = new Ring(h);
 			var user = player(h);
 			new Ring(h, ring.center.above(3));
@@ -255,7 +262,7 @@ public class EyesGameTests {
 
 	@GameTest
 	public void cornerDoesNotCount(GameTestHelper h) {
-		if (ACTIVE) {
+		if (ACTIVE) try (var team = Team.opened(h)) {
 			var ring = new Ring(h);
 			var user = player(h);
 			ring.insert(user, 0, eye("old_eye"));

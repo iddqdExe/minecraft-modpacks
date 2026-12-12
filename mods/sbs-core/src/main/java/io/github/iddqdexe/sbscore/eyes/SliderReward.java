@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,6 +20,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.scores.ScoreHolder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -44,7 +46,7 @@ public final class SliderReward {
 				|| !SLIDER.equals(BuiltInRegistries.ENTITY_TYPE.getKey(boss.getType()))
 				|| !(source.getEntity() instanceof ServerPlayer player) || player.level() != level
 				|| player.isCreative() || player.isSpectator() || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)
-				|| !inBossRoom(boss, player)) return;
+				|| !EyeRule.enabled(level) || !inBossRoom(boss, player)) return;
 
 		var world = level.getServer().overworld();
 		var rewards = new ArrayList<>(world.getAttachedOrElse(OUTSTANDING, List.of()));
@@ -55,6 +57,13 @@ public final class SliderReward {
 		rewards.add(id);
 		world.setAttached(OUTSTANDING, List.copyOf(rewards));
 		if (!player.getInventory().add(stack)) player.spawnAtLocation(level, stack);
+		if (!EyeRule.unlocked(level, EyeRule.REQUIRED)) {
+			var board = level.getServer().getScoreboard();
+			board.getOrCreatePlayerScore(ScoreHolder.forNameOnly("#" + EyeRule.REQUIRED.getPath()),
+					board.getObjective(EyeRule.OBJECTIVE)).set(1);
+			level.getServer().getPlayerList().broadcastSystemMessage(
+					Component.translatable("hint.sbs_core.slider_won", EyeRule.name(EyeRule.REQUIRED)), false);
+		}
 	}
 
 	// BossRoomProcessor проставляет Dungeon при генерации комнаты. Читаем формат

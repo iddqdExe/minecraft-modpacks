@@ -19,6 +19,12 @@ final class Team implements AutoCloseable {
 		set("enabled", 1);
 	}
 
+	static Team opened(GameTestHelper h) {
+		var team = new Team(h);
+		EyesGameTests.OTHERS.forEach(id -> team.set(id, 1));
+		return team;
+	}
+
 	void set(String id, int value) {
 		board.getOrCreatePlayerScore(ScoreHolder.forNameOnly("#" + id), objective).set(value);
 	}
