@@ -14,6 +14,28 @@ const recipe = (ns, p) => readJson(path.join(data, ns, 'recipe', `${p}.json`));
 
 const METALS = ['iron', 'gold', 'copper', 'nickel', 'platinum'];
 
+// Сырой уран остаётся на рецепте порта. Учитываем и второй проход, если машина вернёт сырьё.
+const uranium = (name) => {
+  const file = `oritech/recipe/pulverizer/${name}.json`;
+  const upstream = path.join(here, '../../../mods/oritech/src/generated/resources/data', file);
+  return readJson(fs.existsSync(path.join(data, file)) ? path.join(data, file) : upstream);
+};
+
+for (const [name, input] of [['uraniumore', 'deepslate_uranium_ore'], ['uraniumcrystal', 'uranite_crystal']]) {
+  test(`уран Oritech: ${input} и обычная добыча дают по 2 пыли за всю цепочку`, () => {
+    const raw = uranium('uranium');
+    const dust = { count: 2, id: 'oritech:uranium_dust' };
+    assert.deepEqual(raw, {
+      type: 'oritech:pulverizer', time: 50, itemInputs: ['#c:raw_materials/uranium'], itemResults: [dust],
+    });
+    const block = uranium(name);
+    const total = block.itemResults.reduce((sum, { id, count = 1 }) =>
+      sum + count * (id === 'oritech:raw_uranium' ? raw.itemResults[0].count : 1), 0);
+    assert.equal(total, 2);
+    assert.deepEqual(block, { ...raw, itemInputs: [`oritech:${input}`] });
+  });
+}
+
 test('сырой металл в измельчителе — 2 пыли (было 1 пыль + 3 малые)', () => {
   for (const m of METALS) {
     const r = recipe('oritech', `pulverizer/raw/${m}`);
