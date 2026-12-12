@@ -76,10 +76,8 @@ public abstract class CapabilityTileEntity extends TileEntityUpdateable {
     }
 
     public final void invalidateCapabilities() {
-        // BlockApiCache повторно запрашивает провайдер. Соседи должны обновить геометрию подключений.
         if (level instanceof net.minecraft.server.level.ServerLevel server && !isRemoved() && server.isLoaded(worldPosition)) {
             mekanism.port.neo.capabilities.BlockCapabilityCache.invalidate(server, worldPosition);
-            server.updateNeighborsAt(worldPosition, getBlockState().getBlock(), null);
         }
     }
 
@@ -96,7 +94,7 @@ public abstract class CapabilityTileEntity extends TileEntityUpdateable {
                 //Mark all bounding positions as having invalid caps
                 attribute.handle(level, worldPosition, state, null, (world, pos, _) -> {
                     if (world instanceof net.minecraft.server.level.ServerLevel server && server.isLoaded(pos)) {
-                        server.updateNeighborsAt(pos, server.getBlockState(pos).getBlock(), null);
+                        mekanism.port.neo.capabilities.BlockCapabilityCache.invalidate(server, pos);
                     }
                     return true;
                 });

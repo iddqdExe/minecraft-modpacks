@@ -18,7 +18,7 @@ import org.jetbrains.annotations.Nullable;
  * контейнеры, поэтому им требуется уведомление о смене блока-сущности и настроек его сторон.
  */
 public final class BlockCapabilityCache<T, C> {
-    // Все вызовы идут в серверном потоке. Запись живёт до первой инвалидации после запроса.
+    // Все вызовы идут в серверном потоке. Наблюдаем до удаления владельца или сборки кэша GC.
     private static final Map<ServerLevel, Map<BlockPos, List<Watch>>> WATCHES = new WeakHashMap<>();
     private static final ReferenceQueue<BlockCapabilityCache<?, ?>> EXPIRED = new ReferenceQueue<>();
 
@@ -50,15 +50,18 @@ public final class BlockCapabilityCache<T, C> {
         collectExpired();
         var map = WATCHES.get(level);
         if (map == null) return;
-        var group = map.remove(pos);
+        var group = map.get(pos);
         if (group == null) return;
-        for (var watch : group) {
+        // Обработчик может зарегистрировать новый кэш для той же позиции.
+        for (var watch : List.copyOf(group)) {
             var cache = watch.get();
-            if (cache != null) {
-                cache.watching = false;
-                if (cache.isValid.getAsBoolean()) cache.listener.run();
+            if (cache == null || !cache.isValid.getAsBoolean()) {
+                group.remove(watch);
+            } else {
+                cache.listener.run();
             }
         }
+        if (group.isEmpty()) map.remove(pos, group);
     }
 
     private Runnable listener;

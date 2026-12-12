@@ -1,6 +1,12 @@
 package mekanism.gametest;
 
+import java.lang.ref.Reference;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 import mekanism.api.RelativeSide;
+import mekanism.common.registries.MekanismBlocks;
+import mekanism.common.tile.base.CapabilityTileEntity;
+import mekanism.port.neo.capabilities.BlockCapabilityCache;
 import mekanism.common.capabilities.Capabilities;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.tile.component.config.DataType;
@@ -170,6 +176,7 @@ public class InfuserTransferGameTests {
 
     @GameTest
     public void cachedHandlesRespectDisabledSides(GameTestHelper test) {
+        checkBoundingInvalidation(test);
         var be = place(test);
         var level = test.getLevel();
         var pos = test.absolutePos(POS);
@@ -204,6 +211,34 @@ public class InfuserTransferGameTests {
             tx.commit();
         }
         test.succeed();
+    }
+
+    private static void checkBoundingInvalidation(GameTestHelper test) {
+        var relative = POS.west();
+        test.setBlock(relative, MekanismBlocks.SOLAR_NEUTRON_ACTIVATOR.value());
+        var tile = test.getBlockEntity(relative, CapabilityTileEntity.class);
+        var pos = test.absolutePos(relative);
+        var valid = new AtomicBoolean(true);
+        var mainCalls = new AtomicInteger();
+        var upperCalls = new AtomicInteger();
+        var main = BlockCapabilityCache.create(Capabilities.CHEMICAL.block(), test.getLevel(), pos,
+                Direction.NORTH, valid::get, mainCalls::incrementAndGet);
+        var upper = BlockCapabilityCache.create(Capabilities.CHEMICAL.block(), test.getLevel(), pos.above(),
+                Direction.NORTH, valid::get, upperCalls::incrementAndGet);
+        main.getCapability();
+        upper.getCapability();
+        tile.invalidateCapabilitiesFull();
+        tile.invalidateCapabilitiesFull();
+        test.assertValueEqual(2, mainCalls.get(), "Повторная инвалидация основной позиции без чтения");
+        test.assertValueEqual(2, upperCalls.get(), "Инвалидация верхней позиции");
+        valid.set(false);
+        tile.invalidateCapabilitiesFull();
+        valid.set(true);
+        tile.invalidateCapabilitiesFull();
+        test.assertValueEqual(2, mainCalls.get(), "Недействительный наблюдатель основной позиции");
+        test.assertValueEqual(2, upperCalls.get(), "Недействительный наблюдатель верхней позиции");
+        Reference.reachabilityFence(main);
+        Reference.reachabilityFence(upper);
     }
 
     @GameTest(maxTicks = 300)
