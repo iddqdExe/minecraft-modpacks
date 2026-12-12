@@ -14,6 +14,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Items;
@@ -145,7 +146,10 @@ public class InteractionGameTests {
         var negative = new BlockPos(-1032, local.getY(), -1032);
         var chunk = ChunkPos.containing(negative);
         var level = h.getLevel();
-        boolean forced = level.setChunkForced(chunk.x(), chunk.z(), true);
+        // Отдельный билет не зависит от очистки принудительно загруженных чанков между партиями.
+        var ticket = new TicketType(0, TicketType.FLAG_LOADING | TicketType.FLAG_SIMULATION
+                | TicketType.FLAG_KEEP_DIMENSION_ACTIVE);
+        level.getChunkSource().addTicketWithRadius(ticket, chunk, 2);
         // На холодном старте дальний чанк может загружаться дольше стандартных 20 тиков GameTest.
         level.getChunkAt(negative);
         h.onEachTick(() -> {
@@ -153,7 +157,9 @@ public class InteractionGameTests {
                     && level.isPositionEntityTicking(negative);
             if (!ready && h.getTick() < 200) return;
             try {
-                h.assertTrue(ready, "Не загружены сущности " + chunk);
+                h.assertTrue(ready, "Не загружены сущности " + chunk
+                        + ", ticking=" + level.isPositionTickingWithEntitiesLoaded(chunk.pack())
+                        + ", entityTicking=" + level.isPositionEntityTicking(negative));
                 for (var mode : new GameType[]{GameType.SURVIVAL, GameType.CREATIVE}) {
                     var player = TestPlayers.inMode(h, mode);
                     sliderUse(h, player, local);
@@ -161,7 +167,7 @@ public class InteractionGameTests {
                 }
                 h.succeed();
             } finally {
-                if (forced) level.setChunkForced(chunk.x(), chunk.z(), false);
+                level.getChunkSource().removeTicketWithRadius(ticket, chunk, 2);
             }
         });
     }
