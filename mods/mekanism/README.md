@@ -158,6 +158,7 @@
 | `TransactionHelper.openTransactionSafe` | Выбор самой глубокой открытой транзакции Fabric | `StorageTest`, `TransferBridgeTest` | Сторонние сети на стенде |
 | `TypedInstance.is(Holder)` | `TypedInstanceMixin` сравнивает значения, если один из связанных holder — `DeferredHolder` | `deferredItemIdentity`, обе стороны и стек модуля с патчем | Обычные holder сравнивает Minecraft |
 | `TagsUpdatedEvent` и пустой химикат | `ChemicalLifecycle`, сервер, теги и отключение | `ChemicalLifecycleTest`, `MekanismDataTest` | Одиночная игра, удалённое подключение и Essential |
+| `LevelEvent.Load` клиентского мира | `ClientLevelEvents.AFTER_CLIENT_LEVEL_CHANGE` при входе и смене измерения (10.8.0-alpha.fabric.3). Без него `PlayerState` у игрока, подключённого к чужому миру, оставался без мира и падал на джетпаке, маске или гравимодуле | Сборка, `EventCoverageTest` | Игра вдвоём через Essential |
 | `BlockCapabilityCache`, bounding | `BlockApiCache`, наблюдатели до потери валидности | `cachedHandlesRespectDisabledSides`, `boundingBlockTracksMainAndSides` | Крупные многоблочные установки |
 | `onLoad`, выгрузка чанка | События загрузки блочных сущностей обеих сторон и выгрузки чанка сервера | `reloadIntermediary`, `inaccessibleNotUnloaded`, `middleChunkTransitions`, `persistentWorld` | Выгрузка на клиенте |
 | `IEventBus`, отмена и приоритет | Фазы Fabric, однократная подписка объекта на шину | `EventBusTest`, `EventCoverageTest` | Сторонние подписчики |

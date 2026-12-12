@@ -43,6 +43,14 @@ public final class MekanismClientFabric implements ClientModInitializer {
                 payload.enableKnownSerializers();
             }
         });
+        // NeoForge шлёт LevelEvent.Load и для клиентского мира. Без него у игрока, подключённого к чужому миру,
+        // PlayerState остаётся без мира и падает на первом обновлении джетпака, маски или гравимодуля.
+        // Событие Fabric срабатывает и при входе, и при смене измерения.
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLevelEvents.AFTER_CLIENT_LEVEL_CHANGE.register((client, level) -> {
+            if (level != null) {
+                mekanism.port.neo.common.NeoForge.EVENT_BUS.post(new mekanism.port.neo.event.level.LevelEvent.Load(level));
+            }
+        });
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientBlockEntityEvents.BLOCK_ENTITY_LOAD.register((tile, level) -> {
             if (tile instanceof TileEntityUpdateable updateable) updateable.onLoad();
         });
