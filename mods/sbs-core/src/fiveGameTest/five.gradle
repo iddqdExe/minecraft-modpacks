@@ -1,10 +1,10 @@
 // Отдельный сервер без клиентского запуска и без зависимостей в основном jar.
 def mode = project.fiveGameTest
-if (project.hasProperty('smithingJar') || !(mode in ['absent', 'line', 'save', 'resume', 'verify'])) {
-	throw new GradleException('Отдельный прогон -PfiveGameTest=absent|line|save|resume|verify')
+if (project.hasProperty('smithingJar') || !(mode in ['absent', 'line', 'short', 'save', 'resume', 'verify'])) {
+	throw new GradleException('Отдельный прогон -PfiveGameTest=absent|line|short|save|resume|verify')
 }
 def withMek = mode != 'absent'
-def world = project.findProperty('fiveWorld') ?: (mode in ['absent', 'line'] ? UUID.randomUUID().toString() : 'checkpoint')
+def world = project.findProperty('fiveWorld') ?: (mode in ['absent', 'line', 'short'] ? UUID.randomUUID().toString() : 'checkpoint')
 if (!(world ==~ /[a-zA-Z0-9_-]+/)) throw new GradleException('Некорректное имя стенда')
 def root = "build/gametest/five/${world}"
 def report = "reports/${mode}.xml"

@@ -8,9 +8,12 @@ import java.util.List;
 import mekanism.api.MekanismRegistries;
 import mekanism.api.RelativeSide;
 import mekanism.api.chemical.ChemicalResource;
+import mekanism.api.upgrade.UpgradeIds;
 import mekanism.common.Mekanism;
 import mekanism.common.capabilities.Capabilities;
 import mekanism.common.lib.transmitter.TransmissionType;
+import mekanism.common.tile.machine.TileEntityChemicalWasher;
+import mekanism.common.tile.machine.TileEntityEnrichmentChamber;
 import mekanism.common.tile.component.config.DataType;
 import mekanism.common.tile.prefab.TileEntityConfigurableMachine;
 import mekanism.port.bridge.ChemicalBridge;
@@ -83,6 +86,8 @@ public class FiveGameTest {
 		if (mode.equals("resume")) {
 			machine(SMELT, getFactory(BASIC, SMELTING).value(), ITEM, EAST, ITEM, WEST);
 			var old = BlockPos.of(Long.parseLong(Files.readString(ADDRESS)));
+			test.assertTrue(test.getLevel().getBlockEntity(old) instanceof TileEntityEnrichmentChamber,
+					"Обогатитель из сохранённого мира");
 			moveDust(ItemStorage.SIDED.find(test.getLevel(), old, WEST), 1);
 			test.startSequence().thenWaitUntil(() -> ingots(1)).thenExecute(() -> {
 				check(true);
@@ -95,6 +100,7 @@ public class FiveGameTest {
 		}
 
 		boolean checkpoint = mode.equals("save");
+		boolean shortage = mode.equals("short");
 		if (checkpoint) {
 			test.getLevel().getScoreboard().addObjective("tlr_tech", ObjectiveCriteria.DUMMY, Component.literal("Общая цель"),
 					ObjectiveCriteria.RenderType.INTEGER, false, null);
@@ -107,6 +113,11 @@ public class FiveGameTest {
 		machine(ORE.east(2), CHEMICAL_CRYSTALLIZER.value(), CHEMICAL, WEST, ITEM, EAST);
 		var washer = machine(WASH, CHEMICAL_WASHER.value(), CHEMICAL, WEST, CHEMICAL, EAST);
 		side(washer, FLUID, UP, INPUT);
+		if (shortage) {
+			var registry = test.getLevel().registryAccess();
+			var speed = registry.lookupOrThrow(MekanismRegistries.Keys.UPGRADES).getOrThrow(UpgradeIds.SPEED);
+			test.assertValueEqual(washer.getComponent().addUpgrades(registry, speed, 8), 8, "Ускорение промывки");
+		}
 		machine(ORE, CHEMICAL_DISSOLUTION_CHAMBER.value(), ITEM, UP, CHEMICAL, EAST);
 		gas(ORE, "sulfuric_acid");
 		gas(INJECT, "hydrogen_chloride");
@@ -140,13 +151,20 @@ public class FiveGameTest {
 		}).thenExecuteAfter(300, () -> {
 			ingots(0);
 			check(false);
-			try (var tx = Transaction.openOuter()) {
-				var water = FluidStorage.SIDED.find(test.getLevel(), test.absolutePos(WASH), UP);
-				test.assertValueEqual(water.insert(FluidVariant.of(Fluids.WATER), 5000 * 81, tx), 5000L * 81, "Вода");
-				tx.commit();
-			}
+			water(shortage ? 4995 : 5000);
 		});
-		if (checkpoint) {
+		if (shortage) {
+			sequence.thenWaitUntil(() -> ingots(4)).thenExecute(() -> {
+				check(false);
+				test.assertValueEqual(test.getBlockEntity(WASH, TileEntityChemicalWasher.class)
+						.inputTank.amountAsLong(), 1L, "Должна остаться одна единица грязной суспензии");
+				supply(INJECT, item("crystal_iron"));
+			}).thenWaitUntil(() -> ingots(5)).thenExecuteAfter(50, () -> {
+				check(false);
+				System.out.println("×5 при 999 единицах промывки и подложенном кристалле — 5 слитков без зачёта");
+				water(5);
+			}).thenWaitUntil(() -> ingots(6)).thenExecute(() -> check(true)).thenSucceed();
+		} else if (checkpoint) {
 			sequence.thenWaitUntil(() -> {
 				int dust = enricher.getInventorySlots().stream().map(slot -> slot.asItemStack())
 						.filter(stack -> stack.is(item("dust_iron"))).mapToInt(ItemStack::getCount).sum();
@@ -234,6 +252,14 @@ public class FiveGameTest {
 				tx.commit();
 			}
 		});
+	}
+
+	private void water(long mb) {
+		try (var tx = Transaction.openOuter()) {
+			var water = FluidStorage.SIDED.find(test.getLevel(), test.absolutePos(WASH), UP);
+			test.assertValueEqual(water.insert(FluidVariant.of(Fluids.WATER), mb * 81, tx), mb * 81, "Вода");
+			tx.commit();
+		}
 	}
 
 	private void supply(BlockPos pos, Item ore) {
