@@ -12,6 +12,7 @@ const ori = join(mods, 'oritech/src/generated/resources/data');
 const read = file => JSON.parse(readFileSync(file, 'utf8'));
 const disabled = { 'fabric:load_conditions': [{ condition: 'fabric:false' }] };
 const withMek = [{ condition: 'fabric:all_mods_loaded', values: ['mekanism'] }];
+const disabledMek = { 'fabric:load_conditions': [...withMek, ...disabled['fabric:load_conditions']] };
 
 // Ключом служит путь ресурса. Проверяем рецепт, который перекроет оригинал в сборке.
 function recipe(ns, id) {
@@ -178,11 +179,11 @@ test('дробление слитка и плавка взаимны, Combiner �
 test('цена слитка — ванильные 4 лома и 4 золота, без литейной печи и золотой инфузии', () => {
   assert.ok(!existsSync(join(data, 'minecraft/recipe/netherite_ingot.json')));
   assert.deepEqual(recipe('oritech', 'foundry/alloy/netherite'), disabled);
-  assert.deepEqual(netherite('scrap_to_dust'), disabled);
+  assert.deepEqual(netherite('scrap_to_dust'), disabledMek);
 });
 
 test('с рецептом золотой инфузии убрано достижение с обеими ссылками на него', () => {
   const path = 'mekanism/advancement/recipes/processing/netherite/scrap_to_dust.json';
   const adv = read(join(existsSync(join(data, path)) ? data : mek, path));
-  assert.deepEqual(adv, disabled);
+  assert.deepEqual(adv, disabledMek);
 });

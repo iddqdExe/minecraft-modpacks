@@ -71,7 +71,7 @@ for (const [rel, file] of resources) {
 		errors.push(`ERROR ${rel}: invalid json (${e.message})`);
 		continue;
 	}
-	if (!isRemover(json) && missingMods(json, mods)) continue;
+	if (missingMods(json, mods)) continue;
 	ownFiles.set(rel, json);
 	const override = /^data\/([^/]+)\/(recipe|loot_table|advancement)\/.+\.json$/.exec(rel);
 	if (override && override[1] !== OWN_NAMESPACE && !upstreamData.has(rel)) {

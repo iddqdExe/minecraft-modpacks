@@ -140,7 +140,7 @@ hash = "5420f63be291278bd0a2e58a6a629cf062880e92a664f7982df5e8b47d09a0b4"
 
 [[files]]
 file = "datapacks/sbs-core/data/mekanism/advancement/recipes/processing/netherite/scrap_to_dust.json"
-hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+hash = "b6f7309048e5be428157d34092b3c05da80f03bc5ee7c1d2dbf15553fe172d8f"
 
 [[files]]
 file = "datapacks/sbs-core/data/mekanism/recipe/chemical_conversion/diamond/from_dust.json"
@@ -172,7 +172,7 @@ hash = "90bdd2c37b6408f8bb416bf5d76267a8d7cf6c20098f3ec70093e274631a61ca"
 
 [[files]]
 file = "datapacks/sbs-core/data/mekanism/recipe/processing/netherite/scrap_to_dust.json"
-hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+hash = "b6f7309048e5be428157d34092b3c05da80f03bc5ee7c1d2dbf15553fe172d8f"
 
 [[files]]
 file = "datapacks/sbs-core/data/mekanism/recipe/upgrade/anchor.json"
