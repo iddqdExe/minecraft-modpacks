@@ -27,10 +27,12 @@
     },
     "entrypoints": {
         "main": [
-            "mekanism.port.core.MekanismFabric"
+            "mekanism.port.core.MekanismFabric",
+            "mekanism.port.neo.registries.datamaps.BoilerCoolantsPayload::register"
         ],
         "client": [
-            "mekanism.port.core.client.MekanismClientFabric"
+            "mekanism.port.core.client.MekanismClientFabric",
+            "mekanism.port.core.client.BoilerRecipeInputs::register"
         ],
         "jei_mod_plugin": [
             "mekanism.client.recipe_viewer.jei.MekanismJEI"
