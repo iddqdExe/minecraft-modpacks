@@ -1,6 +1,18 @@
 package mekanism.generators.gametest;
 
 import java.util.UUID;
+import mekanism.common.network.PacketUtils;
+import mekanism.generators.common.network.to_server.PacketGeneratorsGuiInteract;
+import mekanism.generators.common.network.to_server.PacketGeneratorsGuiInteract.GeneratorsGuiInteraction;
+import mekanism.generators.common.network.to_server.PacketGeneratorsTileButtonPress;
+import mekanism.generators.common.network.to_server.PacketGeneratorsTileButtonPress.ClickedGeneratorsTileButton;
+import mekanism.generators.common.registries.GeneratorsContainerTypes;
+import mekanism.port.neo.network.handling.IPayloadContext;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
+import net.minecraft.world.phys.Vec3;
 import java.util.concurrent.atomic.AtomicBoolean;
 import mekanism.api.AutomationType;
 import mekanism.api.chemical.ChemicalIds;
@@ -152,6 +164,58 @@ public class GeneratorsStructuresTests {
               .thenExecute(() -> test.setBlock(rod, GeneratorsBlocks.CONTROL_ROD_ASSEMBLY.get()))
               .thenWaitUntil(() -> test.assertTrue(casing.getMultiblock().isFormed(), "Реактор не собрался повторно"))
               .thenSucceed();
+    }
+
+    @GameTest(maxTicks = 400)
+    public void glassAccess(GameTestHelper test) {
+        var casing = fissionShell(test);
+        var west = START.above().south();
+        var east = west.east(2);
+        test.setBlock(west, GeneratorsBlocks.REACTOR_GLASS.get());
+        test.setBlock(east, GeneratorsBlocks.REACTOR_GLASS.get());
+        test.startSequence()
+              .thenWaitUntil(() -> test.assertTrue(casing.getMultiblock().isFormed(), "Реактор со стеклом"))
+              .thenExecute(() -> {
+                  var player = test.makeMockServerPlayerInLevel();
+                  var context = new IPayloadContext() {
+                      @Override public ServerPlayer player() { return player; }
+                      @Override public void reply(CustomPacketPayload payload) { throw test.assertionException("Лишний ответ"); }
+                      @Override public void disconnect(Component reason) { throw test.assertionException(reason.getString()); }
+                  };
+                  var controller = (TileEntityFissionReactorCasing) casing.getStructure().getController();
+                  var pos = controller.getBlockPos();
+                  boolean fromWest = pos.getX() > test.absolutePos(west).getX();
+                  var local = fromWest ? west : east;
+                  var point = Vec3.atCenterOf(test.absolutePos(local));
+                  int sign = fromWest ? -1 : 1;
+                  player.setPos(point.add(sign, 0, 0));
+                  test.useBlock(local, player);
+                  var reactor = casing.getMultiblock();
+                  reactor.setActive(true);
+                  test.assertTrue(reactor.isActive(), "Не запущен реактор");
+                  var scram = new PacketGeneratorsGuiInteract(GeneratorsGuiInteraction.FISSION_ACTIVE, pos, 0);
+                  var allowed = point.add(sign * (player.blockInteractionRange() + 4.2), -1, 0);
+                  player.setPos(allowed);
+                  test.assertFalse(Container.stillValidBlockEntity(controller, player), "Контроллер слишком близко");
+                  test.assertTrue(PacketUtils.blockEntity(context, pos) == controller, "Стекло недоступно");
+                  new PacketGeneratorsTileButtonPress(ClickedGeneratorsTileButton.TAB_STATS, pos).handle(context);
+                  test.assertTrue(player.containerMenu.getType() == GeneratorsContainerTypes.FISSION_REACTOR_STATS.value(), "Нет статистики");
+                  new PacketGeneratorsTileButtonPress(ClickedGeneratorsTileButton.TAB_MAIN, pos).handle(context);
+                  test.assertTrue(player.containerMenu.getType() == GeneratorsContainerTypes.FISSION_REACTOR.value(), "Нет основной вкладки");
+                  scram.handle(context);
+                  test.assertFalse(reactor.isActive(), "Не сработал SCRAM через стекло");
+                  reactor.setActive(true);
+                  player.setPos(point.add(sign * 20, 0, 0));
+                  scram.handle(context);
+                  test.assertTrue(reactor.isActive() && !player.containerMenu.stillValid(player), "Принята команда издалека");
+                  player.setPos(allowed);
+                  test.assertTrue(player.containerMenu.stillValid(player), "Не восстановлена досягаемость");
+                  test.setBlock(local, Blocks.AIR);
+                  test.setBlock(local, GeneratorsBlocks.REACTOR_GLASS.get());
+                  scram.handle(context);
+                  test.assertTrue(reactor.isActive() && PacketUtils.blockEntity(context, pos) == null, "Принята команда после замены стекла");
+                  player.closeContainer();
+              }).thenSucceed();
     }
 
     private static void overheat(FissionReactorMultiblockData reactor) {

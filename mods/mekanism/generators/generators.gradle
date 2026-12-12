@@ -1,4 +1,4 @@
-ext.generatorsTests = [data: 1, energy: 6, structures: 5]
+ext.generatorsTests = [data: 1, energy: 6, structures: 6]
 def suite = providers.gradleProperty('generatorsGameTest').orNull
 if (generatorsTests.containsKey(suite)) {
     sourceSets.gametest.java.setSrcDirs(['generators/src/gametest/java'])
