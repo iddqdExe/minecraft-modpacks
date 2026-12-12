@@ -1,4 +1,4 @@
-// Факты книги квестов эпох 0–5 против конфигов сборки и модов (находки финального ревью 12.12.2026).
+// Факты книги квестов эпох 0–6 против конфигов сборки и модов.
 // Запуск из корня хаба: node --test packs/the-long-road/tests/book.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const quests = path.join(here, '..', 'pack', 'datapacks', 'sbs-core', 'data', 'sbs_core', 'justquests', 'quests');
-const text = (id) => JSON.parse(fs.readFileSync(path.join(quests, `${id}.json`), 'utf8')).description;
+const quest = (id) => JSON.parse(fs.readFileSync(path.join(quests, `${id}.json`), 'utf8'));
+const text = (id) => quest(id).description;
 
 test('меч не обещает открытие после убийств: в сборке sword_combat_unlock = false', () => {
   assert.doesNotMatch(text('era_1/flint_defense'), /убит/);
@@ -39,6 +40,57 @@ test('приветствие не приписывает другу все кв�
 
 // Глава 6 «Энергия» (эпоха 6): квесты друга по Oritech и Powah под эту сборку.
 const era6 = () => fs.readdirSync(path.join(quests, 'era_6')).map((f) => `era_6/${f.replace(/\.json$/, '')}`);
+
+test('все 15 квестов энергии достижимы от врат 5 без циклов', () => {
+  const names = [
+    'nickel_coil', 'motor', 'cores', 'dielectric', 'powah_gen', 'powah_orb', 'powah_tiers',
+    'pulverizer_foundry', 'ore_doubling', 'unified_steel', 'assembler', 'oil_refinery', 'addons', 'jetpack', 'gate',
+  ];
+  assert.deepEqual(era6().sort(), names.map(n => `era_6/${n}`).sort());
+  const done = new Set(['sbs_core:era_5/gate']);
+  const pending = new Map(era6().map(id => [`sbs_core:${id}`, quest(id).requires]));
+  while (pending.size) {
+    const ready = [...pending].filter(([, deps]) => deps?.length && deps.every(dep => done.has(dep)));
+    assert.ok(ready.length, `недостижимы: ${[...pending.keys()]}`);
+    for (const [id] of ready) {
+      done.add(id);
+      pending.delete(id);
+    }
+  }
+});
+
+const have = (item, count) => ({ type: 'justquests:have_item', item, count });
+
+test('командные врата 6 требуют три четвёрки и открывают индустрию', () => {
+  const gate = quest('era_6/gate');
+  assert.equal(gate.team, true);
+  assert.deepEqual(gate.objectives, [
+    have('oritech:motor', 4), have('oritech:machine_core_3', 4), have('powah:dielectric_casing', 4),
+  ]);
+  assert.deepEqual(gate.requires, ['sbs_core:era_6/assembler', 'sbs_core:era_6/powah_tiers', 'sbs_core:era_6/ore_doubling']);
+  assert.deepEqual(gate.rewards.filter(r => r.type === 'justquests:command'), [
+    { type: 'justquests:command', command: 'function sbs_core:era/open_7' },
+  ]);
+});
+
+test('награды главы 6 — 650 опыта, еда и трубы, без предметов следующей эпохи', () => {
+  const food = ['minecraft:cooked_beef', 'minecraft:cooked_porkchop', 'minecraft:baked_potato'];
+  let xp = 0;
+  for (const id of era6()) {
+    for (const reward of quest(id).rewards) {
+      if (reward.type === 'justquests:xp') xp += reward.amount;
+      else if (reward.type === 'justquests:command') assert.equal(id, 'era_6/gate');
+      else {
+        assert.equal(reward.type, 'justquests:give_item', id);
+        if (reward.item === 'oritech:energy_pipe') {
+          assert.equal(id, 'era_6/gate');
+          assert.equal(reward.count, 32);
+        } else assert.ok(food.includes(reward.item), `${id}: ${reward.item}`);
+      }
+    }
+  }
+  assert.equal(xp, 650);
+});
 
 test('глава 6 не ссылается на номера эпох друга (у него Oritech — эпоха 3, Mekanism — 4)', () => {
   for (const id of era6()) assert.doesNotMatch(text(id), /Эпох[а-яё]* [34]\b/, id);

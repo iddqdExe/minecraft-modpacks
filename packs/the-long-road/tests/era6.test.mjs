@@ -1,4 +1,4 @@
-// Эпоха 6 «Энергия»: рецепты Oritech и Powah в датапаке sbs-core и конфиг Oritech против дизайна эпохи 6.
+// Эпоха 6 «Энергия»: рецепты Oritech, Powah и Create в датапаке sbs-core и конфиг Oritech.
 // Запуск из корня хаба: node --test packs/the-long-road/tests/era6.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,6 +13,9 @@ const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const recipe = (ns, p) => readJson(path.join(data, ns, 'recipe', `${p}.json`));
 
 const METALS = ['iron', 'gold', 'copper', 'nickel', 'platinum'];
+const pulverize = (input, id, count, time = 50) => ({
+  type: 'oritech:pulverizer', time, itemInputs: [input], itemResults: [{ count, id }],
+});
 
 // Сырой уран остаётся на рецепте порта. Учитываем и второй проход, если машина вернёт сырьё.
 const uranium = (name) => {
@@ -24,10 +27,7 @@ const uranium = (name) => {
 for (const [name, input] of [['uraniumore', 'deepslate_uranium_ore'], ['uraniumcrystal', 'uranite_crystal']]) {
   test(`уран Oritech: ${input} и обычная добыча дают по 2 пыли за всю цепочку`, () => {
     const raw = uranium('uranium');
-    const dust = { count: 2, id: 'oritech:uranium_dust' };
-    assert.deepEqual(raw, {
-      type: 'oritech:pulverizer', time: 50, itemInputs: ['#c:raw_materials/uranium'], itemResults: [dust],
-    });
+    assert.deepEqual(raw, pulverize('#c:raw_materials/uranium', 'oritech:uranium_dust', 2));
     const block = uranium(name);
     const total = block.itemResults.reduce((sum, { id, count = 1 }) =>
       sum + count * (id === 'oritech:raw_uranium' ? raw.itemResults[0].count : 1), 0);
@@ -39,9 +39,7 @@ for (const [name, input] of [['uraniumore', 'deepslate_uranium_ore'], ['uraniumc
 test('сырой металл в измельчителе — 2 пыли (было 1 пыль + 3 малые)', () => {
   for (const m of METALS) {
     const r = recipe('oritech', `pulverizer/raw/${m}`);
-    assert.equal(r.type, 'oritech:pulverizer', m);
-    assert.deepEqual(r.itemInputs, [`#c:raw_materials/${m}`], m);
-    assert.deepEqual(r.itemResults, [{ count: 2, id: `oritech:${m}_dust` }], m);
+    assert.deepEqual(r, pulverize(`#c:raw_materials/${m}`, `oritech:${m}_dust`, 2, m === 'platinum' ? 75 : 50), m);
   }
 });
 
@@ -55,8 +53,7 @@ test('блок руды (шёлковое касание) — те же 2 пыл
   };
   for (const m of METALS) {
     const r = recipe('oritech', `pulverizer/ore/${m}`);
-    assert.deepEqual(r.itemInputs, [inputs[m]], m);
-    assert.deepEqual(r.itemResults, [{ count: 2, id: `oritech:${m}_dust` }], m);
+    assert.deepEqual(r, pulverize(inputs[m], `oritech:${m}_dust`, 2, m === 'platinum' ? 75 : 50), m);
   }
   const tag = readJson(path.join(data, 'sbs_core', 'tags', 'item', 'overworld_gold_ores.json'));
   assert.deepEqual([...tag.values].sort(), ['minecraft:deepslate_gold_ore', 'minecraft:gold_ore']);
@@ -92,23 +89,17 @@ test('колёса Create: золотая руда Незера даёт 6 са�
 
 test('незерская золотая руда — 6 малых золотых пылей', () => {
   const r = recipe('sbs_core', 'pulverizer/nether_gold_ore');
-  assert.equal(r.type, 'oritech:pulverizer');
-  assert.deepEqual(r.itemInputs, ['minecraft:nether_gold_ore']);
-  assert.deepEqual(r.itemResults, [{ count: 6, id: 'oritech:small_gold_dust' }]);
+  assert.deepEqual(r, pulverize('minecraft:nether_gold_ore', 'oritech:small_gold_dust', 6));
 });
 
 test('алмазная руда — 4 алмазной пыли, а не готовый алмаз', () => {
   const r = recipe('oritech', 'pulverizer/diamondore');
-  assert.deepEqual(r.itemInputs, ['#minecraft:diamond_ores']);
-  assert.deepEqual(r.itemResults, [{ count: 4, id: 'sbs_core:diamond_dust' }]);
+  assert.deepEqual(r, pulverize('#minecraft:diamond_ores', 'sbs_core:diamond_dust', 4));
 });
 
 test('алмазное снаряжение в Oritech возвращает один алмаз только после спекания', () => {
   const recycle = recipe('oritech', 'pulverizer/recycle/diamond');
-  assert.deepEqual(recycle, {
-    type: 'oritech:pulverizer', time: 50, itemInputs: ['#oritech:recyclable/diamond'],
-    itemResults: [{ count: 4, id: 'sbs_core:diamond_dust' }],
-  });
+  assert.deepEqual(recycle, pulverize('#oritech:recyclable/diamond', 'sbs_core:diamond_dust', 4));
   const [{ id, count }] = recycle.itemResults;
   assert.deepEqual(recipe('sbs_core', 'diamond_from_dust'), {
     type: 'create:compacting', heat_requirement: 'superheated',
@@ -118,18 +109,20 @@ test('алмазное снаряжение в Oritech возвращает од
 
 test('древний обломок — 2 незеритового лома', () => {
   const r = recipe('sbs_core', 'pulverizer/ancient_debris');
-  assert.equal(r.type, 'oritech:pulverizer');
-  assert.deepEqual(r.itemInputs, ['minecraft:ancient_debris']);
-  assert.deepEqual(r.itemResults, [{ count: 2, id: 'minecraft:netherite_scrap' }]);
+  assert.deepEqual(r, pulverize('minecraft:ancient_debris', 'minecraft:netherite_scrap', 2));
 });
 
 test('уранинит из блока руды в сфере Powah — ×2 к кирке: 4 / 8 / 2', () => {
-  const want = { uraninite_from_ore: [4, 'regular'], uraninite_from_ore_dense: [8, 'dense'], uraninite_from_ore_poor: [2, 'poor'] };
-  for (const [name, [count, kind]] of Object.entries(want)) {
-    const r = recipe('powah', `energizing/${name}`);
-    assert.equal(r.type, 'powah:energizing', name);
-    assert.deepEqual(r.ingredients, [`#c:ores/uraninite_${kind}`], name);
-    assert.deepEqual(r.result, { count, id: 'powah:uraninite' }, name);
+  const want = {
+    uraninite_from_ore: [4, 'regular', 50000],
+    uraninite_from_ore_dense: [8, 'dense', 100000],
+    uraninite_from_ore_poor: [2, 'poor', 25000],
+  };
+  for (const [name, [count, kind, energy]] of Object.entries(want)) {
+    assert.deepEqual(recipe('powah', `energizing/${name}`), {
+      type: 'powah:energizing', energy, ingredients: [`#c:ores/uraninite_${kind}`],
+      result: { count, id: 'powah:uraninite' },
+    }, name);
   }
 });
 
@@ -145,6 +138,7 @@ const noSteel = (r, name) => assert.doesNotMatch(JSON.stringify(r), /#c:ingots\/
 test('ядро машин 2 — вокруг латунного корпуса Create', () => {
   for (const [name, frame] of [['crafting/core2', '#c:ingots/copper'], ['crafting/core2alt', '#c:ingots/iron']]) {
     const r = recipe('oritech', name);
+    assert.equal(r.type, 'minecraft:crafting_shaped', name);
     assert.deepEqual(r.pattern, ['sss', 'scs', 'sss'], name);
     assert.deepEqual(r.key, { c: 'create:brass_casing', s: frame }, name);
     assert.deepEqual(r.result, { id: 'oritech:machine_core_2' }, name);
@@ -173,6 +167,7 @@ for (const [name, material] of [['electricfurnace', '#c:silicon'], ['electricfur
 
 test('мотор руками — точный механизм, чугун, никель и катушка, без стали', () => {
   const r = recipe('oritech', 'motor');
+  assert.equal(r.type, 'minecraft:crafting_shaped');
   assert.deepEqual(r.pattern, [' s ', 'wcw', 'wpw']);
   assert.deepEqual(r.key, { s: '#c:ingots/nickel', w: '#c:ingots/cast_iron', c: 'oritech:magnetic_coil', p: 'create:precision_mechanism' });
   assert.deepEqual(r.result, { id: 'oritech:motor' });
@@ -181,6 +176,7 @@ test('мотор руками — точный механизм, чугун, н�
 
 test('катушка руками — никель и чугун, без стали', () => {
   const r = recipe('oritech', 'magnetic_coil');
+  assert.equal(r.type, 'minecraft:crafting_shaped');
   assert.deepEqual(r.pattern, ['iii', 'ccc', 'iii']);
   assert.deepEqual(r.key, { c: '#c:ingots/cast_iron', i: '#c:ingots/nickel' });
   assert.deepEqual(r.result, { count: 4, id: 'oritech:magnetic_coil' });
@@ -197,6 +193,8 @@ test('сборщик — 2 мотора из одного точного мех�
 
 test('диэлектрический корпус Powah — латунный корпус и чугун вместо железа', () => {
   const r = recipe('powah', 'crafting/dielectric_casing');
+  assert.equal(r.type, 'minecraft:crafting_shaped');
+  assert.deepEqual(r.result, { id: 'powah:dielectric_casing' });
   assert.deepEqual(r.pattern, ['ihi', 'vbv', 'ihi']);
   assert.deepEqual(r.key, { h: 'powah:dielectric_rod_horizontal', v: 'powah:dielectric_rod', i: '#c:ingots/cast_iron', b: 'create:brass_casing' });
   assert.doesNotMatch(JSON.stringify(r), /minecraft:iron_ingot/);
