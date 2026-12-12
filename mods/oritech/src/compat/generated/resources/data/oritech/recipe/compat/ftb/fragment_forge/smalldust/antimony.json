@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "ftbmaterials"
+      ]
+    },
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:all_mods_loaded",
+        "values": [
+          "jaopca"
+        ]
+      }
+    }
+  ],
+  "type": "oritech:fragment_forge",
+  "itemInputs": [
+    "ftbmaterials:antimony_nugget"
+  ],
+  "itemResults": [
+    {
+      "id": "ftbmaterials:antimony_tiny_dust"
+    }
+  ],
+  "time": 40
+}

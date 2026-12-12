@@ -1,0 +1,37 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "ftbmaterials"
+      ]
+    },
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:all_mods_loaded",
+        "values": [
+          "jaopca"
+        ]
+      }
+    }
+  ],
+  "type": "oritech:fragment_forge",
+  "itemInputs": [
+    "ftbmaterials:osmium_raw_ore"
+  ],
+  "itemResults": [
+    {
+      "id": "ftbmaterials:osmium_clump"
+    },
+    {
+      "count": 3,
+      "id": "ftbmaterials:osmium_tiny_dust"
+    },
+    {
+      "count": 3,
+      "id": "ftbmaterials:nickel_tiny_dust"
+    }
+  ],
+  "time": 40
+}

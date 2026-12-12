@@ -1,0 +1,30 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "ftbmaterials"
+      ]
+    },
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:all_mods_loaded",
+        "values": [
+          "jaopca"
+        ]
+      }
+    }
+  ],
+  "type": "oritech:foundry",
+  "itemInputs": [
+    "#c:ingots/copper",
+    "#c:ingots/zinc"
+  ],
+  "itemResults": [
+    {
+      "id": "ftbmaterials:brass_ingot"
+    }
+  ],
+  "time": 80
+}

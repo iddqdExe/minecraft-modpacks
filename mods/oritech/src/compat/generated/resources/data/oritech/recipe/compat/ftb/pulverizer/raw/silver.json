@@ -1,0 +1,33 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "ftbmaterials"
+      ]
+    },
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:all_mods_loaded",
+        "values": [
+          "jaopca"
+        ]
+      }
+    }
+  ],
+  "type": "oritech:pulverizer",
+  "itemInputs": [
+    "ftbmaterials:silver_raw_ore"
+  ],
+  "itemResults": [
+    {
+      "id": "ftbmaterials:silver_dust"
+    },
+    {
+      "count": 3,
+      "id": "ftbmaterials:silver_tiny_dust"
+    }
+  ],
+  "time": 100
+}

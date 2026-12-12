@@ -1,0 +1,31 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "alltheores"
+      ]
+    },
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:all_mods_loaded",
+        "values": [
+          "jaopca"
+        ]
+      }
+    }
+  ],
+  "type": "oritech:foundry",
+  "itemInputs": [
+    "#c:ingots/copper",
+    "#c:ingots/nickel"
+  ],
+  "itemResults": [
+    {
+      "count": 2,
+      "id": "alltheores:constantan_ingot"
+    }
+  ],
+  "time": 80
+}

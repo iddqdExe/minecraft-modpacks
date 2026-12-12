@@ -1,0 +1,21 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "enderio"
+      ]
+    }
+  ],
+  "type": "oritech:fragment_forge",
+  "itemInputs": [
+    "#c:obsidians"
+  ],
+  "itemResults": [
+    {
+      "count": 4,
+      "id": "enderio:powdered_obsidian"
+    }
+  ],
+  "time": 170
+}

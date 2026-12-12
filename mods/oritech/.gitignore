@@ -1,0 +1,30 @@
+# gradle
+.gradle/
+build/
+out/
+classes/
+
+# запуски и логи (run, runClient, junit)
+/run/
+/logs/
+# кэш fabric-loader из юнит-тестов (вложенные jar)
+/.fabric/
+
+# eclipse
+bin/
+*.launch
+.settings/
+.classpath
+.project
+
+# idea
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# vscode
+.vscode/
+
+# кэш datagen оригинала
+*/.cache

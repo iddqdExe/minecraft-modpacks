@@ -1,0 +1,40 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "ftbmaterials"
+      ]
+    },
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:all_mods_loaded",
+        "values": [
+          "jaopca"
+        ]
+      }
+    }
+  ],
+  "type": "oritech:centrifuge_fluid",
+  "fluidInput": {
+    "amount": 1000,
+    "ingredient": "oritech:still_sulfuric_acid"
+  },
+  "fluidOutputs": [
+    {
+      "amount": 250,
+      "id": "oritech:still_mineral_slurry"
+    }
+  ],
+  "itemInputs": [
+    "ftbmaterials:lead_clump"
+  ],
+  "itemResults": [
+    {
+      "count": 3,
+      "id": "ftbmaterials:lead_dust"
+    }
+  ],
+  "time": 150
+}

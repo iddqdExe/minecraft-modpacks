@@ -1,0 +1,37 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "ftbmaterials"
+      ]
+    },
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:all_mods_loaded",
+        "values": [
+          "jaopca"
+        ]
+      }
+    }
+  ],
+  "type": "oritech:fragment_forge",
+  "itemInputs": [
+    "ftbmaterials:aluminum_raw_ore"
+  ],
+  "itemResults": [
+    {
+      "id": "ftbmaterials:aluminum_clump"
+    },
+    {
+      "count": 3,
+      "id": "ftbmaterials:aluminum_tiny_dust"
+    },
+    {
+      "count": 3,
+      "id": "ftbmaterials:iron_tiny_dust"
+    }
+  ],
+  "time": 40
+}

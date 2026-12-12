@@ -1,0 +1,23 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "geore"
+      ]
+    }
+  ],
+  "type": "oritech:assembler",
+  "itemInputs": [
+    "geore:unobtainium_shard",
+    "geore:unobtainium_shard",
+    "oritech:enderic_compound",
+    "oritech:overcharged_crystal"
+  ],
+  "itemResults": [
+    {
+      "id": "geore:budding_unobtainium"
+    }
+  ],
+  "time": 120
+}

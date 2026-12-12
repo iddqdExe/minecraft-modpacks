@@ -1,0 +1,39 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "productivemetalworks"
+      ]
+    },
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:or",
+        "values": [
+          {
+            "condition": "fabric:all_mods_loaded",
+            "values": [
+              "alltheores"
+            ]
+          },
+          {
+            "condition": "fabric:all_mods_loaded",
+            "values": [
+              "ftbmaterials"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "type": "productivemetalworks:block_casting",
+  "consume_cast": false,
+  "fluid": {
+    "amount": 810,
+    "ingredient": "productivemetalworks:molten_nickel"
+  },
+  "result": {
+    "id": "oritech:nickel"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "geore"
+      ]
+    }
+  ],
+  "type": "oritech:fragment_forge",
+  "itemInputs": [
+    "geore:quartz_shard"
+  ],
+  "itemResults": [
+    {
+      "id": "oritech:quartz_dust"
+    }
+  ],
+  "time": 120
+}
