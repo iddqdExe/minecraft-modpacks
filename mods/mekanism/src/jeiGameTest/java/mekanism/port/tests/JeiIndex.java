@@ -49,6 +49,7 @@ final class JeiIndex {
         require(visible.equals(Set.copyOf(CATEGORIES)), "Видимые категории " + visible);
         var synced = client.level.recipeAccess().getSynchronizedRecipes();
         int total = 0;
+        var originals = new HashSet<Identifier>();
         for (String name : CATEGORIES) {
             var category = category(name);
             var type = category.getRecipeType();
@@ -66,13 +67,16 @@ final class JeiIndex {
             for (var recipe : recipes) {
                 if (recipe instanceof RecipeHolder<?> holder && expected.remove(holder.id().identifier())) {
                     require(synced.get(holder.id()) == holder, "Чужой экземпляр рецепта " + holder.id());
+                    if (holder.id().identifier().getNamespace().equals("mekanism")) originals.add(holder.id().identifier());
                 }
             }
             require(expected.isEmpty(), "Пропуски в " + name + " " + expected);
             checkLayouts(category);
             System.out.printf("JEI %s recipes=%d stations=%d%n", name, recipes.size(), stations.size());
         }
-        System.out.printf("JEI categories=%d layouts=%d%n", visible.size(), total);
+        // 1 968 файлов среза за вычетом 293 крафтов и 48 ванильных рецептов печей.
+        require(originals.size() == 1_627, "Получено машинных рецептов " + originals.size());
+        System.out.printf("JEI categories=%d layouts=%d originals=%d%n", visible.size(), total, originals.size());
     }
 
     private <T> void checkLayouts(IRecipeCategory<T> category) {

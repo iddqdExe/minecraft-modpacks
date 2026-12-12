@@ -77,4 +77,9 @@ if (providers.gradleProperty('jeiGameTest').isPresent()) {
         classpath = sourceSets.test.runtimeClasspath + mods
         include 'mekanism/recipe/**'
     }
+    // Тот же выделенный сервер и неизменённые проверки ядра с JEI на стороне сервера.
+    tasks.named('runGameTest') {
+        dependsOn prepare
+        classpath mods
+    }
 }
