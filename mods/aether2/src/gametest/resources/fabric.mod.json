@@ -17,6 +17,7 @@
       "com.aetherteam.aetherii.gametest.LakeGameTests",
       "com.aetherteam.aetherii.gametest.InteractionGameTests",
       "com.aetherteam.aetherii.gametest.PastureGameTests",
+      "com.aetherteam.aetherii.gametest.FlightGameTests",
       "com.aetherteam.aetherii.gametest.AetherDataGameTests"
     ],
     "fabric-client-gametest": [
