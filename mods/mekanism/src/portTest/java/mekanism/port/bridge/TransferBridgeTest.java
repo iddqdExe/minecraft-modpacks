@@ -44,7 +44,7 @@ class TransferBridgeTest {
         assertSame(handler, EnergyBridge.fromFabric(storage));
         try (var outer = net.fabricmc.fabric.api.transfer.v1.transaction.Transaction.openOuter()) {
             assertEquals(123, storage.insert(123, outer));
-            assertNull(Transaction.getCurrentOpenedTransaction());
+            assertEquals(TransactionContext.of(outer), Transaction.getCurrentOpenedTransaction());
             try (var nested = outer.openNested()) {
                 assertEquals(877, storage.insert(Long.MAX_VALUE, nested));
                 nested.commit();

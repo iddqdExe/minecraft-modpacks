@@ -8,8 +8,7 @@ import org.jetbrains.annotations.Nullable;
  * как и в NeoForge. Обёртка сама является контекстом Fabric, поэтому её можно отдавать хранилищам других модов.
  */
 public final class Transaction implements TransactionContext, AutoCloseable {
-    // У старых предикатов слота нет аргумента transaction. Видим только явно переданный
-    // на границе Fabric контекст и вложенные транзакции, открытые через этот адаптер.
+    // Явно переданный контекст сохраняет идентичность адаптера при вложенных вызовах.
     private static final ThreadLocal<TransactionContext> CURRENT = new ThreadLocal<>();
     private final net.fabricmc.fabric.api.transfer.v1.transaction.Transaction delegate;
 
@@ -51,7 +50,10 @@ public final class Transaction implements TransactionContext, AutoCloseable {
     /** Текущая открытая транзакция или null. */
     @Nullable
     public static TransactionContext getCurrentOpenedTransaction() {
-        return CURRENT.get();
+        var current = CURRENT.get();
+        if (current != null) return current;
+        var external = net.fabricmc.fabric.api.transfer.v1.transaction.Transaction.getCurrentUnsafe();
+        return external == null ? null : TransactionContext.of(external);
     }
 
     public void commit() {

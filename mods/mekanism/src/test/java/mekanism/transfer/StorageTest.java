@@ -38,6 +38,21 @@ class StorageTest {
     }
 
     @Test
+    void safeTransactionJoinsForeignFabricTransaction() {
+        var buffer = BasicEnergyContainer.create(1000, _ -> true, _ -> true, null);
+        try (var outer = Transaction.openOuter()) {
+            try (var nested = mekanism.common.lib.transaction.TransactionHelper.openTransactionSafe()) {
+                assertEquals(outer.nestingDepth() + 1, nested.depth());
+                assertEquals(12, buffer.insert(12, nested, AutomationType.INTERNAL));
+                nested.commit();
+            }
+            assertEquals(12, buffer.getAmountAsLong());
+        }
+        assertEquals(0, buffer.getAmountAsLong());
+        assertNull(mekanism.port.neo.transfer.transaction.Transaction.getCurrentOpenedTransaction());
+    }
+
+    @Test
     void longCapacityAndPerOperationLimitSurviveNestedAbort() {
         var changes = new AtomicInteger();
         long capacity = (long) Integer.MAX_VALUE + 13;
