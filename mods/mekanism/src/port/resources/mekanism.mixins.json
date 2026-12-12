@@ -12,6 +12,7 @@
     "MekanismServerUseMixin",
     "MekanismSnowMixin",
     "TypedInstanceMixin",
+    "RecipeMapMixin",
     "ResultSlotMixin",
     "BlockEntityMixin"
   ],

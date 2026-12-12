@@ -52,17 +52,17 @@ public final class MekanismFabric implements ModInitializer {
         TileLifecycle.register();
         ServerEvents.register();
         RegisterPayloadHandlersEvent.register(bus);
+        RecipeSerializersPayload.register();
         synchronizeRecipes();
         bus.post(new FMLCommonSetupEvent()).runTasks();
         bus.post(new InterModEnqueueEvent());
     }
 
     private static void synchronizeRecipes() {
-        // Fabric публикует рецепты по сериализатору. Обёртка переплавки и сборочный стол требуют ванильных рецептов.
+        // CRAFTING и SMELTING выбираются по типу в RecipeMapMixin.
         BuiltInRegistries.RECIPE_SERIALIZER.entrySet().forEach(entry -> {
             var id = entry.getKey().identifier();
-            if (id.getNamespace().equals(Mekanism.MODID) || id.getNamespace().equals("minecraft") &&
-                    (id.getPath().equals("smelting") || id.getPath().startsWith("crafting_"))) {
+            if (id.getNamespace().equals(Mekanism.MODID)) {
                 RecipeSynchronization.synchronizeRecipeSerializer(entry.getValue());
             }
         });

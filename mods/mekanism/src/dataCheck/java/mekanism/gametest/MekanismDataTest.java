@@ -1,5 +1,6 @@
 package mekanism.gametest;
 
+import io.netty.buffer.Unpooled;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -14,6 +15,11 @@ import mekanism.api.datamaps.MekaSuitAbsorption;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.world.damagesource.DamageTypes;
 import mekanism.common.recipe.MekanismRecipeType;
+import mekanism.port.core.RecipeSerializersPayload;
+import net.fabricmc.fabric.impl.recipe.sync.SyncedSerializerAwarePreparedRecipe;
+import net.fabricmc.fabric.mixin.recipe.sync.RecipeManagerAccessor;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 
@@ -45,6 +51,24 @@ public class MekanismDataTest {
         test.assertTrue(ChemicalResource.EMPTY.typeHolder() == registries.getOrThrow(ChemicalIds.EMPTY), "Устаревший holder пустого химиката");
         var absorption = IMekanismDataMapTypes.INSTANCE.mekaSuitAbsorption().get(registries.getOrThrow(DamageTypes.SONIC_BOOM));
         test.assertValueEqual(new MekaSuitAbsorption(0.75F), absorption, "Серверная data map поглощения урона");
+        var manager = level.getServer().getRecipeManager();
+        var prepared = (SyncedSerializerAwarePreparedRecipe) ((RecipeManagerAccessor) manager).getRecipes();
+        var packet = RecipeSerializersPayload.from(manager.getRecipes());
+        var buffer = Unpooled.buffer();
+        try {
+            RecipeSerializersPayload.CODEC.encode(buffer, packet);
+            test.assertValueEqual(packet, RecipeSerializersPayload.CODEC.decode(buffer), "Список сериализаторов");
+        } finally {
+            buffer.release();
+        }
+        for (var holder : manager.getRecipes()) {
+            var type = holder.value().getType();
+            if (type == RecipeType.CRAFTING || type == RecipeType.SMELTING) {
+                var serializer = holder.value().getSerializer();
+                test.assertTrue(packet.serializers().contains(BuiltInRegistries.RECIPE_SERIALIZER.getKey(serializer))
+                        && prepared.fabric_getRecipesBySyncedSerializer(serializer).contains(holder), "Нет в синхронизации " + holder.id());
+            }
+        }
         var recipes = level.recipeAccess().getRecipes().stream().map(recipe -> recipe.id().identifier().toString()).collect(Collectors.toSet());
         var advancements = level.getServer().getAdvancements().getAllAdvancements().stream().map(adv -> adv.id().toString()).collect(Collectors.toSet());
         check("recipe", recipes, 1968);
