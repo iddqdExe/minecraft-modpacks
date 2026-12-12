@@ -267,9 +267,11 @@ if (!checkUpstream && !checkWorldgen) {
 tasks.named('runGameTest') {
     File xml = layout.buildDirectory.file("${testRoot}/${report}").get().asFile
     doFirst {
-        xml.delete()
         def head = providers.exec { commandLine 'git', 'rev-parse', 'HEAD' }.standardOutput.asText.get().trim()
-        logger.lifecycle("Mekanism GameTest HEAD=${head} mode=${checkpoint ?: testRoot}")
+        def dirty = !providers.exec { commandLine 'git', 'status', '--porcelain', '--untracked-files=normal' }.standardOutput.asText.get().trim().isEmpty()
+        logger.lifecycle("Mekanism GameTest HEAD=${head} dirty=${dirty} mode=${checkpoint ?: testRoot}")
+        if (checkpoint != null && dirty) throw new GradleException('Для save/resume нужно чистое рабочее дерево')
+        xml.delete()
         if (checkpoint != null) systemProperty 'mekanism.test.head', head
     }
     doLast {
