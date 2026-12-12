@@ -1,0 +1,51 @@
+{
+	"schemaVersion": 1,
+	"id": "oritech",
+	"version": "${version}",
+	"name": "Oritech",
+	"description": "Tech mod with animated machines, lasers, multiblocks and augments. Unofficial Fabric port of Oritech 2.0 for Minecraft 26.3, energy via Team Reborn Energy. Asset credits: README_oritech.md in this jar.",
+	"authors": [
+		"Rearth"
+	],
+	"contributors": [
+		"YCar and the Techarium team (models and textures, CC BY-NC 4.0)",
+		"malcolmriley (textures, CC BY 4.0)",
+		"iddqdExe (Fabric 26.3 port)"
+	],
+	"contact": {
+		"homepage": "https://github.com/Rearth/Oritech",
+		"sources": "https://github.com/iddqdExe/minecraft-modpacks/tree/main/mods/oritech",
+		"issues": "https://github.com/iddqdExe/minecraft-modpacks/issues"
+	},
+	"license": [
+		"CC0-1.0",
+		"CC-BY-NC-4.0",
+		"CC-BY-4.0"
+	],
+	"icon": "assets/oritech/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"rearth.oritech.Oritech"
+		],
+		"client": [
+			"rearth.oritech.OritechClient"
+		]
+	},
+	"mixins": [
+		"oritech.mixins.json"
+	],
+	"accessWidener": "oritech.classtweaker",
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*",
+		"geckolib": "*",
+		"athena": "*",
+		"forgeconfigapiport": "*"
+	},
+	"suggests": {
+		"jei": "*"
+	}
+}
