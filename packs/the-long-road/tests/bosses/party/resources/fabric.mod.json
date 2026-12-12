@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "tlr_party_test",
+  "version": "1.0.0",
+  "name": "The Long Road · Общие победы",
+  "entrypoints": {
+    "fabric-gametest": [
+      "io.github.iddqdexe.sbscore.bosses.PartyTests"
+    ]
+  },
+  "depends": {
+    "sbs_core": "*",
+    "aether_ii": "*",
+    "mekanism": "*",
+    "endrem": "*",
+    "mr_true_ending": "*"
+  }
+}
