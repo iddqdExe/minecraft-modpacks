@@ -1,0 +1,55 @@
+// Серверный стенд на копии mods/sbs-core. В основной jar и в pack/ он не попадает.
+// -I <путь к этому файлу> -Pbook8=<путь к tests/era8> -PacceptGameTestEula=true
+// В tests/dist нужны justquests.jar, true-ending.jar и endrem.jar из манифеста.
+// С -Pbook8Active добавляются только ID новых модов для проверки условий загрузки.
+beforeProject { project ->
+	if (project.name != 'sbs-core') return
+	project.afterEvaluate {
+		def tests = project.file(project.property('book8'))
+		def active = project.hasProperty('book8Active')
+		def profile = active ? 'active' : 'base'
+		def libs = new File(tests, '../dist')
+		def jq = new File(libs, 'justquests.jar')
+		def mods = [jq, new File(libs, 'true-ending.jar'), new File(libs, 'endrem.jar')]
+		project.fabricApi.configureTests {
+			createSourceSet = true
+			modId = 'tlr_book8_test'
+			enableGameTests = true
+			enableClientGameTests = false
+			eula = project.providers.gradleProperty('acceptGameTestEula').map { it.toBoolean() }.getOrElse(false)
+		}
+		project.sourceSets.gametest {
+			java.setSrcDirs([new File(tests, 'java')])
+			resources.setSrcDirs([new File(tests, 'resources')])
+		}
+		project.dependencies.add('gametestCompileOnly', project.files(jq))
+		project.tasks.named('processGametestResources') {
+			// Только идентификаторы для условия загрузки главы. Машины и портал здесь не нужны.
+			inputs.property('active', active)
+			filesMatching('fabric.mod.json') {
+				expand provides: active ? '["mekanism", "aether_ii"]' : '[]'
+			}
+			from(new File(tests, '../../pack/datapacks/sbs-core')) {
+				include 'data/minecraft/tags/function/**', 'data/sbs_core/function/**',
+						'data/sbs_core/advancement/era_8/**', 'data/sbs_core/predicate/era_8/**',
+						'data/sbs_core/justquests/quests/era_8/**'
+			}
+		}
+		// Предыдущий сервер сохраняет табло мира и прогресс sbs_road даже после остановки.
+		def run = "build/run/book8-${profile}-${UUID.randomUUID()}"
+		project.loom.runs.gameTest.runDir run
+		def config = project.tasks.register('copyBook8Config', Copy) {
+			from new File(tests, '../../pack/config/justquests.json')
+			into project.file("${run}/config")
+		}
+		project.tasks.withType(JavaExec).configureEach {
+			if (name == 'runGameTest') {
+				dependsOn config
+				systemProperty 'java.awt.headless', 'true'
+				systemProperty 'fabric-api.gametest.report-file', project.file("build/book8-${profile}.xml").absolutePath
+				systemProperty 'fabric.addMods', mods.join(File.pathSeparator)
+				systemProperty 'book8.active', active
+			}
+		}
+	}
+}
