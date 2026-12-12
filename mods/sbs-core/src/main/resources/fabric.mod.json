@@ -24,7 +24,8 @@
 		{
 			"config": "sbs_core.appleskin.mixins.json",
 			"environment": "client"
-		}
+		},
+		"sbs_core.five.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",

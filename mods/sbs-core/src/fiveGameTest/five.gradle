@@ -1,0 +1,58 @@
+// Отдельный сервер без клиентского запуска и без зависимостей в основном jar.
+def mode = project.fiveGameTest
+if (project.hasProperty('smithingJar') || !(mode in ['absent', 'line', 'short', 'save', 'resume', 'verify'])) {
+	throw new GradleException('Отдельный прогон -PfiveGameTest=absent|line|short|save|resume|verify')
+}
+def withMek = mode != 'absent'
+def world = project.findProperty('fiveWorld') ?: (mode in ['absent', 'line', 'short'] ? UUID.randomUUID().toString() : 'checkpoint')
+if (!(world ==~ /[a-zA-Z0-9_-]+/)) throw new GradleException('Некорректное имя стенда')
+def root = "build/gametest/five/${world}"
+def report = "reports/${mode}.xml"
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'sbs_five_test'
+		enableGameTests = true
+		enableClientGameTests = false
+		eula = true
+	}
+}
+sourceSets.gametest.java.setSrcDirs([withMek ? 'src/fiveGameTest/mekanism' : 'src/fiveGameTest/absent'])
+sourceSets.gametest.resources.setSrcDirs(['src/fiveGameTest/resources'])
+if (withMek) {
+	repositories {
+		exclusiveContent {
+			forRepository { maven { url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/' } }
+			filter { includeGroup 'fuzs.forgeconfigapiport' }
+		}
+	}
+	dependencies {
+		gametestImplementation files(project.mekanismJar)
+		gametestImplementation 'teamreborn:energy:5.0.0'
+		gametestImplementation('fuzs.forgeconfigapiport:forgeconfigapiport-fabric:26.3.1') {
+			exclude group: 'net.fabricmc.fabric-api'
+		}
+	}
+}
+loom.runs.named('gameTest') {
+	runDir root
+	vmArg '-Djava.awt.headless=true'
+	vmArg "-Dsbs.five.mode=${mode}"
+	vmArg "-Dfabric-api.gametest.report-file=${report}"
+}
+tasks.named('runGameTest') {
+	def xml = file("${root}/${report}")
+	doFirst {
+		xml.delete()
+	}
+	doLast {
+		def result = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(xml)
+		def tests = result.getElementsByTagName('testcase')
+		def count = (0..<tests.length).count { tests.item(it).getAttribute('name').startsWith('sbs_five_test:') }
+		if (count != 1 || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
+			throw new GradleException("Неполный прогон ×5 — ${xml}")
+		}
+		logger.lifecycle("×5 ${mode} — пройдено ${count} (${xml})")
+	}
+}
