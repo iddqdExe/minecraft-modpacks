@@ -1,0 +1,172 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'GeckoLib'
+				url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+			}
+		}
+		filter {
+			includeGroup 'com.geckolib'
+		}
+	}
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'Resourceful'
+				url = 'https://maven.teamresourceful.com/repository/maven-public/'
+			}
+		}
+		filter {
+			includeGroup 'earth.terrarium.athena'
+		}
+	}
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'Fuzs'
+				url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/'
+			}
+		}
+		filter {
+			includeGroup 'fuzs.forgeconfigapiport'
+		}
+	}
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'BlameJared'
+				url = 'https://maven.blamejared.com/'
+			}
+		}
+		filter {
+			includeGroup 'mezz.jei'
+			includeGroup 'net.mezzdev.config'
+		}
+	}
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = 'Modrinth'
+				url = 'https://api.modrinth.com/maven'
+			}
+		}
+		filter {
+			includeGroup 'maven.modrinth'
+		}
+	}
+}
+
+loom {
+	accessWidenerPath = file('src/main/resources/oritech.classtweaker')
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Энергия на Fabric — Team Reborn Energy, общий API с Powah и другими модами. Вкладывается в jar.
+	include(api("teamreborn:energy:${project.energy_version}")) {
+		transitive = false
+	}
+
+	// Анимированные модели машин. В сборке ставится отдельным модом.
+	implementation("com.geckolib:geckolib-fabric-${project.minecraft_version}:${project.geckolib_version}") {
+		exclude group: 'net.fabricmc.fabric-api'
+	}
+	// Соединённые текстуры (CTM). В сборке ставится отдельным модом.
+	implementation("earth.terrarium.athena:athena-fabric-${project.minecraft_version}:${project.athena_version}") {
+		exclude group: 'net.fabricmc.fabric-api'
+	}
+	// Конфиги NeoForge (ModConfigSpec) на Fabric: код конфигов оригинала остаётся как есть.
+	implementation("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.forge_config_api_port_version}") {
+		exclude group: 'net.fabricmc.fabric-api'
+	}
+
+	compileOnly "mezz.jei:jei-${project.minecraft_version}-fabric-api:${project.jei_version}"
+	localRuntime "mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}"
+	compileOnly "maven.modrinth:jade:${project.jade_version}"
+
+	testImplementation "net.fabricmc:fabric-loader-junit:${project.loader_version}"
+}
+
+sourceSets {
+	main {
+		resources {
+			// Ресурсы, сгенерированные datagen оригинала, и рецепты совместимости с другими модами
+			srcDir 'src/generated/resources'
+			srcDir 'src/compat/generated/resources'
+			exclude '**/*.bbmodel'
+			exclude '**/.cache'
+		}
+	}
+}
+
+processResources {
+	def version = project.version
+	inputs.property 'version', version
+	filesMatching('fabric.mod.json') {
+		expand 'version': version
+	}
+	// 43 файла (blockstates, модели) есть и в src/main/resources, и в src/generated/resources.
+	// Как в оригинале: берётся первый — рукописный из src/main/resources.
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+// GameTest: серверные тесты данных и машин, клиентские — мир со скриншотами и игра по сети (src/gametest), как у порта Powah.
+// eula = true — согласие владельца с EULA Minecraft для тестового сервера, дано в чате 12.12.2026.
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "oritech_gametest"
+		enableGameTests = true
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+java {
+	withSourcesJar()
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
+	}
+}
+
+tasks.named('sourcesJar', Jar).configure {
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = 'UTF-8'
+	it.options.compilerArgs += ['-Xmaxerrs', '99999']
+}
+
+test {
+	useJUnitPlatform()
+}
+
+jar {
+	def projectName = project.name
+	inputs.property 'projectName', projectName
+
+	// Лицензия кода и благодарности авторам ассетов (CC BY-NC 4.0, CC BY 4.0) — в jar
+	from('LICENSE.md') {
+		rename { "LICENSE_${projectName}.md" }
+	}
+	from('README.md') {
+		rename { "README_${projectName}.md" }
+	}
+}

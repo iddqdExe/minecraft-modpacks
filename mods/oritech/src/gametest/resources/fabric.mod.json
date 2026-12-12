@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"id": "oritech_gametest",
+	"version": "1.0.0",
+	"name": "Oritech GameTests",
+	"description": "Автотесты Fabric-порта Oritech, в сборку не попадают.",
+	"license": "CC0-1.0",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"rearth.oritech.gametest.OritechDataGameTests",
+			"rearth.oritech.gametest.OritechMachineGameTests",
+			"rearth.oritech.gametest.OritechRegressionGameTests"
+		],
+		"fabric-client-gametest": [
+			"rearth.oritech.gametest.OritechClientGameTests",
+			"rearth.oritech.gametest.OritechMultiplayerClientGameTest",
+			"rearth.oritech.gametest.OritechWorldReloadClientGameTest"
+		]
+	},
+	"depends": {
+		"oritech": "*"
+	}
+}

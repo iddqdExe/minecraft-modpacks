@@ -1,0 +1,20 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "ae2"
+      ]
+    }
+  ],
+  "type": "oritech:pulverizer",
+  "itemInputs": [
+    "#c:gems/fluix"
+  ],
+  "itemResults": [
+    {
+      "id": "ae2:fluix_dust"
+    }
+  ],
+  "time": 100
+}

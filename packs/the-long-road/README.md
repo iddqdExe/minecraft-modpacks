@@ -1,8 +1,8 @@
 # The Long Road (Долгий путь)
 
 Статус: packwiz-часть заведена 11.12.2026 (`pack/`, 131 файл): фундамент + моды раннего этапа, Create Fly,
-наш порт Powah (вместо Tech Reborn с 12.12.2026), JustQuests, `shared-lives`, наша заплатка `modpacks-compat`
-и моды из сборки друга (12.12.2026).
+наши порты Powah (вместо Tech Reborn с 12.12.2026) и Oritech, JustQuests, `shared-lives`, наша заплатка
+`modpacks-compat` и моды из сборки друга (12.12.2026).
 Правила раннего этапа настроены (11.12.2026). На стенде (`sbs-dev`) стартует на Vulkan, новый мир создаётся
 без ошибок, механизмы Create с шейдером Ethereal рисуются правильно. Наш слой `sbs-core` (12.12.2026): сердца
 по уровню, железо глубже и рецепты эпох 0–5 (датапак), чистка лута сундуков, голод по уровню и алмазная пыль (мод).
@@ -25,8 +25,8 @@
 ## Принципы
 - Эпохи держит баланс, а не запреты: Незер и Энд открыты, предметы не выкидываются, рецепты по эпохам
   не запираем (решение 12.12.2026).
-- После Create — техника Powah, Oritech и Mekanism: портируем их в хаб. Powah уже в сборке (12.12.2026),
-  Tech Reborn убран вместе с его подключением.
+- После Create — техника Powah, Oritech и Mekanism: портируем их в хаб. Powah и Oritech уже в сборке
+  (12.12.2026), Tech Reborn убран вместе с подключением Powah.
 - Дорого, но можно: любой материал доступен ранним способом с потерями, каждая эпоха даёт кратную выгоду.
   Единственный осознанный замок — алмазы: только после Незера и латуни.
 - Никаких обходных путей к топовым ресурсам: ценный лут из сундуков убираем. Торговлю жителей не трогаем.
@@ -51,6 +51,10 @@
 | Smithing Progression | 1.21.110+26 (CurseForge) | knapping кремня; кремнёвые инструменты и лестница ступеней кремень → камень → медь → …; глиняный кильн на костре — после 25 обработок открывает печи; точильные камни, сито, коптильня, бинты; износ и ремонт; состояние «Downed» | см. ниже | ведёт инструменты и снаряжение; его огниво убрано (берём огниво Primity — оно работает с Ignity) |
 | Powah | 26.3.0-alpha+fabric.1 (релиз хаба) | электричество: генераторы, реактор, энергоячейки и кабели, сфера энергизации, Ender-сеть, зарядка предметов | LGPL-3.0 | наш порт с NeoForge, исходники — `mods/powah`. Вместо Tech Reborn с 12.12.2026. Рецепты пока оригинальные |
 | Cloth Config API | 26.3.161+fabric | библиотека настроек | LGPL-3.0 | нужна Powah |
+| Oritech | 2.0.0-exp17+fabric.1 (релиз хаба) | машины обработки и плавки, генераторы, лазер Эндерика, реактор, ускоритель частиц, трубы, аугменты игрока; нефть и топливо | код CC0, ассеты CC BY-NC 4.0 и CC BY 4.0 | наш порт с NeoForge, исходники — `mods/oritech`. Без Space Age и Oracle Index. Рецепты пока оригинальные |
+| GeckoLib | 5.5.7 | анимированные модели | MIT | нужна Oritech |
+| Athena | 4.8.0 | связанные текстуры блоков | MIT | нужна Oritech. В сборке `side = "both"`: Oritech требует Athena и на сервере |
+| Forge Config API Port | 26.3.1 | конфиги в формате Forge | MPL-2.0 | нужна Oritech |
 | JustQuests | 0.6.6 | книга квестов (клавиша J), командные квесты, выбор награды | LGPL-3.0 | квесты храним в датапаке `sbs-core`; Quest Plus убран |
 | Create Fly | 6.0.9-3 | механическая энергия, жернова, дробление, промывка, смешивание, массовая плавка | CC0 | с шейдером — только вместе с `modpacks-compat` 1.1.0+, см. «Create на Vulkan» |
 | Modpacks Compat | 1.1.0+26.3 (релиз хаба) | наша заплатка: Smithing Progression × Not Enough Animations; Create × Aetherium | MIT | исходники — `mods/modpacks-compat`, см. «Конфликты» и «Create на Vulkan» |
@@ -121,6 +125,10 @@ packwiz mr add assorted-level-upgrades
 packwiz url add "Powah" https://github.com/iddqdExe/minecraft-modpacks/releases/download/powah-26.3.0-alpha%2Bfabric.1/powah-fabric-26.3.0-alpha%2Bfabric.1.jar
 packwiz mr add https://modrinth.com/mod/cloth-config/version/26.3.161+fabric   # нужна Powah
 packwiz remove techreborn                           # 12.12.2026: уходит вместе с подключением Powah
+packwiz url add "Oritech" https://github.com/iddqdExe/minecraft-modpacks/releases/download/oritech-2.0.0-exp17%2Bfabric.1/oritech-fabric-2.0.0-exp17%2Bfabric.1.jar
+packwiz mr add https://modrinth.com/mod/geckolib/version/kSxHvs99               # 5.5.7, нужна Oritech
+packwiz mr add https://modrinth.com/mod/athena-ctm/version/TQiPk7t8             # 4.8.0, нужна Oritech; side → both руками
+packwiz mr add https://modrinth.com/mod/forge-config-api-port/version/JpKvrr9J  # 26.3.1, нужна Oritech
 # config/baunilla/primity.json5, config/reliable_remover/*.json, config/smithing_progression-server.json —
 # файлами, затем packwiz refresh
 cd ../../.. && bash tools/sync-datapacks.sh         # shared-lives → pack/datapacks/
@@ -223,7 +231,7 @@ KubeJS под 26.3 нет.
 
 Впереди:
 - Роль для «бесполезных» ресурсов: туф, кальцит, капельник, аметист, гранит, диорит, андезит, глина, кость, ламинария и другие.
-- Рецепты эпох 6–8 — по мере портов Oritech и Mekanism; место Powah в эпохе 6.
+- Рецепты эпох 6–8 — по мере порта Mekanism; место Powah и Oritech в эпохе 6.
 
 ### Мод
 Исходники — `mods/sbs-core` (MIT), релизы в хабе с тегом `sbs-core-<версия>`, в сборку — через `packwiz url add`.
@@ -323,6 +331,9 @@ KubeJS под 26.3 нет.
 - 12.12.2026: в сборке наш порт Powah 26.3.0-alpha+fabric.1 (с ним Cloth Config 26.3.161+fabric), Tech Reborn
   убран. Рецепты Powah пока оригинальные: место в эпохах решаем вместе с новыми эпохами. В мирах, где стояли
   блоки и лежали предметы Tech Reborn, они пропадут.
+- 12.12.2026: в сборке наш порт Oritech 2.0.0-exp17+fabric.1, с ним GeckoLib 5.5.7, Athena 4.8.0 и Forge Config API
+  Port 26.3.1. Рецепты Oritech пока оригинальные, место в эпохе 6 — вместе с Powah. Athena по Modrinth только
+  клиентская, но Oritech требует её и на сервере, поэтому в сборке она на обеих сторонах.
 - 12.12.2026: эпохи пересмотрены, PROGRESSION.md переписан. Правило «дорого, но можно» вместо «у материала один
   родной способ»: ранний путь с потерями, каждая эпоха — кратная выгода. Единственный замок — алмазы (пыль Create
   и спекание после Незера). Чистое железо и золото 1:1 — только из дроблёной руды в доменной печи; сырой металл
@@ -359,3 +370,8 @@ KubeJS под 26.3 нет.
    у дракона 300 HP. Ждём обновления или сообщаем автору.
 8. End Remastered: проверить в выживании, сколько глаз нужно на портал и за сколько их реально собрать.
    Наша чистка лута глаза не трогает.
+9. Oritech в эпохах: рецепты пока оригинальные, справки Oracle Index нет. Решить, какие машины Oritech и Powah
+   встают в эпоху 6, а какие уходят в 7 рядом с Mekanism, и объяснить их квестами. Генерация никеля, платины,
+   урана, нефтяных источников и узлов ресурсов включена, как в оригинале.
+10. Шейдер Ethereal не рисует линии: не видно ни рамки выделения блока, ни контуров многоблочных машин Oritech
+    (без шейдера, клавиша K, всё видно). И нефть Oritech с ним выглядит как вода. Проверено на стенде 12.12.2026.

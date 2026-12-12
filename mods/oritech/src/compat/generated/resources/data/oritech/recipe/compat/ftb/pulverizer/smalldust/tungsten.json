@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "ftbmaterials"
+      ]
+    },
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:all_mods_loaded",
+        "values": [
+          "jaopca"
+        ]
+      }
+    }
+  ],
+  "type": "oritech:pulverizer",
+  "itemInputs": [
+    "ftbmaterials:tungsten_nugget"
+  ],
+  "itemResults": [
+    {
+      "id": "ftbmaterials:tungsten_tiny_dust"
+    }
+  ],
+  "time": 100
+}

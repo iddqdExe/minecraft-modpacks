@@ -1,0 +1,23 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "geore"
+      ]
+    }
+  ],
+  "type": "oritech:assembler",
+  "itemInputs": [
+    "geore:gold_shard",
+    "geore:gold_shard",
+    "oritech:enderic_compound",
+    "oritech:overcharged_crystal"
+  ],
+  "itemResults": [
+    {
+      "id": "geore:budding_gold"
+    }
+  ],
+  "time": 120
+}

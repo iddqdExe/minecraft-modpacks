@@ -1,0 +1,8 @@
+name = "Oritech"
+filename = "oritech-fabric-2.0.0-exp17+fabric.1.jar"
+side = "both"
+
+[download]
+url = "https://github.com/iddqdExe/minecraft-modpacks/releases/download/oritech-2.0.0-exp17%2Bfabric.1/oritech-fabric-2.0.0-exp17%2Bfabric.1.jar"
+hash-format = "sha256"
+hash = "64f81ba6d82fe0e0d0aa0bae8bf06dbc415066118bf0781be9659fff7d0569d7"

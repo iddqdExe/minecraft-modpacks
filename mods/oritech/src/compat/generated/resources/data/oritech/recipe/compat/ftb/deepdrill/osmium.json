@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "ftbmaterials"
+      ]
+    },
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:all_mods_loaded",
+        "values": [
+          "jaopca"
+        ]
+      }
+    }
+  ],
+  "type": "oritech:bedrock_extractor",
+  "itemInputs": [
+    "oritech:osmium_resource_node"
+  ],
+  "itemResults": [
+    {
+      "id": "ftbmaterials:osmium_raw_ore"
+    }
+  ],
+  "time": 1
+}

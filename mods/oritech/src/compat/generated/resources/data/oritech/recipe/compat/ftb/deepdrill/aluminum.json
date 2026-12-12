@@ -1,0 +1,29 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "ftbmaterials"
+      ]
+    },
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:all_mods_loaded",
+        "values": [
+          "jaopca"
+        ]
+      }
+    }
+  ],
+  "type": "oritech:bedrock_extractor",
+  "itemInputs": [
+    "oritech:aluminum_resource_node"
+  ],
+  "itemResults": [
+    {
+      "id": "ftbmaterials:aluminum_raw_ore"
+    }
+  ],
+  "time": 1
+}

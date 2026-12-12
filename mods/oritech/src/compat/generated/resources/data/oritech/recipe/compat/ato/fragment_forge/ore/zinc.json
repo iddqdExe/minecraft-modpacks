@@ -1,0 +1,33 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "alltheores"
+      ]
+    },
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:all_mods_loaded",
+        "values": [
+          "jaopca"
+        ]
+      }
+    }
+  ],
+  "type": "oritech:fragment_forge",
+  "itemInputs": [
+    "#c:ores/zinc"
+  ],
+  "itemResults": [
+    {
+      "count": 2,
+      "id": "alltheores:raw_zinc"
+    },
+    {
+      "id": "minecraft:raw_copper"
+    }
+  ],
+  "time": 40
+}

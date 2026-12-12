@@ -1,0 +1,20 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "geore"
+      ]
+    }
+  ],
+  "type": "oritech:laser",
+  "itemInputs": [
+    "geore:uranium_cluster"
+  ],
+  "itemResults": [
+    {
+      "id": "oritech:plutonium_dust"
+    }
+  ],
+  "time": 1
+}

@@ -1,0 +1,20 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "extendedae"
+      ]
+    }
+  ],
+  "type": "oritech:pulverizer",
+  "itemInputs": [
+    "#c:gems/entro"
+  ],
+  "itemResults": [
+    {
+      "id": "extendedae:entro_dust"
+    }
+  ],
+  "time": 100
+}

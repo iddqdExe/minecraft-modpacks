@@ -1,0 +1,33 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "alltheores"
+      ]
+    },
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:all_mods_loaded",
+        "values": [
+          "jaopca"
+        ]
+      }
+    }
+  ],
+  "type": "oritech:pulverizer",
+  "itemInputs": [
+    "#c:raw_materials/zinc"
+  ],
+  "itemResults": [
+    {
+      "id": "alltheores:zinc_dust"
+    },
+    {
+      "count": 3,
+      "id": "alltheores:zinc_nugget"
+    }
+  ],
+  "time": 100
+}
