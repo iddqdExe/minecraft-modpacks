@@ -1,0 +1,20 @@
+{
+	"navigation.sbs_core.fortress": "Крепость Незера",
+	"navigation.sbs_core.monument": "Океанский монумент",
+	"navigation.sbs_core.outpost": "Аванпост разбойников",
+	"navigation.sbs_core.village": "Деревня для рейда",
+	"navigation.sbs_core.sentry": "Руины стражей (Sentry Ruins)",
+	"navigation.sbs_core.stronghold": "Крепость с порталом в Энд",
+	"navigation.sbs_core.overworld": "Обычный мир",
+	"navigation.sbs_core.the_nether": "Незер",
+	"navigation.sbs_core.aether_holy_isles": "Святые острова Эфира (Holy Isles)",
+	"navigation.sbs_core.selected": "%s · %s · ПКМ для поиска",
+	"navigation.sbs_core.locked": "Сначала запустите линию Mekanism ×5 и любой реактор.",
+	"navigation.sbs_core.single": "Возьмите в основную руку один компас.",
+	"navigation.sbs_core.dimension": "%s · Перейдите в измерение «%s».",
+	"navigation.sbs_core.wait": "Компас будет готов через %s с.",
+	"navigation.sbs_core.search": "%s · Идёт поиск. Держите компас в руке.",
+	"navigation.sbs_core.missing": "%s · В радиусе %s блоков цель не найдена. Повторите поиск в другом месте.",
+	"navigation.sbs_core.error": "Поиск прерван. Повторите попытку.",
+	"navigation.sbs_core.found": "%s · По горизонтали %s м · Следуйте за стрелкой."
+}

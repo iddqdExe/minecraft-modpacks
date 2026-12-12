@@ -1,0 +1,20 @@
+{
+	"navigation.sbs_core.fortress": "Nether fortress",
+	"navigation.sbs_core.monument": "Ocean monument",
+	"navigation.sbs_core.outpost": "Pillager outpost",
+	"navigation.sbs_core.village": "Village for a raid",
+	"navigation.sbs_core.sentry": "Sentry Ruins",
+	"navigation.sbs_core.stronghold": "End portal stronghold",
+	"navigation.sbs_core.overworld": "Overworld",
+	"navigation.sbs_core.the_nether": "Nether",
+	"navigation.sbs_core.aether_holy_isles": "Aether – Holy Isles",
+	"navigation.sbs_core.selected": "%s · %s · Right-click to search",
+	"navigation.sbs_core.locked": "Run the Mekanism ×5 line and start one reactor first.",
+	"navigation.sbs_core.single": "Hold a single compass in your main hand.",
+	"navigation.sbs_core.dimension": "%s · Required dimension — %s.",
+	"navigation.sbs_core.wait": "Compass ready in %s s.",
+	"navigation.sbs_core.search": "%s · Searching. Keep holding the compass.",
+	"navigation.sbs_core.missing": "%s · No target found within %s blocks. Try again elsewhere.",
+	"navigation.sbs_core.error": "Search interrupted. Please try again.",
+	"navigation.sbs_core.found": "%s · %s blocks away · Follow the needle."
+}
