@@ -4,6 +4,7 @@ import io.netty.buffer.ByteBuf;
 import java.util.function.Function;
 import java.util.function.IntFunction;
 import mekanism.common.network.IMekanismPacket;
+import mekanism.common.inventory.container.tile.MekanismTileContainer;
 import mekanism.common.network.PacketUtils;
 import mekanism.common.tile.base.TileEntityMekanism;
 import mekanism.generators.common.GeneratorsLang;
@@ -42,7 +43,7 @@ public record PacketGeneratorsTileButtonPress(ClickedGeneratorsTileButton button
         Player player = context.player();
         //If we are on the server (the only time we should be receiving this packet), let forge handle switching the Gui
         if (PacketUtils.blockEntity(context, pos) instanceof TileEntityMekanism tile) {
-            player.openMenu(buttonClicked.getProvider(tile));
+            MekanismTileContainer.openTab(player, buttonClicked.getProvider(tile));
         }
     }
 
