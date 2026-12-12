@@ -18,6 +18,16 @@ sourceSets.gametest {
 def eyeMods = providers.gradleProperty('eyesMods').orElse('')
 def original = providers.gradleProperty('eyesOriginal')
 def permissive = providers.gradleProperty('eyesPermissive').map { it.toBoolean() }.getOrElse(false)
+// Только для проверки условий загрузчика, без реализации или классов Mekanism.
+def marker = providers.gradleProperty('eyesTestMarker').map { it.toBoolean() }.getOrElse(false)
+tasks.named('processGametestResources') {
+	inputs.property 'testMarker', marker
+	if (marker) {
+		filesMatching('fabric.mod.json') {
+			filter { line -> line.replace('"provides": []', '"provides": ["mekanism"]') }
+		}
+	}
+}
 // В одном мире нельзя попеременно запускать варианты с Aether и без него.
 // Каждому запуску нужен новый Slider, в том числе при повторении той же проверки.
 def eyeRun = "build/run/eyes-${UUID.randomUUID()}"
@@ -36,6 +46,7 @@ tasks.named('runGameTest') {
 	systemProperty 'nitrogen.offline', 'true'
 	if (original.isPresent()) systemProperty 'aether.original', file(original.get()).absolutePath
 	systemProperty 'eyes.expect', providers.gradleProperty('eyesExpect').getOrElse('none')
+	systemProperty 'eyes.testMarker', marker.toString()
 	def report = layout.buildDirectory.file('eyes/server.xml').get().asFile
 	systemProperty 'fabric-api.gametest.report-file', report.absolutePath
 	def config = file("${eyeRun}/config/EndRemastered-Fabric/endrem.json")

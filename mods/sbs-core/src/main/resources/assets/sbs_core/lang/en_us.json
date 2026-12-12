@@ -1,5 +1,12 @@
 {
-	"hint.sbs_core.slider_eye": "Use 11 different eyes and the %s earned by defeating the Slider in the Holy Isles.",
+	"hint.sbs_core.slider_eye": "This portal needs the %s earned by defeating the Slider in the Holy Isles.",
+	"hint.sbs_core.slider_won": "Your team defeated the Slider and unlocked the %s.",
+	"hint.sbs_core.duplicate": "This portal already has the %s.",
+	"hint.sbs_core.locked": "Your team must complete the challenge for the %s before placing it.",
+	"hint.sbs_core.reserved": "All eight optional slots are full. You still need the %s.",
+	"hint.sbs_core.shape": "Check all 12 frames. Each must face the centre.",
+	"hint.sbs_core.invalid": "This portal contains an invalid, duplicate or unearned eye. Check the filled frames.",
+	"hint.sbs_core.vanilla": "This portal needs four victory eyes and eight different unlocked eyes.",
 	"item.sbs_core.diamond_dust": "Diamond Dust",
 	"message.sbs_core.aether_core": "Water won't work. Use a Mekanism Teleportation Core.",
 	"message.sbs_core.aether_requires_both": "To open the portal, run a complete Mekanism ×5 ore processing line. You also need to run a Powah reactor, an Oritech reactor or a Mekanism fission reactor.",

@@ -20,11 +20,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Pseudo
 @Mixin(targets = "com.teamremastered.endrem.item.EREnderEye", remap = false)
 abstract class RemasteredEyeMixin {
-	// После проверки формы и повторов, до первой мутации мира и расхода.
+	// После выбора пустого гнезда, до чтения EndRem старых блоков и расхода.
 	@Inject(method = "useOn", cancellable = true, at = @At(value = "INVOKE",
-			target = "Lnet/minecraft/world/level/block/Block;pushEntitiesUp(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"))
+			target = "Lcom/teamremastered/endrem/block/AncientPortalFrame;isFrameAbsent(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/context/UseOnContext;Lnet/minecraft/core/BlockPos;)Z"))
 	private void sbs$check(UseOnContext context, CallbackInfoReturnable<InteractionResult> cir) {
-		if (!EyeRule.ACTIVE || !(context.getLevel() instanceof ServerLevel level)) return;
+		if (!(context.getLevel() instanceof ServerLevel level) || !EyeRule.enabled(level)) return;
 		var ring = PortalRing.match(PortalShape.sbs$pattern(false), level, context.getClickedPos());
 		if (!PortalRing.allowed(level, context, ring)) cir.setReturnValue(InteractionResult.FAIL);
 	}
@@ -32,7 +32,7 @@ abstract class RemasteredEyeMixin {
 	@Inject(method = "useOn", at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/world/item/ItemStack;shrink(I)V"))
 	private void sbs$place(UseOnContext context, CallbackInfoReturnable<InteractionResult> cir) {
-		if (EyeRule.ACTIVE && context.getLevel() instanceof ServerLevel level && PortalRing.required(context)) {
+		if (context.getLevel() instanceof ServerLevel level && EyeRule.enabled(level) && PortalRing.required(context)) {
 			SliderReward.place(level, context.getItemInHand(), level.getBlockEntity(context.getClickedPos()));
 		}
 	}
@@ -41,6 +41,6 @@ abstract class RemasteredEyeMixin {
 			target = "Lnet/minecraft/world/level/block/state/pattern/BlockPattern;find(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/pattern/BlockPattern$BlockPatternMatch;"))
 	private BlockPattern.BlockPatternMatch sbs$find(BlockPattern pattern, LevelReader level, BlockPos pos,
 			Operation<BlockPattern.BlockPatternMatch> original) {
-		return EyeRule.ACTIVE ? PortalRing.match(pattern, level, pos) : original.call(pattern, level, pos);
+		return EyeRule.enabled(level) ? PortalRing.match(pattern, level, pos) : original.call(pattern, level, pos);
 	}
 }

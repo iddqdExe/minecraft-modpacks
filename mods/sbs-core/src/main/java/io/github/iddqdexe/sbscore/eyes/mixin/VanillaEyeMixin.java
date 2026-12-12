@@ -1,7 +1,7 @@
 package io.github.iddqdexe.sbscore.eyes.mixin;
 
 import io.github.iddqdexe.sbscore.eyes.EyeRule;
-import io.github.iddqdexe.sbscore.eyes.PortalRing;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.EnderEyeItem;
@@ -17,9 +17,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class VanillaEyeMixin {
 	@Inject(method = "useOn", at = @At("HEAD"), cancellable = true)
 	private void sbs$vanilla(UseOnContext context, CallbackInfoReturnable<InteractionResult> cir) {
-		if (EyeRule.ACTIVE && context.getLevel() instanceof ServerLevel level
+		if (context.getLevel() instanceof ServerLevel level && EyeRule.enabled(level)
 				&& level.getBlockState(context.getClickedPos()).is(Blocks.END_PORTAL_FRAME)) {
-			PortalRing.reject(context);
+			if (context.getPlayer() != null) context.getPlayer().sendOverlayMessage(Component.translatable("hint.sbs_core.vanilla"));
 			cir.setReturnValue(InteractionResult.FAIL);
 		}
 	}

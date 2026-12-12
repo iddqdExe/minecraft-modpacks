@@ -1,6 +1,7 @@
 {
 	"schemaVersion": 1,
 	"id": "sbs_eyes_gametest",
+	"provides": [],
 	"version": "1.0.0",
 	"name": "The Long Road · Проверка глаз Края",
 	"environment": "server",

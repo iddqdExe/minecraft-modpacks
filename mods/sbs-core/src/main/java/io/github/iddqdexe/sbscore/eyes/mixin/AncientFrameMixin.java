@@ -22,14 +22,14 @@ abstract class AncientFrameMixin {
 			target = "Lnet/minecraft/world/level/block/state/pattern/BlockPattern;find(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/pattern/BlockPattern$BlockPatternMatch;"))
 	private static BlockPattern.BlockPatternMatch sbs$find(BlockPattern pattern, LevelReader level, BlockPos pos,
 			Operation<BlockPattern.BlockPatternMatch> original) {
-		return EyeRule.ACTIVE ? PortalRing.match(pattern, level, pos) : original.call(pattern, level, pos);
+		return EyeRule.enabled(level) ? PortalRing.match(pattern, level, pos) : original.call(pattern, level, pos);
 	}
 
 	@WrapOperation(method = "isFrameAbsent", at = @At(value = "INVOKE",
 			target = "Lnet/minecraft/world/level/Level;getBlockEntity(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/entity/BlockEntity;"))
 	private static BlockEntity sbs$slot(Level level, BlockPos pos, Operation<BlockEntity> original,
 			@Local BlockPattern.BlockPatternMatch match) {
-		if (EyeRule.ACTIVE && !PortalRing.isSlot(match.getFrontTopLeft(), pos)) return null;
+		if (EyeRule.enabled(level) && !PortalRing.isSlot(match.getFrontTopLeft(), pos)) return null;
 		return original.call(level, pos);
 	}
 }
