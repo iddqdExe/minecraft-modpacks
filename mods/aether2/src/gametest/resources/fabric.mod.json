@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "name": "Aether II GameTests",
   "environment": "*",
+  "mixins": ["aether_ii_gametest.mixins.json"],
   "license": "LGPL-3.0-only",
   "entrypoints": {
     "fabric-gametest": [

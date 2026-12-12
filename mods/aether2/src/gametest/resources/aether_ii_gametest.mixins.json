@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.aetherteam.aetherii.gametest.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "server": ["GameTestServerMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
