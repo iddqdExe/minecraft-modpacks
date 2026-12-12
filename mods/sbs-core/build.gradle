@@ -37,6 +37,40 @@ tasks.withType(JavaCompile).configureEach {
 	it.options.encoding = 'UTF-8'
 }
 
+// Серверный стенд включается только с локальным универсальным jar Smithing.
+if (project.hasProperty('smithingJar')) {
+	fabricApi {
+		configureTests {
+			createSourceSet = true
+			modId = 'sbs_core_gametest'
+			enableGameTests = true
+			enableClientGameTests = false
+			eula = true
+		}
+	}
+
+	def smithing = files(zipTree(file(project.smithingJar)).matching {
+		include 'META-INF/jars/smithing-progression-26.3.jar'
+	}.singleFile)
+	dependencies {
+		gametestCompileOnly smithing
+		if (!project.hasProperty('withoutSmithing')) {
+			gametestRuntimeOnly smithing
+		}
+	}
+	tasks.named('processGametestResources') {
+		from('../../datapacks/shared-lives') { include 'data/**' }
+	}
+	def testConfig = tasks.register('copySmithingConfig', Copy) {
+		from '../../packs/the-long-road/pack/config/smithing_progression-server.json'
+		into layout.buildDirectory.dir('run/gameTest/config')
+	}
+	tasks.named('runGameTest') {
+		dependsOn testConfig
+		systemProperty 'sbs.test.smithing', !project.hasProperty('withoutSmithing')
+	}
+}
+
 jar {
 	def projectName = project.name
 	inputs.property "projectName", projectName
