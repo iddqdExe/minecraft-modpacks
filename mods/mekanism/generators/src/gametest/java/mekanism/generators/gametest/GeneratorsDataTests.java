@@ -97,11 +97,11 @@ public class GeneratorsDataTests {
         } catch (IOException e) {
             throw new AssertionError(e);
         }
-        test.assertValueEqual(35, recipeCount, "Рецепты");
-        test.assertValueEqual(39, advancementCount, "Достижения");
-        test.assertValueEqual(49, tags, "Теги");
-        test.assertValueEqual(24, loot, "Таблицы добычи");
-        test.assertValueEqual(3, chemicals, "Химикаты");
+        test.assertValueEqual(recipeCount, 35, "Рецепты");
+        test.assertValueEqual(advancementCount, 39, "Достижения");
+        test.assertValueEqual(tags, 49, "Теги");
+        test.assertValueEqual(loot, 24, "Таблицы добычи");
+        test.assertValueEqual(chemicals, 3, "Химикаты");
         test.assertFalse(MekanismRecipeType.checkIncompleteRecipes(level.getServer()), "Неполные рецепты");
     }
 

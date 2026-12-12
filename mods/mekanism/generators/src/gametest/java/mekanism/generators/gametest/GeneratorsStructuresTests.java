@@ -36,11 +36,9 @@ public class GeneratorsStructuresTests {
         var tile = test.getBlockEntity(START.above(), TileEntityBoundingBlock.class);
         var state = level.getBlockState(upper);
         var calculator = new ExplosionDamageCalculator();
-        test.assertValueEqual(state.getBlock().getExplosionResistance(),
-              calculator.getBlockExplosionResistance(null, level, upper, state, state.getFluidState()).orElseThrow(), "Сопротивление без привязки");
+        test.assertValueEqual(calculator.getBlockExplosionResistance(null, level, upper, state, state.getFluidState()).orElseThrow(), state.getBlock().getExplosionResistance(), "Сопротивление без привязки");
         tile.setMainLocationOffset(BlockPos.ZERO.below());
-        test.assertValueEqual(Blocks.OBSIDIAN.getExplosionResistance(),
-              calculator.getBlockExplosionResistance(null, level, upper, state, state.getFluidState()).orElseThrow(), "Сопротивление основной позиции");
+        test.assertValueEqual(calculator.getBlockExplosionResistance(null, level, upper, state, state.getFluidState()).orElseThrow(), Blocks.OBSIDIAN.getExplosionResistance(), "Сопротивление основной позиции");
         tile.setMainLocationOffset(null);
         test.succeed();
     }
@@ -58,13 +56,13 @@ public class GeneratorsStructuresTests {
               .thenWaitUntil(() -> test.assertTrue(casing.getMultiblock().isFormed(), "Турбина не собралась"))
               .thenExecute(() -> {
                   var turbine = casing.getMultiblock();
-                  test.assertValueEqual(2, turbine.blades(), "Лопасти");
+                  test.assertValueEqual(turbine.blades(), 2, "Лопасти");
                   test.assertTrue(turbine.coils > 0 && turbine.vents > 0, "Нет катушек или вентиляции");
                   try (var tx = Transaction.openRoot()) {
                       var steam = ChemicalResource.of(test.getLevel().registryAccess().getOrThrow(ChemicalIds.STEAM));
                       int capacity = Math.toIntExact(turbine.getSteamCapacity());
                       int accepted = turbine.chemicalTank.insert(steam, capacity, tx, AutomationType.EXTERNAL);
-                      test.assertValueEqual(capacity, accepted, "Заполнение паром до порога вращения");
+                      test.assertValueEqual(accepted, capacity, "Заполнение паром до порога вращения");
                       tx.commit();
                   }
               })
@@ -90,7 +88,7 @@ public class GeneratorsStructuresTests {
               .thenExecute(() -> {
                   var reactor = controller.getMultiblock();
                   test.assertFalse(reactor.isBurning(), "Самопроизвольное зажигание");
-                  test.assertValueEqual(125, reactor.getVolume(), "Габариты термоядерного реактора");
+                  test.assertValueEqual(reactor.getVolume(), 125, "Габариты термоядерного реактора");
                   test.setBlock(wall, Blocks.AIR);
               })
               .thenWaitUntil(() -> test.assertFalse(controller.getMultiblock().isFormed(), "Реактор работает без стенки"))
@@ -118,10 +116,10 @@ public class GeneratorsStructuresTests {
               .thenWaitUntil(() -> test.assertTrue(casing.getMultiblock().isFormed(), "Реактор деления не собрался"))
               .thenExecute(() -> {
                   var reactor = casing.getMultiblock();
-                  test.assertValueEqual(1, reactor.assemblies.size(), "Число сборок");
+                  test.assertValueEqual(reactor.assemblies.size(), 1, "Число сборок");
                   try (var tx = Transaction.openRoot()) {
                       var fuel = ChemicalResource.of(test.getLevel().registryAccess().getOrThrow(ChemicalIds.FISSILE_FUEL));
-                      test.assertValueEqual(10, reactor.fuelTank.insert(fuel, 10, tx, AutomationType.EXTERNAL), "Загрузка топлива");
+                      test.assertValueEqual(reactor.fuelTank.insert(fuel, 10, tx, AutomationType.EXTERNAL), 10, "Загрузка топлива");
                       tx.commit();
                   }
                   reactor.setActive(true);
