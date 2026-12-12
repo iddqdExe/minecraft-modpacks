@@ -3,6 +3,6 @@
   "package": "com.aetherteam.aetherii.gametest.mixin",
   "compatibilityLevel": "JAVA_25",
   "server": ["GameTestServerMixin"],
-  "client": ["MusicPlaybackMixin"],
+  "client": ["MusicPlaybackMixin", "ParticleSubmissionMixin"],
   "injectors": { "defaultRequire": 1 }
 }

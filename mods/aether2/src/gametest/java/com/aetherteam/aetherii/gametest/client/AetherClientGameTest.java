@@ -78,6 +78,7 @@ public class AetherClientGameTest implements FabricClientGameTest {
             context.waitFor(mc -> mc.level.getBlockState(portal).is(AetherIIBlocks.AETHER_PORTAL));
             connection.waitForChunksRender();
             photographPortal(context, portal, before, "aether-portal");
+            context.runOnClient(mc -> ParticleChecks.verify(mc, portal));
 
             BlockPos altar = portal.offset(-2, 0, -2);
             int menuId = server.computeOnServer(s -> {
@@ -147,6 +148,8 @@ public class AetherClientGameTest implements FabricClientGameTest {
                         Set.of(), 0, 0, true), "Не удалось выйти из рамки");
             });
             connection.waitForClientboundPackets();
+            // После первой загрузки островов соседние секции ещё могут ждать своей очереди.
+            context.waitTicks(80);
             photographPortal(context, exitFrame, List.of(), "aether-holy-isles");
 
             var plot = exitFrame.above(12);
@@ -333,6 +336,9 @@ public class AetherClientGameTest implements FabricClientGameTest {
     private static SoundInstance menuTrack;
 
     public static void recordMusic(SoundInstance sound) {
+        if (sound.getIdentifier().equals(AetherIISoundEvents.BLOCK_AETHER_PORTAL_AMBIENT.location())) {
+            ParticleChecks.ambientSounds++;
+        }
         if (sound.getIdentifier().equals(AetherIISoundEvents.MUSIC_MENU.location())) {
             menuTrack = sound;
         }
