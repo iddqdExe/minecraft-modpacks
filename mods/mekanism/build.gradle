@@ -217,12 +217,16 @@ if (checkpoint != null && !(checkpoint in ['save', 'resume'])) {
     throw new GradleException('Допустимые режимы -Pcheckpoint=save и -Pcheckpoint=resume')
 }
 def checkData = providers.gradleProperty('checkWorldData').isPresent()
+def checkUpstream = providers.gradleProperty('upstreamGameTest').isPresent()
+if (checkUpstream && (checkpoint != null || checkData)) {
+    throw new GradleException('Сценарии авторов запускаются отдельным сервером без checkpoint и checkWorldData')
+}
 if (checkData) {
     if (checkpoint != null) throw new GradleException('Проверка датапака выполняется отдельно от save/resume')
     sourceSets.gametest.java.setSrcDirs(['src/dataCheck/java'])
     sourceSets.gametest.resources.setSrcDirs(['src/dataCheck/resources'])
 }
-def testRoot = checkData ? 'gametest/data' : 'gametest/server'
+def testRoot = checkUpstream ? 'gametest/upstream' : checkData ? 'gametest/data' : 'gametest/server'
 def report = "reports/${checkpoint ?: 'results'}.xml"
 loom.runs.named('gameTest') {
     runDir "build/${testRoot}"
@@ -231,7 +235,9 @@ loom.runs.named('gameTest') {
     vmArg "-Dfabric-api.gametest.report-file=${report}"
     if (checkpoint != null) vmArg "-Dmekanism.test.checkpoint=${checkpoint}"
 }
-dependencies { gametestRuntimeOnly files(prepareFixtures) }
+if (!checkUpstream) {
+    dependencies { gametestRuntimeOnly files(prepareFixtures) }
+}
 
 // Сценарий minecraft:always_pass исполняется и без тестового мода.
 tasks.named('runGameTest') {
@@ -241,7 +247,7 @@ tasks.named('runGameTest') {
         def result = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(xml)
         def tests = result.getElementsByTagName('testcase')
         def count = (0..<tests.length).count { tests.item(it).getAttribute('name').startsWith('mekanism_gametest:') }
-        if (count != (checkData ? 1 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
+        if (count != (checkUpstream ? 71 : checkData ? 1 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
             throw new GradleException("Неполный прогон GameTest. См. ${xml}")
         }
         logger.lifecycle("Mekanism GameTest — ${count} пройдено (${xml})")

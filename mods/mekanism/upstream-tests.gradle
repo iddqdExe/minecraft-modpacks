@@ -67,3 +67,19 @@ tasks.named('upstreamTest') { dependsOn 'upstreamProperties' }
     }
 }
 tasks.named('check') { dependsOn 'upstreamTest' }
+
+if (providers.gradleProperty('upstreamGameTest').isPresent()) {
+    def generated = layout.buildDirectory.dir('generated/upstreamGames')
+    def prepareGames = tasks.register('prepareUpstreamGames', Exec) {
+        inputs.dir('original/src/gameTest/java')
+        inputs.files('tools/prepare-upstream-games.mjs', 'tools/upstream-test-exclusions.tsv')
+        outputs.dir(generated)
+        commandLine 'node', 'tools/prepare-upstream-games.mjs'
+    }
+    sourceSets.gametest.java.setSrcDirs(['src/upstreamGameTest/java', generated.map { it.dir('java') }])
+    sourceSets.gametest.resources.setSrcDirs(['src/upstreamGameTest/resources', 'original/src/gameTest/generated'])
+    tasks.named('compileGametestJava') {
+        dependsOn prepareGames
+        options.compilerArgs += ['-Xmaxerrs', '500']
+    }
+}

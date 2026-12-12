@@ -1,0 +1,14 @@
+{
+    "schemaVersion": 1,
+    "id": "mekanism_gametest",
+    "version": "1.0.0",
+    "name": "Mekanism upstream GameTests",
+    "license": "MIT",
+    "environment": "server",
+    "entrypoints": {
+        "main": ["mekanism.port.testframework.UpstreamGameTests"],
+        "fabric-gametest": ["mekanism.port.testframework.UpstreamGameTests"]
+    },
+    "mixins": ["mekanismtests.mixins.json"],
+    "depends": { "mekanism": "*" }
+}
