@@ -1,3 +1,14 @@
+ext.generatorsTests = [data: 1]
+def suite = providers.gradleProperty('generatorsGameTest').orNull
+if (generatorsTests.containsKey(suite)) {
+    sourceSets.gametest.java.setSrcDirs(['generators/src/gametest/java'])
+    sourceSets.gametest.resources.setSrcDirs(['generators/src/gametest/resources'])
+    tasks.named('processGametestResources') {
+        inputs.property 'suite', suite
+        filesMatching('fabric.mod.json') { expand(suite: suite.capitalize()) }
+    }
+}
+
 sourceSets {
     generators {
         java.setSrcDirs(['generators/original/src/generators/java', 'generators/src/port/java'])
