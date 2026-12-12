@@ -367,6 +367,14 @@ file = "datapacks/sbs-core/data/powah/recipe/energizing/uraninite_from_ore_poor.
 hash = "d0f4ccb7ad4d84a7c625e86bd6d5e8a858359da03251dcfea6cf06b9675e67c7"
 
 [[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_7/five.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_7/reactor.json"
+hash = "d64952bda2bc9b63c39a152612f3b1ef02d5bde99dfb6269bef556776c067434"
+
+[[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/era/open_1.mcfunction"
 hash = "0f151b95883b20d7db9678c97350255fb487437796122e40e78d3cb322cb2a53"
 
@@ -395,8 +403,16 @@ file = "datapacks/sbs-core/data/sbs_core/function/era/open_7.mcfunction"
 hash = "1ab3127aa953cbf13412713edb94184be7c5e78884750228b5087315d06cc483"
 
 [[files]]
+file = "datapacks/sbs-core/data/sbs_core/function/era/open_8.mcfunction"
+hash = "b810f7d618154bbaa620d36d44e8353d80eb3afc651f5cf4f2abb6da6cb86685"
+
+[[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/era/set.mcfunction"
 hash = "fbe3ae75aa87234b2fb72c681af0d53f92eb82eee0aa95798029e37c07d5c9f5"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/function/era_7/sync.mcfunction"
+hash = "1dd2fa76b07715feb217ca9756294dc05e0249643cc2bece22875974f35d49c4"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/hearts/apply.mcfunction"
@@ -412,7 +428,7 @@ hash = "4b2c52c67ab79c8cf96da8b4f1512d206629f9dc425c8c25193a38515001198d"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/load.mcfunction"
-hash = "7f5dcd41a899e602c1095a7bc1ee5c15d69ab0833f9bebe0e2ffd864f94e0dc5"
+hash = "d61d92d01d55b50962144317ef4f17192d080538689bee6b8289ed84a7e332d3"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/tick.mcfunction"
@@ -681,6 +697,14 @@ hash = "5ee5ca7ba58ccc7b8aab93ffa1c4b879717cee603f6b435a1655f1f72a906d1b"
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/unified_steel.json"
 hash = "7037d42e54a445111ab605927129c16485682b36c53d289ce958991cbc7ff768"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/predicate/era_7/five.json"
+hash = "c3581cb5176f1281314c5e4df8676b661f29220b0a2772d35ccf91825212ece8"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/predicate/era_7/reactor.json"
+hash = "6d4b41ccbd3c58fab80ade9767767a01cbad980379a258e2bb51daa528f1b44a"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/recipe/diamond_from_dust.json"
