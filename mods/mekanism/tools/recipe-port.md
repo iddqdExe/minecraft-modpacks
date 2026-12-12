@@ -20,8 +20,10 @@
 
 - `MekanismRecipeType` и `IMekanismRecipeTypeProvider` запрашивают `SynchronizedRecipes` через Fabric Recipe API.
   На сервере доступны все рецепты менеджера, на клиенте — синхронизированная часть.
-  `RecipeMapMixin` регистрирует сериализаторы CRAFTING и SMELTING по фактическому типу рецепта
-  до построения индекса Fabric. При конфигурации сервера `mekanism:recipe_serializers`
+  `RecipeSerializersPayload` выбирает CRAFTING, SMELTING и `MekanismRecipeType` по типу рецепта.
+  На старте сервера и после успешной перезагрузки в потоке сервера регистрируются сериализаторы
+  и дополняется индекс Fabric через `RecipeMapMixin`. При смене Fabric Recipe API проверить
+  поле `bySyncedSerializer` и тест `-PcheckWorldData`. При конфигурации сервера `mekanism:recipe_serializers`
   передаёт их имена клиенту. Тот выбирает известные локальному реестру сериализаторы.
   Смена состава сериализаторов после подключения требует проверки с клиентом.
   При вызове без мира используется активный сервер через `ServerLifecycleHooks`.
