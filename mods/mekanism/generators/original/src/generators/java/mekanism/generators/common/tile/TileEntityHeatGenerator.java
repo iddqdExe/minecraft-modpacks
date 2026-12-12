@@ -51,11 +51,11 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.transfer.energy.EnergyHandlerUtil;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.fluids.FluidType;
+import mekanism.port.neo.transfer.energy.EnergyHandlerUtil;
+import mekanism.port.neo.transfer.fluid.FluidResource;
+import mekanism.port.neo.transfer.transaction.Transaction;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.UnknownNullability;
 import org.jspecify.annotations.Nullable;
 

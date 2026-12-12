@@ -14,7 +14,7 @@ import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.model.data.ModelData;
+import mekanism.port.neo.model.data.ModelData;
 import org.jspecify.annotations.Nullable;
 import org.joml.Vector3f;
 

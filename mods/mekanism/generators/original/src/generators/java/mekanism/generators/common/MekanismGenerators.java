@@ -23,11 +23,11 @@ import mekanism.generators.common.registries.GeneratorsModules;
 import mekanism.generators.common.registries.GeneratorsSounds;
 import mekanism.generators.common.registries.GeneratorsTileEntityTypes;
 import net.minecraft.resources.Identifier;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.event.config.ModConfigEvent;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import mekanism.port.bus.api.IEventBus;
+import mekanism.port.fml.ModContainer;
+import mekanism.port.fml.common.Mod;
+import mekanism.port.fml.event.config.ModConfigEvent;
+import mekanism.port.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 import org.jspecify.annotations.Nullable;
 

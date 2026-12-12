@@ -12,7 +12,7 @@ import mekanism.generators.common.content.fusion.FusionReactorMultiblockData;
 import mekanism.generators.common.content.fusion.FusionReactorValidator;
 import mekanism.generators.common.content.turbine.TurbineMultiblockData;
 import mekanism.generators.common.content.turbine.TurbineValidator;
-import net.neoforged.bus.api.IEventBus;
+import mekanism.port.bus.api.IEventBus;
 
 public class MekanismGeneratorsMultiblocks {
 

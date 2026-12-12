@@ -20,7 +20,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.util.ByIdMap;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import mekanism.port.neo.network.handling.IPayloadContext;
 
 /// Used for informing the server that an action happened in a GUI
 public record PacketGeneratorsGuiInteract(GeneratorsGuiInteraction interaction, BlockPos pos, double extra) implements IMekanismPacket {

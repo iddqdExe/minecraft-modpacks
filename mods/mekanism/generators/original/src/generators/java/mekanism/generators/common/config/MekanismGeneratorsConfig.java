@@ -7,9 +7,9 @@ import java.util.Map;
 import mekanism.common.config.IMekanismConfig;
 import mekanism.common.config.MekanismConfigHelper;
 import mekanism.generators.common.MekanismGenerators;
-import net.neoforged.fml.ModContainer;
+import mekanism.port.fml.ModContainer;
 import net.neoforged.fml.config.IConfigSpec;
-import net.neoforged.fml.event.config.ModConfigEvent;
+import mekanism.port.fml.event.config.ModConfigEvent;
 
 public class MekanismGeneratorsConfig {
 

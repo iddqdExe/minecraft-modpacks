@@ -14,10 +14,10 @@ import mekanism.generators.common.tile.fission.TileEntityFissionReactorLogicAdap
 import mekanism.generators.common.tile.fusion.TileEntityFusionReactorLogicAdapter.FusionReactorLogic;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.util.Unit;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.RegisterTooltipAppendersEvent;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
+import mekanism.port.bus.api.IEventBus;
+import mekanism.port.neo.event.RegisterTooltipAppendersEvent;
+import mekanism.port.neo.transfer.ResourceHandler;
+import mekanism.port.neo.transfer.ResourceHandlerUtil;
 
 public class GeneratorsDataComponents {
 

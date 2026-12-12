@@ -24,7 +24,7 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.util.Lazy;
+import mekanism.port.neo.common.util.Lazy;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
