@@ -38,11 +38,11 @@ public final class JeiGameTest implements FabricClientGameTest {
                 context.runOnClient(c -> {
                     var jei = JeiTestPlugin.runtime;
                     var type = new JeiIndex(jei).category(name).getRecipeType();
-                    jei.getRecipesGui().showTypes(List.of(type));
+                    jei.getGuiRuntime().getRecipesGui().showTypes(List.of(type));
                 });
                 context.waitTicks(3);
                 context.runOnClient(c -> {
-                    var gui = JeiTestPlugin.runtime.getRecipesGui();
+                    var gui = JeiTestPlugin.runtime.getGuiRuntime().getRecipesGui();
                     require(gui.isOpen() && gui.getSelectedRecipeCategory().orElseThrow().getRecipeType().getUid().getPath().equals(name)
                             && !gui.getVisibleRecipeLayouts().isEmpty(), "Нет страницы " + name);
                 });
@@ -93,7 +93,7 @@ public final class JeiGameTest implements FabricClientGameTest {
         context.runOnClient(c -> {
             var jei = JeiTestPlugin.runtime;
             var layout = new JeiIndex(jei).layout(JeiIndex.INFUSER, JeiIndex.ALLOY);
-            jei.getRecipesGui().showTypes(List.of(layout.getRecipeCategory().getRecipeType()));
+            jei.getGuiRuntime().getRecipesGui().showTypes(List.of(layout.getRecipeCategory().getRecipeType()));
             require(parent.switchingToRecipeViewer, "Потерян переход из машины в JEI");
         });
         context.waitTicks(3);
@@ -115,7 +115,7 @@ public final class JeiGameTest implements FabricClientGameTest {
         });
         context.waitFor(c -> c.player.getInventory().getItem(9).getCount() == 1);
         context.runOnClient(c -> {
-            if (JeiTestPlugin.runtime.getRecipesGui().isOpen()) c.gui.screen().onClose();
+            if (JeiTestPlugin.runtime.getGuiRuntime().getRecipesGui().isOpen()) c.gui.screen().onClose();
             require(c.gui.screen() == parent && c.player.containerMenu == parent.getMenu(), "Не вернулись в меню");
         });
         context.waitTicks(3);

@@ -15,6 +15,7 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
@@ -99,12 +100,17 @@ final class JeiIndex {
         var chemicals = IMekanismAccess.INSTANCE.jeiHelper().getChemicalIngredientType();
         var oxygen = jei.getIngredientManager().getAllIngredients(chemicals).stream()
                 .filter(stack -> stack.typeHolder().getRegisteredName().equals("mekanism:oxygen")).findFirst().orElseThrow();
-        var filter = jei.getIngredientFilter();
+        var filter = jei.getGuiRuntime().getIngredientFilter();
         var original = filter.getFilterText();
         try {
             filter.setFilterText(jei.getIngredientManager().getIngredientHelper(chemicals).getDisplayName(oxygen));
             require(filter.getFilteredIngredients(chemicals).stream().anyMatch(stack -> stack.typeHolder().equals(oxygen.typeHolder())),
                     "Поиск кислорода по имени");
+            filter.setFilterText(Component.translatable("alias.mekanism.ethene.ethylene").getString());
+            require(filter.getFilteredIngredients(chemicals).stream().anyMatch(stack -> stack.typeHolder().getRegisteredName().equals("mekanism:ethene")),
+                    "Поиск этена по псевдониму");
+            require(filter.getFilteredIngredients(FabricTypes.FLUID_STACK).stream().anyMatch(stack ->
+                    stack.getFluidVariant().typeHolder().getRegisteredName().equals("mekanism:ethene")), "Поиск жидкости по псевдониму");
         } finally {
             filter.setFilterText(original);
         }
