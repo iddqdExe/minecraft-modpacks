@@ -1,0 +1,9 @@
+classTweaker v1 official
+
+# Публичные getChunkFuture и getRingPositionsFor ждут результат на главном потоке.
+accessible method net/minecraft/server/level/ServerChunkCache getChunkFutureMainThread (IILnet/minecraft/world/level/chunk/status/ChunkStatus;Z)Ljava/util/concurrent/CompletableFuture;
+accessible field net/minecraft/world/level/chunk/ChunkGeneratorStructureState ringPositions Ljava/util/Map;
+
+# Входы без загрузки блоков и сериализации деталей структуры.
+accessible field net/minecraft/world/level/levelgen/structure/TemplateStructurePiece templateName Ljava/lang/String;
+accessible method net/minecraft/world/level/levelgen/structure/StructurePiece getWorldPos (III)Lnet/minecraft/core/BlockPos$MutableBlockPos;
