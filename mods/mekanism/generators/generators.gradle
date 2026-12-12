@@ -1,0 +1,30 @@
+sourceSets {
+    generators {
+        java.setSrcDirs(['generators/original/src/generators/java', 'generators/src/port/java'])
+        java.exclude 'mekanism/generators/common/registries/GeneratorsDatapackRegistries.java'
+        java.exclude 'mekanism/generators/client/**'
+        resources.setSrcDirs(['generators/src/port/resources'])
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+tasks.named('compileGeneratorsJava') { options.compilerArgs += ['-Xmaxerrs', '500'] }
+tasks.named('processGeneratorsResources') {
+    from('generators/original/src/generators/resources') { include 'assets/**', 'data/**' }
+    from('generators/original/src/datagen/generated/mekanismgenerators') { include 'assets/**', 'data/**' }
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand(version: project.version) }
+}
+def moduleJar = tasks.register('generatorsJar', Jar) {
+    archiveBaseName = 'mekanism-generators'
+    from sourceSets.generators.output
+}
+tasks.named('assemble') { dependsOn moduleJar }
+
+// Испытания модуля загружают его отдельным jar, как при установке рядом с ядром.
+if (providers.gradleProperty('upstreamGameTest').isPresent() || providers.gradleProperty('generatorsGameTest').isPresent()) {
+    dependencies { gametestImplementation files(moduleJar) }
+}
+if (providers.gradleProperty('generators').isPresent()) {
+    tasks.named('runClient') { classpath files(moduleJar) }
+}
