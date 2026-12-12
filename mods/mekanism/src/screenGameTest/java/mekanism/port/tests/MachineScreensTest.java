@@ -18,8 +18,12 @@ public final class MachineScreensTest implements FabricClientGameTest {
         checkPipelines(MekanismRenderPipelines.OIT_SPS, "mekanism_sps");
         try (var server = context.worldBuilder().createServer(); var connection = server.connect()) {
             connection.waitForChunksDownload();
-            // Проверяем модели и меню на том же соединении после смены рецептов.
-            LateRecipe.check(context, server, connection);
+            try (var checks = MachineMenuChecks.prepare(context, server, connection)) {
+                checks.check(false);
+                // Проверяем модели и меню на том же соединении после смены рецептов.
+                LateRecipe.check(context, server, connection);
+                checks.check(true);
+            }
             // Убрать всплывающие подсказки Minecraft перед снимками.
             context.runOnClient(client -> client.gui.toastManager().clear());
             var origin = server.computeOnServer(s -> connection.getServerPlayer().blockPosition());
