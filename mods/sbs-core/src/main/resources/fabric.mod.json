@@ -29,6 +29,7 @@
 		},
 		"sbs_core.five.mixins.json",
 		"sbs_core.eyes.mixins.json",
+		"sbs_core.enderite.mixins.json",
 		"sbs_core.reactors.mixins.json"
 	],
 	"depends": {
