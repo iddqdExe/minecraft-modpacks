@@ -6,10 +6,11 @@
     "license": "MIT",
     "environment": "server",
     "entrypoints": {
-        "main": ["mekanism.port.testframework.UpstreamGameTests"],
+        "main": ["mekanism.port.testframework.UpstreamGameTests", "mekanism.port.testframework.ChunkNetworkTests"],
         "fabric-gametest": [
             "mekanism.port.testframework.UpstreamGameTests",
-            "mekanism.port.testframework.PortRegressionTests"
+            "mekanism.port.testframework.PortRegressionTests",
+            "mekanism.port.testframework.ChunkNetworkTests"
         ]
     },
     "mixins": ["mekanismtests.mixins.json"],
