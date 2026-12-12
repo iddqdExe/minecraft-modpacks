@@ -1,0 +1,21 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": ["aether_ii", "mekanism", "endrem", "sbs_core"]
+    }
+  ],
+  "criteria": {
+    "trial": {
+      "trigger": "minecraft:construct_beacon",
+      "conditions": {
+        "level": {
+          "min": 1
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "sbs_core:eyes/grant/old_eye"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": ["aether_ii", "mekanism", "endrem", "sbs_core"]
+    }
+  ],
+  "criteria": {
+    "trial": {
+      "trigger": "minecraft:brewed_potion",
+      "conditions": {
+        "potion": {
+          "potions": "minecraft:strong_strength"
+        },
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:effects": {
+              "minecraft:speed": {},
+              "minecraft:fire_resistance": {},
+              "minecraft:night_vision": {}
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "sbs_core:eyes/grant/witch_eye"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": ["aether_ii", "mekanism", "endrem", "sbs_core"]
+    }
+  ],
+  "criteria": {
+    "trial": {
+      "trigger": "minecraft:cured_zombie_villager"
+    }
+  },
+  "rewards": {
+    "function": "sbs_core:eyes/grant/undead_eye"
+  }
+}
