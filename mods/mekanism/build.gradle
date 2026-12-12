@@ -250,11 +250,12 @@ tasks.named('runGameTest') {
         if (checkUpstream) {
             def names = (0..<tests.length).collect { tests.item(it).getAttribute('name') } as Set
             if (names.count { it.startsWith('mekanism_gametest:upstream_game_tests_') } != 71 ||
+                    !names.contains('mekanism_gametest:port_regression_tests_template_order_ignores_nbt') ||
                     !names.contains('mekanism_gametest:port_regression_tests_deferred_item_identity')) {
                 throw new GradleException("Не все сценарии авторов и регрессии порта запущены. См. ${xml}")
             }
         }
-        if (count != (checkUpstream ? 72 : checkData ? 1 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
+        if (count != (checkUpstream ? 73 : checkData ? 1 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
             throw new GradleException("Неполный прогон GameTest. См. ${xml}")
         }
         logger.lifecycle("Mekanism GameTest — ${count} пройдено (${xml})")

@@ -1,9 +1,11 @@
 package mekanism.port.testframework;
 
+import java.util.Comparator;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 import mekanism.port.neo.common.NeoForge;
 import mekanism.port.neo.event.level.ChunkEvent;
+import mekanism.port.testframework.mixin.TemplateAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.GameTestInfo;
@@ -43,8 +45,14 @@ public final class DynamicTest {
     }
 
     static void install(MinecraftServer server, String id, StructureTemplate source) {
-        server.getStructureTemplateManager().getOrCreate(Identifier.parse(id))
-              .load(BuiltInRegistries.BLOCK, source.save(new CompoundTag()));
+        var target = server.getStructureTemplateManager().getOrCreate(Identifier.parse(id));
+        target.load(BuiltInRegistries.BLOCK, source.save(new CompoundTag()));
+        // Vanilla загружает блоки с NBT последними. В testframework вся палитра упорядочена по Y, X, Z.
+        // От порядка размещения зависит, успеет ли переданный предмет продвинуться в тот же тик.
+        for (var palette : ((TemplateAccess) target).mekanismtests$palettes()) {
+            palette.blocks().sort(Comparator.comparingInt((StructureTemplate.StructureBlockInfo b) -> b.pos().getY())
+                    .thenComparingInt(b -> b.pos().getX()).thenComparingInt(b -> b.pos().getZ()));
+        }
     }
 
     static DynamicTest prepare(MinecraftServer server, String id, Consumer<DynamicTest> setup) {
