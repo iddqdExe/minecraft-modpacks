@@ -10,14 +10,20 @@ import mekanism.common.lib.multiblock.IMultiblock;
 import mekanism.common.tile.TileEntityChemicalTank;
 import mekanism.common.tile.TileEntityChemicalTank.GasMode;
 import mekanism.common.tile.base.TileEntityMekanism;
+import mekanism.common.tile.factory.TileEntityFactory;
 import mekanism.common.tile.interfaces.IFluidContainerManager;
 import mekanism.common.tile.interfaces.IFluidContainerManager.ContainerEditMode;
 import mekanism.common.tile.interfaces.IRedstoneControl.RedstoneControl;
+import mekanism.common.tile.laser.TileEntityLaserAmplifier;
+import mekanism.common.tile.laser.TileEntityLaserAmplifier.RedstoneOutput;
 import mekanism.common.tile.machine.TileEntityElectrolyticSeparator;
+import mekanism.common.tile.machine.TileEntityResistiveHeater;
 import mekanism.common.tile.machine.TileEntityRotaryCondensentrator;
+import mekanism.common.tile.qio.TileEntityQIODashboard;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerConnection;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerContext;
+import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.core.BlockPos;
@@ -42,9 +48,11 @@ record MachineMenuChecks(ClientGameTestContext context, TestDedicatedServerConte
         // FCAP выгружает SERVER при отключении клиента в той же JVM. Останавливаем тики
         // тестовых машин до отключения, иначе вторичная ошибка скрывает причину сбоя.
         server.runOnServer(s -> {
-            var player = connection.getServerPlayer();
-            if (player.containerMenu != player.inventoryMenu) player.closeContainer();
-            for (var pos : targets.values()) connection.getServerLevel().removeBlock(pos, false);
+            if (!s.getPlayerList().getPlayers().isEmpty()) {
+                var player = connection.getServerPlayer();
+                if (player.containerMenu != player.inventoryMenu) player.closeContainer();
+            }
+            for (var pos : targets.values()) s.overworld().removeBlock(pos, false);
         });
     }
 
@@ -89,6 +97,7 @@ record MachineMenuChecks(ClientGameTestContext context, TestDedicatedServerConte
                 checkMenu(pos, type);
             }
             context.runOnClient(client -> client.player.closeContainer());
+            context.waitFor(c -> c.gui.screen() == null && c.player.containerMenu == c.player.inventoryMenu, 100);
             connection.waitForServerboundPackets();
             server.runOnServer(s -> {
                 var player = connection.getServerPlayer();
@@ -118,12 +127,21 @@ record MachineMenuChecks(ClientGameTestContext context, TestDedicatedServerConte
             Object expected = reopened ? button.after : button.before;
             checkState(pos, button, expected);
             if (!reopened) {
+                if (type.equals("resistive_heater")) {
+                    click(67, 57);
+                    context.runOnClient(c -> {
+                        for (char digit : button.after.toString().toCharArray()) {
+                            if (!c.gui.screen().charTyped(new CharacterEvent(digit))) throw new AssertionError("Не введена цифра " + digit);
+                        }
+                    });
+                }
                 click(button.x, button.y);
                 checkState(pos, button, button.after);
             }
         }
         String screen = context.computeOnClient(c -> {
             var gui = (GuiMekanism<?>) c.gui.screen();
+            if (gui.getMenu() != menu(c.player, pos, type) || gui.children().isEmpty()) throw new AssertionError("Пустой экран " + type);
             if (gui.getLeftPos() < 0 || gui.getTopPos() < 0) throw new AssertionError("Обрезан экран " + type);
             var models = c.getModelManager().getBlockStateModelSet();
             if (models.get(c.level.getBlockState(pos)) == models.missingModel()) throw new AssertionError("Нет модели " + block);
@@ -186,7 +204,13 @@ record MachineMenuChecks(ClientGameTestContext context, TestDedicatedServerConte
         static Button forMachine(String type, TileEntityMekanism tile) {
             return switch (type) {
                 case "digital_miner_config", "qio_frequency_select_tile", "matrix_stats", "boiler_stats" -> null;
+                case "factory" -> new Button(-13, 75, false, true, t -> ((TileEntityFactory<?>) t).isSorting());
+                case "qio_dashboard" -> new Button(-13, 72, true, false, t -> ((TileEntityQIODashboard) t).shiftClickIntoFrequency());
+                case "laser_amplifier" -> new Button(RIGHT, 120, RedstoneOutput.OFF, RedstoneOutput.ENTITY_DETECTION,
+                        t -> ((TileEntityLaserAmplifier) t).getOutputMode());
                 case "rotary_condensentrator" -> new Button(13, 13, false, true, t -> ((TileEntityRotaryCondensentrator) t).getMode());
+                case "resistive_heater" -> new Button(120, 57, TileEntityResistiveHeater.BASE_USAGE, 731,
+                        t -> ((TileEntityResistiveHeater) t).energyContainer().getEnergyPerTick());
                 case "electrolytic_separator" -> new Button(12, 77, GasMode.IDLE, GasMode.DUMPING_EXCESS, t -> ((TileEntityElectrolyticSeparator) t).dumpLeft);
                 case "chemical_tank" -> new Button(164, 77, GasMode.IDLE, GasMode.DUMPING_EXCESS, t -> ((TileEntityChemicalTank) t).dumping);
                 case "fluid_tank", "dynamic_tank" -> new Button(RIGHT, 147, ContainerEditMode.BOTH, ContainerEditMode.FILL,
