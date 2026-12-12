@@ -82,10 +82,14 @@ public class TechTests {
 		var scores = new TechScores(f.player);
 		scores.prepare(five, reactor);
 		var original = scores.objective();
-		for (var mode : new GameType[] { GameType.SURVIVAL, GameType.CREATIVE }) {
+		for (var mode : new GameType[] { GameType.SURVIVAL, GameType.CREATIVE, GameType.ADVENTURE, GameType.SPECTATOR }) {
 			f.player.setGameMode(mode);
 			f.frame();
-			if (missing != null) {
+			if (mode == GameType.ADVENTURE || mode == GameType.SPECTATOR) {
+				var core = PortalFixture.stack("mekanism:teleportation_core", 1);
+				f.use(core);
+				h.assertTrue(!f.open() && core.getCount() == 1, "Обход запрета строительства в режиме " + mode);
+			} else if (missing != null) {
 				denied(h, f, missing);
 			} else {
 				var cores = PortalFixture.stack("mekanism:teleportation_core", 2);
