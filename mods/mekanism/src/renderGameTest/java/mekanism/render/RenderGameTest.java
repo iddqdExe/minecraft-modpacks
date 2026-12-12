@@ -172,7 +172,7 @@ public final class RenderGameTest implements FabricClientGameTest {
             if (container == null || container.addModule(player.registryAccess(), access, type, 1, transaction) != 1) {
                 throw new AssertionError("Не установлен модуль зрения");
             }
-            helper.getModuleContainerUnsafe(helmet).get(type).toggleEnabled(access, player, Component.literal("Vision"), transaction);
+            helper.getModuleContainerUnsafe(access.getResource()).get(type).toggleEnabled(access, player, Component.literal("Vision"), transaction);
             transaction.commit();
         }
         player.setItemSlot(EquipmentSlot.HEAD, ContainerType.ENERGY.getFilledVariant(access, null));
@@ -181,7 +181,7 @@ public final class RenderGameTest implements FabricClientGameTest {
     private static BlockPos machines(MinecraftServer server) {
         var player = server.getPlayerList().getPlayers().getFirst();
         var level = player.level();
-        var pos = player.blockPosition().offset(1, 0, -6);
+        var pos = player.blockPosition().offset(1, 0, -9);
         for (int x = 0; x < 4; x++) {
             for (int y = 0; y < 4; y++) {
                 for (int z = 0; z < 4; z++) {
@@ -200,6 +200,8 @@ public final class RenderGameTest implements FabricClientGameTest {
                 robit.setOwnerUUID(player.getUUID(), null);
                 robit.setSkin(skin, null);
                 robit.setNoAi(true);
+                robit.setYRot(0);
+                robit.setYBodyRot(0);
             }, pad, EntitySpawnReason.SPAWN_ITEM_USE, true, false);
             if (entity == null || !entity.getSkinId().equals(skin)) throw new AssertionError("Нет Robit " + skin);
         }
