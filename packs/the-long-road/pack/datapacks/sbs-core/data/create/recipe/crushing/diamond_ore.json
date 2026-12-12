@@ -1,0 +1,23 @@
+{
+  "type": "create:crushing",
+  "ingredient": "minecraft:diamond_ore",
+  "processing_time": 350,
+  "results": [
+    {
+      "count": 2,
+      "id": "sbs_core:diamond_dust"
+    },
+    {
+      "chance": 0.5,
+      "id": "sbs_core:diamond_dust"
+    },
+    {
+      "chance": 0.75,
+      "id": "create:experience_nugget"
+    },
+    {
+      "chance": 0.125,
+      "id": "minecraft:cobblestone"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "type": "create:compacting",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    "sbs_core:diamond_dust",
+    "sbs_core:diamond_dust",
+    "sbs_core:diamond_dust",
+    "sbs_core:diamond_dust"
+  ],
+  "results": [
+    {
+      "id": "minecraft:diamond"
+    }
+  ]
+}
