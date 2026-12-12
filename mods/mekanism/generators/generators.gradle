@@ -66,6 +66,50 @@ def moduleJar = tasks.register('generatorsJar', Jar) {
     from sourceSets.generators.output
 }
 tasks.named('assemble') { dependsOn moduleJar }
+def moduleArtifact = moduleJar.flatMap { it.archiveFile }
+def verifyModule = tasks.register('verifyGeneratorsJar') {
+    group = 'verification'
+    inputs.file(moduleArtifact)
+    inputs.file('generators/original.sha256')
+    inputs.dir(generatedBuckets)
+    doLast {
+        def hashes = [:]
+        def sha = java.security.MessageDigest.getInstance('SHA-256')
+        file('generators/original.sha256').eachLine('UTF-8') { line ->
+            def name = line.substring(66).replaceFirst('^src/(generators/resources|datagen/generated/mekanismgenerators)/', '')
+            if ((name.startsWith('assets/') || name.startsWith('data/')) && name != 'assets/mekanismgenerators/lang/ry_UA.json') {
+                hashes[name] = line.substring(0, 64)
+            }
+        }
+        def generated = generatedBuckets.get().asFile
+        fileTree(generated).visit { entry ->
+            if (!entry.directory) hashes[entry.path] = sha.digest(entry.file.bytes).encodeHex().toString()
+        }
+        def required = ['fabric.mod.json', 'mekanismgenerators.mixins.json', 'LICENSE_mekanism', 'LICENSE_mekanism_fabric',
+                        'CREDITS_mekanism.md', 'UPSTREAM_mekanism', 'mekanism/port/generators/GeneratorsFabric.class',
+                        'mekanism/generators/common/MekanismGenerators.class',
+                        'mekanism/generators/client/GeneratorsClientRegistration.class'] as Set
+        new java.util.jar.JarFile(moduleArtifact.get().asFile).withCloseable { jar ->
+            jar.entries().each { entry ->
+                if (entry.directory) return
+                def name = entry.name
+                required.remove(name)
+                if (name.startsWith('assets/') || name.startsWith('data/')) {
+                    def actual = sha.digest(jar.getInputStream(entry).bytes).encodeHex().toString()
+                    if (hashes.remove(name) != actual) throw new GradleException("Неожиданный ресурс Generators: ${name}")
+                } else if (name.endsWith('.jar') || name.contains('/gametest/') || (name.endsWith('.class') &&
+                        !name.startsWith('mekanism/generators/') && !name.startsWith('mekanism/port/generators/'))) {
+                    throw new GradleException("Посторонний код в Generators: ${name}")
+                }
+            }
+            if (required || hashes) throw new GradleException("Неполный jar Generators: ${required}, ${hashes.keySet()}")
+            def meta = new groovy.json.JsonSlurper().parse(jar.getInputStream(jar.getEntry('fabric.mod.json')))
+            if (meta.id != 'mekanismgenerators' || meta.license != 'MIT' || meta.version != project.version.toString() ||
+                    meta.depends.mekanism != '=' + meta.version) throw new GradleException('Неверные метаданные Generators')
+        }
+    }
+}
+tasks.named('check') { dependsOn verifyModule }
 
 // Испытания модуля загружают его отдельным jar, как при установке рядом с ядром.
 if (providers.gradleProperty('upstreamGameTest').isPresent() || providers.gradleProperty('generatorsGameTest').isPresent()) {
