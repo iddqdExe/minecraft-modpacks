@@ -41,10 +41,13 @@ public final class WindModels {
             Identifier id = MekanismGenerators.rl("block/" + name);
             try (var reader = resources.openAsReader(id.withPath("models/" + id.getPath() + ".json"))) {
                 var json = JsonParser.parseReader(reader).getAsJsonObject();
-                if (!json.has("loader")) continue;
                 boolean mast = name.equals("wind_generator");
+                String loader = mast ? "neoforge:composite" : "neoforge:obj";
+                if (!json.has("loader") || !loader.equals(json.get("loader").getAsString())) continue;
                 var children = json.getAsJsonObject("children");
+                if (mast && (children == null || !children.has("main") || !children.has("base"))) continue;
                 var obj = mast ? children.getAsJsonObject("main") : json;
+                if (!obj.has("model")) continue;
                 var base = CuboidModel.fromStream(new StringReader((mast ? children.get("base") : json).toString()));
                 var mesh = readMesh(resources, Identifier.parse(obj.get("model").getAsString()));
                 UnbakedGeometry geometry = (slots, baker, state, debug) -> {
