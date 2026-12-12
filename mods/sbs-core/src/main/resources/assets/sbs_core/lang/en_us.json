@@ -1,4 +1,6 @@
 {
+	"hint.sbs_core.slider_altar": "The Slider sleeps. Make a Gravitite Plate at an Aether Altar.",
+	"hint.sbs_core.slider_ready": "Gravitite Plate made! Anyone in this world can now wake the Slider with a pickaxe.",
 	"hint.sbs_core.slider_eye": "This portal needs the %s earned by defeating the Slider in the Holy Isles.",
 	"hint.sbs_core.slider_won": "Your team defeated the Slider and unlocked the %s.",
 	"hint.sbs_core.duplicate": "This portal already has the %s.",

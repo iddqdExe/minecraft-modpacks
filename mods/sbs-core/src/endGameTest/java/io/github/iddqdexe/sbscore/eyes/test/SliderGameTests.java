@@ -132,6 +132,53 @@ public class SliderGameTests {
 				.read("sbs_core:slider_rewards", Codec.STRING.listOf()).orElseThrow().contains(boss.getUUID().toString());
 	}
 
+	@SuppressWarnings({"unchecked", "rawtypes"})
+	private static void makePlate(GameTestHelper h, Team team, String input) {
+		var level = h.getLevel();
+		var pos = h.absolutePos(new BlockPos(0, 1, 0));
+		var altar = BuiltInRegistries.BLOCK.getValue(Identifier.parse("aether_ii:altar"));
+		var state = altar.defaultBlockState();
+		level.setBlockAndUpdate(pos, state);
+		var entity = level.getBlockEntity(pos);
+		var slots = (net.minecraft.world.Container) entity;
+		var ticker = state.getTicker(level, (net.minecraft.world.level.block.entity.BlockEntityType) entity.getType());
+		var plate = item("aether_ii:gravitite_plate");
+		slots.setItem(9, plate.copy());
+		ticker.tick(level, pos, state, entity);
+		h.assertValueEqual(team.score("gravitite"), 0, "Предмет в выходном слоте не означает завершение рецепта");
+		slots.setItem(9, ItemStack.EMPTY);
+		slots.setItem(0, item(input));
+		for (int i = 1; i <= 4; i++) slots.setItem(i, item("aether_ii:ambrosium_shard"));
+		for (int i = 0; i < 199; i++) ticker.tick(level, pos, state, entity);
+		h.assertValueEqual(team.score("gravitite"), 0, "Зачёт до завершения");
+		ticker.tick(level, pos, state, entity);
+		h.assertValueEqual(team.score("gravitite"), 1, "Рецепт алтаря не зачтён");
+		h.assertTrue(slots.getItem(9).is(plate.getItem()) && slots.getItem(9).getCount() == 1, "Пропала пластина");
+		slots.removeItem(9, 1);
+		level.removeBlock(pos, false);
+	}
+
+	@GameTest
+	public void requireAltarBeforeWaking(GameTestHelper h) {
+		if (ACTIVE) try (var team = new Team(h)) {
+			var level = isles(h);
+			var user = player(h);
+			var boss = room(h, level, 480);
+			enter(h, level, boss, user);
+			user.getInventory().add(item("aether_ii:gravitite_plate"));
+			boss.hurtServer(level, level.damageSources().playerAttack(user), 1000);
+			h.assertTrue(boss.isAlive() && boss.getHealth() == boss.getMaxHealth(), "Босс уязвим до активации алтаря");
+			h.assertValueEqual(team.score(REQUIRED), 0, "Выдано Око за пропуск алтаря");
+			h.assertValueEqual(team.score("gravitite"), 0, "Подобранная пластина открыла бой");
+			makePlate(h, team, "aether_ii:inert_gravitite");
+			var partner = player(h);
+			fight(h, level, boss, partner);
+			h.assertValueEqual(team.score(REQUIRED), 1, "Напарник без пластины не получил победу");
+			h.assertValueEqual(team.score("gravitite"), 1, "Флаг мира исчез после победы");
+		}
+		h.succeed();
+	}
+
 	@GameTest
 	public void rewardFirstAndLast(GameTestHelper h) throws IOException {
 		if (ACTIVE) try (var team = Team.opened(h)) {
@@ -203,6 +250,7 @@ public class SliderGameTests {
 	@GameTest
 	public void missingGuardian(GameTestHelper h) {
 		if (ACTIVE) try (var team = new Team(h)) {
+			team.set("gravitite", 1);
 			OTHERS.stream().filter(name -> !name.equals("guardian_eye")).forEach(name -> team.set(name, 1));
 			var level = isles(h);
 			var winner = player(h);
@@ -253,6 +301,7 @@ public class SliderGameTests {
 			server.managedBlock(reload::isDone);
 			reload.join();
 			h.assertValueEqual(team.score(REQUIRED), 1, "Потерян флаг победы при /reload");
+			h.assertValueEqual(team.score("gravitite"), 1, "Сброшено пробуждение при /reload");
 			h.assertValueEqual(team.score("enabled"), 1, "Сброшены правила при /reload");
 			partner.overlay = null;
 			ring.click(partner, 11, price);

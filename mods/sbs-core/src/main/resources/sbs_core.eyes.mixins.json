@@ -4,6 +4,8 @@
 	"package": "io.github.iddqdexe.sbscore.eyes.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"AltarMixin",
+		"SliderMixin",
 		"EyeRecipeMixin",
 		"PortalEntryMixin",
 		"PortalShape",

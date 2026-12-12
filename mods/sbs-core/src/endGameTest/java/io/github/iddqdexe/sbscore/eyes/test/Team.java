@@ -48,6 +48,7 @@ final class Team implements AutoCloseable {
 
 	static Team opened(GameTestHelper h) {
 		var team = new Team(h);
+		team.set("gravitite", 1);
 		EyesGameTests.OTHERS.forEach(id -> team.set(id, 1));
 		return team;
 	}

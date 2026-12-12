@@ -5,18 +5,23 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.scores.ScoreHolder;
 
 import java.util.List;
 
-/** Контракт The Long Road с tlr-trials. Только чтение чужих флагов. */
+/** Общий прогресс The Long Road. Здесь пишем только свой флаг изготовления пластины. */
 public final class EyeRule {
 	public static final boolean ACTIVE = FabricLoader.getInstance().isModLoaded("endrem")
 			&& FabricLoader.getInstance().isModLoaded("aether_ii")
 			&& FabricLoader.getInstance().isModLoaded("mekanism");
 	public static final Identifier REQUIRED = Identifier.parse("endrem:exotic_eye");
 	static final String OBJECTIVE = "tlr_eyes";
+	private static final Identifier PLATE = Identifier.parse("aether_ii:gravitite_plate");
+	private static final String GRAVITITE = "gravitite";
 	static final List<Identifier> MANDATORY = List.of(REQUIRED, eye("wither_eye"), eye("guardian_eye"), eye("magical_eye"));
 	static final List<Identifier> OPTIONAL = List.of(eye("black_eye"), eye("cold_eye"), eye("corrupted_eye"),
 			eye("cryptic_eye"), eye("cursed_eye"), eye("evil_eye"), eye("lost_eye"), eye("nether_eye"),
@@ -38,6 +43,23 @@ public final class EyeRule {
 		if (objective == null) return false;
 		var score = board.getPlayerScoreInfo(ScoreHolder.forNameOnly("#" + name), objective);
 		return score != null && score.value() == 1;
+	}
+
+	public static void altarResult(ServerLevel level, ItemStack result) {
+		if (!ACTIVE || !PLATE.equals(BuiltInRegistries.ITEM.getKey(result.getItem()))
+				|| !enabled(level) || flag(level, GRAVITITE)) return;
+		var server = level.getServer();
+		var board = server.getScoreboard();
+		board.getOrCreatePlayerScore(ScoreHolder.forNameOnly("#" + GRAVITITE), board.getObjective(OBJECTIVE)).set(1);
+		server.getPlayerList().broadcastSystemMessage(Component.translatable("hint.sbs_core.slider_ready"), false);
+	}
+
+	public static boolean canWake(ServerLevel level, Entity attacker) {
+		if (!enabled(level) || flag(level, GRAVITITE)) return true;
+		if (attacker instanceof ServerPlayer player) {
+			player.sendOverlayMessage(Component.translatable("hint.sbs_core.slider_altar"));
+		}
+		return false;
 	}
 
 	public static boolean isEye(Identifier id) {
