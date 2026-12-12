@@ -1,5 +1,5 @@
 // Сверяем именно меню блоков. Предметы, снаряжение и Robit вне этой проверки.
-import { readFileSync, existsSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
 
 const read = path => readFileSync(path, 'utf8');
@@ -39,3 +39,29 @@ for (const [id, gui] of expected) {
 console.log('Совпало ' + passed + '/' + expected.size);
 assert.deepEqual(actual, expected);
 assert.equal(passed, expected.size);
+
+// Сопоставляем с фактическими типами меню и классами уже открытых экранов.
+if (process.argv[2]) {
+    const log = read(process.argv[2]);
+    assert.match(log, /Using graphics backend Vulkan/);
+    assert.match(log, /BUILD SUCCESSFUL/);
+    const directory = 'build/gametest/screens/screenshots/';
+    const images = readdirSync(directory);
+    const runs = {before: new Map(), after: new Map()};
+    for (const [, phase, block, type, gui, state] of log.matchAll(/MekUI OK (before|after) (\w+) (\w+) (\w+) ([\w-]+)/g)) {
+        const id = type === 'sps_casing' ? 'SPS' : type.toUpperCase();
+        assert.equal(gui, expected.get(id), block);
+        assert(!runs[phase].has(block), 'Повтор ' + block);
+        runs[phase].set(block, {id, gui, state});
+        const [file] = images.filter(name => name.endsWith('_' + phase + '_' + block + '.png'));
+        assert(file, 'Нет снимка ' + block);
+        const png = readFileSync(directory + file);
+        assert.equal(png.readUInt32BE(), 0x89504e47);
+        assert.equal(png.readUInt32BE(16), 1060);
+        assert.equal(png.readUInt32BE(20), 640);
+        console.log([phase, id, gui, state, file].join('\t'));
+    }
+    assert.deepEqual(runs.before, runs.after);
+    assert.deepEqual(new Set([...runs.after.values()].map(row => row.id)), new Set(types));
+    console.log('До и после /reload — ' + types.length + ' меню, вариантов ' + runs.after.size);
+}
