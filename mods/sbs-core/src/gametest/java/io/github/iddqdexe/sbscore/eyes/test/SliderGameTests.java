@@ -88,7 +88,12 @@ public class SliderGameTests {
 				var reward = inventory.getNonEquipmentItems().stream().filter(s -> s.is(rewardItem)).findFirst().orElseThrow().split(1);
 				var ops = level.registryAccess().createSerializationContext(NbtOps.INSTANCE);
 				var saved = ItemStack.CODEC.encodeStart(ops, reward).getOrThrow();
-				var restored = ItemStack.CODEC.parse(ops, saved).getOrThrow();
+				partner.setItemInHand(MAIN_HAND, reward);
+				var profile = partner.getGameProfile();
+				level.getServer().getPlayerList().remove(partner);
+				partner = connect(h, profile);
+				var restored = partner.getMainHandItem().split(1);
+				h.assertTrue(restored.is(rewardItem), "Око не пережило перезаход напарника");
 				var ring = new Ring(h, h.absolutePos(new BlockPos(3, slot == 0 ? 2 : 7, 3)));
 				for (int i = 0; i < 12; i++) {
 					ring.insert(partner, i, i == slot ? restored : eye(OTHERS.get(i)));

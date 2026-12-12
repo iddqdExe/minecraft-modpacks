@@ -1,5 +1,7 @@
 package io.github.iddqdexe.sbscore.eyes.test;
 
+import com.mojang.authlib.GameProfile;
+import io.netty.channel.embedded.EmbeddedChannel;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
@@ -7,10 +9,15 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.players.NameAndId;
+import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -23,11 +30,13 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.structures.StrongholdPieces;
+import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Stream;
 
 import static net.minecraft.world.InteractionHand.MAIN_HAND;
@@ -51,10 +60,25 @@ public class EyesGameTests {
 		return item("endrem:" + name);
 	}
 
-	@SuppressWarnings("removal") // Нужен ServerPlayer с игровым режимом и соединением в памяти.
 	static ServerPlayer player(GameTestHelper h) {
-		ServerPlayer player = h.makeMockServerPlayerInLevel();
+		var id = UUID.randomUUID();
+		return connect(h, new GameProfile(id, "Eyes" + id.toString().substring(0, 8)));
+	}
+
+	// У makeMockServerPlayerInLevel в 26.3 gameMode() всегда CREATIVE.
+	// Подключаем обычного ServerPlayer к игровому серверу через канал в памяти.
+	static ServerPlayer connect(GameTestHelper h, GameProfile profile) {
+		var level = h.getLevel();
+		var server = level.getServer();
+		var login = CommonListenerCookie.createInitial(profile, false);
+		var player = new ServerPlayer(server, level, profile, login.clientInformation());
+		server.getPlayerList().loadPlayerData(new NameAndId(profile)).ifPresent(tag ->
+				player.load(TagValueInput.create(ProblemReporter.DISCARDING, level.registryAccess(), tag)));
+		var connection = new Connection(PacketFlow.SERVERBOUND);
+		new EmbeddedChannel(connection);
+		server.getPlayerList().placeNewPlayer(connection, player, login);
 		player.setGameMode(GameType.SURVIVAL);
+		h.assertTrue(!player.isCreative() && !player.isSpectator(), "Не удалось включить выживание");
 		return player;
 	}
 
