@@ -1,3 +1,9 @@
 {
-	"item.sbs_core.diamond_dust": "Diamond Dust"
+	"item.sbs_core.diamond_dust": "Diamond Dust",
+	"justquests.category.era_0": "Era 0 · Primitive",
+	"justquests.category.era_1": "Era 1 · Clay and Fire",
+	"justquests.category.era_2": "Era 2 · Copper",
+	"justquests.category.era_3": "Era 3 · Cast Iron",
+	"justquests.category.era_4": "Era 4 · Mechanics",
+	"justquests.category.era_5": "Era 5 · Brass and Nether"
 }

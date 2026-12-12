@@ -1,3 +1,9 @@
 {
-	"item.sbs_core.diamond_dust": "Алмазная пыль"
+	"item.sbs_core.diamond_dust": "Алмазная пыль",
+	"justquests.category.era_0": "Эпоха 0 · Первобытная",
+	"justquests.category.era_1": "Эпоха 1 · Глина и огонь",
+	"justquests.category.era_2": "Эпоха 2 · Медь",
+	"justquests.category.era_3": "Эпоха 3 · Чугун",
+	"justquests.category.era_4": "Эпоха 4 · Механика",
+	"justquests.category.era_5": "Эпоха 5 · Латунь и Незер"
 }
