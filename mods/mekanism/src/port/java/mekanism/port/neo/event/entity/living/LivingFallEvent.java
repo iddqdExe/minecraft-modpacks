@@ -1,8 +1,9 @@
 package mekanism.port.neo.event.entity.living;
 
+import mekanism.port.bus.api.ICancellableEvent;
 import net.minecraft.world.entity.LivingEntity;
 
-public final class LivingFallEvent {
+public final class LivingFallEvent implements ICancellableEvent {
     private final LivingEntity entity;
     private final float multiplier;
     private double distance;

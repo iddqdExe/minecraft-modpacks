@@ -1,12 +1,13 @@
 package mekanism.port.neo.event.entity.living;
 
+import mekanism.port.bus.api.ICancellableEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiFunction;
 import mekanism.port.neo.common.damagesource.DamageContainer;
 import net.minecraft.world.entity.LivingEntity;
 
-public final class LivingIncomingDamageEvent {
+public final class LivingIncomingDamageEvent implements ICancellableEvent {
     private final LivingEntity entity;
     private final DamageContainer container;
     private final List<BiFunction<DamageContainer, Float, Float>> armor = new ArrayList<>();

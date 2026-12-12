@@ -7,9 +7,11 @@ import net.fabricmc.fabric.api.event.EventFactory;
 
 /** Локальная шина мода. Источники событий мира и жизненного цикла — колбэки Fabric. */
 public final class IEventBus {
-    private record Listener(EventPriority priority, Class<?> type, Consumer<Object> action) {
+    private record Listener(Class<?> type, boolean receiveCanceled, Consumer<Object> action) {
         void receive(Object event) {
-            if (type.isInstance(event)) action.accept(event);
+            if (type.isInstance(event) && (receiveCanceled || !(event instanceof ICancellableEvent cancelable) || !cancelable.isCanceled())) {
+                action.accept(event);
+            }
         }
     }
 
@@ -38,7 +40,11 @@ public final class IEventBus {
     }
 
     public <E> void addListener(EventPriority priority, Class<E> type, Consumer<E> consumer) {
-        var listener = new Listener(priority, type, value -> consumer.accept(type.cast(value)));
+        addListener(priority, type, false, consumer);
+    }
+
+    private <E> void addListener(EventPriority priority, Class<E> type, boolean receiveCanceled, Consumer<E> consumer) {
+        var listener = new Listener(type, receiveCanceled, value -> consumer.accept(type.cast(value)));
         listeners.register(phase(priority), listener::receive);
     }
 
@@ -47,11 +53,14 @@ public final class IEventBus {
         var owner = isClass ? (Class<?>) source : source.getClass();
         for (var method : owner.getDeclaredMethods()) {
             var subscription = method.getAnnotation(SubscribeEvent.class);
-            if (subscription == null || Modifier.isStatic(method.getModifiers()) != isClass) continue;
+            if (subscription == null) continue;
+            if (Modifier.isStatic(method.getModifiers()) != isClass) {
+                throw new IllegalArgumentException("Expected " + (isClass ? "static" : "instance") + " handler: " + method);
+            }
             if (method.getParameterCount() != 1 || !method.trySetAccessible()) {
                 throw new IllegalArgumentException("Invalid handler " + method);
             }
-            addListener(subscription.priority(), method.getParameterTypes()[0], event -> {
+            addListener(subscription.priority(), method.getParameterTypes()[0], subscription.receiveCanceled(), event -> {
                 try {
                     method.invoke(isClass ? null : source, event);
                 } catch (InvocationTargetException e) {

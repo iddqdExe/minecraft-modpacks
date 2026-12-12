@@ -1,5 +1,6 @@
 package mekanism.port.neo.event;
 
+import mekanism.port.bus.api.ICancellableEvent;
 import mekanism.port.bus.api.Event;
 import mekanism.port.neo.common.NeoForge;
 import net.minecraft.core.BlockPos;
@@ -18,7 +19,7 @@ import org.jspecify.annotations.Nullable;
 public final class EventHooks {
     private EventHooks() {}
 
-    public abstract static class Action extends Event {
+    public abstract static class Action extends Event implements ICancellableEvent {
         private boolean canceled;
         public boolean isCanceled() { return canceled; }
         public void setCanceled(boolean value) { canceled = value; }

@@ -1,5 +1,6 @@
 package mekanism.port.neo.event.level;
 
+import mekanism.port.bus.api.ICancellableEvent;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -9,7 +10,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-public final class BlockDropsEvent {
+public final class BlockDropsEvent implements ICancellableEvent {
     private final List<ItemEntity> drops;
     private int experience;
     private boolean canceled;

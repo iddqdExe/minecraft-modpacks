@@ -1,10 +1,11 @@
 package mekanism.port.neo.event.entity;
 
+import mekanism.port.bus.api.ICancellableEvent;
 import mekanism.port.bus.api.Event;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 
-public class EntityTeleportEvent extends Event {
+public class EntityTeleportEvent extends Event implements ICancellableEvent {
     private final Entity entity;
     protected ServerLevel targetLevel;
     private double x, y, z;
