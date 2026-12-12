@@ -2,6 +2,7 @@ package io.github.iddqdexe.sbscore.navigation;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Function;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
@@ -12,6 +13,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.LodestoneTracker;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -86,13 +88,24 @@ public class CompassGameTest {
 		var stack = new ItemStack(Items.COMPASS);
 		var point = Optional.of(GlobalPos.of(Level.OVERWORLD, BlockPos.ZERO));
 		test.assertTrue(Destination.read(stack) == null, "Обычный компас");
+		var ids = List.of("fortress", "monument", "outpost", "village", "sentry", "stronghold", "bastion");
+		test.assertValueEqual(Destination.values().length, ids.size(), "Число целей");
 		for (var target : Destination.values()) {
 			Destination.switchTarget(stack);
+			var data = stack.get(DataComponents.CUSTOM_DATA).copyTag();
+			test.assertValueEqual(data.getStringOr("sbs_core:destination", ""), ids.get(target.ordinal()),
+					"Порядок и ключ выбора");
 			test.assertValueEqual(Destination.read(stack.copy()), target, "Выбор на предмете");
 			var tracker = stack.get(DataComponents.LODESTONE_TRACKER);
 			test.assertTrue(!tracker.tracked() && tracker.target().isEmpty(), "Нет старой стрелки");
 			stack.set(DataComponents.LODESTONE_TRACKER, new LodestoneTracker(point, false));
 		}
+		var bastion = Destination.read(stack);
+		test.assertValueEqual(bastion.dimension, Level.NETHER, "Бастион в Незере");
+		test.assertValueEqual(bastion.radius, Destination.FORTRESS.radius, "Радиус как у крепости Незера");
+		var structures = test.getLevel().registryAccess().lookupOrThrow(Registries.STRUCTURE);
+		var remnant = structures.getOrThrow(BuiltinStructures.BASTION_REMNANT);
+		test.assertValueEqual(bastion.structures(structures), Set.of(remnant), "Только развалины бастиона");
 		Destination.switchTarget(stack);
 		test.assertValueEqual(Destination.read(stack), Destination.FORTRESS, "Возврат к первой цели");
 		stack.set(DataComponents.LODESTONE_TRACKER, new LodestoneTracker(point, true));

@@ -32,7 +32,8 @@ enum Destination {
 	OUTPOST("outpost", Level.OVERWORLD, 4096),
 	VILLAGE("village", Level.OVERWORLD, 2048),
 	SENTRY("sentry", ResourceKey.create(Registries.DIMENSION, Identifier.parse("aether_ii:aether_holy_isles")), 1536),
-	STRONGHOLD("stronghold", Level.OVERWORLD, 6144);
+	STRONGHOLD("stronghold", Level.OVERWORLD, 6144),
+	BASTION("bastion", Level.NETHER, 2048);
 
 	private static final String KEY = "sbs_core:destination";
 	// Центры колец из 12 рамок в локальных координатах шаблонов Stellarity 6.0.1.
@@ -83,6 +84,7 @@ enum Destination {
 		Set<Holder<Structure>> targets = new HashSet<>();
 		switch (this) {
 			case FORTRESS -> registry.get(BuiltinStructures.FORTRESS).ifPresent(targets::add);
+			case BASTION -> registry.get(BuiltinStructures.BASTION_REMNANT).ifPresent(targets::add);
 			case MONUMENT -> registry.get(BuiltinStructures.OCEAN_MONUMENT).ifPresent(targets::add);
 			case OUTPOST -> {
 				registry.get(BuiltinStructures.PILLAGER_OUTPOST).ifPresent(targets::add);
