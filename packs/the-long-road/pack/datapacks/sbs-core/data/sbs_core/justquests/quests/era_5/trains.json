@@ -1,0 +1,42 @@
+{
+  "title": "Железная дорога и Поезда Create",
+  "description": "Главная логистика вместо телепортов!\nВ сборке нет телепортов — именно ПОЕЗДА связывают твои базы, шахты и даже портал в Незер!\n1) Сделай Крепкие листы (Sturdy Sheet): обсидиановая пыль из Дробильных колёс (обсидиан добывается алмазной киркой) → облей лавой через Дозатор (Spout) → сожми Прессом 2 раза.\n2) Крепкий лист + Латунный корпус = Железнодорожный корпус (Railway Casing).\n3) Проложи Рельсы, поставь Станцию, переключи её в режим сборки и собери свой первый поезд с Пультом управления!",
+  "icon": "create:controls",
+  "sort": 110,
+  "requires": [
+    "sbs_core:era_5/crafters_crushers"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "create:track",
+      "count": 32
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "create:railway_casing",
+      "count": 4
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "create:track_station",
+      "count": 1
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "create:controls",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 12
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:cooked_beef",
+      "count": 8
+    }
+  ]
+}

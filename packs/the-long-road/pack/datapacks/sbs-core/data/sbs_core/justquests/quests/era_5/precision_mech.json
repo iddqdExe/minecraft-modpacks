@@ -1,0 +1,27 @@
+{
+  "title": "Точный механизм (Конвейерная сборка)",
+  "description": "Ключевой компонент для машин следующих эпох!\nТочный механизм создаётся только пошаговой сборкой (Sequenced Assembly) на конвейере!\nКАК ПОСТРОИТЬ ЛИНИЮ:\n• Поставь над конвейером 3 Деплойера подряд (на высоте 1 блока над лентой).\n• Вложи в руки Деплойеров по порядку: 1) Малая шестерня → 2) Большая шестерня → 3) Железный самородок.\n• Пусти по ленте Золотой лист (нужно 5 кругов — либо зацикли ленту, либо пропусти 5 раз). Шанс успеха 80%.",
+  "icon": "create:precision_mechanism",
+  "sort": 80,
+  "requires": [
+    "sbs_core:era_5/deployer"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "create:precision_mechanism",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 12
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:cooked_salmon",
+      "count": 6
+    }
+  ]
+}

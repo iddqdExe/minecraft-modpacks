@@ -1,0 +1,22 @@
+{
+  "title": "Выплавка Латуни",
+  "description": "Металл точной механики и электроники\nТОЧНЫЙ РЕЦЕПТ Латуни:\n• Поставь Горелку сполоха → над ней Чашу (Basin) → на 1 блок выше Миксер (минимум 30 RPM).\n• Закинь в чашу 1 Медный слиток + 1 Цинковый слиток и разогрей горелку топливом.\n• Получишь 2 Слитка Латуни! Накопи минимум 16 штук.",
+  "icon": "create:brass_ingot",
+  "sort": 30,
+  "requires": [
+    "sbs_core:era_5/blaze_burner"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "create:brass_ingot",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 10
+    }
+  ]
+}

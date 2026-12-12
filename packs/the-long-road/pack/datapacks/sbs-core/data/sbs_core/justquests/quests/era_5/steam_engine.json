@@ -1,0 +1,27 @@
+{
+  "title": "Мультиблочный Паровой Котёл",
+  "description": "Десятки тысяч SU для всей базы!\nЗабудь про десятки водяных колёс — построй Паровой котёл!\nКАК ПОСТРОИТЬ (уровень 9):\n1) Поставь квадрат 3×3 из Горелок сполоха (9 шт.).\n2) Прямо на них построй резервуар из Жидкостных баков (Fluid Tank) размером 3×3 в ширину и 4 блока в высоту (36 баков, для старта хватит и 2×2×2).\n3) Подавай внутрь ВОДУ помпой.\n4) Прикрепи сбоку Паровые двигатели (Steam Engine) и приставь к ним Валы — получишь чудовищную мощность SU!",
+  "icon": "create:steam_engine",
+  "sort": 100,
+  "requires": [
+    "sbs_core:era_5/crafters_crushers"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "create:fluid_tank",
+      "count": 9
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "create:steam_engine",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 12
+    }
+  ]
+}

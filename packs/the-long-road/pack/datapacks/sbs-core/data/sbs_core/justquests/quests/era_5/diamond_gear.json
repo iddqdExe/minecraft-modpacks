@@ -1,0 +1,32 @@
+{
+  "title": "Алмазное снаряжение и Чары",
+  "description": "Подготовка к опасному Незеру\nАлмазная руда — на глубоких уровнях (Y = -54..-59); дальше — дробление и спекание.\nАлмазные инструменты и броня делаются улучшением золотых по лестнице Smithing Progression (шаблоны — в JEI). Выкуй Алмазную кирку (нужна для обсидиана), алмазный нагрудник и поставь Стол зачарований.\nХорошая броня и зачарования спасут жизнь — помни, жизни у вас общие!",
+  "icon": "minecraft:diamond_pickaxe",
+  "sort": 140,
+  "requires": [
+    "sbs_core:era_5/diamond_dust"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "minecraft:diamond_pickaxe",
+      "count": 1
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "minecraft:diamond_chestplate",
+      "count": 1
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "minecraft:enchanting_table",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 11
+    }
+  ]
+}

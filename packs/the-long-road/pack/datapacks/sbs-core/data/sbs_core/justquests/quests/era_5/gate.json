@@ -1,0 +1,43 @@
+{
+  "title": "ВРАТА ЭПОХИ 6: Индустриальный прорыв",
+  "description": "Латунный век завершён\nКомандный квест: прими его кнопкой в чате — засчитываются вещи любого из вас.\nТы освоил Незер, Латунь, Точные механизмы и Паровую энергетику! Подготовь стартовый комплект для перехода к электричеству: 4 Точных механизма и 8 Латунных корпусов.\nНаграду получит каждый, а мир перейдёт в «Эпоху 6 · Энергия». Главы энергии и машин появятся в книге вместе с портами модов.",
+  "icon": "create:precision_mechanism",
+  "sort": 150,
+  "team": true,
+  "requires": [
+    "sbs_core:era_5/precision_mech",
+    "sbs_core:era_5/steam_engine"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "create:precision_mechanism",
+      "count": 4
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "create:brass_casing",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 24
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:cooked_beef",
+      "count": 12
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "create:brass_ingot",
+      "count": 16
+    },
+    {
+      "type": "justquests:command",
+      "command": "function sbs_core:era/open_6"
+    }
+  ]
+}

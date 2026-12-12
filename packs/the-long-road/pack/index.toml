@@ -363,6 +363,66 @@ file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_4/windmill.json"
 hash = "cb6c6841f264906a42fbbf902f28422edabc6528865969a0392658d5ee9b6704"
 
 [[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_5/blaze_burner.json"
+hash = "9dca67ca07da5ce84a568683f61489b2bd53750bad869e196dd5d8f7c5d3c5cd"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_5/brass.json"
+hash = "d8c378bb578ad2f4a85a1fa53b0a55d658dfaa951f7d1dbf8bbbe7fb42521344"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_5/brass_casing.json"
+hash = "84104771e5a5f2685028507aabe7b04d6d19f774b1428cdb6221d904dcab0d65"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_5/crafters_crushers.json"
+hash = "76157b8e7955f8b75c8323bf30394744a8b032f1f863419b89eb40152406d0d8"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_5/deployer.json"
+hash = "89f3040ce67cced3ea93879823e297ce8974335ac04d8e2a17ce5b68a34706ce"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_5/diamond_dust.json"
+hash = "75ac4b49166a8c0e0f978f7ad9e06c7f11165f86e3a79d1e711e39688bdca403"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_5/diamond_gear.json"
+hash = "0285e255e03ca5ee75735d46f24a81609a5ad195089d2418716420c9fdcd737e"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_5/electron_tube.json"
+hash = "95ef9675c36f0b8db1e0095da81ee7c135d1f3095d567b9ea56497acb6fdb334"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_5/gate.json"
+hash = "8a3a22e331e5694d0b5d759ebf7e1d149180b8a2a0db80331d81ff46476fc794"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_5/nether_portal.json"
+hash = "914a9075926511d843e56a791e7eae9920b65ccd4f7b49218aaf676bc4a09715"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_5/netherite.json"
+hash = "f5e4e921b8b420ebdaa7bccc19a7bcd3eb5dc69fd6dc4e3a5b468e5d1fa56a70"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_5/precision_mech.json"
+hash = "ab06938655a6025307892dde347dded25761a42de31cd4a603fdccf61fc0187b"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_5/smart_logistics.json"
+hash = "8bf82311f4241fa1a15701524d2806aac9d77ec7e5722341914534f70ea663f1"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_5/steam_engine.json"
+hash = "dd469306058b1f43815a0ef54b948f402571fcd509190c4c2b4b70e9b11c06ba"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_5/trains.json"
+hash = "aa904c180bbd26bfc5028cda64568673e5db19e9922c1eab23095850758418da"
+
+[[files]]
 file = "datapacks/sbs-core/data/sbs_core/recipe/diamond_from_dust.json"
 hash = "7467b512fe16d779ab56f647fc4203abeca7067202202f1d197273493f4155a6"
 

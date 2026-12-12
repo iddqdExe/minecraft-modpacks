@@ -1,0 +1,28 @@
+{
+  "title": "Деплойер — механический сборщик",
+  "description": "Руки автоматизированной сборочной линии\nСкрафти Латунную руку (Brass Hand из латунных листов и андезитового сплава) и встрой её в Деплойер (с электронной лампой и андезитовым корпусом).\nДеплойер умеет кликать предметом, который ты дашь ему в руку, по предметам на конвейере под ним!",
+  "icon": "create:deployer",
+  "sort": 70,
+  "requires": [
+    "sbs_core:era_5/electron_tube",
+    "sbs_core:era_5/brass_casing"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "create:deployer",
+      "count": 2
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "create:brass_hand",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 9
+    }
+  ]
+}

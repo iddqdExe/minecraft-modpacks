@@ -1,0 +1,32 @@
+{
+  "title": "Умная автоматика Create",
+  "description": "Регулятор скорости, Механическая рука и фильтры\n• Регулятор скорости вращения (Rotation Speed Controller): ставится под Большую шестерню и позволяет выставить любые точные RPM от 1 до 256!\n• Латунная воронка: имеет слот фильтра и выдаёт целые стаки.\n• Механическая рука: перекладывает предметы между депо, конвейерами, крафтерами и горелками.",
+  "icon": "create:mechanical_arm",
+  "sort": 90,
+  "requires": [
+    "sbs_core:era_5/precision_mech"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "create:rotation_speed_controller",
+      "count": 1
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "create:mechanical_arm",
+      "count": 1
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "create:brass_funnel",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 8
+    }
+  ]
+}
