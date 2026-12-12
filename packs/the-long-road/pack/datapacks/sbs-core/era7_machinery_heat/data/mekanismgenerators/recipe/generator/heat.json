@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "#c:ingots/copper",
+    "F": "#c:player_workstations/furnaces",
+    "I": "#c:ingots/iron",
+    "O": "#c:ingots/osmium",
+    "W": "#minecraft:planks",
+    "M": "oritech:motor",
+    "D": "powah:dielectric_casing"
+  },
+  "pattern": [
+    "IMD",
+    "WOW",
+    "CFC"
+  ],
+  "result": {
+    "id": "mekanismgenerators:heat_generator"
+  }
+}

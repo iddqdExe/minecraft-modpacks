@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": "#oritech:plating",
+    "c": "oritech:superconductor",
+    "f": "oritech:advanced_computing_engine",
+    "m": "oritech:motor",
+    "s": "oritech:super_ai_chip",
+    "M": "mekanism:ultimate_control_circuit"
+  },
+  "pattern": [
+    "fsf",
+    "mcm",
+    "Mbb"
+  ],
+  "result": {
+    "id": "oritech:drone_port"
+  }
+}

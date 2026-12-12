@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": "#oritech:plating",
+    "c": "oritech:pulverizer",
+    "f": "oritech:motor",
+    "m": "oritech:motor",
+    "s": "oritech:enderic_laser",
+    "M": "mekanism:elite_control_circuit"
+  },
+  "pattern": [
+    "Msf",
+    "mcm",
+    "bbb"
+  ],
+  "result": {
+    "id": "oritech:destroyer"
+  }
+}

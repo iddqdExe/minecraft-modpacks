@@ -1,0 +1,16 @@
+{
+  "type": "powah:energizing",
+  "energy": 20000000,
+  "ingredients": [
+    "#c:nether_stars",
+    "#c:storage_blocks/redstone",
+    "#c:storage_blocks/redstone",
+    "powah:blazing_crystal_block",
+    "mekanism:ultimate_control_circuit",
+    "powah:crystal_spirited"
+  ],
+  "result": {
+    "count": 16,
+    "id": "powah:crystal_nitro"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": "#oritech:plating",
+    "c": "minecraft:chest",
+    "f": "oritech:dubious_container",
+    "m": "oritech:motor",
+    "s": "#c:carbon_fibre",
+    "M": "mekanism:elite_control_circuit"
+  },
+  "pattern": [
+    "Mm ",
+    "scf",
+    "b b"
+  ],
+  "result": {
+    "id": "oritech:cybernetic_augmentation_center"
+  }
+}

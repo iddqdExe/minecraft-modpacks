@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": "#oritech:plating",
+    "c": "oritech:flux_gate",
+    "f": "#c:plates/plastic",
+    "s": "oritech:motor",
+    "M": "mekanism:advanced_control_circuit"
+  },
+  "pattern": [
+    "Mc ",
+    " s ",
+    "fbf"
+  ],
+  "result": {
+    "id": "oritech:fragment_forge"
+  }
+}

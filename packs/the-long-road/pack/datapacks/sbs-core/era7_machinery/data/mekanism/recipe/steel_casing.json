@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": "#c:glass_blocks/cheap",
+    "O": "#c:ingots/osmium",
+    "S": "#c:ingots/steel",
+    "D": "powah:dielectric_casing"
+  },
+  "pattern": [
+    "SGS",
+    "GOG",
+    "SDS"
+  ],
+  "result": {
+    "id": "mekanism:steel_casing"
+  }
+}

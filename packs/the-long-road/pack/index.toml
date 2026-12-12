@@ -711,8 +711,104 @@ file = "datapacks/sbs-core/data/sbs_core/tags/item/overworld_gold_ores.json"
 hash = "f9371e9a069ea306fe2ddfcc327311c3cc03b91ed87cf0e635d4811b2547e33e"
 
 [[files]]
+file = "datapacks/sbs-core/era7_machinery/data/mekanism/recipe/metallurgic_infuser.json"
+hash = "8d83536f691b129b8aa2adaaf76ed6d485069de2fb59d637ff841abd4765506b"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery/data/mekanism/recipe/steel_casing.json"
+hash = "635d21c685967e015d553f13371d5e314b8a7eee1f3fa9d8af8994c7aee68164"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery/data/oritech/recipe/crafting/atomicforge.json"
+hash = "fa33cc04732cdb401823249a5bbbd5d397a5ad3c19452f3ef63192acbb53190f"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery/data/oritech/recipe/crafting/augment/advanced.json"
+hash = "7919ca13f20657acb291764b231fce97ee00ff5f26645fd7cfc68d5e61d12c77"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery/data/oritech/recipe/crafting/augment/applicator.json"
+hash = "fb929b93bb428dff9f021f406df41e602c0024a8684d4dff56e72e6ce7599018"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery/data/oritech/recipe/crafting/augment/arcane.json"
+hash = "57f01d1ad4772aa32b1d41c9f7aa7f29950b394142542ce4dc561166210cec48"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery/data/oritech/recipe/crafting/augment/basic.json"
+hash = "70fa79cc56d7f6f609110ae6dcb0d53261b9cb2a448f2dcd9fa509e67b04e45b"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery/data/oritech/recipe/crafting/core4.json"
+hash = "b82cce128e708b314f5def47cab7b97ff67feeeb17ccb2db0a4e653b343f839b"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery/data/oritech/recipe/crafting/core5.json"
+hash = "0a7eee8abc1589e9e4086265f1b98d080664d1caad7df14753d5ac3a9083a704"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery/data/oritech/recipe/crafting/core6.json"
+hash = "5e3937ff8b9e12f129d0d94c73c8c04f24713af41ebd6b885ebe9d58c1098591"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery/data/oritech/recipe/crafting/core7.json"
+hash = "7b19e4065e59640a3964b5403992ae43072345d8b136a8b3ee277ced891f6fbf"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery/data/oritech/recipe/crafting/crusher.json"
+hash = "f811f9b1ada558059ce197dfea0d8936358f77ef89448a90c1d39ccc7d33f039"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery/data/oritech/recipe/crafting/deepdrill.json"
+hash = "19d06e1e4443c91965fff6b4d379d2dd8e91c41759506c0677a10c63ba2a0cba"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery/data/oritech/recipe/crafting/destroyer.json"
+hash = "03c220a99b039aed46249bb636b97bd3e385534a18fefd989383b1c4d6b4f248"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery/data/oritech/recipe/crafting/droneport.json"
+hash = "2af31f9a0c2438a81f852323927d5cbc67c55c1cd5283f4220f215bc4de3410d"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery/data/oritech/recipe/crafting/droneportalt.json"
+hash = "1f1b1d97a1fea9981f3c934eb551048fa97777c1d479ab1d742e9110bd6ab88c"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery/data/oritech/recipe/crafting/laserarm.json"
+hash = "cd61ce25692abe371cda037a4a63ca0ad6f298ad2003fb4ec709908842ba893a"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery/data/oritech/recipe/crafting/particlecontroller.json"
+hash = "8ab10898aefcb0292c2454f952e454feb3a55c23dfc59cfcff8d9148c72a8934"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery/data/oritech/recipe/nuclear_reactor_controller.json"
+hash = "fcbb753f01d4c99af9b7498f915f98b1afda4afba44fe9e9a203dcaeab8fc1be"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery/data/powah/recipe/crafting/reactor_starter.json"
+hash = "e8e8e679b088e7ac15e77be98b45395d8dd55e5bd3fb9a541a83933278c0389d"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery/data/powah/recipe/energizing/niotic_crystal.json"
+hash = "360ef7a51dfe6aad28a62154683b5704f3cdfb8b4d6c00c93512dfb14a1a36b8"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery/data/powah/recipe/energizing/nitro_crystal.json"
+hash = "847feb81ba2d0a28ad72f2726e0e9ffd75737cdd745ac07d77e6ca966ba5e708"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery/data/powah/recipe/energizing/spirited_crystal.json"
+hash = "bb4308188a4aa91be011b6b2da57f8c170070929618e1e796405a2ef4fe27e3f"
+
+[[files]]
+file = "datapacks/sbs-core/era7_machinery_heat/data/mekanismgenerators/recipe/generator/heat.json"
+hash = "6bb89452c99cfab5977e13a620e765db602e8de6ecb4f849ce7226df7985ee23"
+
+[[files]]
 file = "datapacks/sbs-core/pack.mcmeta"
-hash = "e66795e15beea668bfae885d208300a9a14e82fb396e417b2418b77d103ec5b5"
+hash = "1a9459e279ae4250c068e0d044c79513b23cb487c7847bce4f49e4e321a4c7f3"
 
 [[files]]
 file = "datapacks/shared-lives/data/minecraft/tags/function/load.json"

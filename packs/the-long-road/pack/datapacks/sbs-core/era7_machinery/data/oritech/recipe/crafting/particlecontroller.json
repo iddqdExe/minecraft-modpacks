@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "b": "oritech:accelerator_motor",
+    "c": "minecraft:dropper",
+    "f": "oritech:duratium_ingot",
+    "s": "oritech:flux_gate",
+    "M": "mekanism:ultimate_control_circuit"
+  },
+  "pattern": [
+    "Mff",
+    "fcf",
+    "sbs"
+  ],
+  "result": {
+    "id": "oritech:particle_accelerator"
+  }
+}

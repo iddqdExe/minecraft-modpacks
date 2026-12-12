@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": "oritech:reactor_wall",
+    "r": "oritech:processing_unit",
+    "M": "mekanism:ultimate_control_circuit"
+  },
+  "pattern": [
+    " M ",
+    "rcr",
+    "   "
+  ],
+  "result": {
+    "id": "oritech:nuclear_reactor_controller"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "mekanism:infusing",
+  "key": {
+    "S": "oritech:steel_ingot",
+    "F": "#c:player_workstations/furnaces",
+    "M": "oritech:motor",
+    "O": "#c:ingots/osmium",
+    "D": "powah:dielectric_casing",
+    "K": "oritech:machine_core_3",
+    "R": "#c:dusts/redstone"
+  },
+  "pattern": [
+    "SFS",
+    "MOD",
+    "KFR"
+  ],
+  "result": {
+    "id": "mekanism:metallurgic_infuser"
+  }
+}

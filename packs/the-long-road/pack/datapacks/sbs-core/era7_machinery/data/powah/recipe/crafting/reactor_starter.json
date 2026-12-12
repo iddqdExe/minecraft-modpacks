@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "c": "powah:dielectric_casing",
+    "l": "powah:capacitor_basic_tiny",
+    "u": "powah:uraninite",
+    "M": "mekanism:elite_control_circuit"
+  },
+  "pattern": [
+    "uMu",
+    "lcl",
+    "ulu"
+  ],
+  "result": {
+    "count": 4,
+    "id": "powah:reactor_starter"
+  }
+}

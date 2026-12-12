@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "c": "oritech:enderic_compound",
+    "s": "#oritech:plating",
+    "M": "mekanism:advanced_control_circuit"
+  },
+  "pattern": [
+    "Mss",
+    "scs",
+    "sss"
+  ],
+  "result": {
+    "id": "oritech:machine_core_4"
+  }
+}

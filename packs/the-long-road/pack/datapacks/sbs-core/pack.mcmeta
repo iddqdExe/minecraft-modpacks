@@ -3,5 +3,23 @@
     "description": "Правила сборки The Long Road",
     "min_format": 119,
     "max_format": 130
+  },
+  "fabric:overlays": {
+    "entries": [
+      {
+        "directory": "era7_machinery",
+        "condition": {
+          "condition": "fabric:all_mods_loaded",
+          "values": ["mekanism", "oritech", "powah"]
+        }
+      },
+      {
+        "directory": "era7_machinery_heat",
+        "condition": {
+          "condition": "fabric:all_mods_loaded",
+          "values": ["mekanism", "mekanismgenerators", "oritech", "powah"]
+        }
+      }
+    ]
   }
 }
