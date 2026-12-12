@@ -16,11 +16,28 @@ import mekanism.generators.client.gui.GuiIndustrialTurbine;
 import mekanism.generators.client.gui.GuiSolarGenerator;
 import mekanism.generators.client.gui.GuiTurbineStats;
 import mekanism.generators.client.gui.GuiWindGenerator;
+import mekanism.generators.client.render.RenderBioGenerator;
+import mekanism.generators.client.render.RenderFissionReactor;
+import mekanism.generators.client.render.RenderFusionReactor;
+import mekanism.generators.client.render.RenderIndustrialTurbine;
+import mekanism.generators.client.render.RenderTurbineRotor;
+import mekanism.generators.client.render.RenderWindGenerator;
+import mekanism.generators.client.model.ModelTurbine;
+import mekanism.generators.client.render.item.RenderWindGeneratorItem;
+import mekanism.generators.common.MekanismGenerators;
+import mekanism.generators.common.registries.GeneratorsTileEntityTypes;
 import mekanism.generators.common.registries.GeneratorsContainerTypes;
+import mekanism.port.generators.client.WindModels;
+import mekanism.port.generators.mixin.SpecialModelsAccessor;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import mekanism.generators.common.tile.TileEntityAdvancedSolarGenerator;
 import mekanism.generators.common.tile.TileEntitySolarGenerator;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import mekanism.generators.common.tile.fission.TileEntityFissionReactorCasing;
+import mekanism.generators.common.tile.turbine.TileEntityTurbineCasing;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.gui.screens.MenuScreens;
 
@@ -29,6 +46,22 @@ public class GeneratorsClientRegistration implements ClientModInitializer {
     @SuppressWarnings("Convert2MethodRef")
     @Override
     public void onInitializeClient() {
+        WindModels.register();
+        SpecialModelsAccessor.mekanismgenerators$types().put(MekanismGenerators.rl("wind_generator_model"), RenderWindGeneratorItem.Unbaked.MAP_CODEC);
+        ModelLayerRegistry.registerModelLayer(ModelTurbine.TURBINE_LAYER, ModelTurbine::createLayerDefinition);
+        BlockEntityRendererRegistry.register(GeneratorsTileEntityTypes.BIO_GENERATOR.get(), _ -> new RenderBioGenerator());
+        BlockEntityRendererRegistry.register(GeneratorsTileEntityTypes.FUSION_REACTOR_CONTROLLER.get(), _ -> new RenderFusionReactor());
+        BlockEntityRendererRegistry.register(GeneratorsTileEntityTypes.WIND_GENERATOR.get(), _ -> new RenderWindGenerator());
+        BlockEntityRendererRegistry.register(GeneratorsTileEntityTypes.TURBINE_ROTOR.get(), RenderTurbineRotor::new);
+        BlockEntityRendererProvider<TileEntityFissionReactorCasing, RenderFissionReactor.FissionRenderState> fission = _ -> new RenderFissionReactor();
+        BlockEntityRendererProvider<TileEntityTurbineCasing, RenderIndustrialTurbine.TurbineRenderState> turbine = _ -> new RenderIndustrialTurbine();
+        BlockEntityRendererRegistry.register(GeneratorsTileEntityTypes.FISSION_REACTOR_CASING.get(), fission);
+        BlockEntityRendererRegistry.register(GeneratorsTileEntityTypes.FISSION_REACTOR_PORT.get(), fission);
+        BlockEntityRendererRegistry.register(GeneratorsTileEntityTypes.FISSION_REACTOR_LOGIC_ADAPTER.get(), fission);
+        BlockEntityRendererRegistry.register(GeneratorsTileEntityTypes.TURBINE_CASING.get(), turbine);
+        BlockEntityRendererRegistry.register(GeneratorsTileEntityTypes.TURBINE_VALVE.get(), turbine);
+        BlockEntityRendererRegistry.register(GeneratorsTileEntityTypes.TURBINE_VENT.get(), turbine);
+
         MenuScreens.register(GeneratorsContainerTypes.BIO_GENERATOR.value(), GuiBioGenerator::new);
         MenuScreens.register(GeneratorsContainerTypes.GAS_BURNING_GENERATOR.value(), GuiGasGenerator::new);
         MenuScreens.register(GeneratorsContainerTypes.HEAT_GENERATOR.value(), GuiHeatGenerator::new);

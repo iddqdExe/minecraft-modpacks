@@ -3,10 +3,10 @@ package mekanism.generators.client.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import mekanism.api.text.EnumColor;
-import mekanism.client.model.MekanismModelCache;
+import mekanism.generators.client.model.GeneratorsModelCache;
 import mekanism.client.render.MultiblockContentsRenderState;
 import mekanism.client.render.tileentity.MultiblockTileEntityRenderer;
-import mekanism.client.render.tileentity.RenderEnergyCube;
+import mekanism.common.util.MekanismUtils;
 import mekanism.generators.client.render.RenderFusionReactor.FusionRenderState;
 import mekanism.generators.common.content.fusion.FusionReactorMultiblockData;
 import mekanism.generators.common.tile.fusion.TileEntityFusionReactorController;
@@ -53,6 +53,8 @@ public class RenderFusionReactor extends MultiblockTileEntityRenderer<FusionReac
         poseStack.popPose();
     }
 
+    private static final Axis CORE_AXIS = Axis.of(new org.joml.Vector3f(0, MekanismUtils.ONE_OVER_ROOT_TWO, MekanismUtils.ONE_OVER_ROOT_TWO));
+
     private static float sinDegrees(float degrees) {
         return Mth.sin((degrees % 360) * Mth.DEG_TO_RAD);
     }
@@ -62,8 +64,8 @@ public class RenderFusionReactor extends MultiblockTileEntityRenderer<FusionReac
         poseStack.pushPose();
         poseStack.scale(scale, scale, scale);
         poseStack.rotateDegrees(Axis.YP, state.animationTime * mult1 + shift1);
-        poseStack.rotateDegrees(RenderEnergyCube.coreVec, state.animationTime * mult2 + shift2);
-        nodeCollector.submitBlockModel(poseStack, Sheets.translucentBlockItemSheet(), MekanismModelCache.INSTANCE.ENERGY_CORE.getBakedModel(),
+        poseStack.rotateDegrees(CORE_AXIS, state.animationTime * mult2 + shift2);
+        nodeCollector.submitBlockModel(poseStack, Sheets.translucentBlockItemSheet(), GeneratorsModelCache.INSTANCE.ENERGY_CORE.getBakedModel(),
               new int[]{color.getPackedColor()}, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, EntityRenderState.NO_OUTLINE);
         poseStack.popPose();
     }

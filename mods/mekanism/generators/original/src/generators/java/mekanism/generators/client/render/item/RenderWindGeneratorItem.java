@@ -6,7 +6,8 @@ import com.mojang.serialization.MapCodec;
 import java.util.List;
 import java.util.function.Consumer;
 import mekanism.api.MekanismAPITags;
-import mekanism.client.ModelUtil;
+import net.minecraft.client.renderer.block.model.BlockDisplayContext;
+import net.minecraft.client.renderer.item.CuboidItemModelWrapper;
 import mekanism.client.render.MekanismRenderer;
 import mekanism.client.render.item.block.FoilableBlockModelRenderState;
 import mekanism.generators.client.model.GeneratorsModelCache;
@@ -33,7 +34,13 @@ public class RenderWindGeneratorItem implements SpecialModelRenderer<GeneratorSt
     private static final int SPEED = 16;
     private static long lastTicksUpdated = 0;
     private static int angle = 0;
-    private final Lazy<Vector3fc[]> extents = Lazy.of(() -> ModelUtil.computeExtents(GeneratorsBlocks.WIND_GENERATOR));
+    private static final BlockDisplayContext DISPLAY = BlockDisplayContext.create();
+    private final Lazy<Vector3fc[]> extents = Lazy.of(() -> {
+        var model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(GeneratorsBlocks.WIND_GENERATOR.defaultState());
+        var parts = new java.util.ArrayList<BlockStateModelPart>();
+        model.collectParts(net.minecraft.util.RandomSource.create(0), parts);
+        return CuboidItemModelWrapper.computeExtents(parts.stream().flatMap(part -> part.getQuads(null).stream()).toList());
+    });
 
     private RenderWindGeneratorItem() {
     }
@@ -63,7 +70,7 @@ public class RenderWindGeneratorItem implements SpecialModelRenderer<GeneratorSt
         }
         BlockItem itemBlock = (BlockItem) stack.getItem();
         BlockState blockState = itemBlock.getBlock().defaultBlockState();
-        Minecraft.getInstance().getBlockModelResolver().update(state.blockRenderState, blockState, ModelUtil.BLOCK_DISPLAY_NO_CONTEXT);
+        minecraft.getModelManager().getBlockModelSet().get(blockState).update(state.blockRenderState, blockState, DISPLAY, 0);
         return state;
     }
 

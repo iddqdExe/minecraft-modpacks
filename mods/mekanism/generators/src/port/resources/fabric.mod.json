@@ -31,6 +31,7 @@
             "mekanism.port.generators.GeneratorsFabric"
         ]
     },
+    "mixins": ["mekanismgenerators.mixins.json"],
     "depends": {
         "fabricloader": ">=0.20.1",
         "minecraft": "~26.3",

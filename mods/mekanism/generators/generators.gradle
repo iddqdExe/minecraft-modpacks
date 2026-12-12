@@ -14,7 +14,7 @@ sourceSets {
         java.setSrcDirs(['generators/original/src/generators/java', 'generators/src/port/java'])
         java.exclude 'mekanism/generators/common/registries/GeneratorsDatapackRegistries.java'
         java.exclude 'mekanism/generators/client/GeneratorsClient.java', 'mekanism/generators/client/recipe_viewer/alias/**',
-              'mekanism/generators/client/render/**', 'mekanism/generators/client/model/**'
+              'mekanism/generators/client/model/FuelAssemblyBakedModel.java'
         resources.setSrcDirs(['generators/src/port/resources'])
         compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
         runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
@@ -37,6 +37,28 @@ tasks.named('assemble') { dependsOn moduleJar }
 if (providers.gradleProperty('upstreamGameTest').isPresent() || providers.gradleProperty('generatorsGameTest').isPresent()) {
     dependencies { gametestImplementation files(moduleJar) }
 }
-if (providers.gradleProperty('generators').isPresent()) {
+def clientCheck = providers.gradleProperty('generatorsClientTest').isPresent()
+if (clientCheck || providers.gradleProperty('generators').isPresent()) {
     tasks.named('runClient') { classpath files(moduleJar) }
+}
+if (clientCheck) {
+    sourceSets {
+        generatorsClientTest {
+            java.setSrcDirs(['generators/src/clientTest/java'])
+            resources.setSrcDirs(['generators/src/clientTest/resources'])
+            compileClasspath += sourceSets.generators.compileClasspath + sourceSets.generators.output
+        }
+    }
+    def checkJar = tasks.register('generatorsClientTestJar', Jar) {
+        destinationDirectory = layout.buildDirectory.dir('client-fixtures')
+        archiveBaseName = 'generators-client-test'
+        from sourceSets.generatorsClientTest.output
+    }
+    loom.runs.named('client') { runDir 'build/generators-client' }
+    tasks.named('runClient') {
+        classpath files(checkJar)
+        systemProperty 'fabric.client.gametest', 'true'
+        systemProperty 'fabric.client.gametest.modid', 'generators_client_test'
+        systemProperty 'fabric.client.gametest.testModResourcesPath', file('generators/src/clientTest/resources').absolutePath
+    }
 }
