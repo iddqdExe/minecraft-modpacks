@@ -95,32 +95,38 @@ final class Machines {
 	}
 
 	// После проверки холодного старта переключаем флаг вручную на той же, уже разогретой домне.
-	static void hotFurnace(GameTestHelper h) {
+	static void hotFurnace(GameTestHelper h, boolean partial) {
 		var line = new Machines(h, Items.RAW_IRON);
 		var furnace = line.furnace;
 		var level = h.getLevel();
-		var board = level.getScoreboard();
-		var dragon = board.getOrCreatePlayerScore(ScoreHolder.forNameOnly("#dragon"), board.getObjective("sbs_core.era"));
 		for (int i = 0; i < 150; i++) {
 			AbstractFurnaceBlockEntity.serverTick(level, furnace.getBlockPos(), furnace.getBlockState(), furnace);
 		}
 		h.assertTrue(furnace.removeItem(2, 1).is(Items.IRON_INGOT), "Проверка горячей домны");
-		dragon.set(2);
-		furnace.setItem(0, new ItemStack(ORE));
-		for (int i = 0; i < 10; i++) {
-			AbstractFurnaceBlockEntity.serverTick(level, furnace.getBlockPos(), furnace.getBlockState(), furnace);
+		if (partial) {
+			// Контрольное время на стенде без ограничения, #dragon отсутствует.
+			furnace.setItem(0, new ItemStack(ORE));
+		} else {
+			var board = level.getScoreboard();
+			var dragon = board.getOrCreatePlayerScore(ScoreHolder.forNameOnly("#dragon"), board.getObjective("sbs_core.era"));
+			dragon.set(2);
+			furnace.setItem(0, new ItemStack(ORE));
+			for (int i = 0; i < 10; i++) {
+				AbstractFurnaceBlockEntity.serverTick(level, furnace.getBlockPos(), furnace.getBlockState(), furnace);
+			}
+			h.assertTrue(level.recipeAccess().getRecipeFor(RecipeType.BLASTING, new SingleRecipeInput(furnace.getItem(0)), level).isEmpty(),
+					"Значение 2 не равно победе");
+			dragon.set(1);
 		}
-		h.assertTrue(level.recipeAccess().getRecipeFor(RecipeType.BLASTING, new SingleRecipeInput(furnace.getItem(0)), level).isEmpty(),
-				"Значение 2 не равно победе");
-		dragon.set(1);
 		int ticks = 0;
 		while (furnace.getItem(2).isEmpty() && ticks < 500) {
 			AbstractFurnaceBlockEntity.serverTick(level, furnace.getBlockPos(), furnace.getBlockState(), furnace);
 			ticks++;
 		}
-		System.out.println("Эндерит, горячая домна после открытия, тиков " + ticks);
+		System.out.println("Эндерит, горячая домна, тиков " + ticks);
 		h.assertTrue(furnace.getItem(2).is(SCRAP), "Домна не запустилась без нового топлива");
-		h.assertValueEqual(ticks, 400, "Длительность исходного рецепта");
+		// В 26.3 minecraft:block/fast_cooking удваивает скорость домны для этого топлива.
+		h.assertValueEqual(ticks, 200, "Рецепт на 400 тиков в домне с множителем 2");
 	}
 
 	static void adapters(GameTestHelper h) {
