@@ -173,6 +173,9 @@ accessible field net/minecraft/world/item/crafting/Ingredient values Lnet/minecr
 # Фактический урон Robit после поглощения.
 accessible field net/minecraft/world/damagesource/CombatTracker entries Ljava/util/List;
 
+# Ванильное распределение опыта руды при автоматической добыче.
+accessible field net/minecraft/world/level/block/DropExperienceBlock xpRange Lnet/minecraft/util/valueproviders/IntProvider;
+
 # Регистрация моделей предметов и цветов при загрузке клиента.
 accessible field net/minecraft/client/renderer/item/ItemModels ID_MAPPER Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
 accessible field net/minecraft/client/renderer/item/properties/select/SelectItemModelProperties ID_MAPPER Lnet/minecraft/util/ExtraCodecs$LateBoundIdMapper;
