@@ -3,7 +3,6 @@ package mekanism.port.neo.registries.datamaps;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
-import java.io.IOException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import mekanism.port.neo.common.NeoForge;
@@ -21,8 +20,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Серверная загрузка data_maps по пути реестра. Завершившееся чтение заменяет все карты
- * одним присваиванием, поэтому при ошибке старое состояние сохраняется целиком.
+ * Серверная загрузка data_maps по пути реестра. Публикуем результат всех корректных слоёв вместе.
  */
 public final class DataMaps {
     private static final Map<Identifier, DataMapType<?, ?>> TYPES = new LinkedHashMap<>();
@@ -62,10 +60,15 @@ public final class DataMaps {
     static <R, T> Table<R, T> read(DataMapType<R, T> type, RegistryAccess registries, ResourceManager resources) {
         var loader = new DataMapLoader<>(type, registries.lookupOrThrow(type.registryKey()), RegistryOps.create(JsonOps.INSTANCE, registries));
         for (var layer : resources.getResourceStack(type.file())) {
-            try (var reader = layer.openAsReader()) {
-                loader.apply(JsonParser.parseReader(reader).getAsJsonObject());
-            } catch (IOException | RuntimeException e) {
-                throw new IllegalStateException("Ошибка чтения " + type.file() + " из " + layer.sourcePackId(), e);
+            try {
+                com.google.gson.JsonObject data;
+                try (var reader = layer.openAsReader()) {
+                    data = JsonParser.parseReader(reader).getAsJsonObject();
+                }
+                loader = loader.withLayer(data);
+            } catch (Exception e) {
+                com.mojang.logging.LogUtils.getLogger().error("Could not read data map of type {} for registry {} from pack {} ({})",
+                        type.id(), type.registryKey().identifier(), layer.sourcePackId(), type.file(), e);
             }
         }
         return loader.finish();

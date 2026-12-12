@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": {
+    "minecraft:sonic_boom": 0.1,
+    "minecraft:fall": "deliberately_invalid"
+  }
+}
