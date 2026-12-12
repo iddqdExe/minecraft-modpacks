@@ -29,11 +29,11 @@ import java.util.stream.Stream;
 
 public record BlockStateIngredientRenderer(BlockPropertyPair... pairs) implements IIngredientRenderer<ItemStack> {
     @Override
+    @SuppressWarnings("removal") // JEI 31 всё ещё требует этот абстрактный метод.
     public void render(GuiGraphicsExtractor graphics, @Nullable ItemStack ingredient) {
         if (ingredient != null) {
-            int x = (int) graphics.pose().m20();
-            int y = (int) graphics.pose().m21();
-            graphics.fakeItem(ingredient, x, y);
+            // JEI уже перенёс начало координат в слот.
+            graphics.fakeItem(ingredient, 0, 0);
         }
     }
 

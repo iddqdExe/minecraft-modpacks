@@ -41,27 +41,30 @@ public abstract class AbstractBlockStateRecipeCategory<T extends AbstractBlockSt
         BlockPropertyPair recipeResult = recipe.getResult();
         BlockPropertyPair[] pairs = recipeIngredients.getPairs();
         if (pairs != null) {
+            long bucket = this.fluidHelper.bucketVolume();
             // Sets up input slots.
             List<Object> inputIngredients = new ArrayList<>();
             for (BlockPropertyPair pair : pairs) {
                 if (pair.block() instanceof LiquidBlock liquidBlock) {
-                    inputIngredients.add(this.fluidHelper.create(liquidBlock.fluid.builtInRegistryHolder(), 1000));
+                    inputIngredients.add(this.fluidHelper.create(liquidBlock.fluid.builtInRegistryHolder(), bucket));
                 } else {
                     inputIngredients.add(this.setupIngredient(pair));
                 }
             }
             builder.addSlot(RecipeIngredientRole.INPUT, 8, 6).setStandardSlotBackground().addIngredientsUnsafe(inputIngredients).addRichTooltipCallback((recipeSlotView, tooltip) -> this.populateAdditionalInformation(recipe, tooltip))
-                .setCustomRenderer(VanillaTypes.ITEM_STACK, new BlockStateIngredientRenderer(pairs)); //.setCustomRenderer(Services.PLATFORM.getFluidHelper().getFluidIngredientType(), new FluidStateIngredientRenderer(Services.PLATFORM.getFluidHelper()))
+                .setFluidRenderer(bucket, false, 16, 16)
+                .setCustomRenderer(VanillaTypes.ITEM_STACK, new BlockStateIngredientRenderer(pairs));
 
             // Sets up output slots.
             Object outputIngredient;
             if (recipeResult.block() instanceof LiquidBlock liquidBlock) {
-                outputIngredient = this.fluidHelper.create(liquidBlock.fluid.builtInRegistryHolder(), 1000);
+                outputIngredient = this.fluidHelper.create(liquidBlock.fluid.builtInRegistryHolder(), bucket);
             } else {
                 outputIngredient = this.setupIngredient(recipeResult);
             }
             builder.addSlot(RecipeIngredientRole.OUTPUT, 60, 6).setStandardSlotBackground().addIngredientsUnsafe(List.of(outputIngredient))
-                .setCustomRenderer(VanillaTypes.ITEM_STACK, new BlockStateIngredientRenderer(recipeResult)); //.setCustomRenderer(Services.PLATFORM.getFluidHelper().getFluidIngredientType(), new FluidStateIngredientRenderer(Services.PLATFORM.getFluidHelper()))
+                .setFluidRenderer(bucket, false, 16, 16)
+                .setCustomRenderer(VanillaTypes.ITEM_STACK, new BlockStateIngredientRenderer(recipeResult));
         }
     }
 
