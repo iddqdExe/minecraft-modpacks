@@ -575,6 +575,10 @@ file = "datapacks/sbs-core/data/sbs_core/advancement/era_8/eyes.json"
 hash = "90f77561512fb7bbb4b8262a563871b78d802297325d8f5cb7254a7f3dce5816"
 
 [[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/era_8/gravitite.json"
+hash = "90f77561512fb7bbb4b8262a563871b78d802297325d8f5cb7254a7f3dce5816"
+
+[[files]]
 file = "datapacks/sbs-core/data/sbs_core/advancement/era_8/guardian_eye.json"
 hash = "90f77561512fb7bbb4b8262a563871b78d802297325d8f5cb7254a7f3dce5816"
 
@@ -692,7 +696,7 @@ hash = "ba1129d1b120bf4d440d45f65be3d3ddb334d2b33be8771a997532830ad82d86"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/era_8/sync.mcfunction"
-hash = "086d5f886fe6b8dde3fb8e0edbed6d525fe11097ef64529125fcbce35cb1b3cb"
+hash = "515ee1cce09895cef7cefd9adbbb43ac5eeeb6f6c6d357a5967bc76f1b8096b5"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/era_8/watch.mcfunction"
@@ -1080,7 +1084,7 @@ hash = "a23c337877a70445385a301d079277a65e08553cc3c90d4152ab984e62ce58e4"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/exotic_eye.json"
-hash = "6b8a684038b754efbfd7fe6b46708ecda008efdaca5d0ff5c5fa334aada9f18e"
+hash = "1577a376c49c4fa3e1e464d71cb381ac1f95d9f55c7f58f12cf55f29da8f233b"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/eyes.json"
@@ -1089,6 +1093,10 @@ hash = "9629d0875b3cf129d2682a24734b36b1724426f1068940ec887adc2322069906"
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/gate.json"
 hash = "da930485bb5653fbf45351cb4faf40cc39b8c5e804f45ba5dd7dbcdb102a9ee3"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/gravitite.json"
+hash = "43e1bf018c4a33360558a12078c92bd91019a843e98473cd0a3e6cbe33c5942b"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/guardian_eye.json"

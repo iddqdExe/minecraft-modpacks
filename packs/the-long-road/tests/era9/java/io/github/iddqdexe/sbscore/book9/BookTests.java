@@ -268,7 +268,7 @@ public class BookTests {
 		h.assertValueEqual(ids.stream().filter(k -> k.getPath().startsWith("era_9/")).count(),
 				active ? (long) STOPS.size() : 0L, "Условная загрузка главы 9");
 		h.assertValueEqual(ids.stream().filter(k -> k.getPath().startsWith("era_8/")).count(),
-				profile.equals("noPorts") ? 0L : 19L, "Глава 8 сохраняет свои условия");
+				profile.equals("noPorts") ? 0L : 20L, "Глава 8 сохраняет свои условия");
 		for (String name : List.of("islands", "survey", "ore", "upgrade")) {
 			h.assertValueEqual(server.getAdvancements().get(id(name)) != null, active, "Условная отметка " + name);
 		}

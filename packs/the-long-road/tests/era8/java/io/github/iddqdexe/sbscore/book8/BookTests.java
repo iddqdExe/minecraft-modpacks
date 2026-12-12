@@ -64,7 +64,7 @@ public class BookTests {
 	}
 
 	private static void flag(GameTestHelper h, String name, int value) {
-		if (!name.endsWith("_eye")) throw new IllegalArgumentException(name);
+		if (!name.endsWith("_eye") && !name.equals("gravitite")) throw new IllegalArgumentException(name);
 		run(h, "scoreboard players set #" + name + " tlr_eyes " + value);
 	}
 
@@ -91,7 +91,8 @@ public class BookTests {
 		long seven = keys.stream().filter(key -> key.toString().startsWith("sbs_core:era_7/")).count();
 		long eight = keys.stream().filter(key -> key.toString().startsWith("sbs_core:era_8/")).count();
 		h.assertValueEqual(seven, ACTIVE ? 17L : 0L, "Число заданий эпохи 7");
-		h.assertValueEqual(eight, ACTIVE ? 19L : 0L, "Число заданий эпохи 8");
+		h.assertValueEqual(eight, ACTIVE ? 20L : 0L, "Число заданий эпохи 8");
+		h.assertValueEqual(quests.get(id("gravitite")) != null, ACTIVE, "Пластина гравитита");
 		h.assertValueEqual(quests.get(PREVIOUS) != null, ACTIVE, "Врата 7");
 		h.assertValueEqual(quests.get(id("gate")) != null, ACTIVE, "Врата 8");
 		var board = server.getScoreboard();
@@ -144,6 +145,7 @@ public class BookTests {
 		var first = join(h, explorer);
 		sync(h);
 		h.assertFalse(earned(first, id("eyes")), "До испытаний нет зачёта");
+		h.assertFalse(earned(first, id("gravitite")), "До изготовления нет зачёта");
 		noEyes(h, first);
 		if (INTEGRATED) {
 			// Имитируем только уже пройденные испытания. Без портов они должны остаться неактивны.
@@ -151,11 +153,13 @@ public class BookTests {
 			for (int i = 4; i < TRIALS.length; i++) flag(h, TRIALS[i], 1);
 		}
 		if (!ACTIVE) {
+			if (INTEGRATED) flag(h, "gravitite", 1);
 			sync(h);
 			noEyes(h, first);
 			reload(h, () -> {
 				sync(h);
 				noEyes(h, first);
+				h.assertFalse(earned(first, id("gravitite")), "Без портов пластина не засчитывается");
 				h.assertFalse(earned(first, id("eyes")) || earned(first, id("dragon")), "Ложный зачёт без портов");
 				h.assertValueEqual(result(h, "world"), 0, "Эпоха не открыта");
 				h.succeed();
@@ -168,6 +172,12 @@ public class BookTests {
 		var traveller = new GameProfile(UUID.randomUUID(), "Traveller");
 		var absent = join(h, traveller);
 		server.getPlayerList().remove(absent);
+		flag(h, "exotic_eye", 0);
+		flag(h, "gravitite", 1);
+		sync(h);
+		h.assertTrue(earned(first, id("gravitite")), "Пластина до победы над Slider");
+		h.assertFalse(earned(first, id("exotic_eye")) || earned(first, id("eyes")), "Пластина не заменяет победу");
+		flag(h, "exotic_eye", 1);
 		h.assertFalse(TeamQuests.accept(first, gate, quest).ok(), "Нужны врата 7");
 		h.assertTrue(quest.shown(0, "ru_ru").getString().contains("Ока"), "Русская цель вместо служебного имени");
 		for (String name : WINS) {
@@ -211,8 +221,11 @@ public class BookTests {
 			// В этом стенде предыдущая глава пройдена до принятия заданий.
 			state(player).complete(PREVIOUS);
 			state(player).accept(id("exotic_eye"));
+			state(player).accept(id("gravitite"));
 			FabricQuestHooks.onPlayerTickReach(player);
 			h.assertTrue(state(player).isCompleted(id("exotic_eye")), "Личный квест задним числом");
+			h.assertTrue(earned(player, id("gravitite")) && state(player).isCompleted(id("gravitite")),
+					"Общая пластина при позднем входе и принятии задания");
 		}
 		var accepted = TeamQuests.accept(late, gate, quest);
 		h.assertTrue(accepted.ok(), accepted.toString());
