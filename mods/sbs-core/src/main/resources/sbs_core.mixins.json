@@ -12,7 +12,8 @@
 		"ServerPlayerMixin"
 	],
 	"client": [
-		"client.HudMixin"
+		"client.HudMixin",
+		"client.ShaderManagerMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
