@@ -16,8 +16,7 @@
   с хешами до и после смены имён. [Загрузчик data maps](src/port/java/mekanism/port/neo/registries/datamaps)
   написан для этого порта. Изменения хаба под [MIT](LICENSE).
 - Источники Gradle — `original/src/api/java`, `original/src/main/java`, `src/port/java`.
-  Старый прототип остаётся в `src/main` до следующего ревью, в сборке не участвует.
-  Исторические результаты прототипа к этой версии неприменимы.
+  После приёмки 3d прототип удалён. Источник ревизии для jar хранится в [tools/REVISION](tools/REVISION).
 - Оригинальные компоненты, меню и рецепты остаются в ядре. [Примечания к рецептам и сети](tools/recipe-port.md).
   [Преобразователь](tools/convert-data.mjs) пишет в `build/converted-data` без изменения исходных ресурсов.
   [Манифест](tools/resources.tsv) связывает исходные файлы с путями и SHA-256 в jar.

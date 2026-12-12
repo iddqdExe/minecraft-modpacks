@@ -47,7 +47,7 @@ tasks.register('compileMekanismApi', JavaCompile) {
     options.compilerArgs += ['-Xmaxerrs', '3000']
 }
 
-// Предыдущая машина физически сохранена до точки 3d, её классы не должны попасть в сборку порта.
+// В сборке только ядро, API и адаптеры Fabric. Запрет классов прототипа проверяет verifyInfuserJar.
 sourceSets.main.java.setSrcDirs(['original/src/api/java', 'original/src/main/java', 'src/port/java'])
 sourceSets.main.java.exclude 'mekanism/api/integration/emi/**', 'mekanism/common/registries/MekanismDatapackRegistries.java'
 sourceSets.main.java.exclude file('tools/client-exclusions.txt').readLines('UTF-8')
@@ -78,7 +78,7 @@ tasks.withType(JavaCompile).configureEach {
 def fabricData = layout.buildDirectory.dir('converted-data')
 def convertData = tasks.register('convertMekanismData', Exec) {
     inputs.file('tools/convert-data.mjs')
-    inputs.file('tools/infuser-lang/ru_ru.json')
+    inputs.file('tools/lang/ru_ru.json')
     inputs.file('original/src/main/resources/assets/mekanism/lang/ru_ru.json')
     inputs.dir('original/src/datagen/generated/mekanism/data')
     outputs.dir(fabricData)
@@ -104,7 +104,7 @@ tasks.withType(Jar).configureEach {
     from('original/LICENSE') { rename { 'LICENSE_mekanism' } }
     from('LICENSE') { rename { 'LICENSE_mekanism_fabric' } }
     from('original/README.md') { rename { 'CREDITS_mekanism.md' } }
-    from('upstream/REVISION') { rename { 'UPSTREAM_mekanism' } }
+    from('tools/REVISION') { rename { 'UPSTREAM_mekanism' } }
 }
 test { useJUnitPlatform() }
 

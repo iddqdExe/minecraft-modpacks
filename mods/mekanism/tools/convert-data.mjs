@@ -84,7 +84,7 @@ function condition(expr) {
 export function convertData(path, sourceText) {
   if (path === 'assets/mekanism/lang/ru_ru.json') {
     const translations = JSON.parse(sourceText);
-    const overlay = JSON.parse(readFileSync(new URL('./infuser-lang/ru_ru.json', import.meta.url), 'utf8'));
+    const overlay = JSON.parse(readFileSync(new URL('./lang/ru_ru.json', import.meta.url), 'utf8'));
     for (const [key, value] of Object.entries(overlay)) {
       if (!key.startsWith('tag.item.') || !value) throw new Error('Недопустимый перевод ' + key);
       translations[key] ??= value;
