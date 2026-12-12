@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "aether_ii:holystone_furnace", "required": false },
+    { "id": "aether_ii:holystone_smoker", "required": false }
+  ]
+}

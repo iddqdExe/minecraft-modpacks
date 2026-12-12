@@ -111,6 +111,10 @@ file = "datapacks/sbs-core/data/create/tags/block/non_breakable.json"
 hash = "fbd70931b616617ba55dc434fab64e3f7cfc749ce141ec0936df14eb82b1aefe"
 
 [[files]]
+file = "datapacks/sbs-core/data/ignity/tags/block/needs_igniting.json"
+hash = "5420f63be291278bd0a2e58a6a629cf062880e92a664f7982df5e8b47d09a0b4"
+
+[[files]]
 file = "datapacks/sbs-core/data/minecraft/advancement/recipes/misc/diamond_from_blasting_deepslate_diamond_ore.json"
 hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
 
