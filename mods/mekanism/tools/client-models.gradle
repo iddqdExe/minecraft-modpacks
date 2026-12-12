@@ -3,7 +3,7 @@ def originalModels = file('tools/resources.tsv').readLines('UTF-8').drop(1).coll
     def row = line.split('\\t')
     def target = row[5]
     if (target == 'assets/minecraft/atlases/blocks.json' || target == 'assets/mekanism/models/block/energy_cube/base.json' ||
-          target ==~ /assets\/mekanism\/blockstates\/(.+_energy_cube|qio_redstone_adapter|qio_drive_array)\.json/ ||
+          target ==~ /assets\/mekanism\/blockstates\/(.+_energy_cube|qio_redstone_adapter|qio_drive_array|.+_universal_cable|.+_mechanical_pipe|.+_pressurized_tube|.+_thermodynamic_conductor|.+_transporter)\.json/ ||
           target ==~ /assets\/mekanism\/items\/.+_bucket\.json/) {
         return [(target): file('original/' + row[4])]
     }
@@ -34,7 +34,7 @@ tasks.register('convertClientModels') {
     outputs.dir fabricModelsDir
     doLast {
         def directory = fabricModelsDir.get().asFile
-        if (originalModels.size() != 27) throw new GradleException("Неожиданный состав моделей: ${originalModels.keySet()}")
+        if (originalModels.size() != 27 + 22) throw new GradleException("Неожиданный состав моделей: ${originalModels.keySet()}")
         originalModels.each { path, source ->
             def json = source.getText('UTF-8')
             if (path.endsWith('/atlases/blocks.json')) {

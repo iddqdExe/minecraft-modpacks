@@ -125,7 +125,6 @@ mekanism/client/model/BaseModelCache.java
 mekanism/client/model/MekanismModelCache.java
 mekanism/client/model/ModelToVoxelShapeUtil.java
 mekanism/client/model/blockstate/HolidayBasedModelSelector.java
-mekanism/client/model/blockstate/TransmitterBlockStateModel.java
 mekanism/client/model/energycube/EnergyCubeBaseLoader.java
 mekanism/client/model/energycube/EnergyCubeBaseUnbakedModel.java
 mekanism/client/model/robit/RobitSkinManager.java
@@ -190,11 +189,3 @@ mekanism/client/render/tileentity/RenderSeismicVibrator.java
 mekanism/client/render/tileentity/RenderTeleporter.java
 mekanism/client/render/tileentity/RenderThermalEvaporationPlant.java
 mekanism/client/render/tileentity/RenderThermoelectricBoiler.java
-mekanism/client/render/transmitter/RenderLogisticalTransporter.java
-mekanism/client/render/transmitter/RenderMechanicalPipe.java
-mekanism/client/render/transmitter/RenderPressurizedTube.java
-mekanism/client/render/transmitter/RenderThermodynamicConductor.java
-mekanism/client/render/transmitter/RenderTransmitterBase.java
-mekanism/client/render/transmitter/RenderUniversalCable.java
-mekanism/client/render/transmitter/TransmitterContentsManager.java
-mekanism/client/render/transmitter/TransmitterRenderState.java
