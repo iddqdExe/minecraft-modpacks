@@ -1,0 +1,63 @@
+# Mekanism Generators · Fabric 26.3
+
+Модуль `mekanismgenerators` собирается в отдельный `mekanism-generators-<версия>.jar`.
+Для запуска ему требуется `mekanism-fabric` той же версии из этой ветки с точкой входа
+`mekanism:module`. Зависимости Fabric перечислены в [метаданных](src/port/resources/fabric.mod.json).
+Версия порта экспериментальная. Модуль не включён в сборку The Long Road.
+
+## Исходники и границы порта
+
+- [Ревизия ядра](../tools/REVISION) и Generators совпадает. [MIT](original/LICENSE),
+  Aidan C. Brady и [участники Mekanism](original/README.md). Лицензии, авторство и адрес ревизии входят в оба jar.
+- [Импорт](import.py) сохраняет 612 файлов из архива, включая исходные ресурсы, готовые данные,
+  генератор данных, интеграции Athena, EMI и JEI. Пропущен служебный каталог `.cache`.
+  [SHA-256 каждого файла](original.sha256) соответствуют дереву до адаптаций в коммите `9f120db5`.
+  На Windows в следующем коммите удалён второй пустой перевод `ry_UA.json`, оставлен `ry_ua.json`.
+- В компиляцию входят 141 из 147 файлов Java в `original/src/generators/java`.
+  [Список исключений](generators.gradle) охватывает регистрацию генератора данных, настройку меню NeoForge,
+  неиспользуемый FuelAssemblyBakedModel и три файла псевдонимов для просмотра рецептов.
+  Генератор данных и внешние интеграции не запускаются.
+- Код машин и структур остаётся в [оригинале](original/src/generators/java/mekanism/generators).
+  [Адаптеры Fabric](src/port/java/mekanism/port/generators) подключают исходный конструктор к шине ядра,
+  загружают две модели OBJ ветряка и регистрируют его модель предмета. В сборке четыре модели вёдер NeoForge
+  заменяются ванильными с отдельной маской и цветами исходных жидкостей.
+- Известные ограничения клиента включают контур выделения лопастей, внешнюю модель солнечного модуля
+  MekaSuit и оставшиеся ошибки загрузки моделей ядра. Не проверены удалённый сервер, совместимость
+  с чужими ресурс-паками, полный цикл зажигания термоядерного реактора и все дополнительные вкладки.
+
+## Проверка
+
+Из `mods/mekanism` с JDK 25 и окружением [ядра](../README.md) выполните следующие команды.
+Архив в `build/upstream.zip` требуется только для повторной сверки импорта. Скрипт выводит хеш
+исходного дерева Git и не меняет рабочий индекс.
+
+```powershell
+py -3 generators/import.py build/upstream.zip
+git rev-parse 9f120db5:mods/mekanism/generators/original
+.\gradlew.bat build validateAccessWidener
+.\gradlew.bat runGameTest -PupstreamGameTest
+.\gradlew.bat runGameTest -PgeneratorsGameTest=data
+.\gradlew.bat runGameTest -PgeneratorsGameTest=energy
+.\gradlew.bat runGameTest -PgeneratorsGameTest=structures
+```
+
+`build` включает проверку ресурсов, состава и зависимости jar через `verifyGeneratorsJar`.
+Сервер авторских тестов загружает Generators для исходной ветки `validateSideConfigs`.
+Собственные [GameTest](src/gametest/java/mekanism/generators/gametest) выполняются отдельно.
+XML каждого прогона находится в `build/gametest/generators-<набор>/reports/results.xml`.
+
+| Набор | Проверки |
+|---|---|
+| data | 152 файла данных до и после серверного reload, включая 35 рецептов, 39 достижений и 49 тегов |
+| energy | Две солнечные установки, ветряк, биогенератор, газовый и тепловой генераторы передают FE через универсальный кабель в металлургический наполнитель |
+| structures | Сборка, разборка и восстановление трёх конструкций, пар, деление, аварийная остановка, защита окружения при отменённом взрыве, сопротивление вспомогательного блока |
+
+На выделенном для проверки экране запускайте `.\gradlew.bat runClient -PgeneratorsClientTest`.
+[Клиентский тест](src/clientTest/java/mekanism/generators/gametest/GeneratorsClientTest.java)
+создаёт локальный мир, проверяет лопасти и жидкости, открывает основные экраны машин и сохраняет
+PNG в `build/generators-client/screenshots`. Для воспроизведения проверки Vulkan выберите
+`preferredGraphicsBackend:"vulkan"` в `build/generators-client/options.txt` и поместите в
+`build/generators-client/mods` закреплённые в `packs/_base` Sodium 0.9.4 и Aetherium 0.1.4.
+В чистом каталоге тест запускается с настройками игры по умолчанию.
+Для интерактивного запуска используйте
+`.\gradlew.bat runClient -Pgenerators`.
