@@ -1598,6 +1598,11 @@ hash = "2c215241bffdedfaddc0ec02dd70be02010d5663b1a240e0dfb58fb1a5e1a0a5"
 metafile = true
 
 [[files]]
+file = "mods/stellarity.pw.toml"
+hash = "10ef00362ec59ade596983660cbfc9a6a77937f16137cada42d9dade5cbe692f"
+metafile = true
+
+[[files]]
 file = "mods/tectonic.pw.toml"
 hash = "37f7d74ac4334f6d8765cf4267a0a21ed7528cb56253abe0c5d5fdf6ab83ebbc"
 metafile = true
