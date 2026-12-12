@@ -3,8 +3,8 @@ package mekanism.api.resource;
 import mekanism.api.AutomationType;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.resource.Resource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.resource.Resource;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Range;
 import org.jspecify.annotations.Nullable;
 

@@ -1,6 +1,6 @@
 package mekanism.api.heat;
 
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 
 public interface IHeatHandler {
 

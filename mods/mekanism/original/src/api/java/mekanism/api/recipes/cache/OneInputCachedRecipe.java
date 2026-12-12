@@ -10,7 +10,7 @@ import mekanism.api.recipes.ingredients.InputIngredient;
 import mekanism.api.recipes.inputs.IInputHandler;
 import mekanism.api.recipes.outputs.IOutputHandler;
 import net.minecraft.core.TypedInstance;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 /// Base class to help implement handling of recipes with one input.

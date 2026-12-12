@@ -5,7 +5,7 @@ import net.minecraft.world.item.crafting.display.SlotDisplay;
 
 /// Base chemical stack contents factory: directly returns the stacks.
 ///
-/// Chemical equivalent of [SlotDisplay.ItemStackContentsFactory] and [net.neoforged.neoforge.fluids.crafting.display.FluidStackContentsFactory].
+/// Chemical equivalent of [SlotDisplay.ItemStackContentsFactory] and [mekanism.port.neo.fluids.crafting.display.FluidStackContentsFactory].
 ///
 /// @since 10.8.0
 public final class ChemicalStackContentsFactory implements ForChemicalStacks<ChemicalStack> {

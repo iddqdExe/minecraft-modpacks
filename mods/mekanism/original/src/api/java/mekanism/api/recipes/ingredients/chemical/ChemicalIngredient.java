@@ -52,7 +52,7 @@ public abstract sealed class ChemicalIngredient implements Predicate<ChemicalRes
     ///
     /// @return a stream of all chemicals this ingredient accepts.
     ///
-    /// @see net.neoforged.neoforge.common.crafting.ICustomIngredient#items()
+    /// @see mekanism.port.neo.common.crafting.ICustomIngredient#items()
     /// @since 10.7.11
     public abstract Stream<Holder<Chemical>> generateChemicals();
 
@@ -73,7 +73,7 @@ public abstract sealed class ChemicalIngredient implements Predicate<ChemicalRes
     /// display is desired, ingredients can either override this method to provide a more customized display, or let data pack writers use
     /// [CustomDisplayChemicalIngredient] to override the display of an ingredient.
     /// @see Ingredient#display()
-    /// @see net.neoforged.neoforge.fluids.crafting.FluidIngredient#display()
+    /// @see mekanism.port.neo.fluids.crafting.FluidIngredient#display()
     public SlotDisplay display() {
         List<SlotDisplay> list = chemicals()
               .stream()

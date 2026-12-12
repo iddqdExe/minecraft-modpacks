@@ -11,7 +11,7 @@ import mekanism.api.recipes.ingredients.ChemicalStackIngredient;
 import mekanism.api.recipes.ingredients.FluidStackIngredient;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.crafting.Recipe;
-import net.neoforged.neoforge.fluids.FluidStackTemplate;
+import mekanism.port.neo.fluids.FluidStackTemplate;
 import org.jspecify.annotations.Nullable;
 
 public class RotaryRecipeBuilder extends MekanismRecipeBuilder<RotaryBookCategory, RotaryBookInfo, RotaryRecipeBuilder> {

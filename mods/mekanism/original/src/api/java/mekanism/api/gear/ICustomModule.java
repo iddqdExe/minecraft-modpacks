@@ -19,10 +19,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.UseOnContext;
-import net.neoforged.neoforge.common.ItemAbility;
-import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.common.ItemAbility;
+import mekanism.port.neo.event.ItemAttributeModifierEvent;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 /// Interface used to describe and implement custom modules. Instances of this should be returned via the [ModuleData].
@@ -246,7 +246,7 @@ public interface ICustomModule<MODULE extends ICustomModule<MODULE>> {
         return InteractionResult.PASS;
     }
 
-    /// Called to check if this module allows the Meka-Tool to perform a specific [net.neoforged.neoforge.common.ItemAbility].
+    /// Called to check if this module allows the Meka-Tool to perform a specific [mekanism.port.neo.common.ItemAbility].
     ///
     /// @param module          Module instance.
     /// @param moduleContainer The container this module is part of.

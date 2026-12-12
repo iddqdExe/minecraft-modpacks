@@ -12,16 +12,16 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.RegisterEvent;
-import net.neoforged.neoforge.registries.RegistryBuilder;
+import mekanism.port.neo.registries.DeferredRegister;
+import mekanism.port.neo.registries.RegisterEvent;
+import mekanism.port.neo.registries.RegistryBuilder;
 
 /// A class that exposes static references to Mekanism registries. It is still advised that you register things with [RegisterEvent] or [DeferredRegister], but queries
 /// and iterations can use this.
 ///
 /// Vanilla's registries can be found in [BuiltInRegistries], and their keys in [Registries].
 ///
-/// Neo's registries can be found in [net.neoforged.neoforge.registries.NeoForgeRegistries].
+/// Neo's registries can be found in [mekanism.port.neo.registries.NeoForgeRegistries].
 ///
 /// @since 10.8.0
 public class MekanismRegistries {

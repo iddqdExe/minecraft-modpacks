@@ -20,10 +20,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
-import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
-import net.neoforged.neoforge.common.crafting.SizedIngredient;
-import net.neoforged.neoforge.registries.holdersets.OrHolderSet;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.common.crafting.DataComponentIngredient;
+import mekanism.port.neo.common.crafting.SizedIngredient;
+import mekanism.port.neo.registries.holdersets.OrHolderSet;
+import mekanism.port.neo.transfer.item.ItemResource;
 
 public interface IItemStackIngredientCreator extends IIngredientCreator<Item, ItemStack, ItemStackIngredient> {
 

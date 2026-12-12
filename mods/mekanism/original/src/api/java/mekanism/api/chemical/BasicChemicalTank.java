@@ -9,7 +9,7 @@ import mekanism.api.MekanismPreconditions;
 import mekanism.api.functions.ConstantPredicates;
 import mekanism.api.resource.BasicResourceContainer;
 import mekanism.api.transaction.RateLimitTracker;
-import net.neoforged.neoforge.transfer.TransferPreconditions;
+import mekanism.port.neo.transfer.TransferPreconditions;
 import org.jetbrains.annotations.Range;
 import org.jspecify.annotations.Nullable;
 

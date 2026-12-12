@@ -1,7 +1,7 @@
 package mekanism.api.recipes.outputs;
 
 import mekanism.api.recipes.cache.CachedRecipe.OperationTracker;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.Nullable;
 

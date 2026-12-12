@@ -7,7 +7,7 @@ import mekanism.api.recipes.MekanismRecipeTypes;
 import mekanism.api.recipes.display.slot.ChanceSlotDisplay;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import mekanism.port.neo.registries.DeferredHolder;
 
 /// Represents an activating recipe display where a singular input produces a result.
 ///

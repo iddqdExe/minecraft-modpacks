@@ -8,9 +8,9 @@ import mekanism.api.SerializerHelper;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.common.util.ValueIOSerializable;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.common.util.ValueIOSerializable;
+import mekanism.port.neo.transfer.transaction.Transaction;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 public interface IHeatCapacitor extends ValueIOSerializable, IHeatHandler {

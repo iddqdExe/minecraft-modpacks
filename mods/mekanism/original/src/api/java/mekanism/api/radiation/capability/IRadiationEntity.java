@@ -2,7 +2,7 @@ package mekanism.api.radiation.capability;
 
 /// Base capability definition for handling radiation for entities.
 ///
-/// @implNote Builtin Mekanism implementations of this are backed by an [`AttachmentType< Double >`][net.neoforged.neoforge.attachment.AttachmentType] with the registry
+/// @implNote Builtin Mekanism implementations of this are backed by an [`AttachmentType< Double >`][mekanism.port.neo.attachment.AttachmentType] with the registry
 /// name `mekanism:radiation`, though it is recommended to interact with this via capabilities.
 public interface IRadiationEntity {
 

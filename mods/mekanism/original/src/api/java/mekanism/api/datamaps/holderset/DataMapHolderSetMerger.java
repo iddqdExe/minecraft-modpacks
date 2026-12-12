@@ -8,8 +8,8 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
-import net.neoforged.neoforge.registries.datamaps.DataMapValueMerger;
-import net.neoforged.neoforge.registries.holdersets.OrHolderSet;
+import mekanism.port.neo.registries.datamaps.DataMapValueMerger;
+import mekanism.port.neo.registries.holdersets.OrHolderSet;
 
 /// Implementation of [DataMapValueMerger] that handles merging [holder sets][HolderSet] together.
 ///

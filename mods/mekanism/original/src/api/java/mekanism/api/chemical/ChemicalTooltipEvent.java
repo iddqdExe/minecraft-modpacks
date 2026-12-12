@@ -5,10 +5,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item.TooltipContext;
 import net.minecraft.world.item.TooltipFlag;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import mekanism.port.neo.event.entity.player.PlayerEvent;
 import org.jspecify.annotations.Nullable;
 
-/// Similar to Neo's [net.neoforged.neoforge.event.entity.player.FluidTooltipEvent] but for Chemicals
+/// Similar to Neo's [mekanism.port.neo.event.entity.player.FluidTooltipEvent] but for Chemicals
 ///
 /// @since 10.8.0
 public class ChemicalTooltipEvent extends PlayerEvent {

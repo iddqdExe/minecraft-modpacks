@@ -5,8 +5,8 @@ import mekanism.api.MekanismAPI;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.capabilities.ItemCapability;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
+import mekanism.port.neo.capabilities.ItemCapability;
+import mekanism.port.neo.transfer.access.ItemAccess;
 import org.jspecify.annotations.Nullable;
 
 /// Utility class for interacting with Mekanism's security system when applied to items.

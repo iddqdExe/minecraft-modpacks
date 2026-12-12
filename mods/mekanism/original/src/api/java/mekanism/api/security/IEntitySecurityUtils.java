@@ -2,7 +2,7 @@ package mekanism.api.security;
 
 import mekanism.api.MekanismAPI;
 import net.minecraft.world.entity.Entity;
-import net.neoforged.neoforge.capabilities.EntityCapability;
+import mekanism.port.neo.capabilities.EntityCapability;
 import org.jspecify.annotations.Nullable;
 
 /// Utility class for interacting with Mekanism's security system when applied to entities.

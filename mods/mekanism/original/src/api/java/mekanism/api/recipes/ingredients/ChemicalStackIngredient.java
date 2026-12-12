@@ -23,7 +23,7 @@ import org.jspecify.annotations.Nullable;
 /// [ChemicalIngredient], like its item counterpart, explicitly does not perform count checks, so this class is used to (a) wrap a standard ChemicalIngredient with an
 /// amount and (b) provide a standard serialization format for mods to use.
 ///
-/// @see net.neoforged.neoforge.common.crafting.SizedIngredient
+/// @see mekanism.port.neo.common.crafting.SizedIngredient
 public final class ChemicalStackIngredient implements InputIngredient<Chemical, ChemicalStack> {
 
     /// The "flat" codec for [ChemicalStackIngredient].

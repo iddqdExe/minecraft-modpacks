@@ -2,9 +2,9 @@ package mekanism.api.datamaps.chemical.attribute;
 
 import java.util.List;
 import mekanism.api.chemical.Chemical;
-import net.neoforged.bus.api.Event;
-import net.neoforged.fml.event.IModBusEvent;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
+import mekanism.port.bus.api.Event;
+import mekanism.port.fml.event.IModBusEvent;
+import mekanism.port.neo.registries.datamaps.DataMapType;
 import org.jetbrains.annotations.ApiStatus.Internal;
 
 /// Used to register new data maps as ones that handle chemical attributes.

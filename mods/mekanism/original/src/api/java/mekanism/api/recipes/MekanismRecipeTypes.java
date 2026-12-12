@@ -40,7 +40,7 @@ import mekanism.api.recipes.book.WashingBookCategory.WashingBookInfo;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import mekanism.port.neo.registries.DeferredHolder;
 
 public class MekanismRecipeTypes {
 

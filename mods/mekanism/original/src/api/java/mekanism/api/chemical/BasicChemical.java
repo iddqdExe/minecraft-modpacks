@@ -7,8 +7,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.CommonColors;
 import net.minecraft.world.level.Level;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import mekanism.port.fml.loading.FMLEnvironment;
+import mekanism.port.neo.registries.DeferredHolder;
 import org.jetbrains.annotations.Range;
 
 /// Simple chemical implementation.

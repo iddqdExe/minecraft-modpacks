@@ -4,7 +4,7 @@ import mekanism.api.recipes.SingleInputRecipe.FluidInputRecipe;
 import mekanism.api.recipes.book.MekanismBookCategory;
 import mekanism.api.recipes.ingredients.FluidStackIngredient;
 import net.minecraft.world.item.crafting.Recipe;
-import net.neoforged.neoforge.fluids.FluidStackTemplate;
+import mekanism.port.neo.fluids.FluidStackTemplate;
 
 /// Input: FluidStack
 ///

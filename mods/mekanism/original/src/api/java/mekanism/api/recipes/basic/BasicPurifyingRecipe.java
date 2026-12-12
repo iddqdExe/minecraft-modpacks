@@ -17,7 +17,7 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import mekanism.port.neo.registries.DeferredHolder;
 
 public class BasicPurifyingRecipe extends BasicItemStackChemicalToItemStackRecipe<PurifyingBookCategory, PurifyingBookInfo> {
 

@@ -3,7 +3,7 @@ package mekanism.api.chemical;
 import java.util.Set;
 import mekanism.api.datamaps.IMekanismDataMapTypes;
 import mekanism.api.datamaps.chemical.attribute.IChemicalAttribute;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
+import mekanism.port.neo.registries.datamaps.DataMapType;
 
 @FunctionalInterface
 public interface ChemicalAttributeValidator {

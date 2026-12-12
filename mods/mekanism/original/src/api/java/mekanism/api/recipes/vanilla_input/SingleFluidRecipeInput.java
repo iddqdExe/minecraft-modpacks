@@ -1,6 +1,6 @@
 package mekanism.api.recipes.vanilla_input;
 
-import net.neoforged.neoforge.fluids.FluidStack;
+import mekanism.port.neo.fluids.FluidStack;
 import org.jspecify.annotations.Nullable;
 
 /// Simple implementation of a recipe input of one fluid.

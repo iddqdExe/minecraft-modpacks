@@ -25,8 +25,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Item.TooltipContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
+import mekanism.port.neo.common.NeoForge;
+import mekanism.port.neo.registries.datamaps.DataMapType;
 import org.jspecify.annotations.Nullable;
 
 public final class ChemicalStack implements SizedChemicalInstance {
@@ -95,7 +95,7 @@ public final class ChemicalStack implements SizedChemicalInstance {
 
     /// A standard codec for chemical stacks that always deserializes with a fixed amount, and does not accept empty stacks.
     ///
-    /// Chemical equivalent of [net.neoforged.neoforge.fluids.FluidStack#fixedAmountCodec(int)]
+    /// Chemical equivalent of [mekanism.port.neo.fluids.FluidStack#fixedAmountCodec(int)]
     ///
     /// @since 10.6.0
     public static Codec<ChemicalStack> fixedAmountCodec(int amount) {
@@ -111,7 +111,7 @@ public final class ChemicalStack implements SizedChemicalInstance {
     /// Creates a chemical stack from a holder and a given amount.
     ///
     /// @param chemical Holder representing the chemical this stack is for. It is recommended to use a reference holder ([net.minecraft.core.Holder.Reference] or
-    /// [net.neoforged.neoforge.registries.DeferredHolder]), but if a direct holder is used the stack will attempt to look up the corresponding reference holder.
+    /// [mekanism.port.neo.registries.DeferredHolder]), but if a direct holder is used the stack will attempt to look up the corresponding reference holder.
     /// @param amount   Amount of chemical in this stack. If this is less than or equal to zero the stack will be considered empty.
     ///
     /// @throws NullPointerException     If the chemical holder is null.
@@ -243,7 +243,7 @@ public final class ChemicalStack implements SizedChemicalInstance {
     /// Builds the tooltip lines for this chemical stack, intended for use by mods rendering chemicals in GUIs.
     ///
     /// This mirrors the behavior of [ItemStack#getTooltipLines(Item.TooltipContext, Player, TooltipFlag)] and
-    /// [net.neoforged.neoforge.fluids.FluidStack#getTooltipLines(TooltipContext, Player, TooltipFlag)] as closely as possible for chemicals.
+    /// [mekanism.port.neo.fluids.FluidStack#getTooltipLines(TooltipContext, Player, TooltipFlag)] as closely as possible for chemicals.
     ///
     /// The tooltip consists of:
     ///  - The styled hover name

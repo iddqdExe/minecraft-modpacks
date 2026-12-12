@@ -10,9 +10,9 @@ import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.item.crafting.display.DisplayContentsFactory;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.neoforged.neoforge.fluids.crafting.display.FluidStackContentsFactory;
-import net.neoforged.neoforge.fluids.crafting.display.ForFluidStacks;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import mekanism.port.neo.fluids.crafting.display.FluidStackContentsFactory;
+import mekanism.port.neo.fluids.crafting.display.ForFluidStacks;
+import mekanism.port.neo.registries.DeferredHolder;
 
 /// Wrapping slot display that increases the size of the resolved stacks to the given amount.
 ///

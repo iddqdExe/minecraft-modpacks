@@ -10,7 +10,7 @@ import mekanism.api.recipes.book.MekanismBookCategory;
 import mekanism.api.recipes.ingredients.FluidStackIngredient;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.crafting.Recipe;
-import net.neoforged.neoforge.fluids.FluidStackTemplate;
+import mekanism.port.neo.fluids.FluidStackTemplate;
 
 public class FluidToFluidRecipeBuilder<BOOK_CATEGORY extends MekanismBookCategory, BOOK_INFO extends Recipe.BookInfo<BOOK_CATEGORY>,
       RECIPE extends FluidToFluidRecipe<BOOK_CATEGORY, BOOK_INFO>>

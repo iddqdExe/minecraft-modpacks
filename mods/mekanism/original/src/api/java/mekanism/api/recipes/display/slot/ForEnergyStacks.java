@@ -3,7 +3,7 @@ package mekanism.api.recipes.display.slot;
 import net.minecraft.world.item.crafting.display.DisplayContentsFactory;
 
 /// @see ForStacks
-/// @see net.neoforged.neoforge.fluids.crafting.display.ForFluidStacks
+/// @see mekanism.port.neo.fluids.crafting.display.ForFluidStacks
 /// @since 10.8.0
 @FunctionalInterface
 public interface ForEnergyStacks<T> extends DisplayContentsFactory<T> {

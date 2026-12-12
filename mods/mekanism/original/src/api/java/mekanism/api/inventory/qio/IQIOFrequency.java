@@ -3,8 +3,8 @@ package mekanism.api.inventory.qio;
 import java.util.function.ObjLongConsumer;
 import mekanism.api.IFrequency;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 
 /// Basic definition of a QIO Frequency for use in exposing pieces of them to the API.
 ///

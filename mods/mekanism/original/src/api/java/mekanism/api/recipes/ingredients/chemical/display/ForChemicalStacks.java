@@ -4,10 +4,10 @@ import mekanism.api.chemical.Chemical;
 import mekanism.api.chemical.ChemicalStack;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.crafting.display.DisplayContentsFactory;
-import net.neoforged.neoforge.fluids.FluidType;
+import mekanism.port.neo.fluids.FluidType;
 
 /// @see net.minecraft.world.item.crafting.display.DisplayContentsFactory.ForStacks
-/// @see net.neoforged.neoforge.fluids.crafting.display.ForFluidStacks
+/// @see mekanism.port.neo.fluids.crafting.display.ForFluidStacks
 /// @since 10.8.0
 @FunctionalInterface
 public interface ForChemicalStacks<T> extends DisplayContentsFactory<T> {

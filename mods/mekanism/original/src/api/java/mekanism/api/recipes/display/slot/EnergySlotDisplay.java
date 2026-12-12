@@ -7,7 +7,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.item.crafting.display.DisplayContentsFactory;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import mekanism.port.neo.registries.DeferredHolder;
 
 /// Slot display for an amount of energy.
 ///

@@ -6,7 +6,7 @@ import java.util.Objects;
 import mekanism.api.recipes.MekanismRecipeTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import mekanism.port.neo.registries.DeferredHolder;
 
 /// Represents an electrolysis recipe display where a singular input produces a result. The first element of the result is the left output, the second will be for the
 /// right output.

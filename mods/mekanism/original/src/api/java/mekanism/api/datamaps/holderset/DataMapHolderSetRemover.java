@@ -11,7 +11,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.codec.HolderSetCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
-import net.neoforged.neoforge.registries.datamaps.DataMapValueRemover;
+import mekanism.port.neo.registries.datamaps.DataMapValueRemover;
 
 /// Implementation of [DataMapValueRemover] that handles removing elements that match a given [holder set][HolderSet] from a data map of [holder sets][HolderSet].
 ///

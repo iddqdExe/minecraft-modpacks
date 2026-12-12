@@ -20,9 +20,9 @@ import net.minecraft.data.recipes.RecipeUnlockAdvancementBuilder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.crafting.Recipe;
-import net.neoforged.neoforge.common.conditions.ICondition;
-import net.neoforged.neoforge.fluids.FluidInstance;
-import net.neoforged.neoforge.fluids.FluidType;
+import mekanism.port.neo.common.conditions.ICondition;
+import mekanism.port.neo.fluids.FluidInstance;
+import mekanism.port.neo.fluids.FluidType;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.Nullable;
 

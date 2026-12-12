@@ -9,7 +9,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.item.crafting.display.DisplayContentsFactory;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import mekanism.port.neo.registries.DeferredHolder;
 
 /// Slot display for a single chemical holder.
 ///
@@ -18,7 +18,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 /// @param chemical The chemical to be displayed.
 ///
 /// @see net.minecraft.world.item.crafting.display.SlotDisplay.ItemSlotDisplay
-/// @see net.neoforged.neoforge.fluids.crafting.display.FluidSlotDisplay
+/// @see mekanism.port.neo.fluids.crafting.display.FluidSlotDisplay
 /// @since 10.8.0
 public record ChemicalSlotDisplay(Holder<Chemical> chemical) implements SlotDisplay {
 

@@ -9,7 +9,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import mekanism.port.fml.event.lifecycle.FMLClientSetupEvent;
 
 /// Helper class for interacting with and creating custom modules on the client side. Do not try to interact with this class on the server side.
 ///

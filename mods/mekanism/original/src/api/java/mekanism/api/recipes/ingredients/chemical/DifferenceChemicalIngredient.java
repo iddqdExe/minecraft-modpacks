@@ -10,14 +10,14 @@ import mekanism.api.chemical.ChemicalResource;
 import mekanism.api.recipes.ingredients.creator.IChemicalIngredientCreator;
 import mekanism.api.recipes.ingredients.creator.IngredientCreatorAccess;
 import net.minecraft.core.Holder;
-import net.neoforged.neoforge.common.crafting.DifferenceIngredient;
+import mekanism.port.neo.common.crafting.DifferenceIngredient;
 import org.jspecify.annotations.Nullable;
 
 /// Base Chemical ingredient implementation that matches the difference of two provided chemical ingredients, i.e. anything contained in `base` that is not in
 /// `subtracted`.
 ///
 /// @see DifferenceIngredient DifferenceIngredient, its item equivalent
-/// @see net.neoforged.neoforge.fluids.crafting.DifferenceFluidIngredient DifferenceFluidIngredient, its fluid equivalent
+/// @see mekanism.port.neo.fluids.crafting.DifferenceFluidIngredient DifferenceFluidIngredient, its fluid equivalent
 /// @since 10.6.0
 public non-sealed class DifferenceChemicalIngredient extends ChemicalIngredient {
 

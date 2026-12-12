@@ -8,7 +8,7 @@ import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.item.crafting.display.DisplayContentsFactory;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import mekanism.port.neo.registries.DeferredHolder;
 
 /// Wrapping slot display that represents a display that only has a chance of being produced.
 ///

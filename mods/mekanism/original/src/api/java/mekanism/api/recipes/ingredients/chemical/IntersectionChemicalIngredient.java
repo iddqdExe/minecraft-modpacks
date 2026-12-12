@@ -14,8 +14,8 @@ import org.jspecify.annotations.Nullable;
 
 /// Base Chemical ingredient implementation that matches if all child ingredients match
 ///
-/// @see net.neoforged.neoforge.common.crafting.IntersectionIngredient IntersectionIngredient, its item equivalent
-/// @see net.neoforged.neoforge.fluids.crafting.IntersectionFluidIngredient IntersectionFluidIngredient, its fluid equivalent
+/// @see mekanism.port.neo.common.crafting.IntersectionIngredient IntersectionIngredient, its item equivalent
+/// @see mekanism.port.neo.fluids.crafting.IntersectionFluidIngredient IntersectionFluidIngredient, its fluid equivalent
 /// @since 10.6.0
 public non-sealed class IntersectionChemicalIngredient extends ChemicalIngredient {
 

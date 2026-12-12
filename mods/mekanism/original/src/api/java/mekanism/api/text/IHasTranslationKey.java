@@ -1,7 +1,7 @@
 package mekanism.api.text;
 
 import net.minecraft.network.chat.Component;
-import net.neoforged.neoforge.common.TranslatableEnum;
+import mekanism.port.neo.common.TranslatableEnum;
 
 public interface IHasTranslationKey {
 

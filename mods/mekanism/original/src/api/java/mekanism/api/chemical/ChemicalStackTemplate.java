@@ -8,7 +8,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ExtraCodecs;
-import net.neoforged.neoforge.fluids.FluidType;
+import mekanism.port.neo.fluids.FluidType;
 import org.jetbrains.annotations.Range;
 
 /// Immutable template for creating [chemical stacks][ChemicalStack].
@@ -73,7 +73,7 @@ public record ChemicalStackTemplate(Holder<Chemical> chemical, @Range(from = 1, 
 
     /// A standard codec for chemical stack templates that always deserializes with a fixed amount.
     ///
-    /// Chemical equivalent of [net.neoforged.neoforge.fluids.FluidStackTemplate#fixedAmountCodec(int)]
+    /// Chemical equivalent of [mekanism.port.neo.fluids.FluidStackTemplate#fixedAmountCodec(int)]
     public static Codec<ChemicalStackTemplate> fixedAmountCodec(@Range(from = 1, to = Integer.MAX_VALUE) int amount) {
         return Codec.lazyInitialized(() -> RecordCodecBuilder.create(i -> i.group(
               CHEMICAL_HOLDER_CODEC.fieldOf(FIELD_ID).forGetter(ChemicalStackTemplate::chemical)
@@ -82,7 +82,7 @@ public record ChemicalStackTemplate(Holder<Chemical> chemical, @Range(from = 1, 
 
     /// A standard stream codec for chemical stack templates that always deserializes with a fixed amount.
     ///
-    /// Chemical equivalent of [net.neoforged.neoforge.fluids.FluidStackTemplate#fixedAmountStreamCodec(int)]
+    /// Chemical equivalent of [mekanism.port.neo.fluids.FluidStackTemplate#fixedAmountStreamCodec(int)]
     public static StreamCodec<RegistryFriendlyByteBuf, ChemicalStackTemplate> fixedAmountStreamCodec(@Range(from = 1, to = Integer.MAX_VALUE) int amount) {
         return StreamCodec.composite(
               CHEMICAL_HOLDER_STREAM_CODEC, ChemicalStackTemplate::chemical,

@@ -10,7 +10,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeBookCategory;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import mekanism.port.neo.registries.DeferredHolder;
 import org.jetbrains.annotations.ApiStatus.Internal;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.Nullable;
@@ -24,11 +24,11 @@ public interface MekanismBookCategory extends StringRepresentable {
     RecipeBookCategory toRecipeBookCategory();
 
     /// {@return the primary icon to be displayed for this category in the recipe book} Either an [net.minecraft.world.item.ItemStack],
-    /// [net.neoforged.neoforge.transfer.fluid.FluidResource], or [mekanism.api.chemical.ChemicalResource]
+    /// [mekanism.port.neo.transfer.fluid.FluidResource], or [mekanism.api.chemical.ChemicalResource]
     Object getPrimaryIcon(Provider holderLookup);
 
     /// {@return the secondary icon to be displayed for this category in the recipe book} Either an [net.minecraft.world.item.ItemStack],
-    /// [net.neoforged.neoforge.transfer.fluid.FluidResource], or [mekanism.api.chemical.ChemicalResource]
+    /// [mekanism.port.neo.transfer.fluid.FluidResource], or [mekanism.api.chemical.ChemicalResource]
     default Optional<Object> getSecondaryIcon(Provider holderLookup) {
         return Optional.empty();
     }

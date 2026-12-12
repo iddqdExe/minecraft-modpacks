@@ -1,7 +1,7 @@
 package mekanism.api.transaction;
 
 import mekanism.api.AutomationType;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Range;
 
 /// Represents a tracker that manages the usage of a per tick rate limit.

@@ -16,9 +16,9 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.resource.Resource;
+import mekanism.port.neo.transfer.fluid.FluidResource;
+import mekanism.port.neo.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.resource.Resource;
 import org.jetbrains.annotations.Range;
 
 /// Creates a large resource stack from a given [`resource`][Resource] and a `long amount`.
@@ -26,7 +26,7 @@ import org.jetbrains.annotations.Range;
 /// @param resource The resource to wrap the stack around. If this is empty then the amount **must** be `0`
 /// @param amount   The amount of the resource the stack is holding. **Must be non-negative**. If this is `0` then the `resource` **must** be empty.
 ///
-/// @see net.neoforged.neoforge.transfer.resource.ResourceStack
+/// @see mekanism.port.neo.transfer.resource.ResourceStack
 /// @since 10.8.0
 public record LargeResourceStack<RESOURCE extends Resource>(RESOURCE resource, @Range(from = 0, to = Long.MAX_VALUE) long amount) {
 

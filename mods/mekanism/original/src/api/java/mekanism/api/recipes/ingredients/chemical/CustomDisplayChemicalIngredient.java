@@ -15,8 +15,8 @@ import org.jspecify.annotations.Nullable;
 
 /// ChemicalIngredient that wraps another chemical ingredient to override its [SlotDisplay].
 ///
-/// @see net.neoforged.neoforge.common.crafting.CustomDisplayIngredient CustomDisplayIngredient, its item equivalent
-/// @see net.neoforged.neoforge.fluids.crafting.CustomDisplayFluidIngredient CustomDisplayFluidIngredient, its fluid equivalent
+/// @see mekanism.port.neo.common.crafting.CustomDisplayIngredient CustomDisplayIngredient, its item equivalent
+/// @see mekanism.port.neo.fluids.crafting.CustomDisplayFluidIngredient CustomDisplayFluidIngredient, its fluid equivalent
 /// @since 10.8.0
 public final class CustomDisplayChemicalIngredient extends ChemicalIngredient {
 

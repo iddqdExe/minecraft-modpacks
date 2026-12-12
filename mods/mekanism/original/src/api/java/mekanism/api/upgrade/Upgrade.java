@@ -22,7 +22,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.ExtraCodecs;
-import net.neoforged.neoforge.common.util.NeoForgeExtraCodecs;
+import mekanism.port.neo.common.util.NeoForgeExtraCodecs;
 import org.jetbrains.annotations.Range;
 
 /// @param displayName Translated display name of this upgrade.

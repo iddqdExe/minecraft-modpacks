@@ -3,10 +3,10 @@ package mekanism.api.inventory.access;
 import java.util.Objects;
 import mekanism.api.AutomationType;
 import mekanism.api.inventory.IInventorySlot;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.ResourceHandler;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 
 /// Item access that interacts with a given inventory slot using the given automation type.
 ///

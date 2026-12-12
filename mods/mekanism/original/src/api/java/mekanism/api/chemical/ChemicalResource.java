@@ -10,16 +10,16 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ExtraCodecs;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.event.TagsUpdatedEvent;
-import net.neoforged.neoforge.event.server.ServerStoppedEvent;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
-import net.neoforged.neoforge.transfer.resource.RegisteredResource;
+import mekanism.port.bus.api.SubscribeEvent;
+import mekanism.port.neo.client.event.ClientPlayerNetworkEvent;
+import mekanism.port.neo.event.TagsUpdatedEvent;
+import mekanism.port.neo.event.server.ServerStoppedEvent;
+import mekanism.port.neo.registries.datamaps.DataMapType;
+import mekanism.port.neo.transfer.resource.RegisteredResource;
 import org.jetbrains.annotations.ApiStatus.Internal;
 import org.jspecify.annotations.Nullable;
 
-/// Resource for [chemicals][Chemical] similar to [net.neoforged.neoforge.transfer.item.ItemResource] and [net.neoforged.neoforge.transfer.fluid.FluidResource].
+/// Resource for [chemicals][Chemical] similar to [mekanism.port.neo.transfer.item.ItemResource] and [mekanism.port.neo.transfer.fluid.FluidResource].
 ///
 /// @since 10.8.0
 public class ChemicalResource implements RegisteredResource<Chemical>, ChemicalInstance {

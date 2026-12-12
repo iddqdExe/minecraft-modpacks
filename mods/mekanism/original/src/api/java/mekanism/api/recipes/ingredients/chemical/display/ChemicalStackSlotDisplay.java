@@ -8,14 +8,14 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.item.crafting.display.DisplayContentsFactory;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import mekanism.port.neo.registries.DeferredHolder;
 
 /// Slot display for a given chemical stack, including chemical amount.
 ///
 /// @param stack The chemical stack to be displayed.
 ///
 /// @see net.minecraft.world.item.crafting.display.SlotDisplay.ItemStackSlotDisplay
-/// @see net.neoforged.neoforge.fluids.crafting.display.FluidStackSlotDisplay
+/// @see mekanism.port.neo.fluids.crafting.display.FluidStackSlotDisplay
 /// @since 10.8.0
 public record ChemicalStackSlotDisplay(ChemicalStackTemplate stack) implements SlotDisplay {
 

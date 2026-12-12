@@ -10,7 +10,7 @@ import mekanism.api.recipes.vanilla_input.SingleFluidChemicalRecipeInput;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.fluids.FluidStack;
+import mekanism.port.neo.fluids.FluidStack;
 
 /// Base class for defining fluid chemical to chemical recipes.
 ///

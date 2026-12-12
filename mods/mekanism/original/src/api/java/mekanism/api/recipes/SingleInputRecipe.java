@@ -23,7 +23,7 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.fluids.FluidStack;
+import mekanism.port.neo.fluids.FluidStack;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.Nullable;
 

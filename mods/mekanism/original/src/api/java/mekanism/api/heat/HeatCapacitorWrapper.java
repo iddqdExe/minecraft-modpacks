@@ -2,7 +2,7 @@ package mekanism.api.heat;
 
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 /// Helper class to simplify wrapping a heat capacitor while allowing providing overrides for specific methods.

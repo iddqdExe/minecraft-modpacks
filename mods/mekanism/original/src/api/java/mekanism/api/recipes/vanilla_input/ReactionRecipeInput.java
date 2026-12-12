@@ -2,7 +2,7 @@ package mekanism.api.recipes.vanilla_input;
 
 import mekanism.api.chemical.ChemicalStack;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.fluids.FluidStack;
+import mekanism.port.neo.fluids.FluidStack;
 import org.jspecify.annotations.Nullable;
 
 /// Simple implementation of a recipe input for [mekanism.api.recipes.PressurizedReactionRecipe].

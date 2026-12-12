@@ -14,7 +14,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Recipe;
-import net.neoforged.neoforge.fluids.FluidStackTemplate;
+import mekanism.port.neo.fluids.FluidStackTemplate;
 import org.jspecify.annotations.Nullable;
 
 /// Base class for defining ItemStack to fluid recipes with an optional item output.

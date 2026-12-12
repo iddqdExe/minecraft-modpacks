@@ -11,7 +11,7 @@ import mekanism.api.text.IHasTextComponent;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
+import mekanism.port.neo.network.codec.NeoForgeStreamCodecs;
 import org.jspecify.annotations.Nullable;
 
 /// Immutable class representing an enum based module config (name and enum value).

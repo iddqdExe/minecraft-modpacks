@@ -10,10 +10,10 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.fml.LogicalSide;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
+import mekanism.port.fml.LogicalSide;
+import mekanism.port.neo.common.NeoForge;
+import mekanism.port.neo.event.entity.EntityTeleportEvent;
+import mekanism.port.neo.transfer.access.ItemAccess;
 import org.jspecify.annotations.Nullable;
 
 /// Base Mekanism extension of the [EntityTeleportEvent].

@@ -16,7 +16,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemInstance;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
+import mekanism.port.neo.registries.datamaps.DataMapType;
 import org.jspecify.annotations.Nullable;
 
 /// Simple interface to provide helpers for objects that hold references to chemicals.

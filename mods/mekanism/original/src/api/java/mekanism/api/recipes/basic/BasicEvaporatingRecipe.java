@@ -15,8 +15,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.neoforged.neoforge.fluids.FluidStackTemplate;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import mekanism.port.neo.fluids.FluidStackTemplate;
+import mekanism.port.neo.registries.DeferredHolder;
 
 public class BasicEvaporatingRecipe extends BasicFluidToFluidRecipe<EvaporatingBookCategory, EvaporatingBookInfo> {
 

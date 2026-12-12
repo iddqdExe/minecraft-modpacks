@@ -5,7 +5,7 @@ import java.util.Objects;
 import mekanism.api.recipes.MekanismRecipeTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import mekanism.port.neo.registries.DeferredHolder;
 
 /// Represents a compressing recipe display where two inputs are combined in a specific order to create a result, with the secondary input potentially being consumed each
 /// tick.

@@ -2,7 +2,7 @@ package mekanism.api.recipes.vanilla_input;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeInput;
-import net.neoforged.neoforge.fluids.FluidStack;
+import mekanism.port.neo.fluids.FluidStack;
 
 /// Represents a recipe input that for fluid inputs.
 ///

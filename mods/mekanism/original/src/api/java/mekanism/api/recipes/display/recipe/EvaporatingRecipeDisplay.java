@@ -5,7 +5,7 @@ import java.util.Objects;
 import mekanism.api.recipes.MekanismRecipeTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import mekanism.port.neo.registries.DeferredHolder;
 
 /// Represents an evaporating recipe display where a singular input produces a result.
 ///

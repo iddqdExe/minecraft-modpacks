@@ -6,7 +6,7 @@ import mekanism.api.recipes.MekanismRecipeTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import mekanism.port.neo.registries.DeferredHolder;
 
 /// Represents a crystallizer recipe display where a singular input produces a result, with an optional extra type info being displayed.
 ///

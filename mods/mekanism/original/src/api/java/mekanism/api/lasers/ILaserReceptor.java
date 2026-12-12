@@ -1,6 +1,6 @@
 package mekanism.api.lasers;
 
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 
 /// Expose this as a capability on your TileEntity to handle what happens when a laser hits it.
 public interface ILaserReceptor {

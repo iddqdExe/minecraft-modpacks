@@ -12,7 +12,7 @@ import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.item.crafting.display.DisplayContentsFactory;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplayContext;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import mekanism.port.neo.registries.DeferredHolder;
 
 /// Slot display that shows all chemicals in a given tag.
 ///
@@ -21,7 +21,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 /// @param tag The tag to be displayed.
 ///
 /// @see net.minecraft.world.item.crafting.display.SlotDisplay.TagSlotDisplay
-/// @see net.neoforged.neoforge.fluids.crafting.display.FluidTagSlotDisplay
+/// @see mekanism.port.neo.fluids.crafting.display.FluidTagSlotDisplay
 /// @since 10.8.0
 public record ChemicalTagSlotDisplay(TagKey<Chemical> tag) implements SlotDisplay {
 

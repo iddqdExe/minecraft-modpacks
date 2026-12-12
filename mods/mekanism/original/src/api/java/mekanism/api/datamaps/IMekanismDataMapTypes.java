@@ -18,8 +18,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.registries.datamaps.AdvancedDataMapType;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
+import mekanism.port.neo.registries.datamaps.AdvancedDataMapType;
+import mekanism.port.neo.registries.datamaps.DataMapType;
 import org.jspecify.annotations.Nullable;
 
 /// Helper class to provide access to Mekanism's data map types.

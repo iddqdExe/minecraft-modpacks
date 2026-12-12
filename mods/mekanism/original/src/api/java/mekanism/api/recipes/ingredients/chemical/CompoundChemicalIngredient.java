@@ -9,15 +9,15 @@ import mekanism.api.chemical.ChemicalResource;
 import mekanism.api.recipes.ingredients.creator.IChemicalIngredientCreator;
 import mekanism.api.recipes.ingredients.creator.IngredientCreatorAccess;
 import net.minecraft.core.Holder;
-import net.neoforged.neoforge.common.crafting.CompoundIngredient;
-import net.neoforged.neoforge.common.util.NeoForgeExtraCodecs;
+import mekanism.port.neo.common.crafting.CompoundIngredient;
+import mekanism.port.neo.common.util.NeoForgeExtraCodecs;
 import org.jspecify.annotations.Nullable;
 
 /// Base Chemical ingredient implementation that matches if any of the child ingredients match. This type additionally represents the array notation used in
 /// [mekanism.api.recipes.ingredients.creator.IChemicalIngredientCreator#codec][mekanism.api.recipes.ingredients.creator.IChemicalIngredientCreator#codec] internally.
 ///
 /// @see CompoundIngredient CompoundIngredient, its item equivalent
-/// @see net.neoforged.neoforge.fluids.crafting.CompoundFluidIngredient CompoundFluidIngredient, its fluid equivalent
+/// @see mekanism.port.neo.fluids.crafting.CompoundFluidIngredient CompoundFluidIngredient, its fluid equivalent
 /// @since 10.6.0
 public non-sealed class CompoundChemicalIngredient extends ChemicalIngredient {
 

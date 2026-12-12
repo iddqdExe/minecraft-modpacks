@@ -25,9 +25,9 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidStackTemplate;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import mekanism.port.neo.fluids.FluidStack;
+import mekanism.port.neo.fluids.FluidStackTemplate;
+import mekanism.port.neo.registries.DeferredHolder;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.Nullable;
 

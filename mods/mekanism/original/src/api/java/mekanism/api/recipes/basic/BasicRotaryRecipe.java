@@ -15,9 +15,9 @@ import mekanism.api.recipes.ingredients.chemical.display.ChemicalStackSlotDispla
 import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidStackTemplate;
-import net.neoforged.neoforge.fluids.crafting.display.FluidStackSlotDisplay;
+import mekanism.port.neo.fluids.FluidStack;
+import mekanism.port.neo.fluids.FluidStackTemplate;
+import mekanism.port.neo.fluids.crafting.display.FluidStackSlotDisplay;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.Nullable;
 

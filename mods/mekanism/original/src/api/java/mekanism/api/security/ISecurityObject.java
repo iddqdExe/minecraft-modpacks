@@ -1,7 +1,7 @@
 package mekanism.api.security;
 
 import java.util.function.Supplier;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 /// Expose this as a capability on items, entities, or block entities to represent it is an object that have "security". It is **IMPORTANT** to make sure that if you
