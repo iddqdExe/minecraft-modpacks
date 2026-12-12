@@ -6,4 +6,3 @@ test/java/mekanism/api/TagMatchesTest.java	testBabyParchedBlacklist	Провер
 test/java/mekanism/api/TagMatchesTest.java	testBabySkeletonBlacklist	Проверяет BabyType из модуля Additions, вне импорта ядра.
 test/java/mekanism/api/TagMatchesTest.java	testBabyStrayBlacklist	Проверяет BabyType из модуля Additions, вне импорта ядра.
 test/java/mekanism/api/TagMatchesTest.java	testBabyWitherSkeletonBlacklist	Проверяет BabyType из модуля Additions, вне импорта ядра.
-gameTest/java/mekanism/common/tests/component/ItemPropertiesTest.java	validateSideConfigs#GeneratorsBlocks	Частично. Ветка GeneratorsBlocks требует не включённого в порт модуля Generators. Для MekanismBlocks проверка выполняется полностью.

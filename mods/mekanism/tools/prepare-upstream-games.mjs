@@ -97,9 +97,7 @@ function adapt(path) {
       .replace(/        reg\.addClientProvider[\s\S]*?^        }\)\);\n/m, '');
   }
   if (path.endsWith('/ItemPropertiesTest.java')) {
-    assert(readFileSync('tools/upstream-test-exclusions.tsv', 'utf8').includes('validateSideConfigs#GeneratorsBlocks'));
-    src = src.replace('import mekanism.generators.common.registries.GeneratorsBlocks;\n', '')
-      .replace('            validateSideConfigs(helper, GeneratorsBlocks.BLOCKS.getPrimaryEntries());\n', '');
+    assert(src.includes('validateSideConfigs(helper, GeneratorsBlocks.BLOCKS.getPrimaryEntries());'));
     assert(src.includes('validateSideConfigs(helper, MekanismBlocks.BLOCKS.getPrimaryEntries());'));
   }
   save(path, src);
