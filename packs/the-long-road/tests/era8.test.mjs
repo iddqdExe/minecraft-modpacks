@@ -17,6 +17,13 @@ const trials = ['cold_eye', 'lost_eye', 'rogue_eye', 'evil_eye', 'corrupted_eye'
   'black_eye', 'witch_eye', 'old_eye', 'nether_eye', 'undead_eye', 'cursed_eye'];
 const eyes = [...wins, ...trials];
 
+test('книга объясняет активацию и повторное использование путевого компаса', () => {
+  const { description } = quest('eyes');
+  for (const step of [/компас/i, /основную руку/i, /вторую.*пустой/i, /присев/i, /выберите цель/i, /держите компас/i]) {
+    assert.match(description, step);
+  }
+});
+
 test('19 квестов связаны с вратами 7. Все испытания доступны независимо друг от друга', () => {
   const names = list();
   assert.deepEqual(names.sort(), [...eyes, 'eyes', 'dragon', 'gate'].sort());
