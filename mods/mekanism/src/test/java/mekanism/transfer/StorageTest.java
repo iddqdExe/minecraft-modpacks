@@ -131,13 +131,25 @@ class StorageTest {
             tx.commit();
         }
         assertEquals(1, changes.get());
+        assertThrows(IllegalArgumentException.class, () -> tank.setContents(redstone, tank.amountAsLong() - 1001, null));
+        assertEquals(redstone.toStack(1000), tank.resource().toStack(tank.amountAsInt()));
+    }
+
+    @Test
+    void reducedTankCapacityPreservesSavedExcessAndAllowsDraining() {
+        var tank = BasicChemicalTank.createAllValid(1000, null);
         var oversized = BasicChemicalTank.createAllValid(1001, null);
         oversized.setContents(redstone, 1001, null);
         var out = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, access);
         oversized.serialize(out);
         var in = TagValueInput.create(ProblemReporter.DISCARDING, access, out.buildResult());
-        assertThrows(IllegalArgumentException.class, () -> tank.deserialize(in));
-        assertThrows(IllegalArgumentException.class, () -> tank.setContents(redstone, tank.amountAsLong() - 1001, null));
-        assertEquals(redstone.toStack(1000), tank.resource().toStack(tank.amountAsInt()));
+        tank.deserialize(in);
+        assertEquals(redstone.toStack(1001), tank.resource().toStack(tank.amountAsInt()));
+        try (var tx = Transaction.openOuter()) {
+            assertEquals(0, tank.insert(redstone, 1, TransactionContext.of(tx), AutomationType.INTERNAL));
+            assertEquals(1, tank.extract(redstone, 1, TransactionContext.of(tx), AutomationType.INTERNAL));
+            tx.commit();
+        }
+        assertEquals(1000, tank.amountAsLong());
     }
 }
