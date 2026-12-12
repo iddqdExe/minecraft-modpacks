@@ -151,6 +151,26 @@ test('ядро машин 2 — вокруг латунного корпуса C
   }
 });
 
+const furnaceKey = { b: '#c:player_workstations/furnaces', s: 'oritech:magnetic_coil', a: 'create:brass_casing' };
+
+test('базовый генератор требует латунный корпус до появления стали', () => {
+  assert.deepEqual(recipe('oritech', 'crafting/basicgen'), {
+    type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['as ', 'fbf', ' c '],
+    key: { ...furnaceKey, c: '#c:ingots/copper', f: '#c:ingots/nickel' },
+    result: { id: 'oritech:basic_generator' },
+  });
+});
+
+for (const [name, material] of [['electricfurnace', '#c:silicon'], ['electricfurnacealt', '#c:ingots/platinum']]) {
+  test(`электропечь с ${material} требует латунный корпус`, () => {
+    assert.deepEqual(recipe('oritech', `crafting/${name}`), {
+      type: 'minecraft:crafting_shaped', category: 'misc', pattern: ['as ', 'mbc', 'f f'],
+      key: { ...furnaceKey, c: '#c:ingots/electrum', f: '#c:ingots/copper', m: material },
+      result: { id: 'oritech:powered_furnace' },
+    });
+  });
+}
+
 test('мотор руками — точный механизм, чугун, никель и катушка, без стали', () => {
   const r = recipe('oritech', 'motor');
   assert.deepEqual(r.pattern, [' s ', 'wcw', 'wpw']);

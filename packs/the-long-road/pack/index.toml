@@ -235,12 +235,24 @@ file = "datapacks/sbs-core/data/oritech/recipe/assembler/motor.json"
 hash = "62d5ca7177795f55aba5c62d8433d5b1d52acab73f8f8eb1336b097a2ac5d062"
 
 [[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/crafting/basicgen.json"
+hash = "7491476774c93d6922120275744d45a8a2e020fde90089da3ec431f3631edfbb"
+
+[[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/crafting/core2.json"
 hash = "7f24d783df766fc7ae465a49b5d3a128c2571c29d9d601937e54a809e332c6d0"
 
 [[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/crafting/core2alt.json"
 hash = "44936ac99b4b112a72feb778240418ebebe33ffd3705c4ee20dc77d8ff126075"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/crafting/electricfurnace.json"
+hash = "03b3d7ed2fc7eb06ad45de044879ce564f26499668eb971d198fda4a9320937f"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/crafting/electricfurnacealt.json"
+hash = "b73181198a95c6c4be0a4ab09364c666531ee69cdce7aa3d19ad6956f4afea45"
 
 [[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/foundry/alloy/netherite.json"

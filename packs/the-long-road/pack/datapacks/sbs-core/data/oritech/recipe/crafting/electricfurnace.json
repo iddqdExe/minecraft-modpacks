@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": "create:brass_casing",
+    "b": "#c:player_workstations/furnaces",
+    "c": "#c:ingots/electrum",
+    "f": "#c:ingots/copper",
+    "m": "#c:silicon",
+    "s": "oritech:magnetic_coil"
+  },
+  "pattern": [
+    "as ",
+    "mbc",
+    "f f"
+  ],
+  "result": {
+    "id": "oritech:powered_furnace"
+  }
+}
