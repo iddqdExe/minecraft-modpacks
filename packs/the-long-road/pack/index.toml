@@ -203,8 +203,32 @@ file = "datapacks/sbs-core/data/minecraft/worldgen/placed_feature/ore_iron_upper
 hash = "f42fcbf7827e235a415243c3599705aaf5544b9d5aa5aa20ea3378f39799df10"
 
 [[files]]
+file = "datapacks/sbs-core/data/oritech/advancement/recipes/misc/steel_ingot.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/assembler/motor.json"
+hash = "62d5ca7177795f55aba5c62d8433d5b1d52acab73f8f8eb1336b097a2ac5d062"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/crafting/core2.json"
+hash = "7f24d783df766fc7ae465a49b5d3a128c2571c29d9d601937e54a809e332c6d0"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/crafting/core2alt.json"
+hash = "44936ac99b4b112a72feb778240418ebebe33ffd3705c4ee20dc77d8ff126075"
+
+[[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/foundry/alloy/netherite.json"
 hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/magnetic_coil.json"
+hash = "2b7574a74933679a3f222ed00ae447370f6e06e46bec90dd63b7d96c89fdaa27"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/motor.json"
+hash = "b3cb029507924efc37ed30b8f27a6e0001d07e6d09bfd4de5ec5d10f424bdc8c"
 
 [[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/pulverizer/diamondore.json"
@@ -269,6 +293,14 @@ hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
 [[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/refinery/rawsheol/platinum.json"
 hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/steel_ingot.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/powah/recipe/crafting/dielectric_casing.json"
+hash = "09519507940f09f0b5c190cac1cad552cfb9339352e76ce282933710e7e4c5d0"
 
 [[files]]
 file = "datapacks/sbs-core/data/powah/recipe/energizing/uraninite_from_ore.json"

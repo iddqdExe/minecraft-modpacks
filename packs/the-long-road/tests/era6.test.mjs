@@ -76,3 +76,51 @@ test('нет пути ×6–9 через нефтезавод и литейно�
   for (const m of METALS) assert.deepEqual(recipe('oritech', `refinery/rawsheol/${m}`), REMOVER, m);
   assert.deepEqual(recipe('oritech', 'foundry/alloy/netherite'), REMOVER);
 });
+
+const noSteel = (r, name) => assert.doesNotMatch(JSON.stringify(r), /#c:ingots\/steel/, name);
+
+test('ядро машин 2 — вокруг латунного корпуса Create', () => {
+  for (const [name, frame] of [['crafting/core2', '#c:ingots/copper'], ['crafting/core2alt', '#c:ingots/iron']]) {
+    const r = recipe('oritech', name);
+    assert.deepEqual(r.pattern, ['sss', 'scs', 'sss'], name);
+    assert.deepEqual(r.key, { c: 'create:brass_casing', s: frame }, name);
+    assert.deepEqual(r.result, { id: 'oritech:machine_core_2' }, name);
+  }
+});
+
+test('мотор руками — точный механизм, чугун, никель и катушка, без стали', () => {
+  const r = recipe('oritech', 'motor');
+  assert.deepEqual(r.pattern, [' s ', 'wcw', 'wpw']);
+  assert.deepEqual(r.key, { s: '#c:ingots/nickel', w: '#c:ingots/cast_iron', c: 'oritech:magnetic_coil', p: 'create:precision_mechanism' });
+  assert.deepEqual(r.result, { id: 'oritech:motor' });
+  noSteel(r, 'motor');
+});
+
+test('катушка руками — никель и чугун, без стали', () => {
+  const r = recipe('oritech', 'magnetic_coil');
+  assert.deepEqual(r.pattern, ['iii', 'ccc', 'iii']);
+  assert.deepEqual(r.key, { c: '#c:ingots/cast_iron', i: '#c:ingots/nickel' });
+  assert.deepEqual(r.result, { count: 4, id: 'oritech:magnetic_coil' });
+  noSteel(r, 'magnetic_coil');
+});
+
+test('сборщик — 2 мотора из одного точного механизма', () => {
+  const r = recipe('oritech', 'assembler/motor');
+  assert.equal(r.type, 'oritech:assembler');
+  assert.deepEqual(r.itemInputs, ['create:precision_mechanism', '#c:ingots/steel', '#c:ingots/nickel', 'oritech:magnetic_coil']);
+  assert.deepEqual(r.itemResults, [{ count: 2, id: 'oritech:motor' }]);
+  assert.equal(r.time, 24);
+});
+
+test('диэлектрический корпус Powah — латунный корпус и чугун вместо железа', () => {
+  const r = recipe('powah', 'crafting/dielectric_casing');
+  assert.deepEqual(r.pattern, ['ihi', 'vbv', 'ihi']);
+  assert.deepEqual(r.key, { h: 'powah:dielectric_rod_horizontal', v: 'powah:dielectric_rod', i: '#c:ingots/cast_iron', b: 'create:brass_casing' });
+  assert.doesNotMatch(JSON.stringify(r), /minecraft:iron_ingot/);
+});
+
+test('сталь не в верстаке: рецепт и его достижение убраны, литейная печь не тронута', () => {
+  assert.deepEqual(recipe('oritech', 'steel_ingot'), REMOVER);
+  assert.deepEqual(readJson(path.join(data, 'oritech', 'advancement', 'recipes', 'misc', 'steel_ingot.json')), REMOVER);
+  assert.equal(fs.existsSync(path.join(data, 'oritech', 'recipe', 'foundry', 'alloy', 'steel.json')), false);
+});

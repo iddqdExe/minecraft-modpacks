@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "h": "powah:dielectric_rod_horizontal",
+    "i": "#c:ingots/cast_iron",
+    "v": "powah:dielectric_rod",
+    "b": "create:brass_casing"
+  },
+  "pattern": [
+    "ihi",
+    "vbv",
+    "ihi"
+  ],
+  "result": {
+    "id": "powah:dielectric_casing"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "s": "#c:ingots/nickel",
+    "w": "#c:ingots/cast_iron",
+    "c": "oritech:magnetic_coil",
+    "p": "create:precision_mechanism"
+  },
+  "pattern": [
+    " s ",
+    "wcw",
+    "wpw"
+  ],
+  "result": {
+    "id": "oritech:motor"
+  }
+}
