@@ -22,6 +22,7 @@ import mekanism.common.tile.machine.TileEntityElectrolyticSeparator;
 import mekanism.common.tile.machine.TileEntityResistiveHeater;
 import mekanism.common.tile.machine.TileEntityRotaryCondensentrator;
 import mekanism.common.tile.qio.TileEntityQIODashboard;
+import mekanism.common.tile.qio.TileEntityQIORedstoneAdapter;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerConnection;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerContext;
@@ -124,6 +125,7 @@ record MachineMenuChecks(ClientGameTestContext context, TestDedicatedServerConte
         var button = server.computeOnServer(s -> {
             var tile = tile(connection.getServerLevel(), pos);
             MachineFixtures.contents(tile, false);
+            MachineFixtures.stats(tile, type);
             return Button.forMachine(type, tile);
         });
         if (button != null) {
@@ -149,6 +151,7 @@ record MachineMenuChecks(ClientGameTestContext context, TestDedicatedServerConte
             var models = c.getModelManager().getBlockStateModelSet();
             if (models.get(c.level.getBlockState(pos)) == models.missingModel()) throw new AssertionError("Нет модели " + block);
             MachineFixtures.contents(tile(c.level, pos), false);
+            MachineFixtures.stats(tile(c.level, pos), type);
             return gui.getClass().getSimpleName();
         });
         String phase = reopened ? "after" : "before";
@@ -211,6 +214,7 @@ record MachineMenuChecks(ClientGameTestContext context, TestDedicatedServerConte
                 case "security_desk" -> new Button(73, 121, SecurityMode.PUBLIC, SecurityMode.PRIVATE,
                         t -> ((TileEntitySecurityDesk) t).getFreq().getSecurity());
                 case "qio_dashboard" -> new Button(-13, 72, true, false, t -> ((TileEntityQIODashboard) t).shiftClickIntoFrequency());
+                case "qio_redstone_adapter" -> new Button(16, 71, false, true, t -> ((TileEntityQIORedstoneAdapter) t).isInverted());
                 case "laser_amplifier" -> new Button(RIGHT, 120, RedstoneOutput.OFF, RedstoneOutput.ENTITY_DETECTION,
                         t -> ((TileEntityLaserAmplifier) t).getOutputMode());
                 case "rotary_condensentrator" -> new Button(13, 13, false, true, t -> ((TileEntityRotaryCondensentrator) t).getMode());

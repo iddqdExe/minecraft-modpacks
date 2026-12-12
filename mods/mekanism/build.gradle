@@ -184,6 +184,14 @@ tasks.named('test') {
 tasks.named('check') { dependsOn verifyJar, 'verifyMekanismData', 'portTest' }
 
 def testServerEula = true
+// В среде разработки сканеру @ContainerSync нужны оба корня мода.
+// Без классов поля меню мультиблоков не передаются клиенту.
+loom.mods {
+    mekanism {
+        sourceSet sourceSets.main
+    }
+}
+
 fabricApi {
     configureTests {
         createSourceSet = true
