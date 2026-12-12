@@ -21,6 +21,7 @@ import static net.minecraft.world.InteractionHand.MAIN_HAND;
 
 public final class PortalFixture {
 	public static Component lastOverlay;
+	public static Component lastMessage;
 	final ServerLevel level;
 	final ServerPlayer player;
 	final BlockPos base;

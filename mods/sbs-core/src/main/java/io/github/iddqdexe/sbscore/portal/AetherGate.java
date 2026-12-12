@@ -16,6 +16,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.scores.Objective;
+import net.minecraft.world.scores.ScoreHolder;
+import net.minecraft.world.scores.Scoreboard;
+import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 
 public final class AetherGate {
 	private static final Identifier ISLES = Identifier.parse("aether_ii:aether_holy_isles");
@@ -52,11 +56,32 @@ public final class AetherGate {
 		if (level instanceof ServerLevel server) {
 			if (water) {
 				player.sendOverlayMessage(Component.translatable("message.sbs_core.aether_core"));
-			} else if (server.mayInteract(player, pos) && open(server, shape)) {
+			} else if (server.mayInteract(player, pos) && meetsRequirements(server, player) && open(server, shape)) {
 				stack.consume(1, player);
 			}
 		}
 		return InteractionResult.SUCCESS;
+	}
+
+	// Достижения принадлежат миру. Читаем их заново перед каждым открытием, не создавая цель или счета.
+	private static boolean meetsRequirements(ServerLevel level, Player player) {
+		var board = level.getScoreboard();
+		var tech = board.getObjective("tlr_tech");
+		boolean five = completed(board, tech, "#five");
+		boolean reactor = completed(board, tech, "#reactor");
+		if (five && reactor) return true;
+
+		String key = "message.sbs_core.aether_requires_both";
+		if (five) key = "message.sbs_core.aether_requires_reactor";
+		if (reactor) key = "message.sbs_core.aether_requires_five";
+		player.sendSystemMessage(Component.translatable(key));
+		return false;
+	}
+
+	private static boolean completed(Scoreboard board, Objective tech, String name) {
+		if (tech == null || tech.getCriteria() != ObjectiveCriteria.DUMMY) return false;
+		var score = board.getPlayerScoreInfo(ScoreHolder.forNameOnly(name), tech);
+		return score != null && score.value() == 1;
 	}
 
 	private static PortalShapeAccess findFrame(Level level, BlockPos clicked, Direction face) {

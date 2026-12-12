@@ -56,6 +56,7 @@ public class CoreRecipeTest {
 		var gold = new ItemStack(Items.GOLD_INGOT);
 		var core = craft(h, "teleportation_core", pearl, atomic, pearl, gold, new ItemStack(Items.DIAMOND), gold, pearl, atomic, pearl);
 		var f = new PortalFixture(h);
+		new TechScores(f.player).prepare(1, 1);
 		f.frame();
 		f.use(core);
 		h.assertTrue(f.open() && core.isEmpty(), "Ядро с верстака не открыло портал");

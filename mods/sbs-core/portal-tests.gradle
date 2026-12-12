@@ -1,6 +1,8 @@
 def suite = providers.gradleProperty('portalTests').get()
-def scenarios = [both: 'PortalTests', aether: 'AetherOnlyTests', mekanism: 'NoAetherTests', none: 'NoAetherTests']
+def scenarios = [both: 'PortalTests', aether: 'AetherOnlyTests', mekanism: 'NoAetherTests', none: 'NoAetherTests',
+		save: 'TechPersistenceTest', load: 'TechPersistenceTest']
 if (!scenarios.containsKey(suite)) throw new GradleException("Неизвестный набор: ${suite}")
+def worldDir = suite in ['save', 'load'] ? 'checkpoint' : suite
 
 fabricApi {
 	configureTests {
@@ -18,7 +20,7 @@ sourceSets.gametest {
 }
 
 def tests = [scenarios[suite]]
-if (suite == 'both') tests.add('CoreRecipeTest')
+if (suite == 'both') tests.addAll(['CoreRecipeTest', 'TechTests'])
 def entries = groovy.json.JsonOutput.toJson(tests.collect { "io.github.iddqdexe.sbscore.portal.test.${it}" })
 tasks.named('processGametestResources') {
 	inputs.property 'suite', suite
@@ -36,7 +38,7 @@ if (suite != 'both') sourceSets.gametest.java.exclude '**/CoreRecipeTest.java', 
 
 def original = providers.systemProperty('aether.original').orNull
 loom.runs.named('gameTest') {
-	runDir "build/portal/${suite}"
+	runDir "build/portal/${worldDir}"
 	vmArg '-Djava.awt.headless=true'
 	vmArg '-Dnitrogen.offline=true'
 	vmArg "-Dsbs.portalTests=${suite}"
@@ -47,7 +49,7 @@ loom.runs.named('gameTest') {
 
 // Ванильный always_pass проходит, даже если наш тестовый мод не загрузился.
 tasks.named('runGameTest') {
-	def report = layout.buildDirectory.file("portal/${suite}/reports/results.xml").get().asFile
+	def report = layout.buildDirectory.file("portal/${worldDir}/reports/results.xml").get().asFile
 	doFirst { report.delete() }
 	doLast {
 		def xml = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(report)
