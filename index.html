@@ -10,14 +10,16 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:description" content="Пять общих жизней. Десять эпох. Выберите свой путь в Край и отправляйтесь в дорогу вместе.">
-  <meta property="og:image" content="https://iddqdexe.github.io/minecraft-modpacks/assets/share.jpg">
+  <meta property="og:image" content="https://iddqdexe.github.io/minecraft-modpacks/assets/share.jpg?v=2">
   <meta property="og:url" content="https://iddqdexe.github.io/minecraft-modpacks/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="./assets/camp.svg">
-  <link rel="preload" as="image" href="assets/valley.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/valley.webp" media="(aspect-ratio > 7/5)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/valley-tablet.webp" media="(9/10 < aspect-ratio <= 7/5)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/valley-phone.webp" media="(max-aspect-ratio:9/10)" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/golos-text-cyrillic.woff2">
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script type="module" src="app.js?v=2"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -42,79 +44,98 @@
         <img src="assets/camp.svg" alt="" width="42" height="42"><span>The Long Road</span>
       </a>
       <nav id="nav" aria-label="Разделы сайта">
-        <a href="#home" aria-current="location">О сборке</a>
-        <a href="#eras">Эпохи</a>
-        <a href="#eyes">Испытания</a>
+        <a href="#home" aria-current="location">Пролог</a>
+        <a href="#eras">Карта квестов</a>
+        <a href="#eyes">Путь в Край</a>
         <a href="#install">Установка</a>
       </nav>
       <div class="utilities">
         <button id="sound" type="button" aria-pressed="false" aria-label="Звуки мира" title="Включить звуки мира">
           <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         </button>
-        <a class="github" href="https://github.com/iddqdExe/minecraft-modpacks/tree/the-long-road-rc08" target="_blank" rel="noopener" aria-label="Исходники на GitHub">
-          <svg class="ico"><use href="#i-hub"/></svg><span>GitHub</span><svg class="ico"><use href="#i-go"/></svg>
-        </a>
+        <a class="btn gold" href="#install"><svg class="ico"><use href="#i-download"/></svg>Скачать</a>
         <button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg class="ico"><use href="#i-menu"/></svg></button>
       </div>
     </div>
+    <div class="odometer"><div id="distance"></div></div>
   </header>
+  <canvas id="dust" aria-hidden="true"></canvas>
   <main>
-    <section id="home" class="hero" aria-label="О сборке">
-      <div id="landscape" aria-hidden="true"><img src="assets/valley.webp" fetchpriority="high" width="1938" height="812" alt="" class="world visible"></div>
-      <div class="veil"></div>
-      <div id="motes" aria-hidden="true"></div>
-      <div class="wrap hero-inner">
+    <section id="home" class="hero" aria-label="Пролог">
+      <div class="hero-view">
+        <picture id="landscape">
+          <source media="(max-aspect-ratio: 9/10)" srcset="assets/valley-phone.webp">
+          <source media="(max-aspect-ratio:7/5)" srcset="assets/valley-tablet.webp">
+          <img src="assets/valley.webp" fetchpriority="high" width="2400" height="1350" alt="Двое путешественников на краю долины. Вдалеке видны мосты и мельница.">
+        </picture>
+        <div class="veil"></div>
         <div class="intro">
-          <div class="eyebrow"><span class="light"></span>Minecraft Java 26.3 <b>·</b> Fabric <b>·</b> RC08</div>
-          <h1><img src="assets/title.svg" alt="The Long Road" width="550" height="236"></h1>
-          <p>Выживание для двоих в мире Minecraft.<br>От первого кремня до реакторов и&nbsp;парящих островов Эфира.</p>
-          <div class="actions">
-            <a class="btn gold" href="#install"><svg class="ico"><use href="#i-download"/></svg>Скачать сборку</a>
-            <a class="btn glass" href="#eras"><svg class="ico"><use href="#i-map"/></svg>Карта эпох</a>
-          </div>
+          <div class="eyebrow"><i></i>Minecraft Java 26.3 <b>✦</b> Fabric <i></i></div>
+          <h1><picture><source media="(max-width:680px)" srcset="assets/title.svg"><img src="assets/wordmark.svg" alt="The Long Road" width="934" height="127"></picture></h1>
+          <p>Два игрока. Пять жизней. Десять эпох.</p>
+          <a class="btn gold" href="#oath"><svg class="ico"><use href="#i-map"/></svg>Начать путь</a>
         </div>
-        <div class="hero-foot">
-          <ul class="stats" aria-label="В сборке">
-            <li><img width="34" height="34" src="assets/heart.svg" alt=""><span><strong>5</strong> общих жизней</span></li>
-            <li><img width="34" height="34" src="assets/time.svg" alt=""><span><strong>10</strong> эпох</span></li>
-            <li><img width="34" height="34" src="assets/book.svg" alt=""><span><strong>109</strong> квестов</span></li>
-          </ul>
-          <div class="world-switch" role="group" aria-label="Панорамы миров">
-            <div class="world-status"><span id="world-name" aria-live="polite">Верхний мир</span><div id="steps"></div></div>
-            <button type="button" class="square" id="world-prev" aria-label="Предыдущий мир"><svg class="ico"><use href="#i-back"/></svg></button>
-            <button type="button" class="square" id="world-next" aria-label="Следующий мир"><svg class="ico"><use href="#i-next"/></svg></button>
+        <a class="scroll-hint" href="#oath"><span></span>Листайте, чтобы начать</a>
+        <div id="oath">
+          <div class="oath-story">
+            <div class="kicker">Пролог <b>◆</b> День первый</div>
+            <h2>Пять жизней<br>на двоих</h2>
+            <div id="hearts" role="img" aria-label="Пять общих жизней"></div>
+            <p>До темноты вам нужно укрытие. У одного в руках палка, у второго — кремень. Даже за первым поленом придётся идти вместе.</p>
+            <p>Если друг упадёт, успейте поднять его. Опоздаете — на двоих останется четыре жизни.</p>
           </div>
         </div>
       </div>
     </section>
-    <section id="eras" class="region">
-      <div class="wrap">
-        <div class="heading">
-          <div class="ornament" aria-hidden="true"><i></i></div>
-          <h2>Карта эпох</h2>
-          <p>Выберите эпоху и узнайте, что откроет вам путь дальше.</p>
-        </div>
-        <div id="timeline" role="tablist" aria-label="Эпохи"></div>
-        <div id="era" role="tabpanel" tabindex="0">
-          <div id="era-art"></div>
-          <div class="era-copy" aria-live="polite"></div>
-          <div class="pair">
-            <button class="square" id="era-prev" aria-label="Предыдущая эпоха"><svg class="ico"><use href="#i-back"/></svg></button>
-            <button class="square" id="era-next" aria-label="Следующая эпоха"><svg class="ico"><use href="#i-next"/></svg></button>
+    <section id="eras" aria-label="Карта квестов">
+      <div id="stage">
+        <div id="era-glow"></div>
+        <div class="expedition wrap">
+          <div class="chapter-bar">
+            <h2>Карта квестов</h2>
+            <button type="button" id="atlas"><svg class="ico"><use href="#i-book"/></svg>Все эпохи <span>· 109 квестов</span></button>
           </div>
+          <div id="era" role="tabpanel" tabindex="0">
+            <div id="exhibit">
+              <div id="era-no" aria-hidden="true">00</div>
+              <div class="orbit"><i></i><i></i></div>
+              <img src="assets/era-0.webp" loading="lazy" alt="" id="model-fallback">
+              <canvas id="model" aria-label="Объёмная модель эпохи"></canvas>
+              <div class="turn-hint" hidden><span>↔</span> Вращайте остров</div>
+            </div>
+            <div class="era-copy">
+              <div id="phase" class="kicker"></div>
+              <h3 id="era-title"></h3>
+              <p id="story"></p>
+              <div id="goals" aria-label="Опорные задания"></div>
+              <div class="chapter-actions">
+                <button id="journal" class="btn gold"><svg class="ico"><use href="#i-book"/></svg><span>Квесты эпохи</span></button>
+                <button id="unlock" aria-label="Цель эпохи"><svg class="ico"><use href="#i-lock"/></svg><span>Врата эпохи</span></button>
+                <div class="pair">
+                  <button class="square" id="era-prev" aria-label="Предыдущая эпоха"><svg class="ico"><use href="#i-back"/></svg></button>
+                  <button class="square" id="era-next" aria-label="Следующая эпоха"><svg class="ico"><use href="#i-next"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="timeline" role="tablist" aria-label="Эпохи"></div>
         </div>
-        <div class="trail-notes">
-          <article><img src="assets/heart.svg" alt="" width="46" height="46"><div><h3>Пять жизней на двоих</h3><p>Успейте поднять товарища после нокаута, и команда сохранит жизнь. Опоздаете — потеряете одну из пяти.</p></div></article>
-          <article><img src="assets/book.svg" alt="" width="46" height="46"><div><h3>Одна книга на двоих</h3><p>Пока один исследует пещеры, второй может наладить производство. Примите командный квест и заберите награду, чтобы открыть новую главу для обоих.</p></div></article>
+        <div id="crossing" aria-hidden="true">
+          <div id="dimension"></div>
+          <div class="world-caption wrap">
+            <div class="kicker"></div>
+            <h2></h2>
+            <p></p>
+          </div>
         </div>
       </div>
     </section>
     <section id="eyes" class="region">
       <div class="wrap">
         <div class="heading">
-          <div class="ornament" aria-hidden="true"><i></i></div>
+          <div class="kicker">Ваш маршрут <b>◆</b> Двенадцать Ок</div>
           <h2>Путь в Край</h2>
-          <p>Для портала нужны 12 разных Ок. Четыре дают за обязательные победы, ещё восемь вы выбираете сами.</p>
+          <p>Спланируйте поход к дракону. Четыре Ока дают за обязательные победы. Остальные восемь выберите вместе.</p>
         </div>
         <div class="planning">
           <div class="portal-area">
@@ -143,7 +164,7 @@
       <div class="wrap install-inner">
         <div class="install-copy">
           <div class="eyebrow"><span class="light"></span>Релиз-кандидат 08</div>
-          <h2>В дорогу!</h2>
+          <h2>Теперь ваш ход</h2>
           <p>Minecraft Java 26.3 <b>·</b> Fabric 0.20.1</p>
           <a class="btn gold" href="https://github.com/iddqdExe/minecraft-modpacks/releases/download/the-long-road-rc08/The-Long-Road-RC08.mrpack"><svg class="ico"><use href="#i-download"/></svg>Скачать сборку</a>
           <div class="size">.mrpack <b>·</b> 19,4 МБ</div>
@@ -171,6 +192,7 @@
     <div class="wrap footer-inner">
       <a href="#home" class="logo"><img src="assets/camp.svg" width="32" height="32" alt=""><span>The Long Road</span></a>
       <p>Неофициальная сборка для Minecraft.<br>Не связана с Mojang или Microsoft.</p>
+      <a class="text-link" href="https://github.com/iddqdExe/minecraft-modpacks/tree/the-long-road-rc08" target="_blank" rel="noopener"><svg class="ico"><use href="#i-hub"/></svg> GitHub</a>
       <button class="plain" id="credits">Об авторах</button>
       <a class="text-link" href="#home">Наверх <svg class="ico up"><use href="#i-next"/></svg></a>
     </div>
