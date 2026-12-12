@@ -39,6 +39,12 @@ import mekanism.client.gui.machine.GuiResistiveHeater;
 import mekanism.client.gui.machine.GuiRotaryCondensentrator;
 import mekanism.client.gui.machine.GuiSeismicVibrator;
 import mekanism.client.gui.machine.GuiSolarNeutronActivator;
+import mekanism.client.gui.qio.GuiQIODashboard;
+import mekanism.client.gui.qio.GuiQIODriveArray;
+import mekanism.client.gui.qio.GuiQIOExporter;
+import mekanism.client.gui.qio.GuiQIOImporter;
+import mekanism.client.gui.qio.GuiQIORedstoneAdapter;
+import mekanism.client.gui.qio.GuiQIOTileFrequencySelect;
 import mekanism.common.registries.MekanismContainerTypes;
 import net.minecraft.client.gui.screens.MenuScreens;
 
@@ -86,5 +92,12 @@ final class MachineScreens {
         MenuScreens.register(MekanismContainerTypes.DIGITAL_MINER_CONFIG.value(), GuiDigitalMinerConfig::new);
         MenuScreens.register(MekanismContainerTypes.BOILER_STATS.value(), GuiBoilerStats::new);
         MenuScreens.register(MekanismContainerTypes.MATRIX_STATS.value(), GuiMatrixStats::new);
+
+        MenuScreens.register(MekanismContainerTypes.QIO_DRIVE_ARRAY.value(), GuiQIODriveArray::new);
+        MenuScreens.register(MekanismContainerTypes.QIO_DASHBOARD.value(), GuiQIODashboard::new);
+        MenuScreens.register(MekanismContainerTypes.QIO_IMPORTER.value(), GuiQIOImporter::new);
+        MenuScreens.register(MekanismContainerTypes.QIO_EXPORTER.value(), GuiQIOExporter::new);
+        MenuScreens.register(MekanismContainerTypes.QIO_REDSTONE_ADAPTER.value(), GuiQIORedstoneAdapter::new);
+        MenuScreens.register(MekanismContainerTypes.QIO_FREQUENCY_SELECT_TILE.value(), GuiQIOTileFrequencySelect::new);
     }
 }
