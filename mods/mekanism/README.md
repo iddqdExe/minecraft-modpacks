@@ -79,7 +79,7 @@
 ## Подписки без источника событий
 
 `EventCoverageTest` сверяет этот список с подписками и публикациями в байткоде ядра и шимов.
-Для каждого события указан путь относительно `mekanism.port`. Обработчики ядра ожидают подключения на шаге 6.
+Для каждого события указан путь относительно `mekanism.port`. Остались два клиентских обработчика тумана.
 
 - `core.client.ViewportEvent$ComputeFogColor` — цвет тумана, клиентский обработчик.
 - `core.client.ViewportEvent$RenderFog` — плотность тумана, клиентский обработчик.
@@ -93,7 +93,14 @@
 | `TagsUpdatedEvent` и пустой химикат | `ChemicalLifecycle`, сервер, теги и отключение | `ChemicalLifecycleTest`, `MekanismDataTest` | Одиночная игра, удалённое подключение и Essential |
 | `BlockCapabilityCache`, bounding | `BlockApiCache`, наблюдатели до потери валидности | `cachedHandlesRespectDisabledSides`, `boundingBlockTracksMainAndSides` | Крупные многоблочные установки |
 | `onLoad`, выгрузка чанка | События загрузки блочных сущностей обеих сторон и выгрузки чанка сервера | `reloadIntermediary`, `inaccessibleNotUnloaded`, `middleChunkTransitions`, `persistentWorld` | Выгрузка на клиенте |
-| `IEventBus`, отмена и приоритет | Фазы Fabric, однократная подписка объекта на шину | `EventBusTest`, `EventCoverageTest` | Девять обработчиков из списка выше |
+| `IEventBus`, отмена и приоритет | Фазы Fabric, однократная подписка объекта на шину | `EventBusTest`, `EventCoverageTest` | Два обработчика тумана из списка выше |
+| `EntityTickEvent.Post` | После `tick` и `rideTick` в ServerLevel. Доза игрока по-прежнему обновляется через `PlayerTickEvent.Post` | `exposure` | Случайные эффекты дозы |
+| `EntityInvulnerabilityCheckEvent` | Результат базовой проверки неуязвимости с учётом тега радиации | `radiationImmunity` | Отдельная проверка Robit |
+| `LivingIncomingDamageEvent` | После разрешения Fabric, до щита. Модификатор MekaSuit получает остаток после ванильной брони | `scuba`, `armor` | Комбинации со сторонней бронёй |
+| `LivingFallEvent` | Сервер перед расчётом урона с учётом последнего импульса | `fall` | Взаимодействие с другими модами движения |
+| `LivingJumpEvent` | После успешного прыжка, включая клиентское предсказание | `jump` | Ввод BOOST на клиенте |
+| `PlayerEvent.BreakSpeed` | После ванильных множителей, позиция в пределах вызова из `getDestroyProgress` | `mining` | Удалённый клиент |
+| `RightClickBlock` | `UseBlockCallback` до `FirstUse`, раздельные решения для блока и предмета на сервере и клиенте | `cardboard`, `ClientUseMixinTest` | Реальный ввод и сторонние гаечные ключи |
 | Синхронизация рецептов | Согласование кодеков при входе и обновление индекса перед рассылкой Fabric | `MekanismDataTest`, `LateRecipe` при отказе и успехе `/reload` | Для нового рецепта кодек нужен на обеих сторонах при входе |
 | `DataMapsUpdatedEvent` | Серверный `DataMaps` требует объект `values`, журналирует ошибку и пропускает слой целиком | `DataMapLoaderTest`, `MekanismDataTest` | Синхронизация с клиентом |
 | Шесть `add_features` для руд и соли | `BiomeModifications`, тег `#mekanism:spawn_ores`, шаг `UNDERGROUND_ORES` | `normalOrePlacement` | Совместный стенд с Terralith и Tectonic |
@@ -157,6 +164,7 @@ node tools/verify-upstream.mjs
 .\gradlew.bat runGameTest -PcheckWorldData
 .\gradlew.bat runGameTest -PworldgenGameTest
 .\gradlew.bat runGameTest -PlineGameTest
+.\gradlew.bat runGameTest -PeventGameTest
 .\gradlew.bat test upstreamTest jar verifyInfuserJar
 .\gradlew.bat runGameTest -PupstreamGameTest
 .\gradlew.bat runGameTest
@@ -164,10 +172,14 @@ node tools/verify-upstream.mjs
 .\gradlew.bat runGameTest -Pcheckpoint=resume
 ```
 
-`test` проверяет 16 приёмочных и 6 новых сценариев, `portTest` — 24 проверки адаптеров.
+`test` проверяет 16 приёмочных и 7 новых сценариев, `portTest` — 24 проверки адаптеров.
 Полный `build` включает оба набора, `upstreamTest`, обычные 20 GameTest и сверку 7 321
 ресурса в jar (7 319 исходных, включая преобразованные, и два для вёдер). Все серверные прогоны изолированы под `build/gametest`.
 
+- `events` запускает [восемь проверок игровых событий](src/eventGameTest/java/mekanism/port/tests/GameplayTests.java)
+  с обработчиками ядра и без дополнительных модов стенда. Тестовый миксин считает реальные вызовы
+  `RadiationEntity.update` без подмены выдачи дозы. `ClientUseMixinTest` проверяет только загрузку
+  преобразованного класса клиента в JUnit. Оконная проверка экипировки и кликов не проводилась.
 - `data` проверяет 1 968 рецептов, отсутствие неполных рецептов, 2 063 достижения, data map,
   holder химиката и индекс синхронизации крафта, переплавки и типов Mekanism до и после `/reload`.
   В пакете `mekanism_gametest` намеренно ошибочны два слоя. При запуске и после перезагрузки
