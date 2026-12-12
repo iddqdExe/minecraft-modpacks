@@ -77,7 +77,10 @@ final class MachineFixtures {
         new Builders.SPSBuilder() {
             void place() { build(level, sps, false); }
         }.place();
-        targets.put("sps_casing", sps.offset(3, 2, 0));
+        // На передней грани стекло, а в середине нижнего ребра корпус SPS.
+        var spsCasing = sps.offset(3, 0, 0);
+        if (!level.getBlockState(spsCasing).is(MekanismBlocks.SPS_CASING.defaultState().getBlock())) throw new AssertionError("Нет корпуса SPS");
+        targets.put("sps_casing", spsCasing);
         return targets;
     }
 
