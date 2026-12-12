@@ -100,16 +100,19 @@ enum Destination {
 			return first.getWorldPos(28, 2, 21).immutable();
 		}
 		if (this == SENTRY) {
-			// Первая деталь руин — зал босса. Ищем надземную часть либо верхний пролёт лестницы.
+			// На краю острова порт может построить вестибюль без лестницы и надземных руин.
+			BlockPos lobby = null;
 			BlockPos stairs = null;
 			for (var piece : pieces) {
 				if (!(piece instanceof TemplateStructurePiece template)) continue;
 				var center = piece.getBoundingBox().getCenter();
 				if (template.templateName.startsWith("aether_ii:sentry_ruins/surface_ruins/")) return center;
+				if (template.templateName.equals("aether_ii:sentry_ruins/lobby")) lobby = center;
 				if (template.templateName.equals("aether_ii:sentry_ruins/staircase")
 						&& (stairs == null || stairs.getY() < center.getY())) stairs = center;
 			}
 			if (stairs != null) return stairs;
+			if (lobby != null) return lobby;
 		}
 		// Стартовая лестница крепости, перекрёсток крепости Незера, площадь деревни или башня.
 		return first.getBoundingBox().getCenter();
