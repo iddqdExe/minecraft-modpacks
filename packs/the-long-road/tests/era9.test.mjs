@@ -94,6 +94,7 @@ test('достаточно одного ориентира Stellarity, без з
 });
 
 test('добыча треснувшей руды, плавильная печь и один слиток', () => {
+  assert.match(read('justquests/quests/era_8/dragon').description, /обработк[аеу] эндерита.*после.*победы/i);
   const { collect } = mark('ore').criteria;
   assert.equal(collect.trigger, 'minecraft:inventory_changed');
   assert.deepEqual(collect.conditions.items, [{ items: 'enderitemod:cracked_enderite_ore' }]);
