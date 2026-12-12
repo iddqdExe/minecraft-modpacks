@@ -1,6 +1,6 @@
 package mekanism.port.mixin;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import mekanism.common.item.interfaces.IHasConditionalAttributes;
 import mekanism.port.neo.common.ItemHooks;
 import mekanism.port.neo.common.NeoForge;
@@ -19,12 +19,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ItemStack.class)
 abstract class MekanismItemStackMixin {
     // Обе перегрузки, для применения к сущности и показа в подсказке.
-    @ModifyExpressionValue(method = "forEachModifier", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/world/item/ItemStack;getOrDefault(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;"), require = 2)
-    private Object mekanism$attributes(Object original) {
+    @ModifyVariable(method = {
+            "forEachModifier(Lnet/minecraft/world/entity/EquipmentSlot;Ljava/util/function/BiConsumer;)V",
+            "forEachModifier(Lnet/minecraft/world/entity/EquipmentSlotGroup;Lorg/apache/commons/lang3/function/TriConsumer;)V"
+    }, at = @At("STORE"), ordinal = 0, require = 2)
+    private ItemAttributeModifiers mekanism$attributes(ItemAttributeModifiers original) {
         ItemStack stack = (ItemStack) (Object) this;
         if (stack.getItem() instanceof IHasConditionalAttributes) {
-            return NeoForge.EVENT_BUS.post(new ItemAttributeModifierEvent(stack, (ItemAttributeModifiers) original)).getModifiers();
+            return NeoForge.EVENT_BUS.post(new ItemAttributeModifierEvent(stack, original)).getModifiers();
         }
         return original;
     }

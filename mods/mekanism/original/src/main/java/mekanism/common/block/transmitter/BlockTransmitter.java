@@ -83,12 +83,12 @@ public abstract class BlockTransmitter<TILE extends TileEntityTransmitter> exten
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
-        if (!context.isHoldingItem(MekanismItems.CONFIGURATOR.value())) {
-            return getRealShape(world, pos);
-        }
         //Get the partial selection box if we are holding a configurator
         if (!(context instanceof EntityCollisionContext entityContext) || entityContext.getEntity() == null) {
             //If we don't have an entity get the full VoxelShape
+            return getRealShape(world, pos);
+        }
+        if (!context.isHoldingItem(MekanismItems.CONFIGURATOR.value())) {
             return getRealShape(world, pos);
         }
         TileEntityTransmitter tile = WorldUtils.getTileEntity(TileEntityTransmitter.class, world, pos);

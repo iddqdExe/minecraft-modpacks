@@ -27,7 +27,7 @@ import mekanism.port.neo.fluids.FluidType;
 import mekanism.port.bus.api.IEventBus;
 import mekanism.port.neo.attachment.AttachmentType;
 import net.minecraft.network.syncher.EntityDataSerializer;
-import net.minecraft.network.syncher.EntityDataSerializers;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityDataRegistry;
 
 /**
  * Отложенная регистрация, как DeferredRegister NeoForge. Записи объявляются в статических полях;
@@ -174,7 +174,7 @@ public class DeferredRegister<T> {
             } else if (value instanceof AttachmentType<?> attachment) {
                 attachment.bind(holder.getId());
             } else if (value instanceof EntityDataSerializer<?> serializer) {
-                EntityDataSerializers.registerSerializer(serializer);
+                FabricEntityDataRegistry.register(holder.getId(), serializer);
             }
             Holder<T> registered = Registry.registerForHolder(registry, holder.getKey(), value);
             holder.bind(registered);
