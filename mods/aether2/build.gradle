@@ -96,6 +96,10 @@ test {
 }
 
 tasks.withType(JavaExec).configureEach {
+    if (name == 'runClientGameTest') {
+        // Считать пакет для ещё не существующей сущности ошибкой теста.
+        systemProperty 'fabric.attachment.disconnect_on_unknown_targets', 'true'
+    }
     if (name == 'runGameTest') {
         def report = layout.buildDirectory.file('test-results/gametest/server.xml')
         systemProperty 'fabric-api.gametest.report-file', report.get().asFile.absolutePath

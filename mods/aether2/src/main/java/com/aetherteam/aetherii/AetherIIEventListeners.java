@@ -21,6 +21,7 @@ import com.aetherteam.aetherii.recipe.recipes.AetherIIRecipeTypes;
 import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
@@ -35,6 +36,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.ItemTags;
@@ -68,8 +70,14 @@ public class AetherIIEventListeners {
         // LEAVE выполняется на серверном потоке до сохранения игрока, DISCONNECT может прийти из Netty.
         ServerPlayerEvents.LEAVE.register(AetherIIEventListeners::onPlayerLogout);
         ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> onPlayerJoinLevel(entity));
-        ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> onPlayerRespawn(newPlayer));
-        ServerPlayerEvents.COPY_FROM.register((oldPlayer, newPlayer, alive) -> onPlayerClone(oldPlayer, newPlayer, !alive));
+        // В COPY_FROM у игрока ещё временный сетевой ID. Ждём и восстановления ID,
+        // и переноса вложений Fabric в стандартной фазе AFTER_RESPAWN.
+        var afterTransfer = Identifier.fromNamespaceAndPath(AetherII.MODID, "after_attachment_transfer");
+        ServerPlayerEvents.AFTER_RESPAWN.addPhaseOrdering(Event.DEFAULT_PHASE, afterTransfer);
+        ServerPlayerEvents.AFTER_RESPAWN.register(afterTransfer, (oldPlayer, newPlayer, alive) -> {
+            onPlayerClone(oldPlayer, newPlayer, !alive);
+            onPlayerRespawn(newPlayer);
+        });
         ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register((player, origin, destination) -> onPlayerChangedDimension(player, destination));
         AetherIIEvents.PLAYER_TICK_POST.register(AetherIIEventListeners::onPlayerPostTick);
         UseBlockCallback.EVENT.register(AetherIIEventListeners::onPlayerRightClickBlock);

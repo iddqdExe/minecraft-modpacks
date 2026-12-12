@@ -1,5 +1,6 @@
 package com.aetherteam.aetherii.gametest.client;
 
+import com.aetherteam.aetherii.attachment.AetherIIDataAttachments;
 import com.aetherteam.aetherii.block.AetherIIBlocks;
 import com.aetherteam.aetherii.client.gui.screen.guidebook.GuidebookEquipmentScreen;
 import com.aetherteam.aetherii.inventory.menu.GuidebookEquipmentMenu;
@@ -60,6 +61,7 @@ public class AetherMultiplayerGameTest implements FabricClientGameTest {
                         });
                         context.waitFor(mc -> returning.storedBy(mc.player), 200);
                     }
+                    if (visit == 1) checkRespawn(context, server, connection);
                     checkGuidebook(context, server, connection, visit);
                     if (visit == 1) {
                         var active = server.computeOnServer(s -> CompanionFixture.spawn(player(s), player(s).blockPosition().south(2)));
@@ -72,6 +74,21 @@ public class AetherMultiplayerGameTest implements FabricClientGameTest {
                 server.runOnServer(s -> check(s.overworld().getEntity(id) == null, "После выхода владельца спутник остался в мире"));
             }
         }
+    }
+
+    private static void checkRespawn(ClientGameTestContext context, TestDedicatedServerContext server,
+                                     TestDedicatedServerConnection connection) {
+        var type = AetherIIDataAttachments.GUIDEBOOK_DISCOVERY;
+        int entries = server.computeOnServer(s -> player(s).getAttachedOrThrow(type).getBestiaryEntries().size());
+        check(entries > 0, "Сервер не заполнил бестиарий до смерти");
+        server.runOnServer(s -> player(s).kill(player(s).level()));
+        context.waitFor(mc -> mc.player != null && mc.player.isDeadOrDying(), 200);
+        context.runOnClient(mc -> mc.player.respawn());
+        connection.waitForServerboundPackets();
+        server.waitFor(s -> player(s).isAlive());
+        context.waitFor(mc -> mc.player != null && mc.player.isAlive()
+                && mc.player.hasAttached(type) && mc.player.getAttachedOrThrow(type).getBestiaryEntries().size() == entries, 200);
+        connection.waitForClientboundPackets();
     }
 
     private static void checkGuidebook(ClientGameTestContext context, TestDedicatedServerContext server,
