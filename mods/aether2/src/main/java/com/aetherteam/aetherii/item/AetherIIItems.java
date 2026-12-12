@@ -453,15 +453,15 @@ public class AetherIIItems {
     private static Item register(String name, Supplier<Item.Properties> properties) {
         return register(name, Item::new, properties);
     }
-    
+
     private static <T extends Item> T register(String name, Function<Item.Properties, T> builder, Supplier<Item.Properties> properties) {
         return baseRegister(name, createKey(name), builder, properties);
     }
-    
+
     private static <T extends Item> T baseRegister(String name, ResourceKey<Item> key, Function<Item.Properties, T> builder, Supplier<Item.Properties> properties) {
         return Registry.register(BuiltInRegistries.ITEM, key, builder.apply(properties.get().setId(key)));
     }
-    
+
     private static ResourceKey<Item> createKey(String name) {
         return ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(AetherII.MODID, name));
     }

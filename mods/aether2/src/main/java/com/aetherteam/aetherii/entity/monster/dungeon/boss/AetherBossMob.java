@@ -141,4 +141,3 @@ public interface AetherBossMob<T extends Mob & AetherBossMob<T>> extends BossMob
         return null;
     }
 }
-

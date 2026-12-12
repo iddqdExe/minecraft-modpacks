@@ -52,7 +52,7 @@ public class AmberootFoliagePlacer extends FoliagePlacer {
             // Construct both of these at the same time, why do two for loops when you can do it in one?
             Direction currentSpikeDir = Direction.fromAxisAndDirection(axis, ad);
             Direction currentOppositeDir = Direction.fromAxisAndDirection(oppositeAxis, ad);
-   
+
             // Place top spike
             mutablePos.setWithOffset(above, currentSpikeDir);
             placeLeavesRow(level, foliageSetter, random, config, mutablePos, 0, 0, false);

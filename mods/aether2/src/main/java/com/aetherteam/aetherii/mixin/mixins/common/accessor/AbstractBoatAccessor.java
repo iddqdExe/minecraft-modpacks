@@ -28,4 +28,3 @@ public interface AbstractBoatAccessor {
     @Invoker
     AbstractBoat.Status callGetStatus();
 }
-

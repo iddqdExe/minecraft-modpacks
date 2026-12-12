@@ -15,4 +15,3 @@ public class AetherIIConsumeEffectTypes {
 
     public static void init() {}
 }
-

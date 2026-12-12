@@ -28,4 +28,3 @@ public class AetherIIMemoryModuleTypes {
 
     public static void init() {}
 }
-

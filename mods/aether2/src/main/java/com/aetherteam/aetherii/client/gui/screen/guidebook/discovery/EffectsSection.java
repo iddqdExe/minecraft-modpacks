@@ -112,7 +112,7 @@ public class EffectsSection extends DiscoverySection<EffectsEntry, EffectsEntry.
             } else {
                 guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, UNDISCOVERED_ENTRY_SPRITE, slotX, slotY, 16, 16);
             }
-            
+
             boolean isHovered = hoveredEntry != null && entry.getEffect() == hoveredEntry.getEffect();
             boolean isSelected = this.selectedEntry != null && entry.getEffect() == this.selectedEntry.getEffect();
 

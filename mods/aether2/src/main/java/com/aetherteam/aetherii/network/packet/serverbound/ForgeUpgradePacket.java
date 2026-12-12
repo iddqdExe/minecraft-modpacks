@@ -31,4 +31,3 @@ public record ForgeUpgradePacket(ReinforcementTier tier) implements CustomPacket
         }
     }
 }
-

@@ -15,4 +15,3 @@ public interface CanisterPickup {
 
     Optional<SoundEvent> getCanisterPickupSound(BlockState state);
 }
-

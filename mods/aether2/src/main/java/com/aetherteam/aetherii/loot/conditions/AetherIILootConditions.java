@@ -17,4 +17,3 @@ public class AetherIILootConditions {
 
     public static void init() {}
 }
-

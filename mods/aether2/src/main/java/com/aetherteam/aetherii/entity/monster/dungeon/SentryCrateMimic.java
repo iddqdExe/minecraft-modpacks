@@ -50,4 +50,3 @@ public class SentryCrateMimic extends Mimic {
         return result;
     }
 }
-

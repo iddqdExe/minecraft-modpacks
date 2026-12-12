@@ -17,7 +17,7 @@ import net.minecraft.world.item.Item;
 public record StyleMaterial(Identifier assetId, Holder<Item> ingredient, Component description) {
     public static final Codec<StyleMaterial> DIRECT_CODEC = RecordCodecBuilder.create((instance) -> instance.group(
             Identifier.CODEC.fieldOf("asset_id").forGetter(StyleMaterial::assetId),
-            Item.CODEC.fieldOf("ingredient").forGetter(StyleMaterial::ingredient), 
+            Item.CODEC.fieldOf("ingredient").forGetter(StyleMaterial::ingredient),
             ComponentSerialization.CODEC.fieldOf("description").forGetter(StyleMaterial::description)
     ).apply(instance, StyleMaterial::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, StyleMaterial> DIRECT_STREAM_CODEC = StreamCodec.composite(

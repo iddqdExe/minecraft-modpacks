@@ -79,4 +79,3 @@ public class MultiTreeTrunkPlacer extends TrunkPlacer {
         return AetherIITrunkPlacerTypes.MULTI_TREE_TRUNK_PLACER;
     }
 }
-

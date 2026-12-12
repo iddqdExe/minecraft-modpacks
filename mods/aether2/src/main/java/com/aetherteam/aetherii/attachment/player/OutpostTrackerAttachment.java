@@ -50,7 +50,7 @@ public class OutpostTrackerAttachment extends SyncedEntityAttachment {
     }
 
     public void login(Player player) {
-        
+
     }
 
     public void respawn(Player player) {

@@ -111,4 +111,3 @@ public record BlockStateIngredientRenderer(BlockPropertyPair... pairs) implement
         return BlockPropertyPair.of(block, Optional.ofNullable(propertiesMap));
     }
 }
-

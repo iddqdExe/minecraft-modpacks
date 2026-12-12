@@ -33,7 +33,7 @@ import java.util.stream.Collectors;
 
 public class MuralItem extends Item {
     private final Block muralBlock;
-    
+
     public MuralItem(Block muralBlock, Properties properties) {
         super(properties);
         this.muralBlock = muralBlock;

@@ -24,4 +24,3 @@ public class HorizontalFacingBlock extends HorizontalDirectionalBlock {
         return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection());
     }
 }
-

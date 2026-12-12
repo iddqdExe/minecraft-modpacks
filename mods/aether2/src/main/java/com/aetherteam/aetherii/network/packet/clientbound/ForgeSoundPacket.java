@@ -33,4 +33,3 @@ public record ForgeSoundPacket(BlockPos pos) implements CustomPacketPayload {
         }
     }
 }
-

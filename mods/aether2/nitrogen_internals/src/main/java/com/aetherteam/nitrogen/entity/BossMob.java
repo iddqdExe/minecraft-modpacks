@@ -108,4 +108,3 @@ public interface BossMob<T extends Mob & BossMob<T>> {
         buffer.readOptional((buf) -> buf.readLenientJsonWithCodec(BossRoomTracker.CODEC)).ifPresent(this::setDungeon);
     }
 }
-

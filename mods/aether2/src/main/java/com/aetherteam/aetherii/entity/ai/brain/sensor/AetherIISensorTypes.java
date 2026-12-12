@@ -24,4 +24,3 @@ public class AetherIISensorTypes {
 
     public static void init() {}
 }
-

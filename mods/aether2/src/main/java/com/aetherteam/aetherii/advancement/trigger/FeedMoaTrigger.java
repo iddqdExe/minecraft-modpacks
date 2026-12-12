@@ -59,4 +59,3 @@ public class FeedMoaTrigger extends SimpleCriterionTrigger<FeedMoaTrigger.Instan
         }
     }
 }
-

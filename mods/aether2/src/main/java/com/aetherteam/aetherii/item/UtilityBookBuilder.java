@@ -316,7 +316,7 @@ public class UtilityBookBuilder {
             if (content.isEmpty()) {
                 return Optional.empty();
             }
-            if (lineCount == 0) {   
+            if (lineCount == 0) {
                 lineCount = 1;
             }
             for (int i = 0; i < content.length(); i++) {

@@ -75,4 +75,3 @@ public class BlockStateRecipeBuilder implements RecipeBuilder {
         recipeOutput.accept(resourceKey, recipe, null);
     }
 }
-

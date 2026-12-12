@@ -45,7 +45,7 @@ public class SentryRuinsBuilder {
             Map.entry("surface_ruin", new WeightedList.Builder<>())
     );
     private static Map<String, WeightedList<RoomProvider<?>>> ROOM_OPTIONS;
-    
+
     static {
         ROOM_OPTIONS_BUILDER.get("boss_room").add((manager, pos, rotation, processorList) -> new SentryRuinsBossRoom(manager, "boss_room", pos, rotation, processorList), 1);
         ROOM_OPTIONS_BUILDER.get("chest_room")

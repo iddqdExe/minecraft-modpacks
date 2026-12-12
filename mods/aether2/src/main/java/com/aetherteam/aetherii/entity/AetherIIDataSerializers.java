@@ -47,4 +47,3 @@ public class AetherIIDataSerializers {
 
     public static void init() {}
 }
-

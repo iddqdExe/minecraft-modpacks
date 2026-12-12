@@ -9,7 +9,7 @@ import net.minecraft.world.level.material.Fluids;
 
 public class AetherIIParticleFactories {
     /**
-     * @see AetherIIClient#onInitializeClient() 
+     * @see AetherIIClient#onInitializeClient()
      */
     public static void registerParticleFactories() {
         ParticleProviderRegistry.getInstance().register(AetherIIParticleTypes.AETHER_PORTAL, AetherPortalParticle.Factory::new);

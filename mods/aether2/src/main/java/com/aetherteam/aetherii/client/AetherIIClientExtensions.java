@@ -91,7 +91,7 @@ public class AetherIIClientExtensions {
                 return true;
             }
             return false;
-        
+
     }
 
     public static boolean isUnstableBlock(BlockState state) {
@@ -126,7 +126,7 @@ public class AetherIIClientExtensions {
                 }
             });
             return true;
-        
+
     }
 
     public static boolean hideEffect(MobEffectInstance effect) {

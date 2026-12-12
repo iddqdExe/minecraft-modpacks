@@ -29,7 +29,7 @@ import net.minecraft.world.item.component.TooltipProvider;
 
 public record Mural(int width, int height, Identifier assetId, Optional<Component> title) implements TooltipProvider {
     public static final int MAX_SIZE = 4;
-    
+
     public static final Codec<Mural> DIRECT_CODEC = RecordCodecBuilder.create(
         builder -> builder.group(
                 ExtraCodecs.intRange(1, MAX_SIZE).fieldOf("width").forGetter(Mural::width),

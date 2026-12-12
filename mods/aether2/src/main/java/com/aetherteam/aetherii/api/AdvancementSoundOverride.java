@@ -15,4 +15,3 @@ public record AdvancementSoundOverride(int priority, Predicate<AdvancementHolder
         return this.predicate.test(advancement);
     }
 }
-

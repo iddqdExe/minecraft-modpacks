@@ -15,7 +15,7 @@ import net.minecraft.world.phys.AABB;
 
 public class AerwhaleRenderer extends MobRenderer<Aerwhale, LivingEntityRenderState, AerwhaleModel> {
     private static final Identifier AERWHALE_TEXTURE = Identifier.fromNamespaceAndPath(AetherII.MODID, "textures/entity/mobs/aerwhale/aerwhale.png");
-    
+
     public AerwhaleRenderer(EntityRendererProvider.Context context) {
         super(context, new AerwhaleModel(context.bakeLayer(AetherIIModelLayers.AERWHALE)), 0.5F);
     }

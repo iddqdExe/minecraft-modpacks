@@ -8,4 +8,3 @@ public class CrystallizedEffect extends MobEffect {
         super(MobEffectCategory.HARMFUL, 0x8995A9);
     }
 }
-

@@ -21,4 +21,3 @@ public class OpeningScreenEvents {
         @Nullable Screen onOpening(Screen oldScreen, Screen newScreen);
     }
 }
-

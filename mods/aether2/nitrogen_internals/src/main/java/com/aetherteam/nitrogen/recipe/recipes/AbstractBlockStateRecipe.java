@@ -135,4 +135,3 @@ public abstract class AbstractBlockStateRecipe implements BlockStateRecipe {
         T create(BlockStateIngredient ingredient, BlockPropertyPair result, Optional<Identifier> functionId);
     }
 }
-

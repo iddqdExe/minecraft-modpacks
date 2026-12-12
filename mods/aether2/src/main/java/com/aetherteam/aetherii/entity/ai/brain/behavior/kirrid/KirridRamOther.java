@@ -36,8 +36,8 @@ public class KirridRamOther extends Behavior<Kirrid> {
 
     public KirridRamOther(float speed) {
         super(ImmutableMap.of(
-                MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES, MemoryStatus.VALUE_PRESENT, 
-                MemoryModuleType.RAM_COOLDOWN_TICKS, MemoryStatus.VALUE_ABSENT, 
+                MemoryModuleType.NEAREST_VISIBLE_LIVING_ENTITIES, MemoryStatus.VALUE_PRESENT,
+                MemoryModuleType.RAM_COOLDOWN_TICKS, MemoryStatus.VALUE_ABSENT,
                 AetherIIMemoryModuleTypes.KIRRID_BATTLE_TARGET, MemoryStatus.REGISTERED
         ), 600);
         this.speed = speed;

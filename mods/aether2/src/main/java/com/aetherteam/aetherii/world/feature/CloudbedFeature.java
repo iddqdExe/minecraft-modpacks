@@ -73,7 +73,7 @@ public class CloudbedFeature implements Feature {
         }
         return false;
     }
-    
+
     private static float cosineInterp(float progress, float start, float end) {
         return (-Mth.cos((float) (Math.PI * progress)) + 1F) * 0.5F * (end - start) + start;
     }

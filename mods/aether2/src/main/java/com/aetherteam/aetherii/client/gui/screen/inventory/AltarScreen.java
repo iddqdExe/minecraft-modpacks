@@ -34,7 +34,7 @@ public class AltarScreen extends AbstractRecipeBookScreen<AltarMenu> implements 
             new RecipeBookComponent.TabInfo(AetherIIBlocks.QUICKSOIL_GLASS.asItem(), AetherIIRecipeBookCategories.ALTAR_BLOCKS),
             new RecipeBookComponent.TabInfo(AetherIIItems.SKYROOT_PICKAXE, AetherIIRecipeBookCategories.ALTAR_REPAIRING),
             new RecipeBookComponent.TabInfo(AetherIIItems.GRAVITITE_PLATE, AetherIIRecipeBookCategories.ALTAR_MISC));
-    
+
     public AltarScreen(AltarMenu menu, Inventory inventory, Component title) {
         super(menu, new AltarRecipeBookComponent(menu, TABS), inventory, title);
     }

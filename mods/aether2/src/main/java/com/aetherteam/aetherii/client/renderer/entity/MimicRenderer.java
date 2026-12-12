@@ -84,4 +84,3 @@ public class MimicRenderer extends MobRenderer<Mimic, MimicRenderState, MimicMod
         return TEXTURE;
     }
 }
-

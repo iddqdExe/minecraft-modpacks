@@ -55,7 +55,7 @@ public final class PortalClientUtil {
     public static void playAmbientSound(BlockPos pos) {
         Minecraft.getInstance().getSoundManager().play(new FadeOutSoundInstance(AetherIISoundEvents.BLOCK_AETHER_PORTAL_AMBIENT, SoundSource.BLOCKS, 0.5F, Minecraft.getInstance().level.getRandom().nextFloat() * 0.4F + 0.8F, RandomSource.create(Minecraft.getInstance().level.getRandom().nextLong()), false, 0, SoundInstance.Attenuation.LINEAR, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, false));
     }
-    
+
     public static void playTriggerSound() {
         Minecraft.getInstance().getSoundManager().play(PortalTriggerSoundInstance.forLocalAmbience(Minecraft.getInstance().player, AetherIISoundEvents.BLOCK_AETHER_PORTAL_TRIGGER, Minecraft.getInstance().level.getRandom().nextFloat() * 0.4F + 0.8F, 0.25F));
     }

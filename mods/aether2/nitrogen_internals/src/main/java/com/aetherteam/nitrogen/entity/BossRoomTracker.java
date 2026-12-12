@@ -146,4 +146,3 @@ public record BossRoomTracker(Vec3 originCoordinates, Vec3 minBounds, Vec3 maxBo
         BlockState convertBlock(Level level, BlockPos blockPos, BlockState oldState);
     }
 }
-
