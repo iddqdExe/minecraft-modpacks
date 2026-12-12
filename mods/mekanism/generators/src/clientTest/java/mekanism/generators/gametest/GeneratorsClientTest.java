@@ -9,6 +9,7 @@ import mekanism.generators.client.gui.GuiSolarGenerator;
 import mekanism.generators.client.gui.GuiWindGenerator;
 import mekanism.generators.client.model.GeneratorsModelCache;
 import mekanism.generators.common.registries.GeneratorsBlocks;
+import mekanism.generators.common.registries.GeneratorsFluids;
 import mekanism.generators.common.tile.TileEntityBioGenerator;
 import mekanism.generators.common.tile.TileEntityGenerator;
 import mekanism.port.neo.transfer.item.ItemResource;
@@ -33,6 +34,19 @@ public class GeneratorsClientTest implements FabricClientGameTest {
             var origin = server.computeOnServer(GeneratorsClientTest::place);
             context.waitTicks(45);
             world.getConnection().waitForChunksRender();
+            context.runOnClient(client -> {
+                client.gui.hud.getChat().clearMessages(false);
+                client.player.setXRot(-12);
+                for (var fluid : GeneratorsFluids.FLUIDS.getEntries()) {
+                    var model = client.getModelManager().getFluidStateModelSet().get(fluid.get().defaultFluidState());
+                    var expected = fluid.getFluidType();
+                    if (model.tintSource() == null || model.tintSource().color(fluid.getBlock().defaultBlockState()) != expected.color ||
+                          !model.stillMaterial().sprite().contents().name().equals(expected.stillTexture)) {
+                        throw new AssertionError("Не загружена жидкость " + fluid.getId());
+                    }
+                }
+            });
+            context.waitTicks(4);
             context.takeScreenshot("generators");
             context.runOnClient(client -> {
                 var parts = GeneratorsModelCache.INSTANCE.WIND_GENERATOR_BLADES.getBakedModel();
@@ -59,7 +73,12 @@ public class GeneratorsClientTest implements FabricClientGameTest {
     private static BlockPos place(MinecraftServer server) {
         var player = server.getPlayerList().getPlayers().getFirst();
         var level = player.level();
-        var origin = player.blockPosition().offset(-3, 0, 4);
+        int slot = 1;
+        for (var fluid : GeneratorsFluids.FLUIDS.getEntries()) {
+            player.getInventory().setItem(slot++, new ItemStack(fluid.getBucket().get()));
+        }
+        player.getInventory().setItem(slot, new ItemStack(GeneratorsBlocks.WIND_GENERATOR));
+        var origin = player.blockPosition().offset(-3, 0, 6);
         var blocks = List.of(GeneratorsBlocks.WIND_GENERATOR.get(), GeneratorsBlocks.BIO_GENERATOR.get(),
               GeneratorsBlocks.SOLAR_GENERATOR.get(), GeneratorsBlocks.GAS_BURNING_GENERATOR.get(),
               GeneratorsBlocks.HEAT_GENERATOR.get(), GeneratorsBlocks.ADVANCED_SOLAR_GENERATOR.get());

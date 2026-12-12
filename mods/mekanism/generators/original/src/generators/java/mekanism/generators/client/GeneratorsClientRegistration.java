@@ -25,7 +25,11 @@ import mekanism.generators.client.render.RenderWindGenerator;
 import mekanism.generators.client.model.ModelTurbine;
 import mekanism.generators.client.render.item.RenderWindGeneratorItem;
 import mekanism.generators.common.MekanismGenerators;
+import mekanism.generators.common.registries.GeneratorsFluids;
 import mekanism.generators.common.registries.GeneratorsTileEntityTypes;
+import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
+import net.minecraft.client.renderer.block.FluidModel;
+import net.minecraft.client.resources.model.sprite.Material;
 import mekanism.generators.common.registries.GeneratorsContainerTypes;
 import mekanism.port.generators.client.WindModels;
 import mekanism.port.generators.mixin.SpecialModelsAccessor;
@@ -47,6 +51,11 @@ public class GeneratorsClientRegistration implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         WindModels.register();
+        for (var entry : GeneratorsFluids.FLUIDS.getEntries()) {
+            var type = entry.getFluidType();
+            FluidRenderingRegistry.register(entry.get(), entry.getFlowingFluid().get(), new FluidModel.Unbaked(
+                  new Material(type.stillTexture), new Material(type.flowingTexture), new Material(type.overlayTexture), _ -> type.color));
+        }
         SpecialModelsAccessor.mekanismgenerators$types().put(MekanismGenerators.rl("wind_generator_model"), RenderWindGeneratorItem.Unbaked.MAP_CODEC);
         ModelLayerRegistry.registerModelLayer(ModelTurbine.TURBINE_LAYER, ModelTurbine::createLayerDefinition);
         BlockEntityRendererRegistry.register(GeneratorsTileEntityTypes.BIO_GENERATOR.get(), _ -> new RenderBioGenerator());

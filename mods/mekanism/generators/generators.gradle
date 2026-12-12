@@ -21,9 +21,43 @@ sourceSets {
     }
 }
 tasks.named('compileGeneratorsJava') { options.compilerArgs += ['-Xmaxerrs', '500'] }
+// Собственная маска наполнения на ванильном ведре. В оригинале маску даёт NeoForge.
+def generatedBuckets = layout.buildDirectory.dir('generated/generatorsBuckets')
+tasks.register('generatorsBuckets') {
+    inputs.file('generators/generators.gradle')
+    inputs.dir('generators/original/src/datagen/generated/mekanismgenerators/assets/mekanismgenerators/items')
+    outputs.dir generatedBuckets
+    doLast {
+        def root = generatedBuckets.get().dir('assets/mekanismgenerators').asFile
+        def mask = new java.awt.image.BufferedImage(16, 16, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+        [4, 3, 3, 4].eachWithIndex { left, y ->
+            for (int x = left; x < 16 - left; x++) {
+                mask.setRGB(x, 4 + y, y == 0 ? 0xFFE0E0E0 as int : 0xFFFFFFFF as int)
+            }
+        }
+        def sprite = new File(root, 'textures/item/bucket_contents.png')
+        sprite.parentFile.mkdirs()
+        javax.imageio.ImageIO.write(mask, 'png', sprite)
+        def model = new File(root, 'models/item/filled_bucket.json')
+        model.parentFile.mkdirs()
+        model.setText(groovy.json.JsonOutput.toJson([parent: 'minecraft:item/generated',
+                textures: [layer0: 'minecraft:item/bucket', layer1: 'mekanismgenerators:item/bucket_contents']]), 'UTF-8')
+        // Цвета GeneratorsFluids и GeneratorsChemicalConstants закреплённого среза.
+        [bioethanol: 0xCEEB3D, deuterium: 0xFF3232, fusion_fuel: 0x7E007D, tritium: 0x64FF70].each { name, color ->
+            def item = new File(root, "items/${name}_bucket.json")
+            item.parentFile.mkdirs()
+            item.setText(groovy.json.JsonOutput.toJson([model: [type: 'minecraft:model', model: 'mekanismgenerators:item/filled_bucket',
+                    tints: [0xFFFFFF, color].collect { [type: 'minecraft:constant', value: it] }]]), 'UTF-8')
+        }
+    }
+}
 tasks.named('processGeneratorsResources') {
     from('generators/original/src/generators/resources') { include 'assets/**', 'data/**' }
-    from('generators/original/src/datagen/generated/mekanismgenerators') { include 'assets/**', 'data/**' }
+    from('generators/original/src/datagen/generated/mekanismgenerators') {
+        include 'assets/**', 'data/**'
+        exclude 'assets/mekanismgenerators/items/*_bucket.json'
+    }
+    from tasks.named('generatorsBuckets')
     inputs.property 'version', project.version
     filesMatching('fabric.mod.json') { expand(version: project.version) }
 }
