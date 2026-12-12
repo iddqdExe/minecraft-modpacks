@@ -19,6 +19,13 @@
           "condition": "fabric:all_mods_loaded",
           "values": ["mekanism", "mekanismgenerators", "oritech", "powah"]
         }
+      },
+      {
+        "directory": "era8_bosses",
+        "condition": {
+          "condition": "fabric:all_mods_loaded",
+          "values": ["sbs_core", "aether_ii", "endrem", "mekanism"]
+        }
       }
     ]
   }

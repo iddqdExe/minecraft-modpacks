@@ -1247,8 +1247,20 @@ file = "datapacks/sbs-core/era7_machinery_heat/data/mekanismgenerators/recipe/ge
 hash = "6bb89452c99cfab5977e13a620e765db602e8de6ecb4f849ce7226df7985ee23"
 
 [[files]]
+file = "datapacks/sbs-core/era8_bosses/data/endrem/loot_table/minecraft/entities/elder_guardian.json"
+hash = "af73bfdbddd392cbfcf94acfc3638cdeb8cc8f69f70341727b8e174504a838d3"
+
+[[files]]
+file = "datapacks/sbs-core/era8_bosses/data/endrem/loot_table/minecraft/entities/evoker.json"
+hash = "af73bfdbddd392cbfcf94acfc3638cdeb8cc8f69f70341727b8e174504a838d3"
+
+[[files]]
+file = "datapacks/sbs-core/era8_bosses/data/endrem/loot_table/minecraft/entities/wither.json"
+hash = "af73bfdbddd392cbfcf94acfc3638cdeb8cc8f69f70341727b8e174504a838d3"
+
+[[files]]
 file = "datapacks/sbs-core/pack.mcmeta"
-hash = "1a9459e279ae4250c068e0d044c79513b23cb487c7847bce4f49e4e321a4c7f3"
+hash = "3179b84aecd42a6b111443fbc81879a60a67444c8c3fb1de1874b41e5a9a675d"
 
 [[files]]
 file = "datapacks/shared-lives/data/minecraft/tags/function/load.json"
