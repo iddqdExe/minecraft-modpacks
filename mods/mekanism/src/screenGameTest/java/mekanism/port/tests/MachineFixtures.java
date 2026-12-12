@@ -17,6 +17,8 @@ import mekanism.common.tile.machine.TileEntityChemicalInjectionChamber;
 import mekanism.common.tile.machine.TileEntityChemicalWasher;
 import mekanism.common.tile.machine.TileEntityPigmentExtractor;
 import mekanism.common.tile.machine.TileEntityPigmentMixer;
+import mekanism.common.tile.multiblock.TileEntityThermalEvaporationController;
+import mekanism.port.neo.transfer.fluid.FluidResource;
 import mekanism.port.neo.transfer.item.ItemResource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -55,7 +57,6 @@ final class MachineFixtures {
             var tile = (TileEntityMekanism) level.getBlockEntity(pos);
             tile.applyComponentsFromItemStack(new ItemStack(block));
             if (tile.hasSecurity()) tile.getSecurity().setOwnerUUID(player.getUUID());
-            chemicals(tile, true);
             targets.put(id, pos);
         }
         var start = origin.offset(0, 0, 32);
@@ -88,8 +89,14 @@ final class MachineFixtures {
     }
 
     // Машины без питания. При повторном открытии только читаем фактические данные.
-    static void chemicals(TileEntityMekanism tile, boolean fill) {
+    static void contents(TileEntityMekanism tile, boolean fill) {
         switch (tile) {
+            case TileEntityThermalEvaporationController t -> {
+                var tank = t.getMultiblock().outputTank;
+                var brine = FluidResource.of(BuiltInRegistries.FLUID.getOptional(Mekanism.rl("brine")).orElseThrow());
+                if (fill) tank.setContents(brine, 5_000, null);
+                if (!tank.resource().equals(brine) || tank.amountAsLong() != 5_000) throw new AssertionError("Нет 5 вёдер рассола");
+            }
             case TileEntityChemicalInjectionChamber t -> tank(t, t.chemicalTank, "hydrogen_chloride", fill);
             case TileEntityChemicalDissolutionChamber t -> tank(t, t.injectTank, "sulfuric_acid", fill);
             case TileEntityChemicalWasher t -> tank(t, t.inputTank, "dirty_iron", fill);

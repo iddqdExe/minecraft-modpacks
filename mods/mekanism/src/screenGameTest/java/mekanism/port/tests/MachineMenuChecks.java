@@ -3,12 +3,14 @@ package mekanism.port.tests;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.Map;
 import java.util.function.Function;
+import mekanism.api.security.SecurityMode;
 import mekanism.client.gui.GuiMekanism;
 import mekanism.common.Mekanism;
 import mekanism.common.inventory.container.MekanismContainer;
 import mekanism.common.lib.multiblock.IMultiblock;
 import mekanism.common.tile.TileEntityChemicalTank;
 import mekanism.common.tile.TileEntityChemicalTank.GasMode;
+import mekanism.common.tile.TileEntitySecurityDesk;
 import mekanism.common.tile.base.TileEntityMekanism;
 import mekanism.common.tile.factory.TileEntityFactory;
 import mekanism.common.tile.interfaces.IFluidContainerManager;
@@ -75,6 +77,7 @@ record MachineMenuChecks(ClientGameTestContext context, TestDedicatedServerConte
                 var player = connection.getServerPlayer();
                 var level = connection.getServerLevel();
                 var machine = (TileEntityMekanism) level.getBlockEntity(pos);
+                if (!reopened) MachineFixtures.contents(machine, true);
                 var hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.NORTH, pos, false);
                 if (!formed(machine) || !player.gameMode.useItemOn(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND, hit).consumesAction()) {
                     throw new AssertionError("Не открылась машина " + block);
@@ -120,7 +123,7 @@ record MachineMenuChecks(ClientGameTestContext context, TestDedicatedServerConte
         checkMenu(pos, type);
         var button = server.computeOnServer(s -> {
             var tile = tile(connection.getServerLevel(), pos);
-            MachineFixtures.chemicals(tile, false);
+            MachineFixtures.contents(tile, false);
             return Button.forMachine(type, tile);
         });
         if (button != null) {
@@ -145,7 +148,7 @@ record MachineMenuChecks(ClientGameTestContext context, TestDedicatedServerConte
             if (gui.getLeftPos() < 0 || gui.getTopPos() < 0) throw new AssertionError("Обрезан экран " + type);
             var models = c.getModelManager().getBlockStateModelSet();
             if (models.get(c.level.getBlockState(pos)) == models.missingModel()) throw new AssertionError("Нет модели " + block);
-            MachineFixtures.chemicals(tile(c.level, pos), false);
+            MachineFixtures.contents(tile(c.level, pos), false);
             return gui.getClass().getSimpleName();
         });
         String phase = reopened ? "after" : "before";
@@ -205,6 +208,8 @@ record MachineMenuChecks(ClientGameTestContext context, TestDedicatedServerConte
             return switch (type) {
                 case "digital_miner_config", "qio_frequency_select_tile", "matrix_stats", "boiler_stats" -> null;
                 case "factory" -> new Button(-13, 75, false, true, t -> ((TileEntityFactory<?>) t).isSorting());
+                case "security_desk" -> new Button(73, 121, SecurityMode.PUBLIC, SecurityMode.PRIVATE,
+                        t -> ((TileEntitySecurityDesk) t).getFreq().getSecurity());
                 case "qio_dashboard" -> new Button(-13, 72, true, false, t -> ((TileEntityQIODashboard) t).shiftClickIntoFrequency());
                 case "laser_amplifier" -> new Button(RIGHT, 120, RedstoneOutput.OFF, RedstoneOutput.ENTITY_DETECTION,
                         t -> ((TileEntityLaserAmplifier) t).getOutputMode());
