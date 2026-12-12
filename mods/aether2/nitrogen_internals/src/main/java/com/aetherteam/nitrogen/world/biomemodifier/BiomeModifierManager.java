@@ -26,11 +26,21 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
+import java.util.function.Predicate;
 
 public final class BiomeModifierManager extends SimpleReloadListener<Map<Identifier, JsonElement>> {
     public static final Identifier ID = Identifier.fromNamespaceAndPath(Nitrogen.MODID, "biome_modifiers");
     private static List<BiomeModificationData> loaded = List.of();
     private static boolean registered = false;
+    private final Predicate<Identifier> hasSerializer;
+
+    public BiomeModifierManager() {
+        this(id -> NitrogenBiomeModifierSerializers.BIOME_MODIFIER_SERIALIZERS.containsKey(id));
+    }
+
+    BiomeModifierManager(Predicate<Identifier> hasSerializer) {
+        this.hasSerializer = hasSerializer;
+    }
 
     @Override
     protected Map<Identifier, JsonElement> prepare(PreparableReloadListener.SharedState state) {
@@ -54,7 +64,8 @@ public final class BiomeModifierManager extends SimpleReloadListener<Map<Identif
             Identifier id = legacy.fileToId(location);
             if (!result.containsKey(id)) {
                 try (Reader reader = entry.getValue().openAsReader()) {
-                    result.put(id, StrictJsonParser.parse(reader));
+                    JsonElement json = StrictJsonParser.parse(reader);
+                    if (!isForeignNeoForgeModifier(json)) result.put(id, json);
                 } catch (Exception e) {
                     Nitrogen.LOGGER.error("Couldn't parse legacy biome modifier JSON '{}' from '{}'", id, location, e);
                 }
@@ -62,6 +73,15 @@ public final class BiomeModifierManager extends SimpleReloadListener<Map<Identif
         }
 
         return result;
+    }
+
+    // В общем каталоге лежат и оригинальные neoforge:add_features портов, которые уже
+    // добавляют эти объекты через Fabric. Собственные и некорректные типы проверяет codec.
+    private boolean isForeignNeoForgeModifier(JsonElement json) {
+        JsonElement type = json.isJsonObject() ? json.getAsJsonObject().get("type") : null;
+        if (type == null || !type.isJsonPrimitive() || !type.getAsJsonPrimitive().isString()) return false;
+        Identifier id = Identifier.tryParse(type.getAsString());
+        return id != null && id.getNamespace().equals("neoforge") && !hasSerializer.test(id);
     }
 
     @Override
