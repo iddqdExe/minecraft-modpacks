@@ -1,0 +1,61 @@
+// Два запуска с общим именем мира проверяют настоящее сохранение scoreboard.
+def mode = project.enderiteTest
+def world = providers.gradleProperty('enderiteWorld').get()
+if (!(mode in ['save', 'load', 'partial']) || !(world ==~ /[a-zA-Z0-9_-]+/)) {
+	throw new GradleException('Нужны -PenderiteTest=save|load|partial и имя стенда -PenderiteWorld=...')
+}
+def root = "build/enderite/${world}"
+def jars = providers.gradleProperty('enderiteMods').get().tokenize(File.pathSeparator).collect { file(it) }
+jars.each { if (!it.isFile()) throw new GradleException("Нет файла мода: $it") }
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'sbs_enderite_test'
+		enableGameTests = true
+		enableClientGameTests = false
+		eula = providers.gradleProperty('acceptGameTestEula').map { it.toBoolean() }.getOrElse(false)
+		clearRunDirectory = false
+	}
+}
+sourceSets.gametest {
+	java.setSrcDirs(['src/enderiteTest/java'])
+	resources.setSrcDirs(['src/enderiteTest/resources'])
+}
+dependencies {
+	gametestCompileOnly files(jars)
+}
+tasks.named('processGametestResources') {
+	from('../../packs/the-long-road/pack/datapacks/sbs-core') {
+		include 'data/minecraft/tags/function/**', 'data/sbs_core/function/**'
+		include 'data/sbs_core/predicate/**', 'data/sbs_core/advancement/era_8/**'
+	}
+}
+loom.runs.gameTest.runDir root
+tasks.named('runGameTest') {
+	def report = file("${root}/${mode}.xml")
+	def propertiesFile = file("${root}/server.properties")
+	// У Enderite в обычном jar есть собственные тесты, в том числе на чужую листву.
+	systemProperty 'fabric-api.gametest.filter', 'sbs_enderite_test:enderite_tests_processing'
+	systemProperty 'fabric-api.gametest.report-file', report.absolutePath
+	systemProperty 'fabric.addMods', jars.join(File.pathSeparator)
+	systemProperty 'sbs.enderite.mode', mode
+	systemProperty 'java.awt.headless', 'true'
+	systemProperty 'nitrogen.offline', 'true'
+	if (mode != 'partial') systemProperty 'aether.original', file(project.enderiteOriginal).absolutePath
+	maxHeapSize = '2g'
+	doFirst {
+		report.parentFile.mkdirs()
+		if (report.exists()) throw new GradleException("Тест уже запускался, выберите новое имя стенда: $world")
+		propertiesFile.setText('server-ip=127.0.0.1\nonline-mode=false\n', 'UTF-8')
+	}
+	doLast {
+		def xml = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(report)
+		def cases = xml.getElementsByTagName('testcase')
+		def count = (0..<cases.length).count { cases.item(it).getAttribute('name').startsWith('sbs_enderite_test:') }
+		if (count != 1 || ['failure', 'error', 'skipped'].any { xml.getElementsByTagName(it).length }) {
+			throw new GradleException("Неполная проверка эндерита: $report")
+		}
+		logger.lifecycle("Эндерит ($mode) — пройдено $count ($report)")
+	}
+}
