@@ -1,0 +1,35 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism"
+      ]
+    }
+  ],
+  "title": "Серная кислота для руды",
+  "description": "От серы до кислоты\nСобери химический окислитель и ротационный конденсентратор. В дробителе измельчи блок серы в 4 порции пыли. Окислитель превратит пыль в диоксид серы.\nПодведи диоксид серы и кислород к химическому наполнителю. Получится триоксид серы. В конденсентраторе преврати воду в пар. Смешай пар с триоксидом во втором химическом наполнителе.\nДля камеры растворения нужна серная кислота Mekanism. Веди её по герметичной трубе отдельно от других химикатов.",
+  "icon": "mekanism:chemical_oxidizer",
+  "sort": 110,
+  "requires": [
+    "sbs_core:era_6/gate"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "mekanism:chemical_oxidizer",
+      "count": 1
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "mekanism:rotary_condensentrator",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 50
+    }
+  ]
+}
