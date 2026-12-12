@@ -175,6 +175,8 @@ fabricApi {
     }
 }
 
+apply from: 'upstream-tests.gradle'
+
 // Только серверный стенд. Версии и контрольные суммы из The Long Road на dbafbe8a.
 def fixtures = [
     'powah.jar': [

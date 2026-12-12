@@ -1,0 +1,69 @@
+// Отдельный JVM-набор со своей версией jqwik из gradle.properties авторов.
+def exceptions = file('tools/upstream-test-exclusions.tsv').readLines('UTF-8').drop(1).collect { it.split('\t') }
+def prepareUnit = tasks.register('prepareUpstreamTest', Sync) {
+    inputs.file('upstream-tests.gradle')
+    inputs.file('tools/upstream-test-exclusions.tsv')
+    from('original/src/test/java') {
+        exceptions.findAll { it[0].startsWith('test/java/') }.each { row ->
+            exclude row[0].substring('test/java/'.length())
+        }
+        filter { String line ->
+            if (line ==~ /(?:public )?class \w+Test \{/ && !line.contains('PropertyTest')) {
+                return line + '\n    @org.junit.jupiter.api.BeforeAll static void bootstrapMinecraft() { mekanism.TestBootstrap.init(); }'
+            }
+            line.replace('import net.neoforged.neoforge.', 'import mekanism.port.neo.')
+        }
+    }
+    into layout.buildDirectory.dir('generated/upstreamTest/java')
+}
+sourceSets {
+    upstreamTest {
+        java.srcDir prepareUnit
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+configurations.upstreamTestImplementation.extendsFrom(configurations.testImplementation)
+configurations.upstreamTestRuntimeOnly.extendsFrom(configurations.testRuntimeOnly)
+dependencies {
+    upstreamTestImplementation 'net.jqwik:jqwik:1.10.2'
+}
+
+tasks.named('compileUpstreamTestJava') { source 'src/test/java/mekanism/TestBootstrap.java' }
+tasks.register('upstreamTest', Test) {
+    group = 'verification'
+    description = 'Запускает тесты JUnit Jupiter и jqwik исходного Mekanism.'
+    testClassesDirs = sourceSets.upstreamTest.output.classesDirs
+    classpath = sourceSets.upstreamTest.runtimeClasspath
+    useJUnitPlatform { includeEngines 'junit-jupiter' }
+    systemProperty 'java.awt.headless', 'true'
+}
+// jqwik должен видеть те же классы аннотаций, что и тесты. Knot из fabric-loader-junit создаёт второй ClassLoader.
+tasks.register('upstreamProperties', Test) {
+    group = 'verification'
+    testClassesDirs = sourceSets.upstreamTest.output.classesDirs
+    classpath = sourceSets.upstreamTest.runtimeClasspath.filter { !it.name.startsWith('fabric-loader-junit-') }
+    useJUnitPlatform { includeEngines 'jqwik' }
+    systemProperty 'java.awt.headless', 'true'
+    systemProperty 'jqwik.database', layout.buildDirectory.file('upstream-jqwik-database').get().asFile
+    maxHeapSize = '1g'
+}
+tasks.named('upstreamTest') { dependsOn 'upstreamProperties' }
+['upstreamTest': 70, 'upstreamProperties': 3].each { name, expected ->
+    tasks.named(name, Test) {
+        doLast {
+            def parser = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder()
+            def count = 0
+            reports.junitXml.outputLocation.get().asFile.eachFileMatch(~/TEST-.*\.xml/) { xml ->
+                def suite = parser.parse(xml)
+                if (['failure', 'error', 'skipped'].any { suite.getElementsByTagName(it).length }) {
+                    throw new GradleException("Есть ошибки или пропуски в ${xml}")
+                }
+                count += suite.getElementsByTagName('testcase').length
+            }
+            if (count != expected) throw new GradleException("${name} — ожидалось ${expected} проверок, получено ${count}")
+            logger.lifecycle("${name} — ${count} пройдено")
+        }
+    }
+}
+tasks.named('check') { dependsOn 'upstreamTest' }
