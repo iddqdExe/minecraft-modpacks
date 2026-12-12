@@ -17,7 +17,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -175,6 +177,68 @@ public class SliderGameTests {
 			fight(h, level, boss, partner);
 			h.assertValueEqual(team.score(REQUIRED), 1, "Напарник без пластины не получил победу");
 			h.assertValueEqual(team.score("gravitite"), 1, "Флаг мира исчез после победы");
+		}
+		h.succeed();
+	}
+
+	@GameTest
+	public void islesLoadout(GameTestHelper h) {
+		if (ACTIVE) try (var team = Team.opened(h)) {
+			var level = isles(h);
+			var user = player(h);
+			user.setItemSlot(EquipmentSlot.HEAD, item("aether_ii:gravitite_helmet"));
+			user.setItemSlot(EquipmentSlot.CHEST, item("aether_ii:gravitite_chestplate"));
+			user.setItemSlot(EquipmentSlot.LEGS, item("aether_ii:gravitite_leggings"));
+			user.setItemSlot(EquipmentSlot.FEET, item("aether_ii:gravitite_boots"));
+			user.setItemInHand(MAIN_HAND, item("aether_ii:gravitite_pickaxe"));
+			user.doTick();
+			h.assertValueEqual(user.getArmorValue(), 20, "Вне островов обычный гравитит");
+			for (int repeat = 0; repeat < 2; repeat++) {
+				h.assertTrue(user.teleportTo(level, 80, 175, 80, Set.of(), 0, 0, true), "Вход в Aether");
+				user.doTick();
+				h.assertValueEqual(user.getArmorValue(), 22, "Защита гравитита на островах");
+				h.assertValueEqual(user.getAttributeValue(Attributes.ARMOR_TOUGHNESS), 12.0, "Твёрдость на островах");
+				h.assertValueEqual(user.getAttributeValue(Attributes.ATTACK_DAMAGE), 7.0, "Бонус кирки");
+				h.assertTrue(user.getAttributeValue(Attributes.BLOCK_BREAK_SPEED) > 1.29, "Ускорение добычи");
+				user.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.DIAMOND_CHESTPLATE));
+				user.setItemInHand(MAIN_HAND, new ItemStack(Items.DIAMOND_PICKAXE));
+				user.doTick();
+				h.assertValueEqual(user.getAttributeValue(Attributes.ARMOR), 19.5, "Смешанная броня");
+				h.assertValueEqual(user.getAttributeValue(Attributes.ATTACK_DAMAGE), 5.0, "Бонус остался после смены кирки");
+				user.setItemSlot(EquipmentSlot.CHEST, item("aether_ii:gravitite_chestplate"));
+				user.setItemInHand(MAIN_HAND, item("aether_ii:gravitite_pickaxe"));
+				user.doTick();
+				h.assertTrue(user.teleportTo(h.getLevel(), 0, 175, 0, Set.of(), 0, 0, true), "Выход из Aether");
+				h.assertValueEqual(user.getArmorValue(), 20, "Бонус остался после выхода");
+				h.assertValueEqual(user.getAttributeValue(Attributes.ATTACK_DAMAGE), 5.0, "Сила кирки на выходе");
+				h.assertValueEqual(user.getAttributeValue(Attributes.BLOCK_BREAK_SPEED), 1.0, "Скорость на выходе");
+			}
+		}
+		h.succeed();
+	}
+
+	@GameTest
+	public void sliderParticipants(GameTestHelper h) {
+		if (ACTIVE) try (var team = Team.opened(h)) {
+			var level = isles(h);
+			var solo = room(h, level, 576);
+			var user = player(h);
+			enter(h, level, solo, user);
+			solo.hurtServer(level, level.damageSources().playerAttack(user), 5);
+			h.assertValueEqual(solo.getHealth(), 385.0F, "Один участник");
+			var pair = room(h, level, 624);
+			var partner = player(h);
+			enter(h, level, pair, user);
+			enter(h, level, pair, partner);
+			pair.hurtServer(level, level.damageSources().playerAttack(user), 5);
+			h.assertValueEqual(pair.getHealth(), 490.0F, "Два участника");
+			h.assertValueEqual(io.github.iddqdexe.sbscore.eyes.IslandBalance.scaledHealth(pair, pair.getHealth()),
+					350.0F, "Расчёт разгона");
+			partner.teleportTo(h.getLevel(), 0, 175, 0, Set.of(), 0, 0, true);
+			pair.damageCooldownTime = 0;
+			pair.hurtServer(level, level.damageSources().playerAttack(user), 5);
+			h.assertValueEqual(pair.getMaxHealth(), 490.0F, "Размер боя изменился на ходу");
+			h.assertTrue(pair.getHealth() < 490.0F, "Кирка не наносит урон");
 		}
 		h.succeed();
 	}

@@ -1,4 +1,5 @@
 {
+	"hint.sbs_core.island_gear": "On the Holy Isles, outside gear loses a quarter of its armor and half its toughness. Zanite, Arkenium and Gravitite are stronger here. Normal stats return when you leave.",
 	"hint.sbs_core.slider_altar": "The Slider sleeps. Make a Gravitite Plate at an Aether Altar.",
 	"hint.sbs_core.slider_ready": "Gravitite Plate made! Anyone in this world can now wake the Slider with a pickaxe.",
 	"hint.sbs_core.slider_eye": "This portal needs the %s earned by defeating the Slider in the Holy Isles.",

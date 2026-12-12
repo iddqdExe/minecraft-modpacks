@@ -2,6 +2,7 @@ package io.github.iddqdexe.sbscore;
 
 import io.github.iddqdexe.sbscore.bosses.WitherSkulls;
 import io.github.iddqdexe.sbscore.eyes.EyeRule;
+import io.github.iddqdexe.sbscore.eyes.IslandEquipment;
 import io.github.iddqdexe.sbscore.eyes.SliderReward;
 import io.github.iddqdexe.sbscore.item.SbsItems;
 import io.github.iddqdexe.sbscore.loot.ChestLoot;
@@ -22,7 +23,10 @@ public final class SbsCore implements ModInitializer {
 	public void onInitialize() {
 		SbsItems.register();
 		AetherGate.register();
-		if (EyeRule.ACTIVE) SliderReward.register();
+		if (EyeRule.ACTIVE) {
+			SliderReward.register();
+			IslandEquipment.register();
+		}
 		LootTableEvents.MODIFY_DROPS.register(ChestLoot::modifyDrops);
 		LootTableEvents.MODIFY_DROPS.register(WitherSkulls::modifyDrops);
 		LOGGER.info("Правила The Long Road подключены: лут сундуков, голод по уровню, алмазная пыль");
