@@ -2,7 +2,6 @@ package mekanism.generators.common.tile.fission;
 
 import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
-import java.util.EnumSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.IntFunction;
@@ -45,7 +44,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.redstone.Redstone;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import mekanism.port.neo.event.EventHooks;
 import org.jetbrains.annotations.Unmodifiable;
 import org.jspecify.annotations.Nullable;
 
@@ -68,7 +66,7 @@ public class TileEntityFissionReactorLogicAdapter extends TileEntityFissionReact
             if (side == null) {
                 //Not formed, just update all sides
                 level.updateNeighborsAt(getBlockPos(), state.getBlock());
-            } else if (!EventHooks.onNeighborNotify(level, worldPosition, state, EnumSet.of(side), false).isCanceled()) {
+            } else {
                 BlockPos toUpdate = worldPosition.relative(side);
                 level.neighborChanged(toUpdate, state.getBlock(), null);
                 level.updateNeighborsAtExceptFromFacing(toUpdate, state.getBlock(), side.getOpposite(), null);
@@ -183,13 +181,13 @@ public class TileEntityFissionReactorLogicAdapter extends TileEntityFissionReact
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
-        builder.set(GeneratorsDataComponents.FISSION_LOGIC_TYPE, logicType);
+        builder.set(GeneratorsDataComponents.FISSION_LOGIC_TYPE.get(), logicType);
     }
 
     @Override
     protected void applyImplicitComponents(DataComponentGetter input) {
         super.applyImplicitComponents(input);
-        logicType = input.getOrDefault(GeneratorsDataComponents.FISSION_LOGIC_TYPE, FissionReactorLogic.DISABLED);
+        logicType = input.getOrDefault(GeneratorsDataComponents.FISSION_LOGIC_TYPE.get(), FissionReactorLogic.DISABLED);
     }
 
     @Override

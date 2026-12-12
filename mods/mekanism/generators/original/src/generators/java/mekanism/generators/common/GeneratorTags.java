@@ -5,8 +5,7 @@ import mekanism.api.chemical.Chemical;
 import mekanism.common.Mekanism;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockItemTagId;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.FluidTags;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
@@ -27,7 +26,7 @@ public class GeneratorTags {
         public static final TagKey<Block> CT_TURBINE = connectionTag("turbine");
 
         private static TagKey<Block> connectionTag(String name) {
-            return BlockTags.create(MekanismGenerators.rl("connected_texture_connection/" + name));
+            return TagKey.create(Registries.BLOCK, MekanismGenerators.rl("connected_texture_connection/" + name));
         }
     }
 
@@ -61,7 +60,7 @@ public class GeneratorTags {
         public static final TagKey<Fluid> TRITIUM = commonTag("tritium");
 
         private static TagKey<Fluid> commonTag(String name) {
-            return FluidTags.create(Identifier.fromNamespaceAndPath("c", name));
+            return TagKey.create(Registries.FLUID, Identifier.fromNamespaceAndPath("c", name));
         }
     }
 

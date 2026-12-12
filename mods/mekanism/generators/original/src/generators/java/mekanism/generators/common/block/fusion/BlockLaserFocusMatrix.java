@@ -27,7 +27,6 @@ public class BlockLaserFocusMatrix extends BlockBasicMultiblock<TileEntityLaserF
               .instrument(NoteBlockInstrument.HAT));
     }
     
-    @Override
     public boolean shouldDisplayFluidOverlay(BlockState state, BlockAndLightGetter world, BlockPos pos, FluidState fluidState) {
         return true;
     }

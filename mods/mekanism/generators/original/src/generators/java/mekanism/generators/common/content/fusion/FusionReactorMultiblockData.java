@@ -174,7 +174,7 @@ public class FusionReactorMultiblockData extends MultiblockData {
             }
             ResourceHandler<ChemicalResource> handler = Capabilities.CHEMICAL.getCapability(ItemAccessUtils.sideEffectFreeAccess(itemType));
             return handler != null && ResourceHandlerUtil.isFull(handler);
-        }, itemType -> itemType.has(GeneratorsDataComponents.REACTION_STARTER), this, 85, 39));
+        }, itemType -> itemType.has(GeneratorsDataComponents.REACTION_STARTER.get()), this, 85, 39));
     }
 
     public static double burnTemperature() {
@@ -318,7 +318,7 @@ public class FusionReactorMultiblockData extends MultiblockData {
     }
 
     private void vaporiseHohlraum(TransactionContext transaction, ChemicalResource fuelType) {
-        if (reactorSlot.resource().has(GeneratorsDataComponents.REACTION_STARTER)) {
+        if (reactorSlot.resource().has(GeneratorsDataComponents.REACTION_STARTER.get())) {
             ResourceHandler<ChemicalResource> handler = AutomatedResourceHandler.manual(Capabilities.CHEMICAL.getCapability(reactorSlot.asItemAccess()));
             if (handler != null && ResourceHandlerUtil.isFull(handler)) {
                 //Validate that the handler has some fusion fuel in it

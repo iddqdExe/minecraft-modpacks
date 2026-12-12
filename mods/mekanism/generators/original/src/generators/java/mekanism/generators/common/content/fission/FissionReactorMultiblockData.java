@@ -358,7 +358,7 @@ public class FissionReactorMultiblockData extends MultiblockData implements IVal
 
     private void createMeltdown(Level world) {
         float radius = MekanismGeneratorsConfig.generators.fissionMeltdownRadius.get();
-        world.getData(MekanismAttachmentTypes.MELTDOWN_DATA).createMeltdown(getBounds(), heatCapacitor.getHeat(), EXPLOSION_CHANCE, radius, inventoryID);
+        MekanismAttachmentTypes.MELTDOWN_DATA.get().getData(world).createMeltdown(getBounds(), heatCapacitor.getHeat(), EXPLOSION_CHANCE, radius, inventoryID);
     }
 
     @Override

@@ -16,7 +16,6 @@ import mekanism.generators.common.registries.GeneratorsBuilders.TurbineBuilder;
 import mekanism.generators.common.registries.GeneratorsContainerTypes;
 import mekanism.generators.common.registries.GeneratorsCreativeTabs;
 import mekanism.generators.common.registries.GeneratorsDataComponents;
-import mekanism.generators.common.registries.GeneratorsDatapackRegistries;
 import mekanism.generators.common.registries.GeneratorsFluids;
 import mekanism.generators.common.registries.GeneratorsItems;
 import mekanism.generators.common.registries.GeneratorsModules;
@@ -28,7 +27,6 @@ import mekanism.port.fml.ModContainer;
 import mekanism.port.fml.common.Mod;
 import mekanism.port.fml.event.config.ModConfigEvent;
 import mekanism.port.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 import org.jspecify.annotations.Nullable;
 
 @Mod(MekanismGenerators.MODID)
@@ -52,7 +50,6 @@ public class MekanismGenerators implements IModModule {
         modEventBus.addListener(FMLCommonSetupEvent.class, this::commonSetup);
         modEventBus.addListener(ModConfigEvent.class, MekanismGeneratorsConfig::onConfigLoad);
 
-        modEventBus.addListener(GatherDataRegistryEntriesEvent.class, GeneratorsDatapackRegistries::register);
         GeneratorsDataComponents.register(modEventBus);
         GeneratorsItems.ITEMS.register(modEventBus);
         GeneratorsBlocks.BLOCKS.register(modEventBus);

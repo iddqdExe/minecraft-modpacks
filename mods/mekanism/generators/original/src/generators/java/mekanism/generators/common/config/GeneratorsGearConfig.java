@@ -51,6 +51,6 @@ public class GeneratorsGearConfig extends BaseMekanismConfig {
 
     @Override
     public Type getConfigType() {
-        return Type.SYNCED;
+        return mekanism.port.fml.ModContainer.SYNCED;
     }
 }

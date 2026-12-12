@@ -4,7 +4,6 @@ import mekanism.common.block.attribute.Attribute;
 import mekanism.common.block.attribute.Attributes.AttributeComparator;
 import mekanism.common.registration.MekanismDeferredHolder;
 import mekanism.common.registration.impl.CreativeTabDeferredRegister;
-import mekanism.common.registries.MekanismCreativeTabs;
 import mekanism.generators.common.GeneratorsLang;
 import mekanism.generators.common.MekanismGenerators;
 import net.minecraft.core.Holder;
@@ -21,7 +20,6 @@ public class GeneratorsCreativeTabs {
 
     public static final MekanismDeferredHolder<CreativeModeTab, CreativeModeTab> GENERATORS = CREATIVE_TABS.registerMain(GeneratorsLang.MEKANISM_GENERATORS,
           GeneratorsBlocks.HEAT_GENERATOR.getItemHolder(), builder -> builder
-                .withTabsBefore(MekanismCreativeTabs.MEKANISM.getId())
                 .displayItems((displayParameters, output) -> {
                     CreativeTabDeferredRegister.addToDisplay(GeneratorsItems.ITEMS, displayParameters, output);
                     CreativeTabDeferredRegister.addToDisplay(GeneratorsBlocks.BLOCKS, displayParameters, output);

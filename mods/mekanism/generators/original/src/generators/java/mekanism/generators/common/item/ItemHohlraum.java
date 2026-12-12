@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 public class ItemHohlraum extends Item implements IChemicalItem {
 
     public ItemHohlraum(Properties properties) {
-        super(properties.stacksTo(1).component(GeneratorsDataComponents.REACTION_STARTER, Unit.INSTANCE));
+        super(properties.stacksTo(1).component(GeneratorsDataComponents.REACTION_STARTER.get(), Unit.INSTANCE));
     }
 
     @Override

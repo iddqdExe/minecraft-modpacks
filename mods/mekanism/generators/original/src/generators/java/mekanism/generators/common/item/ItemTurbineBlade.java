@@ -8,7 +8,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LevelReader;
 
-public class ItemTurbineBlade extends Item {
+public class ItemTurbineBlade extends Item implements mekanism.port.neo.common.ItemHooks.SneakBypass {
 
     public ItemTurbineBlade(Properties properties) {
         super(properties);

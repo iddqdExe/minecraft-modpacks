@@ -2,7 +2,6 @@ package mekanism.generators.common.tile.fusion;
 
 import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
-import java.util.EnumSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.IntFunction;
@@ -40,7 +39,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.redstone.Redstone;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import mekanism.port.neo.event.EventHooks;
 import org.jetbrains.annotations.Unmodifiable;
 import org.jspecify.annotations.Nullable;
 
@@ -66,7 +64,7 @@ public class TileEntityFusionReactorLogicAdapter extends TileEntityFusionReactor
             if (side == null) {
                 //Not formed, just update all sides
                 level.updateNeighbourForOutputSignal(getBlockPos(), state.getBlock());
-            } else if (!EventHooks.onNeighborNotify(level, worldPosition, state, EnumSet.of(side), false).isCanceled()) {
+            } else {
                 BlockPos toUpdate = worldPosition.relative(side);
                 level.neighborChanged(toUpdate, state.getBlock(), null);
                 level.updateNeighborsAtExceptFromFacing(toUpdate, state.getBlock(), side.getOpposite(), null);
@@ -127,15 +125,15 @@ public class TileEntityFusionReactorLogicAdapter extends TileEntityFusionReactor
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
-        builder.set(GeneratorsDataComponents.FUSION_LOGIC_TYPE, logicType);
-        builder.set(GeneratorsDataComponents.ACTIVE_COOLED, activeCooled);
+        builder.set(GeneratorsDataComponents.FUSION_LOGIC_TYPE.get(), logicType);
+        builder.set(GeneratorsDataComponents.ACTIVE_COOLED.get(), activeCooled);
     }
 
     @Override
     protected void applyImplicitComponents(DataComponentGetter input) {
         super.applyImplicitComponents(input);
-        logicType = input.getOrDefault(GeneratorsDataComponents.FUSION_LOGIC_TYPE, FusionReactorLogic.DISABLED);
-        activeCooled = input.getOrDefault(GeneratorsDataComponents.ACTIVE_COOLED, DEFAULT_ACTIVE_COOLED);
+        logicType = input.getOrDefault(GeneratorsDataComponents.FUSION_LOGIC_TYPE.get(), FusionReactorLogic.DISABLED);
+        activeCooled = input.getOrDefault(GeneratorsDataComponents.ACTIVE_COOLED.get(), DEFAULT_ACTIVE_COOLED);
     }
 
     @Override

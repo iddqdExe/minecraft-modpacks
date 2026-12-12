@@ -133,7 +133,7 @@ public class GeneratorsBlocks {
           properties -> new BlockBasicMultiblock<>(GeneratorsBlockTypes.FISSION_REACTOR_PORT, BlockBasicMultiblock.defaultProperties(properties).mapColor(MapColor.COLOR_LIGHT_GRAY)));
     public static final BlockRegistryObject<BlockBasicMultiblock<TileEntityFissionReactorLogicAdapter>, BlockItem> FISSION_REACTOR_LOGIC_ADAPTER = BLOCKS.registerSimpleItem("fission_reactor_logic_adapter",
           properties -> new BlockBasicMultiblock<>(GeneratorsBlockTypes.FISSION_REACTOR_LOGIC_ADAPTER, BlockBasicMultiblock.defaultProperties(properties).mapColor(MapColor.COLOR_LIGHT_GRAY)),
-          properties -> properties.component(GeneratorsDataComponents.FISSION_LOGIC_TYPE, FissionReactorLogic.DISABLED)
+          properties -> properties.component(GeneratorsDataComponents.FISSION_LOGIC_TYPE.get(), FissionReactorLogic.DISABLED)
     );
     public static final BlockRegistryObject<BlockTileModel<TileEntityFissionFuelAssembly, BlockTypeTile<TileEntityFissionFuelAssembly>>, BlockItem> FISSION_FUEL_ASSEMBLY = BLOCKS.register("fission_fuel_assembly", properties -> new BlockTileModel<>(GeneratorsBlockTypes.FISSION_FUEL_ASSEMBLY, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())));
     public static final BlockRegistryObject<BlockTileModel<TileEntityControlRodAssembly, BlockTypeTile<TileEntityControlRodAssembly>>, BlockItem> CONTROL_ROD_ASSEMBLY = BLOCKS.register("control_rod_assembly", properties -> new BlockTileModel<>(GeneratorsBlockTypes.CONTROL_ROD_ASSEMBLY, BlockTile.defaultProperties(properties).mapColor(MapColor.METAL)));
@@ -143,8 +143,8 @@ public class GeneratorsBlocks {
     public static final BlockRegistryObject<BlockBasicMultiblock<TileEntityFusionReactorPort>, BlockItem> FUSION_REACTOR_PORT = BLOCKS.register("fusion_reactor_port", properties -> new BlockBasicMultiblock<>(GeneratorsBlockTypes.FUSION_REACTOR_PORT, BlockBasicMultiblock.defaultProperties(properties).mapColor(MapColor.TERRACOTTA_BROWN)));
     public static final BlockRegistryObject<BlockBasicMultiblock<TileEntityFusionReactorLogicAdapter>, BlockItem> FUSION_REACTOR_LOGIC_ADAPTER = BLOCKS.registerSimpleItem("fusion_reactor_logic_adapter",
           properties -> new BlockBasicMultiblock<>(GeneratorsBlockTypes.FUSION_REACTOR_LOGIC_ADAPTER, BlockBasicMultiblock.defaultProperties(properties).mapColor(MapColor.TERRACOTTA_BROWN)),
-          properties -> properties.component(GeneratorsDataComponents.FUSION_LOGIC_TYPE, FusionReactorLogic.DISABLED)
-                .component(GeneratorsDataComponents.ACTIVE_COOLED, false)
+          properties -> properties.component(GeneratorsDataComponents.FUSION_LOGIC_TYPE.get(), FusionReactorLogic.DISABLED)
+                .component(GeneratorsDataComponents.ACTIVE_COOLED.get(), false)
     );
     public static final BlockRegistryObject<BlockLaserFocusMatrix, BlockItem> LASER_FOCUS_MATRIX = BLOCKS.register("laser_focus_matrix", BlockLaserFocusMatrix::new);
 }
