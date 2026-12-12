@@ -10,6 +10,7 @@ import net.neoforged.fml.config.ModConfig;
 public record ModContainer(ModMetadata getModInfo) {
     // Только SERVER в FCAP передаёт серверные значения подключившемуся клиенту.
     public static final ModConfig.Type SYNCED = ModConfig.Type.SERVER;
+    public static final ModConfig.Type LOCAL = ModConfig.Type.COMMON;
 
     public void bindConfigEvents() {
         String id = getModInfo.getId();
