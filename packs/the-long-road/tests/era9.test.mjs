@@ -113,6 +113,7 @@ test('кузнечный эпилог после слитка принимает
   const { description } = quest('upgrade');
   assert.match(description, /необязательно/i);
   assert.match(description, /шаблон.*город[а-яё]* Края.*не в каждом/i);
+  assert.match(description, /Enderite Mod.*Stellarity.*Алтар[ея] Проклятых/);
   assert.match(description, /шаблон, незеритовую кирку и эндеритовый слиток/);
   assert.match(description, /ступен[ьи]/);
   assert.match(quest('ingot').description, /Netherite Pickaxe Upgrade Template, алмазную кирку и Netherforged Core/);
