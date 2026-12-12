@@ -2,6 +2,10 @@ package mekanism.generators.gametest;
 
 import java.util.List;
 import mekanism.common.registries.MekanismItems;
+import mekanism.common.tile.prefab.TileEntityMultiblock;
+import mekanism.generators.client.gui.GuiFissionReactor;
+import mekanism.generators.client.gui.GuiFusionReactorController;
+import mekanism.generators.client.gui.GuiIndustrialTurbine;
 import mekanism.generators.client.gui.GuiBioGenerator;
 import mekanism.generators.client.gui.GuiGasGenerator;
 import mekanism.generators.client.gui.GuiHeatGenerator;
@@ -9,6 +13,7 @@ import mekanism.generators.client.gui.GuiSolarGenerator;
 import mekanism.generators.client.gui.GuiWindGenerator;
 import mekanism.generators.client.model.GeneratorsModelCache;
 import mekanism.generators.common.registries.GeneratorsBlocks;
+import mekanism.generators.common.registries.GeneratorsBuilders;
 import mekanism.generators.common.registries.GeneratorsFluids;
 import mekanism.generators.common.tile.TileEntityBioGenerator;
 import mekanism.generators.common.tile.TileEntityGenerator;
@@ -60,14 +65,63 @@ public class GeneratorsClientTest implements FabricClientGameTest {
                     if (tile instanceof TileEntityBioGenerator && tile.energyContainer().isEmpty()) throw new AssertionError("Нет выработки");
                     tile.openGui(player.level(), player);
                 });
-                context.waitForScreen(SCREENS.get(i));
-                context.waitTicks(6);
-                context.takeScreenshot("generator-" + i);
-                context.runOnClient(client -> client.player.closeContainer());
-                context.waitFor(client -> client.gui.screen() == null);
+                checkScreen(context, SCREENS.get(i), "generator-" + i);
             }
-            System.out.println("Generators Fabric — проверены модели лопастей и 6 экранов");
+            var structures = server.computeOnServer(GeneratorsClientTest::placeStructures);
+            context.waitTicks(60);
+            world.getConnection().waitForChunksRender();
+            var menus = List.of(GuiIndustrialTurbine.class, GuiFusionReactorController.class, GuiFissionReactor.class);
+            for (int i = 0; i < menus.size(); i++) {
+                var pos = structures.get(i);
+                server.runOnServer(s -> {
+                    var player = s.getPlayerList().getPlayers().getFirst();
+                    var tile = (TileEntityMultiblock<?>) player.level().getBlockEntity(pos);
+                    if (!tile.getMultiblock().isFormed()) throw new AssertionError("Не собрана структура " + pos);
+                    tile.openGui(player.level(), player);
+                });
+                checkScreen(context, menus.get(i), "structure-" + i);
+            }
+            server.runOnServer(s -> {
+                var player = s.getPlayerList().getPlayers().getFirst();
+                player.connection.teleport(player.getX(), player.getY(), player.getZ() + 4.5, 180, -6);
+            });
+            context.waitTicks(10);
+            world.getConnection().waitForChunksRender();
+            context.takeScreenshot("structures");
+            System.out.println("Generators Fabric — проверены жидкости, лопасти и 9 экранов");
         }
+    }
+
+    private static void checkScreen(ClientGameTestContext context, Class<? extends Screen> screen, String name) {
+        context.waitForScreen(screen);
+        context.waitTicks(6);
+        context.takeScreenshot(name);
+        context.runOnClient(client -> client.player.closeContainer());
+        context.waitFor(client -> client.gui.screen() == null);
+    }
+
+    private static List<BlockPos> placeStructures(MinecraftServer server) {
+        var player = server.getPlayerList().getPlayers().getFirst();
+        var level = player.level();
+        var turbine = player.blockPosition().offset(-7, 0, -6);
+        var fusion = turbine.east(6);
+        var fission = fusion.east(6);
+        new GeneratorsBuilders.TurbineBuilder(5, 5) {
+            void place() {
+                build(level, turbine, false);
+            }
+        }.place();
+        new GeneratorsBuilders.FusionReactorBuilder() {
+            void place() {
+                build(level, fusion, false);
+            }
+        }.place();
+        for (var pos : BlockPos.betweenClosed(fission, fission.offset(2, 3, 2))) {
+            level.setBlockAndUpdate(pos, GeneratorsBlocks.FISSION_REACTOR_CASING.get().defaultBlockState());
+        }
+        level.setBlockAndUpdate(fission.offset(1, 1, 1), GeneratorsBlocks.FISSION_FUEL_ASSEMBLY.get().defaultBlockState());
+        level.setBlockAndUpdate(fission.offset(1, 2, 1), GeneratorsBlocks.CONTROL_ROD_ASSEMBLY.get().defaultBlockState());
+        return List.of(turbine.offset(4, 0, 4), fusion.offset(2, 4, 2), fission.south(2));
     }
 
     private static BlockPos place(MinecraftServer server) {

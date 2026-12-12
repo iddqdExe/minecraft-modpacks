@@ -135,6 +135,8 @@ if (clientCheck) {
     loom.runs.named('client') { runDir 'build/generators-client' }
     tasks.named('runClient') {
         classpath files(checkJar)
+        // На стандартной высоте 480 с автоматическим масштабом не помещается экран реактора деления.
+        args '--width', '1136', '--height', '680'
         systemProperty 'fabric.client.gametest', 'true'
         systemProperty 'fabric.client.gametest.modid', 'generators_client_test'
         systemProperty 'fabric.client.gametest.testModResourcesPath', file('generators/src/clientTest/resources').absolutePath
