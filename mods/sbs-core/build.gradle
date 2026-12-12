@@ -108,3 +108,7 @@ if (project.hasProperty('trialGameTest')) {
 if (project.hasProperty('endGameTest') || project.hasProperty('eyesEula')) {
 	apply from: 'src/endGameTest/eyes.gradle'
 }
+
+if (project.hasProperty('enderiteTest')) {
+	apply from: 'src/enderiteTest/enderite.gradle'
+}
