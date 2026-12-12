@@ -8,3 +8,5 @@ scoreboard players set #5 sbs_core.const 5
 # Флаг эпохи мира (#world sbs_core.era, ставят врата) и общая команда игроков для командных квестов JustQuests
 scoreboard objectives add sbs_core.era dummy
 team add sbs_road
+# Дождаться загрузки правил Ок перед первой сверкой книги.
+schedule function sbs_core:era_8/watch 1s replace
