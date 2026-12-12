@@ -1,7 +1,9 @@
 package mekanism.port.neo.event.entity.player;
 
-import mekanism.port.bus.api.Event;
 import java.util.Optional;
+import java.util.function.Supplier;
+import mekanism.port.bus.api.Event;
+import mekanism.port.bus.api.ICancellableEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.Entity;
@@ -37,10 +39,19 @@ public abstract class PlayerEvent extends Event {
         public Entity getTarget() { return target; }
     }
 
-    public static final class BreakSpeed extends PlayerEvent {
+    public static final class BreakSpeed extends PlayerEvent implements ICancellableEvent {
+        // Player.getDestroySpeed не принимает позицию. Ограничиваем её время жизни запросом блока.
+        private static final ScopedValue<BlockPos> POSITION = ScopedValue.newInstance();
         private final BlockState state;
         private final @Nullable BlockPos pos;
         private float speed;
+        private boolean canceled;
+
+        public static float at(BlockPos pos, Supplier<Float> speed) {
+            return ScopedValue.where(POSITION, pos.immutable()).call(speed::get);
+        }
+
+        public static @Nullable BlockPos position() { return POSITION.isBound() ? POSITION.get() : null; }
 
         public BreakSpeed(Player player, BlockState state, @Nullable BlockPos pos, float speed) {
             super(player);
@@ -52,6 +63,8 @@ public abstract class PlayerEvent extends Event {
         public Optional<BlockPos> getPosition() { return Optional.ofNullable(pos); }
         public float getNewSpeed() { return speed; }
         public void setNewSpeed(float value) { speed = value; }
+        public boolean isCanceled() { return canceled; }
+        public void setCanceled(boolean value) { canceled = value; }
     }
 
     public static final class ItemCraftedEvent extends PlayerEvent {
