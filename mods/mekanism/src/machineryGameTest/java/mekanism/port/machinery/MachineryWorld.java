@@ -43,7 +43,7 @@ public class MachineryWorld {
             save(test, head);
         } else {
             var lines = Files.readAllLines(MARKER);
-            test.assertValueEqual(head, lines.getFirst(), "Ревизия при сохранении мира");
+            test.assertValueEqual(lines.getFirst(), head, "Ревизия при сохранении мира");
             resume(test, BlockPos.of(Long.parseLong(lines.get(1))), UUID.fromString(lines.get(2)), UUID.fromString(lines.get(3)));
         }
     }
@@ -72,12 +72,12 @@ public class MachineryWorld {
         var robotId = new java.util.concurrent.atomic.AtomicReference<UUID>();
         var id = new FrequencyIdentity("save", SecurityMode.PRIVATE, owner);
         var gate = gate(test, target, id);
-        gate.getEnergyContainer().setEnergy(4321, null);
+        gate.getEnergyContainer().setEnergy(721, null);
         var freq = gate.getFrequency(FrequencyTypes.TELEPORTER);
         freq.setColor(EnumColor.RED);
         var source = gate(test, test.absolutePos(A), id);
         test.startSequence().thenWaitUntil(() -> {
-            test.assertValueEqual(1, miner.getToMine(), "Поиск перед выгрузкой");
+            test.assertValueEqual(miner.getToMine(), 1, "Поиск перед выгрузкой");
             test.assertTrue(source.status.isReady(), "Связь перед выгрузкой");
             test.assertTrue(world.areEntitiesActuallyLoadedAndTicking(chunk), "Чанк ещё не обрабатывает сущности");
         }).thenExecute(() -> {
@@ -89,14 +89,14 @@ public class MachineryWorld {
             robot.setDropPickup(true);
         }).thenIdle(5).thenExecute(() -> {
             miner.stop();
-            miner.getEnergyContainer().setEnergy(5_000, null);
+            miner.getEnergyContainer().setEnergy(2_400, null);
             test.assertFalse(miner.isRunning(), "Остановка до сохранения");
             world.getServer().saveEverything(true, true, true);
             world.setChunkForced(chunk.x(), chunk.z(), false);
         }).thenWaitUntil(() -> test.assertTrue(unloaded.get(), "Выгрузка дальнего чанка"))
               .thenIdle(5).thenExecute(() -> {
                   test.assertFalse(source.status.isReady(), "Осталась связь с выгруженным пунктом");
-                  test.assertValueEqual(1, freq.getActiveCoords().size(), "Адрес выгруженного пункта");
+                  test.assertValueEqual(freq.getActiveCoords().size(), 1, "Адрес выгруженного пункта");
                   test.assertTrue(world.getChunkSource().getChunkNow(chunk.x(), chunk.z()) == null, "Чанк загружен повторно");
                   test.assertTrue(world.getEntity(robotId.get()) == null, "Robit не выгружен");
                   world.removeBlock(source.getBlockPos(), false);
@@ -118,45 +118,44 @@ public class MachineryWorld {
         var id = new FrequencyIdentity("save", SecurityMode.PRIVATE, owner);
         var freq = FrequencyTypes.TELEPORTER.getFrequency(id, owner);
         test.assertTrue(freq != null && freq.getActiveCoords().isEmpty(), "Частота до загрузки чанка");
-        test.assertValueEqual(EnumColor.RED, freq.getColor(), "Цвет частоты с диска");
+        test.assertValueEqual(freq.getColor(), EnumColor.RED, "Цвет частоты с диска");
         world.setChunkForced(chunk.x(), chunk.z(), true);
         var miner = (TileEntityDigitalMiner) world.getBlockEntity(pos);
         var gate = (TileEntityTeleporter) world.getBlockEntity(target);
         test.assertTrue(miner != null && gate != null, "Обе машины из сохранённого чанка");
-        test.assertValueEqual(3, miner.getRadius(), "Радиус");
-        test.assertValueEqual(pos.getY() - 1, miner.getMinY(), "Минимум Y");
-        test.assertValueEqual(pos.getY() - 1, miner.getMaxY(), "Максимум Y");
-        test.assertValueEqual(1, miner.getFilterManager().count(), "Фильтр после загрузки");
-        test.assertValueEqual(owner, miner.getOwnerUUID(), "Владелец Digital Miner");
-        test.assertValueEqual(SecurityMode.PRIVATE, miner.getSecurity().getMode(), "Защита Digital Miner");
+        test.assertValueEqual(miner.getRadius(), 3, "Радиус");
+        test.assertValueEqual(miner.getMinY(), pos.getY() - 1, "Минимум Y");
+        test.assertValueEqual(miner.getMaxY(), pos.getY() - 1, "Максимум Y");
+        test.assertValueEqual(miner.getFilterManager().count(), 1, "Фильтр после загрузки");
+        test.assertValueEqual(miner.getOwnerUUID(), owner, "Владелец Digital Miner");
+        test.assertValueEqual(miner.getSecurity().getMode(), SecurityMode.PRIVATE, "Защита Digital Miner");
         var source = gate(test, test.absolutePos(A), id);
         test.startSequence().thenWaitUntil(() -> {
             test.assertTrue(world.getEntity(robotId) instanceof EntityRobit, "Robit не восстановлен");
-            test.assertValueEqual(1, miner.getToMine(), "Повторный поиск");
+            test.assertValueEqual(miner.getToMine(), 1, "Повторный поиск");
             test.assertTrue(source.status.isReady(), "Повторная связь");
         }).thenExecute(() -> {
             var robot = (EntityRobit) world.getEntity(robotId);
-            test.assertValueEqual(GlobalPos.of(world.dimension(), pad), robot.getHome(), "Площадка Robit");
-            test.assertValueEqual(owner, robot.getOwnerUUID(), "Владелец Robit");
-            test.assertValueEqual(SecurityMode.PRIVATE, robot.getSecurityMode(), "Защита Robit");
+            test.assertValueEqual(robot.getHome(), GlobalPos.of(world.dimension(), pad), "Площадка Robit");
+            test.assertValueEqual(robot.getOwnerUUID(), owner, "Владелец Robit");
+            test.assertValueEqual(robot.getSecurityMode(), SecurityMode.PRIVATE, "Защита Robit");
             test.assertTrue(robot.getDropPickup(), "Сброшен подбор");
-            test.assertValueEqual(731L, robot.getEnergyContainer().getAmountAsLong(), "Заряд Robit");
-            test.assertValueEqual(11L, count(robot.getInventorySlots(), Items.DIAMOND), "Груз Robit");
-            test.assertValueEqual(1, world.getEntitiesOfClass(EntityRobit.class, new AABB(pad).inflate(5)).size(), "Дубль Robit");
+            test.assertValueEqual(robot.getEnergyContainer().getAmountAsLong(), 731L, "Заряд Robit");
+            test.assertValueEqual(count(robot.getInventorySlots(), Items.DIAMOND), 11L, "Груз Robit");
+            test.assertValueEqual(world.getEntitiesOfClass(EntityRobit.class, new AABB(pad).inflate(5)).size(), 1, "Дубль Robit");
             test.assertTrue(gate.getFrequency(FrequencyTypes.TELEPORTER) == freq, "Привязка телепорта к частоте");
-            test.assertValueEqual(2, freq.getActiveCoords().size(), "Оба адреса");
-            test.assertValueEqual(gate.getTileGlobalPos(), freq.getClosestCoords(source.getTileGlobalPos()), "Адрес приёмника");
-            test.assertValueEqual(4321L, gate.getEnergyContainer().getAmountAsLong(), "Заряд телепорта");
+            test.assertValueEqual(freq.getActiveCoords().size(), 2, "Оба адреса");
+            test.assertValueEqual(freq.getClosestCoords(source.getTileGlobalPos()), gate.getTileGlobalPos(), "Адрес приёмника");
+            test.assertValueEqual(gate.getEnergyContainer().getAmountAsLong(), 721L, "Заряд телепорта");
             test.assertFalse(miner.isRunning(), "Самопроизвольный пуск");
-            test.assertValueEqual(5_000L, miner.getEnergyContainer().getAmountAsLong(), "Энергия остановленного механизма");
-            test.assertValueEqual(2L, count(miner.getInventorySlots(), Items.DIRT), "Запас замены");
+            test.assertValueEqual(miner.getEnergyContainer().getAmountAsLong(), 2_400L, "Энергия остановленного механизма");
+            test.assertValueEqual(count(miner.getInventorySlots(), Items.DIRT), 2L, "Запас замены");
             miner.start();
         }).thenWaitUntil(() -> test.assertTrue(world.getBlockState(pos.east(2).below()).is(Blocks.DIRT), "Добыча после запуска"))
               .thenIdle(10).thenExecute(() -> {
-                  test.assertValueEqual(1L, count(miner.getInventorySlots(), Items.DIRT), "Расход запаса");
-                  test.assertValueEqual(1L, count(miner.getInventorySlots(), Items.GOLD_BLOCK), "Золото после восстановления");
-                  test.assertValueEqual(5_000L - miner.energyContainer().getEnergyPerTick(),
-                        miner.getEnergyContainer().getAmountAsLong(), "Оплата одного тика");
+                  test.assertValueEqual(count(miner.getInventorySlots(), Items.DIRT), 1L, "Расход запаса");
+                  test.assertValueEqual(count(miner.getInventorySlots(), Items.GOLD_BLOCK), 1L, "Золото после восстановления");
+                  test.assertValueEqual(miner.getEnergyContainer().getAmountAsLong(), 2_400L - miner.energyContainer().getEnergyPerTick(), "Оплата одного тика");
                   test.assertTrue(world.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(8)).isEmpty(), "Лишний дроп");
                   world.setChunkForced(chunk.x(), chunk.z(), false);
                   System.out.println("Mekanism machinery resume " + chunk + " gold=1, diamonds=11, Robit=" + robotId);
