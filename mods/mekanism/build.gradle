@@ -28,6 +28,7 @@ dependencies {
     implementation("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${config_version}") {
         exclude group: 'net.fabricmc.fabric-api'
     }
+    testImplementation "org.ow2.asm:asm-analysis:9.10.1"
     testImplementation "net.fabricmc:fabric-loader-junit:${loader_version}"
     compileOnly "mezz.jei:jei-${minecraft_version}-fabric-api:31.25.0.136"
 }
@@ -163,6 +164,11 @@ def verifyJar = tasks.register('verifyInfuserJar') {
         if (hashes || required) throw new GradleException("Неполный jar — ${hashes.keySet()} ${required}")
     }
 }
+tasks.named('test') {
+    inputs.file('README.md')
+    systemProperty 'mekanism.test.classes', tasks.named('compileJava').get().destinationDirectory.get().asFile
+}
+
 tasks.named('check') { dependsOn verifyJar, 'verifyMekanismData', 'portTest' }
 
 fabricApi {

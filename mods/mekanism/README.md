@@ -50,6 +50,21 @@
 4. Генератор и тесты авторов импортированы. Подключение `original/src/test` и `original/src/gameTest`
    отложено до 3e. Generators, Tools, Additions и отдельные исходники внешних интеграций вне объёма этого импорта.
 
+## Подписки без источника событий
+
+`EventCoverageTest` сверяет этот список с подписками и публикациями в байткоде ядра и шимов.
+Для каждого события указан путь относительно `mekanism.port`. Обработчики ядра ожидают подключения на шаге 6.
+
+- `neo.event.tick.EntityTickEvent$Post` — радиация сущностей в `PlayerExposure`.
+- `neo.event.entity.EntityInvulnerabilityCheckEvent` — неуязвимость игрока.
+- `neo.event.entity.living.LivingIncomingDamageEvent` — входящий урон.
+- `neo.event.entity.living.LivingFallEvent` — падение.
+- `neo.event.entity.living.LivingEvent$LivingJumpEvent` — прыжок.
+- `neo.event.entity.player.PlayerEvent$BreakSpeed` — скорость добычи.
+- `neo.event.entity.player.PlayerInteractEvent$RightClickBlock` — взаимодействие с блоком.
+- `core.client.ViewportEvent$ComputeFogColor` — цвет тумана, клиентский обработчик.
+- `core.client.ViewportEvent$RenderFog` — плотность тумана, клиентский обработчик.
+
 ## Повторение проверок
 
 В каталоге `mods/mekanism` с JDK 25 в `JAVA_HOME` и Node.js 22.
