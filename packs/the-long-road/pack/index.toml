@@ -51,12 +51,32 @@ file = "datapacks/sbs-core/data/create/recipe/crushing/crimsite_recycling.json"
 hash = "edff120c55d55fefeb672ca21334dac7e21391afb220af66292747d72d0e5bf4"
 
 [[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/deepslate_copper_ore.json"
+hash = "9c175eb5774b8d85713964c612ed9adb6d8eddadcd4a356dcdf66be33a7e644a"
+
+[[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/deepslate_diamond_ore.json"
 hash = "8f1eacc2a8145dc8e24f0ca12af86ff15916a9e2c9f283b535973ff55c9cf245"
 
 [[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/deepslate_gold_ore.json"
+hash = "88a47ed8ad08580d2d47a5534c4052eef856686dda0fc3bb0cadb29c0d2b177f"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/deepslate_iron_ore.json"
+hash = "698005ea746022eb15bf59f6726da6ccbf3e3f99476bd9b1645202b861d9e711"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/deepslate_zinc_ore.json"
+hash = "d3b6fe228793187f9c2d3e2e9cf63b6859765ccaafa49f32504862b8094f8d99"
+
+[[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/diamond_ore.json"
 hash = "7073bc7c44dd6e0412d810ff64048e89b7f6ab2b5172aa31059041f20c504bbf"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/nether_gold_ore.json"
+hash = "f8815f52ff87050158095c76901982e8afc44ae452091d63e12ff00a7107cbf0"
 
 [[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/ochrum.json"
