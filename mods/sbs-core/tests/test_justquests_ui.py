@@ -33,7 +33,10 @@ EXTRA = {"key.justquests.open", "key.justquests.hud"} | {
     )
 }
 # В 0.6.6 подстановки — %s, буквальный процент — %%. Одиночный % тоже ловим.
-TOKENS = re.compile(r"%s|%%|%|§.|^ +|/(?:quest|team)\b(?: [a-z]+| <[a-z]+>)*")
+TOKENS = re.compile(
+    r"%s|%%|%|§.|^ +|<[a-z]+>|/team\b|"
+    r"/quest (?:claim|autoaccept (?:on|off)|team(?: (?:create|invite|leave))?)\b"
+)
 
 
 def unique(pairs):
