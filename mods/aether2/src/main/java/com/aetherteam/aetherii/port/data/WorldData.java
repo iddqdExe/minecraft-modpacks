@@ -11,7 +11,7 @@ import java.util.List;
 
 import static com.aetherteam.aetherii.port.data.ServerDataConverter.*;
 
-/** Миграция параметров Holy Isles. Все входные значения читаются из пользовательского архива. */
+/** Миграция параметров Holy Isles из закреплённой версии alpha.4.2. */
 final class WorldData {
     private WorldData() {}
 
@@ -90,14 +90,10 @@ final class WorldData {
         noise.remove("size_vertical");
         var router = root.getAsJsonObject("noise_router");
         for (var key : List.of("barrier", "fluid_level_floodedness", "fluid_level_spread", "lava",
-                "preliminary_surface_level", "vein_gap", "vein_ridged", "vein_toggle")) {
+                "vein_gap", "vein_ridged", "vein_toggle")) {
             router.remove(key);
         }
-        var surface = typed("minecraft:interpolated");
-        surface.addProperty("cell_size_xz", 16);
-        surface.addProperty("cell_size_y", 1);
-        surface.addProperty("input", "aether_ii:holy_isles/continents_heightmap");
-        router.add("chunk_surface_level", surface);
+        rename(router, "preliminary_surface_level", "chunk_surface_level");
         rename(root, "surface_rule", "material_rule");
         return walk(root, WorldData::feature);
     }

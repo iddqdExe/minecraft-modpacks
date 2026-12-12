@@ -83,7 +83,6 @@ final class GameplayData {
     }
 
     static JsonElement loot(JsonObject loot) {
-        loot.remove("random_sequence");
         return walk(loot, GameplayData::lootNode);
     }
 

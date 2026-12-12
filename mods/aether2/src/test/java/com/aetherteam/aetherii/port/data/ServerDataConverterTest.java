@@ -63,6 +63,17 @@ class ServerDataConverterTest {
     }
 
     @Test
+    void preservesLootSequenceAndSurfaceConstant() throws IOException {
+        var loot = adapt("loot_table", "{\"random_sequence\":\"test:cache\",\"pools\":[]}");
+        var settings = adapt("worldgen/noise_settings", """
+                {"noise":{},"noise_router":{"preliminary_surface_level":0},"surface_rule":{}}
+                """);
+        assertAll(() -> assertEquals(JsonParser.parseString("\"test:cache\""), loot.get("random_sequence")),
+                () -> assertEquals(JsonParser.parseString("0"),
+                        settings.getAsJsonObject("noise_router").get("chunk_surface_level")));
+    }
+
+    @Test
     void lootKeepsConditionalModifiersAndOrder() throws IOException {
         var table = adapt("loot_table", """
                 {"pools":[{"functions":[{"function":"minecraft:set_count","count":2,"conditions":[
