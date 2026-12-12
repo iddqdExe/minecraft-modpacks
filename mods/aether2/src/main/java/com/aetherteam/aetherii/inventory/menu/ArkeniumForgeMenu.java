@@ -29,7 +29,6 @@ import net.minecraft.world.item.Items;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -180,31 +179,44 @@ public class ArkeniumForgeMenu extends AbstractContainerMenu {
         }
     }
 
-    public boolean upgradeItem(RegistryAccess registryAccess, ReinforcementTier tierToUpgradeTo) {
-        if (tierToUpgradeTo != null) {
-            int tierNumberToUpgradeTo = tierToUpgradeTo.getTierNumber();
-            ItemStack input = this.getInput();
-            ReinforcementTier currentReinforcementTier = input.get(AetherIIDataComponents.REINFORCEMENT_TIER);
+    public boolean upgradeItem(RegistryAccess registryAccess, ReinforcementTier target) {
+        ItemStack input = this.getInput();
+        if (target == null || input.isEmpty()) return false;
+        int tier = target.getTierNumber();
+        var reinforcement = AetherIIItemReinforcements.get(registryAccess, input);
+        if (reinforcement == null || !canPay(reinforcement, tier)) return false;
 
-            if (!ReinforcementTier.isItemAtMaxTier(registryAccess, input) && ((currentReinforcementTier == null && tierNumberToUpgradeTo > 0) || (currentReinforcementTier != null && tierNumberToUpgradeTo > currentReinforcementTier.getTierNumber()))) {
-                if (!input.isEmpty()) {
-                    int primaryCost = ReinforcementTier.getPrimaryCostForTier(registryAccess, input, tierNumberToUpgradeTo);
-                    int secondaryCost = ReinforcementTier.getSecondaryCostForTier(registryAccess, input, tierNumberToUpgradeTo);
-                    if (primaryCost != -1 && secondaryCost != -1) {
-                        ItemReinforcement reinforcement = AetherIIItemReinforcements.get(registryAccess, input);
-                        if (reinforcement != null) {
-                            input = reinforcement.modify(input, tierNumberToUpgradeTo).copy();
-                            this.inputUpdater.accept(input);
-                            this.getPrimaryMaterial().shrink(primaryCost);
-                            this.getSecondaryMaterial().shrink(secondaryCost);
-                            return true;
-                        }
-                    }
-                }
+        int primary = ReinforcementTier.getPrimaryCostForTier(registryAccess, input, tier);
+        int secondary = ReinforcementTier.getSecondaryCostForTier(registryAccess, input, tier);
+        var upgraded = reinforcement.modify(input, tier).copy();
+        this.getPrimaryMaterial().shrink(primary);
+        this.getSecondaryMaterial().shrink(secondary);
+        this.inputUpdater.accept(upgraded);
+        this.container.setChanged();
+        return true;
+    }
+
+    // Запрос клиента может запоздать или пропустить несколько уровней. Проверяем каждый шаг до списания.
+    private boolean canPay(ItemReinforcement reinforcement, int target) {
+        var current = this.getInput().get(AetherIIDataComponents.REINFORCEMENT_TIER);
+        int start = current == null ? 0 : current.getTierNumber();
+        if (target <= start || target > reinforcement.upgrades().length) return false;
+        var primary = this.getPrimaryMaterial();
+        var secondary = this.getSecondaryMaterial();
+        int remainingPrimary = primary.getCount();
+        int remainingSecondary = secondary.getCount();
+        for (int i = start; i < target; i++) {
+            var cost = reinforcement.upgrades()[i].cost();
+            if (!primary.is(cost.primaryCost().item())) return false;
+            remainingPrimary -= cost.primaryCost().count();
+            if (cost.secondaryCost().isPresent()) {
+                var extra = cost.secondaryCost().get();
+                if (!secondary.is(extra.item())) return false;
+                remainingSecondary -= extra.count();
             }
+            if (remainingPrimary < 0 || remainingSecondary < 0) return false;
         }
-
-        return false;
+        return true;
     }
 
     public boolean slotCharms(Player player) {
@@ -301,18 +313,10 @@ public class ArkeniumForgeMenu extends AbstractContainerMenu {
     }
 
     public int getTierForMaterials(RegistryAccess registryAccess) {
-        ItemStack input = this.getInput();
-        if (!ReinforcementTier.isItemAtMaxTier(registryAccess, input)) {
-            ItemReinforcement reinforcement = AetherIIItemReinforcements.get(registryAccess, input);
-            if (reinforcement != null) {
-                for (int i = reinforcement.upgrades().length - 1; i >= 0; i--) {
-                    ItemReinforcement.Cost cost = reinforcement.upgrades()[i].cost();
-                    boolean primaryMaterial = this.getPrimaryMaterial().is(cost.primaryCost().item()) && this.getPrimaryMaterial().getCount() >= ReinforcementTier.getPrimaryCostForTier(registryAccess, input, i + 1);
-                    boolean secondaryMaterial = cost.secondaryCost().isEmpty() || (this.getSecondaryMaterial().is(cost.secondaryCost().get().item()) && this.getSecondaryMaterial().getCount() >= ReinforcementTier.getSecondaryCostForTier(registryAccess, input, i + 1));
-                    if (primaryMaterial && secondaryMaterial) {
-                        return i + 1;
-                    }
-                }
+        var reinforcement = AetherIIItemReinforcements.get(registryAccess, this.getInput());
+        if (reinforcement != null) {
+            for (int tier = reinforcement.upgrades().length; tier > 0; tier--) {
+                if (canPay(reinforcement, tier)) return tier;
             }
         }
         return -1;
