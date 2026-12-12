@@ -1,0 +1,13 @@
+{
+  "type": "oritech:pulverizer",
+  "itemInputs": [
+    "#c:raw_materials/gold"
+  ],
+  "itemResults": [
+    {
+      "count": 2,
+      "id": "oritech:gold_dust"
+    }
+  ],
+  "time": 50
+}

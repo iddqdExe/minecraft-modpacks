@@ -203,6 +203,62 @@ file = "datapacks/sbs-core/data/minecraft/worldgen/placed_feature/ore_iron_upper
 hash = "f42fcbf7827e235a415243c3599705aaf5544b9d5aa5aa20ea3378f39799df10"
 
 [[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/pulverizer/diamondore.json"
+hash = "aa1cecdda556861fc4da242a54ff3f755b389fb48597511e9b78c65b81af6558"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/pulverizer/ore/copper.json"
+hash = "c6ad7e856c16134c94242a5058f7d3012f80e633b126b0786eb9ae575f683510"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/pulverizer/ore/gold.json"
+hash = "f0722ba53b2ffa7cd651a618b9cd202afa7d4fa87e2ab1e28f7fd09dd7122ada"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/pulverizer/ore/iron.json"
+hash = "642d94a71f0c54799ec2eefb72184bf4ac8c92014764cf4798b5cb389fad2805"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/pulverizer/ore/nickel.json"
+hash = "4a60bab9022b57cf42855d044284083f624e4521fe0e582699ab4b32507844b9"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/pulverizer/ore/platinum.json"
+hash = "57db97940381382ce180598d776584665eb8d839a7b4185e95c40f4711b1fcbc"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/pulverizer/raw/copper.json"
+hash = "b427b62217975078ff485c4fa00bfcaaa26e7ea251184071838b18ed785f04a8"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/pulverizer/raw/gold.json"
+hash = "048691c2ef9b0feeee2ccd7ddb93dde66a8f5233816d140a8e040dd962249158"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/pulverizer/raw/iron.json"
+hash = "d3c23911bf26bc945d4352beb76fa888fcddb517ed255c53afe613d2c2ef25c4"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/pulverizer/raw/nickel.json"
+hash = "da3915c5b1ea114f3af9e4d80843154e9346bc6b7f55b35680ffee98c0b53f24"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/pulverizer/raw/platinum.json"
+hash = "bc0ea885b3f5fcd92429ad9e6b98849aabc9afcb70fbfb7921701aaa2a367f51"
+
+[[files]]
+file = "datapacks/sbs-core/data/powah/recipe/energizing/uraninite_from_ore.json"
+hash = "f3f092643831d81130ec19e036ec4c06eefec7635fb0a39d37c96f7ffad947d9"
+
+[[files]]
+file = "datapacks/sbs-core/data/powah/recipe/energizing/uraninite_from_ore_dense.json"
+hash = "df6ca49842094e2ae47c411f7106e93ed1a565de85bf6e0705377be099a3b106"
+
+[[files]]
+file = "datapacks/sbs-core/data/powah/recipe/energizing/uraninite_from_ore_poor.json"
+hash = "d0f4ccb7ad4d84a7c625e86bd6d5e8a858359da03251dcfea6cf06b9675e67c7"
+
+[[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/era/open_1.mcfunction"
 hash = "0f151b95883b20d7db9678c97350255fb487437796122e40e78d3cb322cb2a53"
 
@@ -467,8 +523,20 @@ file = "datapacks/sbs-core/data/sbs_core/recipe/milling/raw_iron.json"
 hash = "e566f4668f4883ac8ce3055135fbd691dd2fab4896b51ae94a7027a343a942ea"
 
 [[files]]
+file = "datapacks/sbs-core/data/sbs_core/recipe/pulverizer/ancient_debris.json"
+hash = "02712bd6073c561f1cbd483e6deac1dd870abe2536ad9a5663bd4ac71d58bb26"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/recipe/pulverizer/nether_gold_ore.json"
+hash = "fc0d07c72c48d739beefcbc05a0aef9b64c1bb25538c3d5e72b16961b696bf27"
+
+[[files]]
 file = "datapacks/sbs-core/data/sbs_core/tags/block/no_block_experience.json"
 hash = "6cecf9524c06761bc89cebe726e9d580f3a2f1b7378a21b6a52b7c5e216d860f"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/tags/item/overworld_gold_ores.json"
+hash = "f9371e9a069ea306fe2ddfcc327311c3cc03b91ed87cf0e635d4811b2547e33e"
 
 [[files]]
 file = "datapacks/sbs-core/pack.mcmeta"
