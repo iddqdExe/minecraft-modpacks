@@ -1,4 +1,5 @@
 import java.security.MessageDigest
+import java.util.jar.JarFile
 
 plugins {
     id 'net.fabricmc.fabric-loom' version "${loom_version}"
@@ -45,6 +46,46 @@ tasks.withType(Jar).configureEach {
 }
 test { useJUnitPlatform() }
 
+def artifact = tasks.named('jar', Jar).flatMap { it.archiveFile }
+def inventory = layout.projectDirectory.file('upstream/resources.tsv')
+def verifyJar = tasks.register('verifyInfuserJar') {
+    group = 'verification'
+    inputs.file(artifact)
+    inputs.file(inventory)
+    doLast {
+        def hashes = inventory.asFile.readLines('UTF-8').drop(1).collectEntries { line ->
+            def row = line.split('\\t')
+            [(row[4].replaceFirst('^src/(datagen/generated/mekanism|main/resources)/', '')): row[2]]
+        }
+        def required = ['META-INF/MANIFEST.MF', 'fabric.mod.json', 'LICENSE_mekanism', 'CREDITS_mekanism.md',
+                        'UPSTREAM_mekanism', "META-INF/jars/energy-${energy_version}.jar".toString(),
+                        'mekanism/Mekanism.class', 'mekanism/client/MekanismClient.class'] as Set
+        new JarFile(artifact.get().asFile).withCloseable { jar ->
+            jar.entries().each { entry ->
+                String name = entry.name
+                if (entry.directory) return
+                boolean expected = required.remove(name)
+                if (hashes.containsKey(name)) {
+                    def bytes = jar.getInputStream(entry).bytes
+                    def hash = MessageDigest.getInstance('SHA-256').digest(bytes).encodeHex().toString()
+                    if (hashes.remove(name) != hash) throw new GradleException("Изменён ресурс ${name}")
+                } else if (name.startsWith('mekanism/') && name.endsWith('.class') && !name.startsWith('mekanism/gametest/')) {
+                    def bytecode = new String(jar.getInputStream(entry).bytes, 'ISO-8859-1')
+                    if (!name.startsWith('mekanism/client/') && ['net/minecraft/client/', 'mekanism/client/',
+                            'net/fabricmc/fabric/api/client/'].any { bytecode.contains(it) }) {
+                        throw new GradleException("Клиентская ссылка в общем классе ${name}")
+                    }
+                    if (bytecode.contains('org/lwjgl/opengl/')) throw new GradleException("Прямой OpenGL в ${name}")
+                } else if (!expected) {
+                    throw new GradleException("Посторонний файл в jar — ${name}")
+                }
+            }
+        }
+        if (hashes || required) throw new GradleException("Неполный jar — ${hashes.keySet()} ${required}")
+    }
+}
+tasks.named('check') { dependsOn verifyJar }
+
 fabricApi {
     configureTests {
         createSourceSet = true
@@ -84,9 +125,30 @@ def prepareFixtures = tasks.register('prepareGameTestMods') {
     }
 }
 
+def checkpoint = providers.gradleProperty('checkpoint').orNull
+if (checkpoint != null && !(checkpoint in ['save', 'resume'])) {
+    throw new GradleException('Допустимые режимы -Pcheckpoint=save и -Pcheckpoint=resume')
+}
+def report = "reports/${checkpoint ?: 'results'}.xml"
 loom.runs.named('gameTest') {
     runDir 'build/gametest/server'
     vmArg '-Djava.awt.headless=true'
-    vmArg '-Dfabric-api.gametest.report-file=results.xml'
+    vmArg "-Dfabric-api.gametest.report-file=${report}"
+    if (checkpoint != null) vmArg "-Dmekanism.test.checkpoint=${checkpoint}"
 }
 dependencies { gametestRuntimeOnly files(prepareFixtures) }
+
+// Сценарий minecraft:always_pass исполняется и без тестового мода.
+tasks.named('runGameTest') {
+    File xml = layout.buildDirectory.file("gametest/server/${report}").get().asFile
+    doFirst { xml.delete() }
+    doLast {
+        def result = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(xml)
+        def tests = result.getElementsByTagName('testcase')
+        def count = (0..<tests.length).count { tests.item(it).getAttribute('name').startsWith('mekanism_gametest:') }
+        if (count < 20 || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
+            throw new GradleException("Неполный прогон GameTest. См. ${xml}")
+        }
+        logger.lifecycle("Mekanism GameTest — ${count} пройдено (${xml})")
+    }
+}

@@ -1,0 +1,19 @@
+{
+    "schemaVersion": 1,
+    "id": "mekanism_gametest",
+    "version": "1.0.0",
+    "name": "Mekanism GameTests",
+    "description": "Серверные проверки инфузора, включая питание от Powah.",
+    "license": "MIT",
+    "environment": "server",
+    "entrypoints": {
+        "fabric-gametest": [
+            "mekanism.gametest.InfuserGameTests",
+            "mekanism.gametest.InfuserTransferGameTests"
+        ]
+    },
+    "depends": {
+        "mekanism": "*",
+        "powah": "*"
+    }
+}

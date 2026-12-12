@@ -1,0 +1,15 @@
+{
+    "type": "mekanism:metallurgic_infusing",
+    "item_input": {
+        "ingredient": "minecraft:stone",
+        "count": 1
+    },
+    "chemical_input": {
+        "ingredient": "mekanism:redstone",
+        "amount": 1
+    },
+    "output": {
+        "id": "minecraft:red_terracotta"
+    },
+    "per_tick_usage": true
+}
