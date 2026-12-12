@@ -120,6 +120,27 @@ public class PastureGameTests {
     }
 
     @GameTest
+    public void swetDiagonalLedge(GameTestHelper h) {
+        var world = h.getLevel();
+        var swet = BLUE_SWET.create(world, EntitySpawnReason.COMMAND);
+        var edge = h.absolutePos(FEET).above(20);
+        swet.setPos(edge.getX(), edge.getY(), edge.getZ() + 0.5);
+        swet.setOnGround(true);
+        var course = new Swet.SwetRandomDirectionGoal(swet);
+        var jump = new Swet.SwetKeepOnJumpingGoal(swet);
+        var driver = (Swet.SwetMoveControl) swet.getMoveControl();
+        var landing = edge.offset(-2, -1, 2);
+        for (boolean supported : new boolean[]{true, false}) {
+            world.setBlockAndUpdate(landing, (supported ? Blocks.STONE : Blocks.AIR).defaultBlockState());
+            world.setBlockAndUpdate(landing.east(), (supported ? Blocks.AIR : Blocks.STONE).defaultBlockState());
+            driver.setDirection(30, false);
+            course.tick();
+            h.assertTrue(jump.canUse() == supported, "Курс 30° должен проверять опору в (1, 5), опора=" + supported);
+        }
+        h.succeed();
+    }
+
+    @GameTest
     public void swetHops(GameTestHelper h) {
         var world = h.getLevel();
         var swet = BLUE_SWET.create(world, EntitySpawnReason.COMMAND);

@@ -30,7 +30,6 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
 
@@ -331,8 +330,9 @@ public class Swet extends Monster {
         @Override
         public void tick() {
             var control = (SwetMoveControl) owner.getMoveControl();
-            var step = Vec3.directionFromRotation(0, control.heading).scale(2);
-            var ahead = BlockPos.containing(owner.position().add(step));
+            // На границе блоков табличный синус меняет выбранный столбец (например, при 30°).
+            float angle = control.heading * Mth.DEG_TO_RAD;
+            var ahead = BlockPos.containing(owner.position().add(-2 * Math.sin(angle), 0, 2 * Math.cos(angle)));
             int floor = owner.level().getHeight(Heightmap.Types.WORLD_SURFACE, ahead.getX(), ahead.getZ());
             boolean safe = ahead.getY() - floor <= owner.getMaxFallDistance();
             if (!safe || --duration <= 0) {
