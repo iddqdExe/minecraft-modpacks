@@ -27,6 +27,50 @@ hash = "44d490da6fb9fcd6f464a6f69b7ee6cfcb3365ab9893dfeb6ac5c6f7771801b6"
 metafile = true
 
 [[files]]
+file = "datapacks/sbs-core/data/create/recipe/smelting/gold_ingot_from_crushed.json"
+hash = "0a813c4456797f06443f5b9fe0292c3b838f83e929e63f87527d833829f00f90"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/smelting/iron_ingot_from_crushed.json"
+hash = "02e0aa35197d2af985d94cbd77532b45f4710bea58816178d1029acd9ba8d4a5"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/splashing/crushed_raw_gold.json"
+hash = "2df61b2da8411e60e0b64e375488da1c9cc2e527dea61b2a5c7b96de50e1df5a"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/splashing/crushed_raw_iron.json"
+hash = "8c4174a2fbe772059755f90539045f2970bf50b5f6e74721b4ade32f3653c097"
+
+[[files]]
+file = "datapacks/sbs-core/data/minecraft/loot_table/entities/iron_golem.json"
+hash = "ec5cce3c0d60a8fe4aec4deb6608c7cda0c7ea8b88c2141b3864a63c9cbd65df"
+
+[[files]]
+file = "datapacks/sbs-core/data/minecraft/recipe/gold_ingot_from_blasting_deepslate_gold_ore.json"
+hash = "583257b1a9f33c10badd489949f768bbbf2312aae0f83e819b27d194a0b2d6de"
+
+[[files]]
+file = "datapacks/sbs-core/data/minecraft/recipe/gold_ingot_from_blasting_gold_ore.json"
+hash = "b586978141172cac54c9258d5d363cf08144e26d82b1e0bf30b60d84cc5f6e2d"
+
+[[files]]
+file = "datapacks/sbs-core/data/minecraft/recipe/gold_ingot_from_blasting_raw_gold.json"
+hash = "19b61c9ffc796e02e18b76a29ea22b1b20bd73c092318c8ff6ada5cb66581353"
+
+[[files]]
+file = "datapacks/sbs-core/data/minecraft/recipe/iron_ingot_from_blasting_deepslate_iron_ore.json"
+hash = "a7e6fbc7ad2a2ab507b64a46f599bc6006118572ea2e30462025ea9f05f66718"
+
+[[files]]
+file = "datapacks/sbs-core/data/minecraft/recipe/iron_ingot_from_blasting_iron_ore.json"
+hash = "dfabe87a9625d98d77060f57429049d01e7d037d81524bdb153daac3418ec0cd"
+
+[[files]]
+file = "datapacks/sbs-core/data/minecraft/recipe/iron_ingot_from_blasting_raw_iron.json"
+hash = "e3904b94950ce2cd66eba666487f50b9eaa8bab5b67aa57615c9fdb53fdd9589"
+
+[[files]]
 file = "datapacks/sbs-core/data/minecraft/tags/function/load.json"
 hash = "884a7670917a91a86d0a18fda5044b62bf7be17da7295232630005bb5c792706"
 

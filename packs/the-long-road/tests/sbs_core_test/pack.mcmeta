@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "description": "Проверки правил The Long Road: /function sbs_core_test:run, итог — строки SBS-TEST в чате",
+    "min_format": 119,
+    "max_format": 130
+  }
+}
