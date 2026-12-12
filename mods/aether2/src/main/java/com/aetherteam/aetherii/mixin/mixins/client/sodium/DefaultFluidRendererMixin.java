@@ -18,7 +18,7 @@ import net.caffeinemc.mods.sodium.client.model.quad.ModelQuadView;
 public class DefaultFluidRendererMixin {
 
     @Shadow(remap = false)
-    private int[] quadColors;
+    @org.spongepowered.asm.mixin.Final private int[] quadColors;
 
     @Inject(method = "updateQuad", at = @At("TAIL"), remap = false)
     private void aetherii$updateQuadAlpha(@Coerce Object quad, @Coerce Object level, BlockPos pos,
@@ -41,7 +41,7 @@ public class DefaultFluidRendererMixin {
                 ModelQuadView quadView = (ModelQuadView) quad;
 
                 for (int i = 0; i < 4; i++) {
-                    float y = quadView.getY(i);
+                    float y = quadView.sodium$getY(i);
                     boolean isUpperVertex = y > 0.005F;
                     float trueAlpha = isUpperVertex ? opacityStep * (offsetY + 1) : opacityStep * offsetY;
 

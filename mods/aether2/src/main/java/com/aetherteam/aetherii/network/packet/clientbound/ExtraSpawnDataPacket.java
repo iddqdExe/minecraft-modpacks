@@ -17,7 +17,7 @@ import net.minecraft.world.entity.player.Player;
 
 /**
  * Carries {@link ExtraSpawnData} for an entity. The client may receive it before the entity exists, in which case it
- * is kept until the entity is added (see {@code AetherIIClientEventListeners}).
+ * is kept until the entity is added (see {@code AetherIIClient}).
  */
 public record ExtraSpawnDataPacket(int entityId, byte[] data) implements CustomPacketPayload {
     public static final Type<ExtraSpawnDataPacket> TYPE = new Type<>(Identifier.fromNamespaceAndPath(AetherII.MODID, "extra_spawn_data"));
@@ -26,7 +26,7 @@ public record ExtraSpawnDataPacket(int entityId, byte[] data) implements CustomP
             ExtraSpawnDataPacket::write,
             ExtraSpawnDataPacket::decode);
 
-    @Environment(EnvType.CLIENT)
+    // Fabric strips client-only fields on dedicated servers, but their initializers remain in <clinit>.
     private static final Int2ObjectMap<byte[]> PENDING = new Int2ObjectOpenHashMap<>();
 
     public static ExtraSpawnDataPacket create(Entity entity) {

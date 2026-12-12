@@ -29,14 +29,24 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.CubeMapTexture;
 import net.minecraft.network.chat.Component;
 import com.aetherteam.aetherii.client.network.AetherIIClientPackets;
+import com.aetherteam.aetherii.network.packet.clientbound.ExtraSpawnDataPacket;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLevelEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 
 public class AetherIIClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        if (!net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("cumulus_menus")) {
+            throw new IllegalStateException("Клиенту Aether II нужен cumulus_menus для Fabric 26.3 из той же сборки.");
+        }
         com.aetherteam.aetherii.client.animation.AetherIIAnimations.register();
         com.aetherteam.aetherii.client.renderer.block.model.AetherIIModelLoaders.register();
         AetherIIClientPackets.init();
+        ClientEntityEvents.ENTITY_LOAD.register((entity, level) -> ExtraSpawnDataPacket.onEntityAdded(entity));
+        ClientLevelEvents.AFTER_CLIENT_LEVEL_CHANGE.register((client, level) -> ExtraSpawnDataPacket.clearPending());
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> client.execute(ExtraSpawnDataPacket::clearPending));
         AetherIIClientEventListeners.listen();
         registerMenuScreens();
         registerTooltipOverrides();
