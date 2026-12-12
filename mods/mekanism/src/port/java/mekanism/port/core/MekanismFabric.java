@@ -49,6 +49,7 @@ public final class MekanismFabric implements ModInitializer {
         NeoForge.EVENT_BUS.post(new PermissionGatherEvent.Nodes());
         CommonHooks.init();
         mekanism.port.neo.common.ItemHooks.register();
+        OreGeneration.register();
         TileLifecycle.register();
         ServerEvents.register();
         RegisterPayloadHandlersEvent.register(bus);
