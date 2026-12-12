@@ -50,10 +50,11 @@ public final class Transaction implements TransactionContext, AutoCloseable {
     /** Текущая открытая транзакция или null. */
     @Nullable
     public static TransactionContext getCurrentOpenedTransaction() {
-        var current = CURRENT.get();
-        if (current != null) return current;
         var external = net.fabricmc.fabric.api.transfer.v1.transaction.Transaction.getCurrentUnsafe();
-        return external == null ? null : TransactionContext.of(external);
+        if (external == null) return null;
+        // Другой мод мог открыть вложенную транзакцию, минуя наш адаптер.
+        var current = CURRENT.get();
+        return current != null && current.nestingDepth() == external.nestingDepth() ? current : TransactionContext.of(external);
     }
 
     public void commit() {
