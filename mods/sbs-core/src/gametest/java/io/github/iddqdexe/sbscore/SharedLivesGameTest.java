@@ -13,13 +13,13 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.GameTestSequence;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
 import net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -91,6 +91,7 @@ public class SharedLivesGameTest {
 			// В творческом режиме Smithing пропускает обычную смерть.
 			patient.setGameMode(GameType.CREATIVE);
 			patient.kill(test.getLevel());
+			test.assertFalse(patient.isAlive(), "Отдельная смерть дошла до ванили");
 		}).thenExecuteAfter(2, () -> {
 			pool(3, "Следующая самостоятельная смерть");
 			vanillaRespawn();
@@ -191,8 +192,11 @@ public class SharedLivesGameTest {
 	}
 
 	private void vanillaRespawn() {
-		patient = test.getLevel().getServer().getPlayerList().respawn(patient, false, Entity.RemovalReason.KILLED);
-		patient.connection.handleAcceptPlayerLoad(new ServerboundPlayerLoadedPacket());
+		var connection = patient.connection;
+		connection.handleClientCommand(new ServerboundClientCommandPacket(ServerboundClientCommandPacket.Action.PERFORM_RESPAWN));
+		connection.handleAcceptPlayerLoad(new ServerboundPlayerLoadedPacket());
+		patient = connection.getPlayer();
+		test.assertTrue(patient.isAlive() && connection.hasClientLoaded(), "Завершено ванильное возрождение");
 	}
 
 	private void pool(int expected, String step) {
