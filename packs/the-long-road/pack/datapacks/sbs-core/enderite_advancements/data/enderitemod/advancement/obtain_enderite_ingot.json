@@ -1,0 +1,19 @@
+{
+  "parent": "enderitemod:enderite_scrap",
+  "display": {
+    "icon": { "id": "enderitemod:enderite_ingot" },
+    "title": { "translate": "advancements.enderitemod.obtain_enderite_ingot.title" },
+    "description": { "translate": "advancements.enderitemod.obtain_enderite_ingot.description" }
+  },
+  "criteria": {
+    "obtainenderiteingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{ "items": "enderitemod:enderite_ingot" }]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": ["enderitemod:enderite_block"]
+  }
+}
