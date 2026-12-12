@@ -52,7 +52,7 @@ public interface IBlockSecurityUtils {
     /// @param blockEntity The block entity, if known, or null if unknown.
     @Nullable
     default IOwnerObject ownerCapability(Level level, BlockPos pos, @Nullable BlockState state, @Nullable BlockEntity blockEntity) {
-        return level.getCapability(ownerCapability(), pos, state, blockEntity, null);
+        return ownerCapability().getCapability(level, pos, state, blockEntity, null);
     }
 
     /// {@return the block capability representing security objects}
@@ -85,7 +85,7 @@ public interface IBlockSecurityUtils {
     /// @param blockEntity The block entity, if known, or null if unknown.
     @Nullable
     default ISecurityObject securityCapability(Level level, BlockPos pos, @Nullable BlockState state, @Nullable BlockEntity blockEntity) {
-        return level.getCapability(securityCapability(), pos, state, blockEntity, null);
+        return securityCapability().getCapability(level, pos, state, blockEntity, null);
     }
 
     /// Checks if a player can access the block at the given location; validating that protection is enabled in the config. Additionally, this method also checks to see
@@ -297,7 +297,7 @@ public interface IBlockSecurityUtils {
     /// @see #getOwnerUUID(Level, BlockPos, BlockEntity)
     @Nullable
     default UUID getOwnerUUID(Level level, BlockPos pos, @Nullable BlockState state, @Nullable BlockEntity blockEntity) {
-        IOwnerObject ownerObject = level.getCapability(ownerCapability(), pos, state, blockEntity, null);
+        IOwnerObject ownerObject = ownerCapability().getCapability(level, pos, state, blockEntity, null);
         return ownerObject == null ? null : ownerObject.getOwnerUUID();
     }
 

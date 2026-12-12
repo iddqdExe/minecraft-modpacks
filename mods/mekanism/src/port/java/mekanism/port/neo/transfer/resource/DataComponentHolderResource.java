@@ -6,7 +6,7 @@ import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponentType;
 
 /** Ресурс с типом из реестра и компонентами данных. */
-public interface DataComponentHolderResource<T> extends Resource, DataComponentHolder {
+public interface DataComponentHolderResource<T> extends RegisteredResource<T>, DataComponentHolder {
     T value();
 
     Holder<T> typeHolder();

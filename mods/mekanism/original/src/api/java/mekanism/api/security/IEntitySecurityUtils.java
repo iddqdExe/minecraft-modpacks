@@ -22,7 +22,7 @@ public interface IEntitySecurityUtils extends ITypedSecurityUtils<Entity> {
     @Nullable
     @Override
     default IOwnerObject ownerCapability(@Nullable Entity entity) {
-        return entity == null ? null : entity.getCapability(ownerCapability());
+        return entity == null ? null : ownerCapability().getCapability(entity, null);
     }
 
     /// {@return the entity capability representing security objects}
@@ -31,6 +31,6 @@ public interface IEntitySecurityUtils extends ITypedSecurityUtils<Entity> {
     @Nullable
     @Override
     default ISecurityObject securityCapability(@Nullable Entity entity) {
-        return entity == null ? null : entity.getCapability(securityCapability());
+        return entity == null ? null : securityCapability().getCapability(entity, null);
     }
 }

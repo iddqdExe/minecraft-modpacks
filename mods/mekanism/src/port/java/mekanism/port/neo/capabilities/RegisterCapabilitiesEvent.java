@@ -1,11 +1,12 @@
 package mekanism.port.neo.capabilities;
 
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import mekanism.port.neo.transfer.access.ItemAccess;
 
 /** Регистрация capability, как событие NeoForge; на Fabric вызывается один раз при запуске мода. */
 public class RegisterCapabilitiesEvent {
@@ -17,7 +18,16 @@ public class RegisterCapabilitiesEvent {
         capability.registerBlock(provider, blocks);
     }
 
-    public <T> void registerItem(ItemCapability<T, ItemAccess> capability, ICapabilityProvider<ItemStack, ItemAccess, T> provider, ItemLike... items) {
+    public <T, C> void registerItem(ItemCapability<T, C> capability, ICapabilityProvider<ItemStack, C, T> provider, ItemLike... items) {
         capability.registerForItems(provider, items);
+    }
+
+    public <T, C, E extends Entity> void registerEntity(EntityCapability<T, C> capability, EntityType<E> type,
+                                                        ICapabilityProvider<? super E, C, T> provider) {
+        capability.register(type, provider);
+    }
+
+    public void setProxyable(BlockCapability<?, ?> capability) {
+        capability.setProxyable();
     }
 }

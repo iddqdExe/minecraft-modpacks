@@ -13,13 +13,14 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.Nullable;
+import mekanism.port.neo.fluids.FluidInstance;
 import mekanism.port.neo.fluids.FluidStack;
 import mekanism.port.neo.fluids.FluidStackTemplate;
 import mekanism.port.neo.fluids.FluidType;
 import mekanism.port.neo.transfer.resource.DataComponentHolderResource;
 
 /** Жидкость с компонентами без количества. */
-public final class FluidResource implements DataComponentHolderResource<Fluid> {
+public final class FluidResource implements DataComponentHolderResource<Fluid>, FluidInstance {
     public static final FluidResource EMPTY = new FluidResource(FluidStack.EMPTY);
 
     public static final Codec<FluidResource> CODEC = FluidStack.fixedAmountCodec(FluidType.BUCKET_VOLUME)

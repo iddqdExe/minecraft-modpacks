@@ -81,9 +81,9 @@ public class TextComponentUtil {
                 case FluidStack stack -> current = stack.getHoverName().copy();
                 case FluidStackTemplate template -> current = template.create().getHoverName().copy();
                 case FluidResource resource -> current = resource.getHoverName().copy();
-                case Fluid fluid -> current = fluid.getFluidType().getDescription().copy();
+                case Fluid fluid -> current = mekanism.port.neo.fluids.FluidType.of(fluid).getDescription().copy();
                 case EntityType<?> entityType -> current = entityType.getDescription().copy();
-                case Level level -> current = level.getDescription().copy();
+                case Level level -> current = Component.translatableWithFallback(level.dimension().identifier().toLanguageKey("dimension"), level.dimension().identifier().toString());
                 case Direction direction -> current = getTranslatedDirection(direction);
                 case Boolean bool -> current = getTranslatedBoolean(bool);
                 //Fallback to a generic replacement
@@ -220,11 +220,11 @@ public class TextComponentUtil {
             } else if (component instanceof FluidResource resource) {
                 current = resource.getHoverName().copy();
             } else if (component instanceof Fluid fluid) {
-                current = fluid.getFluidType().getDescription().copy();
+                current = mekanism.port.neo.fluids.FluidType.of(fluid).getDescription().copy();
             } else if (component instanceof EntityType<?> entityType) {
                 current = entityType.getDescription().copy();
             } else if (component instanceof Level level) {
-                current = level.getDescription().copy();
+                current = Component.translatableWithFallback(level.dimension().identifier().toLanguageKey("dimension"), level.dimension().identifier().toString());
             } else if (component instanceof Direction direction) {
                 current = getTranslatedDirection(direction);
             } else if (component instanceof Boolean bool) {

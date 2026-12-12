@@ -27,7 +27,7 @@ import org.jetbrains.annotations.Nullable;
  * Изменяемая «стопка» жидкости в mB, как FluidStack NeoForge. Формат JSON тот же
  * ({@code {"id": ..., "amount": ..., "components": ...}}), поэтому рецепты оригинала читаются без правок.
  */
-public final class FluidStack implements DataComponentHolder {
+public final class FluidStack implements DataComponentHolder, FluidInstance {
     public static final FluidStack EMPTY = new FluidStack(null, 0, PatchedDataComponentMap.fromPatch(DataComponentMap.EMPTY, DataComponentPatch.EMPTY));
 
     private static final Codec<Holder<Fluid>> FLUID_HOLDER_CODEC = BuiltInRegistries.FLUID.holderByNameCodec()

@@ -7,7 +7,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.CommonColors;
 import net.minecraft.world.level.Level;
-import mekanism.port.fml.loading.FMLEnvironment;
+import net.fabricmc.loader.api.FabricLoader;
 import mekanism.port.neo.registries.DeferredHolder;
 import org.jetbrains.annotations.Range;
 
@@ -32,7 +32,7 @@ public record BasicChemical(Identifier icon, int tint, int colorRepresentation, 
 
     private static int validateColor(int color) {
         if (ARGB.alpha(color) == 0) {
-            if (FMLEnvironment.isProduction()) {
+            if (!FabricLoader.getInstance().isDevelopmentEnvironment()) {
                 return ARGB.opaque(color);
             }
             throw new IllegalArgumentException("Chemical tint should include alpha.");

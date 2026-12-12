@@ -52,7 +52,7 @@ public non-sealed class SimpleChemicalIngredient extends ChemicalIngredient {
     /// @apiNote Prefer calling via [IChemicalIngredientCreator#of(net.minecraft.core.HolderSet)]
     public SimpleChemicalIngredient(HolderSet<Chemical> values) {
         Objects.requireNonNull(values, "Chemical holder set cannot be null");
-        if (values.isImmediatelyResolvable()) {
+        if (values.isBound()) {
             values.unwrap().ifRight(list -> {
                 if (list.isEmpty()) {
                     throw new UnsupportedOperationException("Chemical ingredients can't be empty!");

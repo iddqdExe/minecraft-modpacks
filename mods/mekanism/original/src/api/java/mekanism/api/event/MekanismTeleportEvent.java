@@ -10,7 +10,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
-import mekanism.port.fml.LogicalSide;
 import mekanism.port.neo.common.NeoForge;
 import mekanism.port.neo.event.entity.EntityTeleportEvent;
 import mekanism.port.neo.transfer.access.ItemAccess;
@@ -39,7 +38,7 @@ public class MekanismTeleportEvent extends EntityTeleportEvent {
     ///
     /// This event is fired on the [NeoForge#EVENT_BUS].
     ///
-    /// This event is only fired on the [LogicalSide#SERVER] side.
+    /// This event is only fired on the server side.
     public static class MekaTool extends MekanismTeleportEvent {
 
         private final BlockHitResult targetBlock;
@@ -132,7 +131,7 @@ public class MekanismTeleportEvent extends EntityTeleportEvent {
     ///
     /// This event is fired on the [NeoForge#EVENT_BUS].
     ///
-    /// This event is only fired on the [LogicalSide#SERVER] side.
+    /// This event is only fired on the server side.
     ///
     /// @since 10.5.2
     public static class Robit extends GlobalTeleport {
@@ -169,7 +168,7 @@ public class MekanismTeleportEvent extends EntityTeleportEvent {
     ///
     /// This event is fired on the [NeoForge#EVENT_BUS].
     ///
-    /// This event is only fired on the [LogicalSide#SERVER] side.
+    /// This event is only fired on the server side.
     ///
     /// @apiNote This event is only fired once for the base entity, and is not fired for any of the passengers that are teleported with it. If you care about seeing
     /// passengers (which may be players) you need to check the entity's [`passengers`][Entity#getPassengers()].
@@ -203,7 +202,7 @@ public class MekanismTeleportEvent extends EntityTeleportEvent {
     ///
     /// This event is fired on the [NeoForge#EVENT_BUS].
     ///
-    /// This event is only fired on the [LogicalSide#SERVER] side.
+    /// This event is only fired on the server side.
     ///
     /// @since 10.5.2
     public static class PortableTeleporter extends Teleporter {

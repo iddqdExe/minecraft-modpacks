@@ -182,7 +182,7 @@ public class ModuleData<MODULE extends ICustomModule<MODULE>> implements IHasTra
     @Override
     public final String getTranslationKey() {
         if (translationKey == null) {
-            translationKey = Util.makeDescriptionId("module", MekanismRegistries.MODULES.getKeyOrNull(this));
+            translationKey = Util.makeDescriptionId("module", MekanismRegistries.MODULES.getKey(this));
         }
         return translationKey;
     }
@@ -195,7 +195,7 @@ public class ModuleData<MODULE extends ICustomModule<MODULE>> implements IHasTra
     /// Gets the translation key for the description of this module type.
     public final String getDescriptionTranslationKey() {
         if (descriptionTranslationKey == null) {
-            descriptionTranslationKey = Util.makeDescriptionId("description", MekanismRegistries.MODULES.getKeyOrNull(this));
+            descriptionTranslationKey = Util.makeDescriptionId("description", MekanismRegistries.MODULES.getKey(this));
         }
         return descriptionTranslationKey;
     }

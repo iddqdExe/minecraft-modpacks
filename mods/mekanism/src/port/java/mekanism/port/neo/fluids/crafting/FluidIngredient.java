@@ -1,40 +1,77 @@
 package mekanism.port.neo.fluids.crafting;
 
+import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.List;
 import java.util.function.Predicate;
-import java.util.stream.Stream;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.component.DataComponentExactPredicate;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.level.material.Fluid;
 import mekanism.port.neo.fluids.FluidStack;
+import mekanism.port.neo.fluids.FluidStackTemplate;
+import mekanism.port.neo.fluids.FluidType;
+import mekanism.port.neo.fluids.crafting.display.FluidStackSlotDisplay;
 
-/**
- * Жидкий ингредиент по набору жидкостей, как FluidIngredient NeoForge 26.1 в простом виде:
- * JSON — id жидкости, "#тег" или список.
- */
-public record FluidIngredient(HolderSet<Fluid> values) implements Predicate<FluidStack> {
-    public static final Codec<FluidIngredient> CODEC = RegistryCodecs.holderSet(Registries.FLUID).xmap(FluidIngredient::new, FluidIngredient::values);
-    public static final StreamCodec<RegistryFriendlyByteBuf, FluidIngredient> STREAM_CODEC = ByteBufCodecs.holderSet(Registries.FLUID).map(FluidIngredient::new, FluidIngredient::values);
+/** Набор жидкостей в виде тега или списка ID. Для фильтра по компонентам сохраняем также предикат. */
+public sealed interface FluidIngredient extends Predicate<FluidStack> permits SimpleFluidIngredient, DataComponentFluidIngredient {
+    Codec<DataComponentFluidIngredient> COMPONENT_CODEC = RecordCodecBuilder.create(instance -> instance.group(
+            RegistryCodecs.holderSet(Registries.FLUID).fieldOf("fluids").forGetter(DataComponentFluidIngredient::fluidSet),
+            DataComponentExactPredicate.CODEC.fieldOf("components").forGetter(DataComponentFluidIngredient::components),
+            Codec.BOOL.optionalFieldOf("strict", false).forGetter(DataComponentFluidIngredient::strict)
+    ).apply(instance, DataComponentFluidIngredient::new));
+    Codec<FluidIngredient> CODEC = Codec.either(RegistryCodecs.holderSet(Registries.FLUID), COMPONENT_CODEC)
+            .xmap(FluidIngredient::unpack, FluidIngredient::pack);
+    StreamCodec<RegistryFriendlyByteBuf, FluidIngredient> STREAM_CODEC = ByteBufCodecs.either(
+            ByteBufCodecs.holderSet(Registries.FLUID),
+            StreamCodec.composite(ByteBufCodecs.holderSet(Registries.FLUID), DataComponentFluidIngredient::fluidSet,
+                    DataComponentExactPredicate.STREAM_CODEC, DataComponentFluidIngredient::components,
+                    ByteBufCodecs.BOOL, DataComponentFluidIngredient::strict, DataComponentFluidIngredient::new))
+            .map(FluidIngredient::unpack, FluidIngredient::pack);
 
-    public static FluidIngredient of(Fluid... fluids) {
-        return new FluidIngredient(HolderSet.direct(Fluid::builtInRegistryHolder, fluids));
+    private Either<HolderSet<Fluid>, DataComponentFluidIngredient> pack() {
+        return this instanceof DataComponentFluidIngredient data ? Either.right(data) : Either.left(fluidSet());
     }
+
+    private static FluidIngredient unpack(Either<HolderSet<Fluid>, DataComponentFluidIngredient> source) {
+        return source.map(SimpleFluidIngredient::new, value -> value);
+    }
+
+    static FluidIngredient of(Fluid... fluids) {
+        return of(HolderSet.direct(Fluid::builtInRegistryHolder, fluids));
+    }
+
+    static FluidIngredient of(HolderSet<Fluid> fluids) {
+        return new SimpleFluidIngredient(fluids);
+    }
+
+    HolderSet<Fluid> fluidSet();
 
     @Override
-    public boolean test(FluidStack stack) {
-        return !stack.isEmpty() && values.contains(stack.typeHolder());
+    default boolean test(FluidStack stack) {
+        return !stack.isEmpty() && fluidSet().contains(stack.typeHolder());
     }
 
-    public Stream<Holder<Fluid>> fluids() {
-        return values.stream();
+    default List<Holder<Fluid>> fluids() {
+        return fluidSet().stream().toList();
     }
 
-    public boolean isEmpty() {
-        return values.size() == 0;
+    default boolean isEmpty() {
+        return fluidSet().size() == 0;
+    }
+
+    default SlotDisplay display() {
+        var patch = this instanceof DataComponentFluidIngredient data ? data.components().asPatch() : DataComponentPatch.EMPTY;
+        var views = fluidSet().stream().<SlotDisplay>map(fluid ->
+                new FluidStackSlotDisplay(new FluidStackTemplate(fluid, FluidType.BUCKET_VOLUME, patch))).toList();
+        return views.size() == 1 ? views.getFirst() : new SlotDisplay.Composite(views);
     }
 }

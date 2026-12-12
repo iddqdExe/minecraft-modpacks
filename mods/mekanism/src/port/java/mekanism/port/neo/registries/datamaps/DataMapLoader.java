@@ -1,0 +1,91 @@
+package mekanism.port.neo.registries.datamaps;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.mojang.datafixers.util.Either;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.BiConsumer;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.RegistryOps;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
+import net.minecraft.util.GsonHelper;
+
+/** Разбор всех слоёв одной карты, от наименьшего приоритета к наибольшему. */
+final class DataMapLoader<R, T> {
+    record Table<R, T>(Registry<R> registry, Map<ResourceKey<R>, T> values) {}
+    private record Entry<R, T>(Either<TagKey<R>, ResourceKey<R>> source, T value) {}
+
+    private final DataMapType<R, T> type;
+    private final Registry<R> registry;
+    private final RegistryOps<JsonElement> ops;
+    private final Map<ResourceKey<R>, Entry<R, T>> entries = new LinkedHashMap<>();
+
+    DataMapLoader(DataMapType<R, T> type, Registry<R> registry, RegistryOps<JsonElement> ops) {
+        this.type = type;
+        this.registry = registry;
+        this.ops = ops;
+    }
+
+    void apply(JsonObject layer) {
+        if (layer.has(ResourceConditions.CONDITIONS_KEY)) {
+            var condition = ResourceCondition.CONDITION_CODEC.parse(ops, layer.get(ResourceConditions.CONDITIONS_KEY)).getOrThrow();
+            if (!condition.test(ops::getter)) return;
+        }
+        if (GsonHelper.getAsBoolean(layer, "replace", false)) entries.clear();
+        if (layer.has("values")) layer.getAsJsonObject("values").asMap().forEach(this::add);
+
+        // Удаления идут после добавлений того же слоя, позволяя исключить часть тега.
+        if (layer.has("remove")) {
+            var removals = layer.get("remove");
+            if (removals.isJsonArray()) {
+                for (var target : removals.getAsJsonArray()) {
+                    expand(target.getAsString(), (key, source) -> entries.remove(key));
+                }
+            } else {
+                removals.getAsJsonObject().asMap().forEach(this::subtract);
+            }
+        }
+    }
+
+    private void expand(String name, BiConsumer<ResourceKey<R>, Either<TagKey<R>, ResourceKey<R>>> consumer) {
+        if (name.startsWith("#")) {
+            var tag = TagKey.create(type.registryKey(), Identifier.parse(name.substring(1)));
+            for (var holder : registry.getTagOrEmpty(tag)) consumer.accept(holder.unwrapKey().orElseThrow(), Either.left(tag));
+        } else {
+            var key = ResourceKey.create(type.registryKey(), Identifier.parse(name));
+            if (!registry.containsKey(key)) throw new IllegalArgumentException("Неизвестный ключ " + key);
+            consumer.accept(key, Either.right(key));
+        }
+    }
+
+    private void add(String target, JsonElement raw) {
+        boolean wrapped = raw.isJsonObject() && raw.getAsJsonObject().has("value") && raw.getAsJsonObject().has("replace");
+        boolean replace = wrapped && GsonHelper.getAsBoolean(raw.getAsJsonObject(), "replace");
+        var value = type.codec().parse(ops, wrapped ? raw.getAsJsonObject().get("value") : raw).getOrThrow();
+        expand(target, (key, source) -> {
+            var previous = entries.get(key);
+            var merged = previous == null || replace ? value :
+                    type.merger.merge(registry, previous.source(), previous.value(), source, value);
+            entries.put(key, new Entry<>(source, merged));
+        });
+    }
+
+    private void subtract(String target, JsonElement raw) {
+        if (type.remover == null) throw new IllegalArgumentException("Карта " + type.id() + " не поддерживает частичное удаление");
+        var remover = type.remover.parse(ops, raw).getOrThrow();
+        expand(target, (key, source) -> entries.computeIfPresent(key, (k, entry) ->
+                remover.remove(entry.value(), registry, entry.source(), registry.getValueOrThrow(key))
+                        .map(value -> new Entry<>(entry.source(), value)).orElse(null)));
+    }
+
+    Table<R, T> finish() {
+        var values = new LinkedHashMap<ResourceKey<R>, T>();
+        entries.forEach((key, entry) -> values.put(key, entry.value()));
+        return new Table<>(registry, Map.copyOf(values));
+    }
+}

@@ -65,7 +65,7 @@ public final class ItemStackIngredient implements InputIngredient<Item, ItemStac
     public boolean testType(TypedInstance<Item> instance) {
         Objects.requireNonNull(instance);
         Ingredient vanillaIngredient = ingredient.ingredient();
-        if (vanillaIngredient.isCustom()) {
+        if (vanillaIngredient.requiresTesting()) {
             //Component data might be necessary, make it into a stack and test it
             return vanillaIngredient.test(IngredientCreatorAccess.item().createStack(instance));
         }
@@ -92,8 +92,8 @@ public final class ItemStackIngredient implements InputIngredient<Item, ItemStac
     public void logMissingTags() {
         if (hasNoMatchingInstances()) {
             Ingredient unsized = ingredient.ingredient();
-            if (!unsized.isCustom()) {
-                Optional<TagKey<Item>> fluidTagKey = unsized.getValues().unwrapKey();
+            if (unsized.getCustomIngredient() == null) {
+                Optional<TagKey<Item>> fluidTagKey = unsized.values.unwrapKey();
                 if (fluidTagKey.isPresent()) {
                     MekanismAPI.logger.error("Empty tag: {}", fluidTagKey.get());
                     return;

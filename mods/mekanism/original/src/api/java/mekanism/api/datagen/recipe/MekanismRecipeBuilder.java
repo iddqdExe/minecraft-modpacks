@@ -20,7 +20,8 @@ import net.minecraft.data.recipes.RecipeUnlockAdvancementBuilder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.crafting.Recipe;
-import mekanism.port.neo.common.conditions.ICondition;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
+import net.minecraft.data.recipes.RecipeCategory;
 import mekanism.port.neo.fluids.FluidInstance;
 import mekanism.port.neo.fluids.FluidType;
 import org.jetbrains.annotations.Contract;
@@ -32,7 +33,7 @@ public abstract class MekanismRecipeBuilder<BOOK_CATEGORY, BOOK_INFO extends Rec
       BUILDER extends MekanismRecipeBuilder<BOOK_CATEGORY, BOOK_INFO, BUILDER>> implements RecipeBuilder {
 
     protected static final ResourceKey<Recipe<?>> NO_DEFAULT_ID = ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath("if_you_see_this", "you_forgot_an_id"));
-    protected final List<ICondition> conditions = new ArrayList<>();
+    protected final List<ResourceCondition> conditions = new ArrayList<>();
     protected final Map<String, Criterion<?>> criteria = new LinkedHashMap<>();
     private final BiFunction<BOOK_CATEGORY, String, BOOK_INFO> bookInfoCreator;
     private boolean requireUnlockCriteria = true;
@@ -144,7 +145,7 @@ public abstract class MekanismRecipeBuilder<BOOK_CATEGORY, BOOK_INFO extends Rec
     ///
     /// @param condition Condition to add.
     @Contract("_ -> this")
-    public BUILDER addCondition(ICondition condition) {
+    public BUILDER addCondition(ResourceCondition condition) {
         conditions.add(condition);
         return self();
     }
@@ -230,11 +231,22 @@ public abstract class MekanismRecipeBuilder<BOOK_CATEGORY, BOOK_INFO extends Rec
             //If there is a way to "unlock" this recipe then add an advancement with the criteria
             RecipeUnlockAdvancementBuilder advancementBuilder = new RecipeUnlockAdvancementBuilder();
             this.criteria.forEach(advancementBuilder::unlockedBy);
-            advancementHolder = advancementBuilder.build(recipeOutput, id, advancementCategory);
+            advancementHolder = advancementBuilder.build(recipeOutput, id, RecipeCategory.MISC);
+            if (advancementCategory != null) {
+                advancementHolder = new AdvancementHolder(id.identifier().withPrefix("recipes/" + advancementCategory + "/"), advancementHolder.value());
+            }
         } else if (requireUnlockCriteria) {
             throw new IllegalStateException("Cannot save recipe with no unlock criteria set");
         }
-        recipeOutput.accept(id, asRecipe(), advancementHolder, conditions.toArray(new ICondition[0]));
+        var recipe = asRecipe();
+        if (!conditions.isEmpty()) {
+            var values = conditions.toArray(ResourceCondition[]::new);
+            net.fabricmc.fabric.impl.datagen.FabricDataGenHelper.addConditions(recipe, values);
+            if (advancementHolder != null) {
+                net.fabricmc.fabric.impl.datagen.FabricDataGenHelper.addConditions(advancementHolder.value(), values);
+            }
+        }
+        recipeOutput.accept(id, recipe, advancementHolder);
     }
 
     public static ResourceKey<Recipe<?>> getDefaultRecipeId(FluidInstance fluid) {

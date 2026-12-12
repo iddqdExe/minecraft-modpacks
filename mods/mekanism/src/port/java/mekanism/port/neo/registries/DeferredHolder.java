@@ -1,7 +1,6 @@
 package mekanism.port.neo.registries;
 
-
-import net.minecraft.core.WritableRegistry;import com.mojang.datafixers.util.Either;
+import com.mojang.datafixers.util.Either;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Predicate;
@@ -10,6 +9,7 @@ import java.util.stream.Stream;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderOwner;
 import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -18,13 +18,15 @@ import net.minecraft.tags.TagKey;
 /**
  * Ссылка на запись реестра, которая появится при регистрации, как DeferredHolder NeoForge.
  * До регистрации {@link #get()} падает; после — методы Holder идут к записи реестра.
- * В 26.3 интерфейс Holder запечатан (sealed), поэтому сам Holder отдаёт {@link #getDelegate()}.
+ * В 26.3 Holder запечатан. Его разрешённый подкласс Reference можно создать с ключом ещё до
+ * появления значения. Владелец и привязка компонентов для сериализации берутся у настоящей записи.
  */
-public class DeferredHolder<R, T extends R> implements Supplier<T> {
+public class DeferredHolder<R, T extends R> extends Holder.Reference<R> implements Supplier<T> {
     protected final ResourceKey<R> key;
     private Holder<R> holder;
 
     protected DeferredHolder(ResourceKey<R> key) {
+        super(Type.STAND_ALONE, new HolderOwner<>() {}, key, null);
         this.key = Objects.requireNonNull(key);
     }
 
@@ -109,7 +111,7 @@ public class DeferredHolder<R, T extends R> implements Supplier<T> {
     }
 
     public boolean is(Holder<R> other) {
-        return holder().is(other);
+        return other.is(key);
     }
 
     public Stream<TagKey<R>> tags() {

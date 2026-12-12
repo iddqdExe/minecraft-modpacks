@@ -10,10 +10,6 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ExtraCodecs;
-import mekanism.port.bus.api.SubscribeEvent;
-import mekanism.port.neo.client.event.ClientPlayerNetworkEvent;
-import mekanism.port.neo.event.TagsUpdatedEvent;
-import mekanism.port.neo.event.server.ServerStoppedEvent;
 import mekanism.port.neo.registries.datamaps.DataMapType;
 import mekanism.port.neo.transfer.resource.RegisteredResource;
 import org.jetbrains.annotations.ApiStatus.Internal;
@@ -179,8 +175,7 @@ public class ChemicalResource implements RegisteredResource<Chemical>, ChemicalI
     public static class EmptyChemicalResource extends ChemicalResource {
 
         @Nullable
-        private Holder<Chemical> emptyHolder = null;
-        private boolean isClientSide = false;
+        private volatile Holder<Chemical> emptyHolder = null;
 
         private EmptyChemicalResource() {
             super(null);
@@ -198,27 +193,9 @@ public class ChemicalResource implements RegisteredResource<Chemical>, ChemicalI
             emptyHolder = registry.getOrThrow(ChemicalIds.EMPTY);
         }
 
-        @SubscribeEvent
-        private void clientTagsLoaded(TagsUpdatedEvent.ClientPacketReceived event) {
-            if (event.shouldUpdateStaticData()) {
-                emptyHolder = event.getRegistries().get(ChemicalIds.EMPTY).orElse(null);
-                isClientSide =  true;
-            }
-        }
-
-        @SubscribeEvent
-        private void serverStopped(ServerStoppedEvent event) {
-            //Note: This is likely redundant as either the server is stopped if it was dedicated, or this was caught by the client leaving the server event
-            // but there is no harm in setting it just in case
+        @Internal
+        public void clearEmptyHolder() {
             emptyHolder = null;
-        }
-
-        @SubscribeEvent
-        private void clientLeftServer(ClientPlayerNetworkEvent.LoggingOut event) {
-            if (isClientSide) {
-                emptyHolder = null;
-                isClientSide = false;
-            }
         }
     }
 }

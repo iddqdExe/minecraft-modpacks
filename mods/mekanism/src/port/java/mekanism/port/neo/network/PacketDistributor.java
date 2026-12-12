@@ -8,7 +8,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ChunkPos;
-import mekanism.port.neo.client.network.ClientPacketDistributor;
 
 /** Отправка пакетов, как PacketDistributor NeoForge, поверх Fabric Networking. */
 public final class PacketDistributor {
@@ -48,11 +47,6 @@ public final class PacketDistributor {
         for (var player : PlayerLookup.all(server)) {
             send(player, payload, payloads);
         }
-    }
-
-    /** На клиенте — отправка на сервер (NeoForge держал этот метод и здесь). */
-    public static void sendToServer(CustomPacketPayload payload, CustomPacketPayload... payloads) {
-        ClientPacketDistributor.sendToServer(payload, payloads);
     }
 
     private static void send(ServerPlayer player, CustomPacketPayload payload, CustomPacketPayload... payloads) {

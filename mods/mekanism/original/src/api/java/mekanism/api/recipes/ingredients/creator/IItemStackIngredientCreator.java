@@ -20,9 +20,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
+import mekanism.port.neo.common.crafting.CompoundIngredient;
 import mekanism.port.neo.common.crafting.DataComponentIngredient;
 import mekanism.port.neo.common.crafting.SizedIngredient;
-import mekanism.port.neo.registries.holdersets.OrHolderSet;
 import mekanism.port.neo.transfer.item.ItemResource;
 
 public interface IItemStackIngredientCreator extends IIngredientCreator<Item, ItemStack, ItemStackIngredient> {
@@ -50,7 +50,7 @@ public interface IItemStackIngredientCreator extends IIngredientCreator<Item, It
         // Note: Only bother making it a data component ingredient if the stack has non-default data, otherwise there is no point in doing the extra checks
         DataComponentPatch componentsPatch = stack.getComponentsPatch();
         if (!componentsPatch.isEmpty()) {
-            return from(DataComponentIngredient.of(false, componentsPatch, stack.typeHolder()), amount);
+            return from(DataComponentIngredient.of(componentsPatch, stack.typeHolder()), amount);
         }
         return from(Ingredient.of(stack.getItem()), amount);
     }
@@ -298,8 +298,8 @@ public interface IItemStackIngredientCreator extends IIngredientCreator<Item, It
         } else if (tags.size() == 1) {
             return from(lookup, tags.getFirst(), amount);
         }
-        List<HolderSet<Item>> combinedTags = tags.stream().<HolderSet<Item>>map(lookup::getOrThrow).toList();
-        return from(Ingredient.of(new OrHolderSet<>(combinedTags)), amount);
+        Ingredient[] children = tags.stream().map(tag -> Ingredient.of(lookup.getOrThrow(tag))).toArray(Ingredient[]::new);
+        return from(CompoundIngredient.of(children), amount);
     }
 
     /// Creates an Item Stack Ingredient that matches a given ingredient.

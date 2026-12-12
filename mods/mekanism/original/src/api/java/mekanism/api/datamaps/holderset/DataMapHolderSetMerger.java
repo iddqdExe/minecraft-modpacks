@@ -29,7 +29,7 @@ public final class DataMapHolderSetMerger<REGISTRY, TYPE> implements DataMapValu
     @Override
     public HolderSet<TYPE> merge(Registry<REGISTRY> registry, Either<TagKey<REGISTRY>, ResourceKey<REGISTRY>> first, HolderSet<TYPE> firstValue,
           Either<TagKey<REGISTRY>, ResourceKey<REGISTRY>> second, HolderSet<TYPE> secondValue) {
-        if (firstValue.isImmediatelyResolvable() && secondValue.isImmediatelyResolvable()) {
+        if (firstValue instanceof HolderSet.Direct<?> && secondValue instanceof HolderSet.Direct<?>) {
             //If it both holder sets are immediately resolvable, resolve them, and calculate the union as a new direct holderset
             return HolderSet.direct(Stream.of(firstValue, secondValue).flatMap(HolderSet::stream).distinct().toList());
         }
