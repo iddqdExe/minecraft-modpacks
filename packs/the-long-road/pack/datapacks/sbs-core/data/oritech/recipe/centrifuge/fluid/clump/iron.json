@@ -1,0 +1,17 @@
+{
+  "type": "oritech:centrifuge_fluid",
+  "fluidInput": {
+    "amount": 1000,
+    "ingredient": "minecraft:water"
+  },
+  "itemInputs": [
+    "oritech:iron_clump"
+  ],
+  "itemResults": [
+    {
+      "count": 2,
+      "id": "oritech:iron_dust"
+    }
+  ],
+  "time": 75
+}

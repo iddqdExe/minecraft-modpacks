@@ -1,0 +1,12 @@
+{
+  "type": "oritech:fragment_forge",
+  "itemInputs": [
+    "#sbs_core:overworld_gold_ores"
+  ],
+  "itemResults": [
+    {
+      "id": "oritech:gold_clump"
+    }
+  ],
+  "time": 30
+}
