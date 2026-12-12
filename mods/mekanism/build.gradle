@@ -223,12 +223,13 @@ def prepareFixtures = tasks.register('prepareGameTestMods') {
     }
 }
 
+def checkDeep = providers.gradleProperty('deepGameTest').isPresent()
 def checkpoint = providers.gradleProperty('checkpoint').orNull
 if (checkpoint != null && !(checkpoint in ['save', 'resume'])) {
     throw new GradleException('Допустимые режимы -Pcheckpoint=save и -Pcheckpoint=resume')
 }
 def checkData = providers.gradleProperty('checkWorldData').isPresent()
-if (checkpoint != null) {
+if (checkpoint != null && !checkDeep) {
     tasks.named('processGametestResources') {
         inputs.property('worldCheckpoint', true)
         filesMatching('fabric.mod.json') {
@@ -244,6 +245,16 @@ def checkWorldgen = providers.gradleProperty('worldgenGameTest').isPresent()
 def checkLine = providers.gradleProperty('lineGameTest').isPresent()
 def generatorsSuite = providers.gradleProperty('generatorsGameTest').orNull
 def checkScreens = providers.gradleProperty('screenGameTest').isPresent()
+if (checkDeep) {
+    if (checkLine || checkData || checkUpstream || checkWorldgen || checkScreens ||
+            generatorsSuite != null || providers.gradleProperty('generatorsClientTest').isPresent() ||
+            providers.gradleProperty('generators').isPresent()) {
+        throw new GradleException('Глубокая переработка проверяется на отдельном сервере ядра')
+    }
+    sourceSets.gametest.java.setSrcDirs(['src/deepGameTest/java', 'src/lineGameTest/java'])
+    sourceSets.gametest.java.include 'mekanism/port/tests/Deep*.java', 'mekanism/port/tests/Rig.java'
+    sourceSets.gametest.resources.setSrcDirs([checkpoint ? 'src/deepGameTest/checkpoint' : 'src/deepGameTest/resources'])
+}
 if (checkScreens) {
     if (checkLine || checkData || checkUpstream || checkWorldgen || checkpoint != null ||
             generatorsSuite != null || providers.gradleProperty('generatorsClientTest').isPresent()) {
@@ -290,6 +301,7 @@ if (generatorsSuite != null && (!generatorsTests.containsKey(generatorsSuite) ||
 }
 // У каждой проверки генерации свой мир, иначе повтор проверял бы старые чанки.
 def testRoot = generatorsSuite ? "gametest/generators-${generatorsSuite}" : checkLine ? 'gametest/line' : checkWorldgen ? "gametest/worldgen/${UUID.randomUUID()}" : checkUpstream ? 'gametest/upstream' : checkData ? 'gametest/data' : 'gametest/server'
+if (checkDeep) testRoot = checkpoint ? 'gametest/deep-checkpoint' : 'gametest/deep'
 def report = "reports/${checkpoint ?: 'results'}.xml"
 loom.runs.named('gameTest') {
     runDir "build/${testRoot}"
@@ -298,7 +310,7 @@ loom.runs.named('gameTest') {
     vmArg "-Dfabric-api.gametest.report-file=${report}"
     if (checkpoint != null) vmArg "-Dmekanism.test.checkpoint=${checkpoint}"
 }
-if (!checkUpstream && !checkWorldgen && !checkScreens && !generatorsSuite) {
+if (!checkUpstream && !checkWorldgen && !checkScreens && !generatorsSuite && !checkDeep) {
     dependencies { gametestRuntimeOnly files(prepareFixtures) }
 }
 
@@ -328,7 +340,7 @@ tasks.named('runGameTest') {
                 throw new GradleException("Не все сценарии авторов и регрессии порта запущены. См. ${xml}")
             }
         }
-        if (count != (generatorsSuite ? generatorsTests[generatorsSuite] : checkLine ? 19 : checkUpstream ? 75 : (checkData || checkWorldgen) ? 1 : checkpoint != null ? 21 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
+        if (count != (checkDeep ? (checkpoint ? 1 : 11) : generatorsSuite ? generatorsTests[generatorsSuite] : checkLine ? 19 : checkUpstream ? 75 : (checkData || checkWorldgen) ? 1 : checkpoint != null ? 21 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
             throw new GradleException("Неполный прогон GameTest. См. ${xml}")
         }
         logger.lifecycle("Mekanism GameTest — ${count} пройдено (${xml})")

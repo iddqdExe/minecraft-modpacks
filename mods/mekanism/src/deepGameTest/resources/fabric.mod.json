@@ -1,0 +1,19 @@
+{
+    "schemaVersion": 1,
+    "id": "mekanism_gametest",
+    "version": "1.0.0",
+    "name": "Проверка глубокой переработки Mekanism",
+    "license": "MIT",
+    "environment": "server",
+    "entrypoints": {
+        "main": ["mekanism.port.tests.Rig"],
+        "fabric-gametest": [
+            "mekanism.port.tests.DeepEvaporationTests",
+            "mekanism.port.tests.DeepLineTests",
+            "mekanism.port.tests.DeepAlloyTests",
+            "mekanism.port.tests.DeepShortageTests"
+        ]
+    },
+    "depends": { "mekanism": "*" },
+    "breaks": { "mekanismgenerators": "*" }
+}
