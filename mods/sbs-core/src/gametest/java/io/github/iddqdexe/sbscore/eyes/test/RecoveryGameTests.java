@@ -95,6 +95,9 @@ public class RecoveryGameTests {
 			preview(ring, user, 0, price);
 			ring.click(user, 0, price);
 			h.assertValueEqual(installed(ring, 0), REQUIRED, "Маркер Slider");
+			var pos = ring.slots.getFirst();
+			h.assertTrue(ring.level.getBlockState(pos).getDestroySpeed(ring.level, pos) < 0,
+					"Восстановленное гнездо можно добыть в выживании");
 			for (int i = 0; i < 2; i++) {
 				user.setShiftKeyDown(i == 0);
 				ring.click(user, 0, price);

@@ -247,6 +247,13 @@ public class SliderGameTests {
 			var real = winner.getInventory().getNonEquipmentItems().stream()
 					.filter(s -> s.is(eye(REQUIRED).getItem())).findFirst().orElseThrow();
 			real.shrink(1);
+			// Серверный путь /reload с текущим набором пакетов, пока в кольце 11 глаз.
+			var server = ring.level.getServer();
+			var reload = server.reloadResources(server.getPackRepository().getSelectedIds());
+			server.managedBlock(reload::isDone);
+			reload.join();
+			h.assertValueEqual(team.score(REQUIRED), 1, "Потерян флаг победы при /reload");
+			h.assertValueEqual(team.score("enabled"), 1, "Сброшены правила при /reload");
 			partner.overlay = null;
 			ring.click(partner, 11, price);
 			h.assertTrue(!ring.filled(11) && price.getCount() == 2 && partner.overlay != null, "Расход до подтверждения");
