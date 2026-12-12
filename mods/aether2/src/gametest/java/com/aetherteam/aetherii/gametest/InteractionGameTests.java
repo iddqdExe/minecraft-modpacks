@@ -20,6 +20,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.levelgen.placement.*;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -28,6 +29,8 @@ import net.minecraft.world.phys.Vec3;
 import static com.aetherteam.aetherii.item.AetherIIItems.*;
 
 public class InteractionGameTests {
+    public static int slabChecks;
+
     @GameTest
     public void ingredientFormsAndWire(GameTestHelper h) {
         var ops = JsonOps.INSTANCE;
@@ -99,8 +102,31 @@ public class InteractionGameTests {
         h.assertTrue(vanilla.heldItemTransformedTo().is(Items.WATER_BUCKET), "Затронуто железное ведро");
         level.setBlockAndUpdate(pos, Blocks.OAK_SLAB.defaultBlockState());
         player.setItemInHand(hand, SKYROOT_WATER_BUCKET.getDefaultInstance());
-        SKYROOT_WATER_BUCKET.use(level, player, hand);
-        h.assertTrue(level.getBlockState(pos).getValue(BlockStateProperties.WATERLOGGED), "Заливка плиты");
+        slabChecks = 0;
+        var pouredSlab = (InteractionResult.Success) SKYROOT_WATER_BUCKET.use(level, player, hand);
+        int pourChecks = slabChecks;
+        h.assertTrue(level.getBlockState(pos).getValue(BlockStateProperties.WATERLOGGED)
+                && pouredSlab.heldItemTransformedTo().is(SKYROOT_BUCKET), "Заливка плиты");
+        player.setItemInHand(hand, pouredSlab.heldItemTransformedTo());
+        slabChecks = 0;
+        var fromSlab = (InteractionResult.Success) SKYROOT_BUCKET.use(level, player, hand);
+        h.assertTrue(!level.getBlockState(pos).getValue(BlockStateProperties.WATERLOGGED)
+                && fromSlab.heldItemTransformedTo().is(SKYROOT_WATER_BUCKET), "Забор воды из плиты");
+        h.assertTrue(pourChecks == 1 && slabChecks == 0,
+                "Вызовы canPlaceLiquid при заливке " + pourChecks + ", при наборе " + slabChecks);
+        var fullSlab = Blocks.OAK_SLAB.defaultBlockState().setValue(BlockStateProperties.SLAB_TYPE, SlabType.DOUBLE);
+        level.setBlockAndUpdate(pos, fullSlab);
+        player.setItemInHand(hand, fromSlab.heldItemTransformedTo());
+        slabChecks = 0;
+        var beside = (InteractionResult.Success) SKYROOT_WATER_BUCKET.use(level, player, hand);
+        h.assertTrue(slabChecks == 1 && level.getBlockState(pos) == fullSlab && level.getBlockState(pos.above()).is(Blocks.WATER)
+                && beside.heldItemTransformedTo().is(SKYROOT_BUCKET), "Отказ плиты и выливание рядом");
+        level.setBlockAndUpdate(pos.above(), Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(pos, Blocks.POWDER_SNOW.defaultBlockState());
+        player.setItemInHand(hand, SKYROOT_BUCKET.getDefaultInstance());
+        var snow = (InteractionResult.Success) SKYROOT_BUCKET.use(level, player, hand);
+        h.assertTrue(level.isEmptyBlock(pos) && snow.heldItemTransformedTo().is(SKYROOT_POWDER_SNOW_BUCKET),
+                "Набор рыхлого снега");
         player.setGameMode(GameType.CREATIVE);
         var stack = SKYROOT_WATER_BUCKET.getDefaultInstance();
         h.assertTrue(SkyrootBucketItem.getEmptySuccessItem(stack, player) == stack, "Творческий режим");
