@@ -1,0 +1,6 @@
+// Проверка готового jar в обычном наборе без JEI.
+tasks.named('test') {
+    def core = tasks.named('jar', Jar).flatMap { it.archiveFile }
+    inputs.file(core)
+    systemProperty 'mekanism.jei.jar', core.get().asFile
+}

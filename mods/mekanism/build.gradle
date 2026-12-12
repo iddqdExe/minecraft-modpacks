@@ -285,6 +285,7 @@ if (checkData) {
     sourceSets.gametest.resources.setSrcDirs(['src/dataCheck/resources'])
 }
 apply from: 'generators/generators.gradle'
+apply from: 'jei.gradle'
 if (generatorsSuite != null && (!generatorsTests.containsKey(generatorsSuite) || checkUpstream || checkWorldgen || checkLine || checkData || checkpoint != null)) {
     throw new GradleException("Выберите отдельный прогон -PgeneratorsGameTest из ${generatorsTests.keySet()}")
 }
