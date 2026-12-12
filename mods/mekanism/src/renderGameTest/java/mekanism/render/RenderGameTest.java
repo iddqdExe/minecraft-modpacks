@@ -139,15 +139,14 @@ public final class RenderGameTest implements FabricClientGameTest {
             context.takeScreenshot("particles");
             server.runOnServer(RenderGameTest::equipVision);
             context.waitTicks(24);
-            context.runOnClient(client -> {
-                var fog = client.gameRenderer.gameRenderState().levelRenderState.cameraRenderState.fogData;
-                if (!mekanism.client.ClientTickHandler.isVisionEnhancementOn(client.player) || fog.environmentalStart != -8 ||
-                      fog.color.y < 0.72F || fog.color.x > 0.47F || fog.color.z > 0.47F) {
-                    throw new AssertionError("Туман модуля зрения " + fog.color + " " + fog.environmentalStart);
-                }
-            });
             context.takeScreenshot("vision");
             context.runOnClient(client -> {
+                var fog = client.gameRenderer.gameRenderState().levelRenderState.cameraRenderState.fogData;
+                boolean active = mekanism.client.ClientTickHandler.isVisionEnhancementOn(client.player);
+                var head = client.player.getItemBySlot(EquipmentSlot.HEAD);
+                mekanism.common.Mekanism.logger.info("Зрение клиента {}, модуль {}, энергия {}, цвет {}, туман {}",
+                      active, ModuleHelper.get().getModuleContainerUnsafe(head).getIfEnabled(MekanismModules.VISION_ENHANCEMENT_UNIT) != null,
+                      head.get(mekanism.common.registries.MekanismDataComponents.ATTACHED_ENERGY.get()), fog.color, fog.environmentalStart);
                 var pipe = (TileEntityMechanicalPipe) client.level.getBlockEntity(center);
                 var state = client.getBlockEntityRenderDispatcher().tryExtractRenderState(pipe, 0, null, false);
                 if (!(state instanceof mekanism.client.render.transmitter.TransmitterRenderState.PipeRenderState water)) {
@@ -156,6 +155,9 @@ public final class RenderGameTest implements FabricClientGameTest {
                 int rgb = net.minecraft.client.renderer.BiomeColors.getAverageWaterColor(client.level, center);
                 if ((water.fluidTint & 0xFFFFFF) != (rgb & 0xFFFFFF)) {
                     throw new AssertionError("Цвет воды " + Integer.toHexString(water.fluidTint) + ", биом " + Integer.toHexString(rgb));
+                }
+                if (!active || fog.environmentalStart != -8 || fog.color.y < 0.72F || fog.color.x > 0.47F || fog.color.z > 0.47F) {
+                    throw new AssertionError("Туман модуля зрения " + fog.color + " " + fog.environmentalStart);
                 }
             });
         }
@@ -175,7 +177,11 @@ public final class RenderGameTest implements FabricClientGameTest {
             helper.getModuleContainerUnsafe(access.getResource()).get(type).toggleEnabled(access, player, Component.literal("Vision"), transaction);
             transaction.commit();
         }
-        player.setItemSlot(EquipmentSlot.HEAD, ContainerType.ENERGY.getFilledVariant(access, null));
+        var charged = ContainerType.ENERGY.getFilledVariant(access, null);
+        player.setItemSlot(EquipmentSlot.HEAD, charged);
+        mekanism.common.Mekanism.logger.info("Шлем сервера, модуль {}, энергия {}",
+              helper.getModuleContainerUnsafe(charged).getIfEnabled(MekanismModules.VISION_ENHANCEMENT_UNIT) != null,
+              charged.get(mekanism.common.registries.MekanismDataComponents.ATTACHED_ENERGY.get()));
     }
 
     private static BlockPos machines(MinecraftServer server) {
@@ -193,7 +199,7 @@ public final class RenderGameTest implements FabricClientGameTest {
         }
         for (int i = 0; i < 2; i++) {
             var pad = pos.offset(-2 - i, 0, 3);
-            level.setBlockAndUpdate(pad, MekanismBlocks.CHARGEPAD.defaultState());
+            level.setBlockAndUpdate(pad, MekanismBlocks.CHARGEPAD.defaultState().rotate(net.minecraft.world.level.block.Rotation.CLOCKWISE_180));
             var skin = i == 0 ? MekanismRobitSkins.BASE : MekanismRobitSkins.ALLAY;
             var entity = MekanismEntityTypes.ROBIT.get().spawn(level, robit -> {
                 robit.setHome(GlobalPos.of(level.dimension(), pad));
