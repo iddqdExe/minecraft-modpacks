@@ -171,13 +171,14 @@ tasks.named('test') {
 
 tasks.named('check') { dependsOn verifyJar, 'verifyMekanismData', 'portTest' }
 
+def testServerEula = true
 fabricApi {
     configureTests {
         createSourceSet = true
         modId = 'mekanism_gametest'
         enableGameTests = true
         enableClientGameTests = false
-        eula = true
+        eula = testServerEula
     }
 }
 
@@ -231,6 +232,26 @@ if (checkpoint != null) {
 def checkUpstream = providers.gradleProperty('upstreamGameTest').isPresent()
 def checkWorldgen = providers.gradleProperty('worldgenGameTest').isPresent()
 def checkLine = providers.gradleProperty('lineGameTest').isPresent()
+def checkScreens = providers.gradleProperty('screenGameTest').isPresent()
+if (checkScreens) {
+    if (checkLine || checkData || checkUpstream || checkWorldgen || checkpoint != null) throw new GradleException('Экраны проверяются отдельно')
+    sourceSets.gametest.java.setSrcDirs(['src/screenGameTest/java'])
+    sourceSets.gametest.resources.setSrcDirs(['src/screenGameTest/resources'])
+    loom.runs.named('client') {
+        source sourceSets.gametest
+        runDir 'build/gametest/screens'
+        vmArg '-Dfabric.client.gametest'
+        programArgs '--width', '1060', '--height', '640'
+    }
+    // У выделенного сервера внутри runClient свой каталог, отдельный от runGameTest.
+    tasks.named('runClient') {
+        doFirst {
+            def dir = layout.buildDirectory.dir('gametest/screens').get().asFile
+            dir.mkdirs()
+            new File(dir, 'eula.txt').text = "eula=${testServerEula}\n"
+        }
+    }
+}
 if (checkLine) {
     if (checkData || checkUpstream || checkWorldgen || checkpoint != null) throw new GradleException('Линия проверяется отдельно')
     sourceSets.gametest.java.setSrcDirs(['src/lineGameTest/java'])
@@ -259,7 +280,7 @@ loom.runs.named('gameTest') {
     vmArg "-Dfabric-api.gametest.report-file=${report}"
     if (checkpoint != null) vmArg "-Dmekanism.test.checkpoint=${checkpoint}"
 }
-if (!checkUpstream && !checkWorldgen) {
+if (!checkUpstream && !checkWorldgen && !checkScreens) {
     dependencies { gametestRuntimeOnly files(prepareFixtures) }
 }
 
