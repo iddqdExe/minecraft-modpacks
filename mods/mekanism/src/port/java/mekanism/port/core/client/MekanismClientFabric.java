@@ -26,13 +26,21 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworkin
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEvent;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 public final class MekanismClientFabric implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ClientPayloadHandlers.registerAll();
-        ClientConfigurationNetworking.registerGlobalReceiver(RecipeSerializersPayload.TYPE,
-                (payload, context) -> payload.enableKnownSerializers());
+        ClientConfigurationNetworking.registerGlobalReceiver(RecipeSerializersPayload.TYPE, (payload, context) -> {
+            // Даже для ещё не использованных сериализаторов клиент уже знает свои кодеки.
+            if (ClientConfigurationNetworking.canSend(RecipeSerializersPayload.TYPE)) {
+                context.responseSender().sendPacket(new RecipeSerializersPayload(
+                        BuiltInRegistries.RECIPE_SERIALIZER.keySet().stream().sorted().toList()));
+            } else {
+                payload.enableKnownSerializers();
+            }
+        });
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientBlockEntityEvents.BLOCK_ENTITY_LOAD.register((tile, level) -> {
             if (tile instanceof TileEntityUpdateable updateable) updateable.onLoad();
         });

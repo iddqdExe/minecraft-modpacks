@@ -47,6 +47,7 @@ public final class MachineScreensTest implements FabricClientGameTest {
                 context.runOnClient(client -> client.player.closeContainer());
                 connection.waitForServerboundPackets();
             }
+            LateRecipe.check(context, server, connection);
         }
     }
 
