@@ -30,6 +30,7 @@ import static com.aetherteam.aetherii.item.AetherIIItems.*;
 
 public class InteractionGameTests {
     public static int slabChecks;
+    public static BlockPos placedAt;
 
     @GameTest
     public void ingredientFormsAndWire(GameTestHelper h) {
@@ -79,8 +80,7 @@ public class InteractionGameTests {
     @GameTest
     public void skyrootBucket(GameTestHelper h) {
         var level = h.getLevel();
-        var player = h.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
+        var player = TestPlayers.inMode(h, GameType.SURVIVAL);
         var hand = InteractionHand.MAIN_HAND;
         var pos = h.absolutePos(new BlockPos(3, 2, 3));
         player.setPos(Vec3.atCenterOf(pos.above()));
@@ -103,9 +103,10 @@ public class InteractionGameTests {
         level.setBlockAndUpdate(pos, Blocks.OAK_SLAB.defaultBlockState());
         player.setItemInHand(hand, SKYROOT_WATER_BUCKET.getDefaultInstance());
         slabChecks = 0;
+        placedAt = null;
         var pouredSlab = (InteractionResult.Success) SKYROOT_WATER_BUCKET.use(level, player, hand);
         int pourChecks = slabChecks;
-        h.assertTrue(level.getBlockState(pos).getValue(BlockStateProperties.WATERLOGGED)
+        h.assertTrue(pos.equals(placedAt) && level.getBlockState(pos).getValue(BlockStateProperties.WATERLOGGED)
                 && pouredSlab.heldItemTransformedTo().is(SKYROOT_BUCKET), "Заливка плиты");
         player.setItemInHand(hand, pouredSlab.heldItemTransformedTo());
         slabChecks = 0;
@@ -118,18 +119,20 @@ public class InteractionGameTests {
         level.setBlockAndUpdate(pos, fullSlab);
         player.setItemInHand(hand, fromSlab.heldItemTransformedTo());
         slabChecks = 0;
+        placedAt = null;
         var beside = (InteractionResult.Success) SKYROOT_WATER_BUCKET.use(level, player, hand);
         h.assertTrue(slabChecks == 1 && level.getBlockState(pos) == fullSlab && level.getBlockState(pos.above()).is(Blocks.WATER)
                 && beside.heldItemTransformedTo().is(SKYROOT_BUCKET), "Отказ плиты и выливание рядом");
+        h.assertTrue(pos.above().equals(placedAt), "Критерий установки " + placedAt + " вместо " + pos.above());
         level.setBlockAndUpdate(pos.above(), Blocks.AIR.defaultBlockState());
         level.setBlockAndUpdate(pos, Blocks.POWDER_SNOW.defaultBlockState());
         player.setItemInHand(hand, SKYROOT_BUCKET.getDefaultInstance());
         var snow = (InteractionResult.Success) SKYROOT_BUCKET.use(level, player, hand);
         h.assertTrue(level.isEmptyBlock(pos) && snow.heldItemTransformedTo().is(SKYROOT_POWDER_SNOW_BUCKET),
                 "Набор рыхлого снега");
-        player.setGameMode(GameType.CREATIVE);
+        var creative = TestPlayers.inMode(h, GameType.CREATIVE);
         var stack = SKYROOT_WATER_BUCKET.getDefaultInstance();
-        h.assertTrue(SkyrootBucketItem.getEmptySuccessItem(stack, player) == stack, "Творческий режим");
+        h.assertTrue(SkyrootBucketItem.getEmptySuccessItem(stack, creative) == stack, "Творческий режим");
         h.succeed();
     }
 
