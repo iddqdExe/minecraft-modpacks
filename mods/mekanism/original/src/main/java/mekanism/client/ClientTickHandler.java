@@ -271,8 +271,7 @@ public class ClientTickHandler {
         return false;
     }
 
-    @SubscribeEvent
-    public void onFogLighting(ViewportEvent.ComputeFogColor event) {
+    public static void onFogLighting(ViewportEvent event) {
         if (visionEnhancement) {
             float oldRatio = 0.1F;
             float newRatio = 1 - oldRatio;
@@ -285,8 +284,7 @@ public class ClientTickHandler {
         }
     }
 
-    @SubscribeEvent
-    public void onFog(ViewportEvent.RenderFog event) {
+    public static void onFog(ViewportEvent event) {
         if (visionEnhancement && event.getCamera().entity() instanceof Player player) {
             IModule<ModuleVisionEnhancementUnit> module = IModuleHelper.INSTANCE.getIfEnabled(player, EquipmentSlot.HEAD, MekanismModules.VISION_ENHANCEMENT_UNIT);
             if (module != null) {

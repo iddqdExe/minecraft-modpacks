@@ -5,21 +5,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import mekanism.api.RelativeSide;
-import mekanism.client.gui.GuiRadialSelector;
-import mekanism.client.render.armor.ISpecialGear;
-import mekanism.client.render.armor.MekaSuitArmor;
-import mekanism.client.render.hud.RadiationOverlay;
-import mekanism.client.render.lib.effect.BoltFeatureRenderer;
 import mekanism.client.render.lib.effect.BoltFeatureRenderer.BoltRenderState;
+import mekanism.client.render.lib.effect.BoltFeatureRenderer;
 import mekanism.client.render.lib.effect.BoltRenderer;
-import mekanism.client.render.outline.ProxyOutlineRenderer;
 import mekanism.client.render.outline.Outlines;
+import mekanism.client.render.outline.ProxyOutlineRenderer;
 import mekanism.common.Mekanism;
 import mekanism.common.base.ProfilerConstants;
 import mekanism.common.content.gear.IBlastingItem;
 import mekanism.common.item.ItemConfigurator;
 import mekanism.common.item.gear.ItemFlamethrower;
-import mekanism.common.item.gear.ItemMekaSuitArmor;
 import mekanism.common.lib.effect.BoltEffect;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.registries.MekanismBlocks;
@@ -30,18 +25,17 @@ import mekanism.common.tile.interfaces.ISideConfiguration;
 import mekanism.common.tile.transmitter.TileEntityDiversionTransporter;
 import mekanism.common.util.MekanismUtils;
 import mekanism.common.util.WorldUtils;
+import mekanism.port.core.client.OutlineFrame;
+import net.fabricmc.fabric.api.client.rendering.v1.SubmitRenderPhases;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.minecraft.SharedConstants;
-import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
-import net.minecraft.client.renderer.extract.LevelExtractor;
 import net.minecraft.client.renderer.state.level.BlockOutlineRenderState;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
-import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
@@ -51,7 +45,6 @@ import net.minecraft.util.profiling.Profiler;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -62,78 +55,41 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import mekanism.port.bus.api.SubscribeEvent;
-import mekanism.port.neo.client.event.ClientTickEvent;
-import mekanism.port.neo.client.event.ExtractBlockOutlineRenderStateEvent;
-import mekanism.port.neo.client.event.RenderArmEvent;
-import mekanism.port.neo.client.event.RenderGuiLayerEvent;
-import mekanism.port.neo.client.event.SubmitCustomGeometryEvent;
-import mekanism.port.neo.client.extensions.common.IClientItemExtensions;
-import mekanism.port.neo.client.gui.VanillaGuiLayers;
-import mekanism.port.neo.client.submit.RenderPhaseKeys;
-import mekanism.port.neo.common.NeoForge;
 
 public class RenderTickHandler {
 
-    public static final Minecraft minecraft = Minecraft.getInstance();
-
-    private static final BoltRenderer boltRenderer = new BoltRenderer();
-
-    private boolean outliningArea = false;
+    private static BoltRenderer boltRenderer = new BoltRenderer();
 
     public static void clearQueued() {
-        RadiationOverlay.INSTANCE.resetRadiation();
+        boltRenderer = new BoltRenderer();
     }
 
     public static void renderBolt(Object renderer, BoltEffect bolt, long gameTime) {
         boltRenderer.update(renderer, bolt, gameTime, MekanismRenderer.getPartialTick());
     }
 
-    @SubscribeEvent
-    public void submitCustomGeometry(SubmitCustomGeometryEvent event) {
+    public void submitCustomGeometry(LevelRenderContext event) {
         if (boltRenderer.hasBoltsToRender()) {
-            LevelRenderState levelState = event.getLevelRenderState();
-            List<BoltRenderState> boltRenderStates = boltRenderer.collectBoltStates(levelState.gameTime, event.getLevelRenderState().worldPartialTicks);
+            LevelRenderState levelState = event.levelState();
+            List<BoltRenderState> boltRenderStates = boltRenderer.collectBoltStates(levelState.gameTime, event.levelState().worldPartialTicks);
             if (!boltRenderStates.isEmpty()) {
 
-                PoseStack poseStack = event.getPoseStack();
-                SubmitNodeCollector nodeCollector = event.getSubmitNodeCollector();
+                PoseStack poseStack = event.poseStack();
+                SubmitNodeCollector nodeCollector = event.submitNodeCollector();
                 poseStack.pushPose();
                 Vec3 cameraPos = levelState.cameraRenderState.pos;
                 poseStack.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
 
                 PoseStack.Pose pose = poseStack.last().copy();
                 for (BoltRenderState state : boltRenderStates) {
-                    nodeCollector.submitSpecial(RenderPhaseKeys.TRANSLUCENT_CUSTOM_GEOMETRY, new BoltFeatureRenderer.Submit(pose, state));
+                    nodeCollector.submitCustom(SubmitRenderPhases.TRANSLUCENT_CUSTOM_GEOMETRY, new BoltFeatureRenderer.Submit(pose, state));
                 }
                 poseStack.popPose();
             }
         }
     }
 
-    @SubscribeEvent
-    public void renderCrosshair(RenderGuiLayerEvent.Pre event) {
-        if (event.getName().equals(VanillaGuiLayers.CROSSHAIR) && minecraft.gui.screen() instanceof GuiRadialSelector screen && screen.shouldHideCrosshair()) {
-            //Hide the crosshair if we have a radial menu open and are drawing the back button
-            event.setCanceled(true);
-        }
-    }
-
-    @SubscribeEvent
-    public void renderArm(RenderArmEvent event) {
-        PlayerRenderState state = event.getPlayerRenderState();
-        if (state.avatarRenderState != null && state.avatarRenderState.chestEquipment.getItem() instanceof ItemMekaSuitArmor armorItem) {
-            ModelPart arm = event.getArmPart();
-            //Reset the arm's pose like AvatarRenderer#renderHand does
-            arm.resetPose();
-            MekaSuitArmor armor = (MekaSuitArmor) ((ISpecialGear) IClientItemExtensions.of(armorItem)).gearModel();
-            armor.renderArm(state.avatarRenderState, arm, event.getPoseStack(), event.getSubmitNodeCollector(), event.getLightCoords(), event.getArm() == HumanoidArm.RIGHT);
-            event.setCanceled(true);
-        }
-    }
-
-    @SubscribeEvent
-    public void tickEnd(ClientTickEvent.Post event) {
+    public void tickEnd(Minecraft minecraft) {
         //Note: We check that the game mode is not null as if it is that means the world is unloading, and we don't actually want to be rendering
         // as our data may be out of date or invalid. For example configs could unload while it is still unloading
         Level world;
@@ -143,7 +99,7 @@ public class RenderTickHandler {
             for (Player p : world.players()) {
                 //Traverse active jetpacks and do animations
                 if (Mekanism.playerState.isJetpackOn(p)) {
-                    doJetpackRender(p, world, partialTicks);
+                    doJetpackRender(minecraft, p, world, partialTicks);
                 }
 
                 if (world.getGameTime() % 4 == 0) {
@@ -181,7 +137,7 @@ public class RenderTickHandler {
         world.addParticle(MekanismParticleTypes.SCUBA_BUBBLE.get(), v.x, v.y, v.z, motion.x, motion.y + 0.2, motion.z);
     }
 
-    private void doJetpackRender(Player p, Level world, float partialTicks) {
+    private void doJetpackRender(Minecraft minecraft, Player p, Level world, float partialTicks) {
         Vec3 playerPos = p.getEyePosition();
         //TODO - 1.21: Figure out why this is incorrect for other clients when they are hovering
         Vec3 playerMotion = p.getDeltaMovement();
@@ -270,8 +226,8 @@ public class RenderTickHandler {
         return true;
     }
 
-    @SubscribeEvent
-    public void onBlockHover(ExtractBlockOutlineRenderStateEvent event) {
+    public void onBlockHover(OutlineFrame event) {
+        Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
         if (player == null) {
             return;
@@ -284,16 +240,11 @@ public class RenderTickHandler {
 
         profiler.push(ProfilerConstants.AREA_MINE_OUTLINE);
         // Draw outlines for area mining blocks
-        if (!outliningArea) {
+        {
             ItemStack stack = player.getMainHandItem();
             if (!stack.isEmpty() && stack.getItem() instanceof IBlastingItem tool) {
                 Map<BlockPos, BlockState> blocks = tool.getBlastedBlocks(world, player, stack, pos, blockState);
                 if (!blocks.isEmpty()) {
-                    outliningArea = true;
-                    Camera camera = event.getCamera();
-                    LevelExtractor levelExtractor = event.getLevelExtractor();
-                    LevelRenderState levelRenderState = event.getLevelRenderState();
-                    BlockOutlineRenderState sourceState = levelRenderState.blockOutlineRenderState;
                     CollisionContext context = event.getCollisionContext();
                     boolean highContrast = minecraft.options.highContrastBlockOutline().get();
                     for (Map.Entry<BlockPos, BlockState> block : blocks.entrySet()) {
@@ -302,13 +253,7 @@ public class RenderTickHandler {
                         if (!pos.equals(blastingTarget)) {
                             BlockState state = block.getValue();
                             BlockStateModel blockStateModel = minecraft.getModelManager().getBlockStateModelSet().get(state);
-                            boolean isBlockTranslucent = blockStateModel.hasMaterialFlag(world, blastingTarget, state, BakedQuad.FLAG_TRANSLUCENT);
-                            ExtractBlockOutlineRenderStateEvent subEvent = new ExtractBlockOutlineRenderStateEvent(levelExtractor, world, blastingTarget, state,
-                                  rayTraceResult.withPosition(blastingTarget), context, isBlockTranslucent, highContrast, camera, levelRenderState);
-                            if (NeoForge.EVENT_BUS.post(subEvent).isCanceled()) {
-                                //Skip to the next position
-                                continue;
-                            }
+                            boolean isBlockTranslucent = blockStateModel.hasMaterialFlag(BakedQuad.FLAG_TRANSLUCENT);
                             VoxelShape shape = state.getShape(world, blastingTarget, context);
                             BlockOutlineRenderState blockOutlineRenderState;
                             if (SharedConstants.DEBUG_SHAPES) {
@@ -316,16 +261,13 @@ public class RenderTickHandler {
                                 VoxelShape occlusionShape = state.getOcclusionShape();
                                 VoxelShape interactionShape = state.getInteractionShape(world, blastingTarget);
                                 blockOutlineRenderState = new BlockOutlineRenderState(blastingTarget, isBlockTranslucent, highContrast, shape, collisionShape,
-                                      occlusionShape, interactionShape, subEvent.getCustomRenderers());
+                                      occlusionShape, interactionShape);
                             } else {
-                                blockOutlineRenderState = new BlockOutlineRenderState(blastingTarget, isBlockTranslucent, highContrast, shape, subEvent.getCustomRenderers());
+                                blockOutlineRenderState = new BlockOutlineRenderState(blastingTarget, isBlockTranslucent, highContrast, shape);
                             }
                             event.addCustomRenderer(new ProxyOutlineRenderer(blockOutlineRenderState, false));
                         }
                     }
-                    //Ensure no mod modified it during the calls for some reason
-                    levelRenderState.blockOutlineRenderState = sourceState;
-                    outliningArea = false;
                 }
             }
         }

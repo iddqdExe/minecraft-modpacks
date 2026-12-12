@@ -11,6 +11,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class TextureAtlasMixin {
     @Inject(method = "upload", at = @At("TAIL"))
     private void mekanism$onAtlasUpload(CallbackInfo ci) {
-        MekanismRenderer.onStitch((TextureAtlas) (Object) this);
+        TextureAtlas atlas = (TextureAtlas) (Object) this;
+        MekanismRenderer.onStitch(atlas);
+        if (atlas.location().equals(TextureAtlas.LOCATION_BLOCKS)) {
+            mekanism.client.render.outline.Outlines.reset();
+            mekanism.client.render.tileentity.RenderSeismicVibrator.resetCached();
+            mekanism.client.render.tileentity.RenderPigmentMixer.resetCached();
+        }
     }
 }

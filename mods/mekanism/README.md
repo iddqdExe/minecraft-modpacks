@@ -1,11 +1,16 @@
 # Mekanism 10.8.0 alpha · Fabric 26.3
 
-Порт ядра для эпохи 7 The Long Road в ветке `port/mekanism-generators`. В сборку не добавлен.
-Отдельный [модуль Generators](generators/README.md) совмещён с ядром шага 4 (`d23eca9d`).
-На 12.12.2026 внесены исправления по ревью шага 4. Серверные проверки охватывают [металлургический наполнитель](original/src/main/java/mekanism/common/tile/machine/TileEntityMetallurgicInfuser.java),
-генерацию руд, сети и автоматическую переработку железной руды ×3 на исходных машинах и фабриках.
-В `runClient` на Vulkan проверены открытие 11 экранов шага 4 и смена рецептов по сети.
-Стенд The Long Road с шейдером не проверен.
+Порт ядра для эпохи 7 The Long Road. В сборку не добавлен. Ветка `codex/mek-final`
+включает базу `36700d19` из `codex/mek-combined` — шаг 4 и отдельный [модуль Generators](generators/README.md) с исправлением
+перезагрузки топлива (`49ac6018`), [переработку ×4 и ×5](src/deepGameTest/README.md) (`31534aee`),
+игровые события (`bb47cb56`), [хранилища](src/storageGameTest) (`bb8871b1`) и [JEI](#jei) (`057174bd`).
+В раннюю интеграцию также вошли [механизмы](src/machineryGameTest) (`f2b9bdf5`),
+изменения JEI (`62aae2e0`), [рендер мира](#рендер-мира) (`97f04cdc`)
+и [меню блоков](src/screenGameTest) (`56e8cd9b`).
+Серверные проверки также охватывают [металлургический наполнитель](original/src/main/java/mekanism/common/tile/machine/TileEntityMetallurgicInfuser.java),
+генерацию руд, сети и линию ×3 на исходных машинах и фабриках.
+На шаге 4 в `runClient` на Vulkan проверены открытие 11 экранов и смена рецептов по сети.
+Оконная проверка объединённой версии и стенд The Long Road с шейдером отложены.
 
 ## Происхождение
 
@@ -17,7 +22,7 @@
 - Шимы из Oritech под CC0, коммит `b9c8afe0`. [Происхождение всех 73 файлов](tools/oritech.tsv)
   с хешами до и после смены имён. [Загрузчик data maps](src/port/java/mekanism/port/neo/registries/datamaps)
   написан для этого порта. Изменения хаба под [MIT](LICENSE).
-- Источники Gradle — `original/src/api/java`, `original/src/main/java`, `src/port/java`.
+- Источники Gradle — `original/src/api/java`, `original/src/main/java`, `src/port/java`, `src/jei/java`.
   После приёмки 3d прототип удалён. Источник ревизии для jar хранится в [tools/REVISION](tools/REVISION).
 - Оригинальные компоненты, меню и рецепты остаются в ядре. [Примечания к рецептам и сети](tools/recipe-port.md).
   [Преобразователь](tools/convert-data.mjs) пишет в `build/converted-data` без изменения исходных ресурсов.
@@ -32,7 +37,7 @@
 
 ## Временные исключения из компиляции
 
-Компилируются 372 из 374 файлов API и 1 551 из 1 752 файлов main. Ядро и API оригинала содержат
+Компилируются 372 из 374 файлов API и 1 694 из 1 752 файлов main. Ядро и API оригинала содержат
 ссылки на клиентские типы в общих классах, включая описания категорий рецептов.
 [Список 148 ссылок в 61 классе](tools/client-links.tsv) проверяет `verifyInfuserJar`.
 Добавление ссылки или оставшаяся после удаления запись ломает проверку. Классы клиентских
@@ -40,22 +45,80 @@
 
 1. В API вне компиляции `mekanism/api/integration/emi/**` (адаптер EMI и описание пакета).
    Изменена сигнатура API доступа, временно убран метод `IMekanismAccess.emiHelper()`.
-   Для JEI используется только API 31.25.0.136 при компиляции.
+   Интеграция [JEI](#jei) подключается отдельной точкой входа Fabric.
 2. Из общего ядра исключён `mekanism/common/registries/MekanismDatapackRegistries.java`.
    Это регистрация ключей генератора данных. Вместо запуска генератора используются готовые данные авторов.
    В `DatapackRegistryUtils` отложены две фабрики ключей biome/structure modifiers NeoForge.
-3. [Точный перечень 200 временно исключённых клиентских файлов](tools/client-exclusions.txt) читает Gradle.
-   Основные группы — регистрация клиента NeoForge, загрузчики моделей, часть рендера мира, экипировки и машин,
-   прочие экраны и кнопки книги рецептов. Помимо оригинального `GuiMetallurgicInfuser` зарегистрированы
-   экраны энергоячейки, двух баков, сортировщика, насоса, сепаратора, четырёх машин обработки и фабрик.
-   Для этих 11 регистраций проверены открытие, связь с меню и отрисовка на Vulkan.
+3. [Точный перечень 57 временно исключённых клиентских файлов](tools/client-exclusions.txt) читает Gradle.
+   Основные группы — регистрация клиента NeoForge, заменённые загрузчики моделей, рендер брони и HUD,
+   экраны предметов и Robit, кнопки книги рецептов. По списку оригинала [сверяются](tools/check-machine-screens.mjs)
+   все 59 регистраций меню блоков, включая мультиблоки, Digital Miner и QIO.
+   Проверка регистраций без окна не подтверждает работу экранов в игре.
    [Клиентский тест Generators](generators/README.md) проверяет питание дробилки от биогенератора,
    44 модели предметов и 126 вариантов блоков. Взаимодействия внутри каждого меню проверены частично.
    [Преобразование ресурсов](tools/client-models.gradle) сохраняет оригиналы в исходном дереве.
    Расширенные категории книги (27 значений) требуют отдельного переноса, вкладка отключена через Mekanism. Для состояния кнопок используется `RecipeBookType.FURNACE`.
-   Эффекты тумана, молнии, модели модулей и дополнительные взаимодействия экипировки пока подключены частично.
-4. Генератор данных не запускается. Generators, Tools, Additions и отдельные исходники внешних
-   интеграций вне объёма импорта ядра.
+   Цвет и дальность тумана модуля ночного зрения изменяются в клиентском MekanismFogMixin после FogRenderer.setupFog.
+   Модели модулей и дополнительные взаимодействия экипировки подключены частично.
+4. Генератор данных не запускается. Generators, Tools, Additions и прочие внешние интеграции
+   вне объёма импорта ядра.
+
+## JEI
+
+Оригинальный плагин 10.8.0 из `src/integration/jei/main` того же среза перенесён в [src/jei](src/jei).
+Чистый импорт в `a8279e45` включает 46 файлов Java и службу `IMekanismJEIHelper`.
+У [плагина](src/jei/java/mekanism/client/recipe_viewer/jei/MekanismJEI.java) собственная точка входа
+`jei_mod_plugin`. JEI Fabric 31.25.0.136 и MezzConfig 0.7.3 опциональны и поставляются отдельно.
+При компиляции нужен только API JEI. В обычном `runClient` и `build` runtime JEI отсутствует.
+
+Список всех 30 категорий и контрольные количества для линии железа приведены в
+[JeiIndex](src/jeiGameTest/java/mekanism/port/tests/JeiIndex.java). Для жидкости сохраняются
+компоненты и количество, 1 mB равен 81 капле Fabric. Химикаты имеют собственный тип ингредиента.
+У расходуемого за тик реагента показан расход за базовое время работы машины, как в оригинале.
+Фактический расход зависит от настроек и улучшений. Для переноса предмета в наполнитель
+или камеру очистки нужный реагент должен уже находиться в баке. Автозаливка баков, перенос
+в фабрики и переход с экрана ремонта Robit не реализованы. Генераторы здесь не регистрируются.
+
+Отдельный стенд [jei.gradle](jei.gradle) сверяет SHA-512 обоих файлов из The Long Road.
+Для автономного запуска нужны проверенные `build/jei-libs/jei.jar` и `build/jei-libs/mezz_config.jar`.
+При наличии сети их готовит `prepareJeiTestMods -PjeiGameTest`.
+
+```powershell
+.\gradlew.bat jeiGameTestJar jeiCodecTest -PjeiGameTest
+.\gradlew.bat runGameTest -PjeiGameTest
+.\gradlew.bat runGameTest -PcheckWorldData -PjeiGameTest
+.\gradlew.bat runClient -PjeiGameTest
+```
+
+Параметр `-PjeiGameTest` добавляет JEI и MezzConfig на тестовый сервер с теми же сценариями.
+Миры и XML этого сервера лежат отдельно в `build/jei/build/gametest`, в том числе `server` и `data`.
+Первые три команды работают без окна. Обычный `test` проверяет изоляцию ядра без JEI.
+
+Оконный тест подключает отдельный наблюдающий плагин в `build/gametest/jei`.
+Он сверяет клиентские рецепты с поиском JEI, создаёт макеты, повторяет сценарий `LateRecipe`
+и открывает страницы категорий. Перенос в меню проверяется через API JEI и инвентари на сервере.
+В снимке `62aae2e0` добавлена проверка рецепта бойлера с перегретым натрием до и после
+`/reload`. Она выявила отсутствие карты теплоносителей на клиенте. Исправление синхронизации
+в этот снимок не входит. Без JEI используется `runClient -PscreenGameTest`.
+
+## Рендер мира
+
+[Регистрации Fabric](src/port/java/mekanism/port/core/client/WorldRenderers.java) дополняют 10 прежних рендереров
+энергоячеек и баков ещё 42 типами блок-сущностей. Список всех 52 проверяется по исходному `ClientRegistration`.
+Для 22 передатчиков [загрузчик](src/port/java/mekanism/port/core/client/TransmitterGeometry.java) читает группы
+из исходных OBJ и MTL при загрузке ресурсов. Он рассчитан на четырёхугольные грани и материалы этих моделей.
+Геометрия стыков берётся из данных передатчика, содержимое передаётся рендереру отдельно.
+Скины Robit используют атлас блоков и две исходные модели, для неизвестной формы используется базовая.
+[Эффекты](src/port/java/mekanism/port/core/client/WorldEffects.java) включают пять фабрик частиц, пламя,
+молнии, лазер, эффекты SPS и выделение блоков. Рендер брони, превью Robit в меню и HUD здесь не подключаются.
+
+Для отдельного [стенда Fabric](src/renderGameTest/java/mekanism/render/RenderGameTest.java)
+используйте `runClient -PrenderGameTest`, для улучшенной прозрачности добавьте `-PrenderOit`.
+Только этот стенд выбирает Vulkan в `build/render-client/options.txt`.
+Проверьте фактический бэкенд в строке `Using graphics backend` журнала. Кадры в
+`build/render-client/screenshots` перезаписываются при следующем запуске. Стенд строит сети,
+разрывает и восстанавливает трубу, перезагружает ресурсы, собирает динамический бак и включает модуль зрения.
+Это отдельный мир без модов и шейдеров сборки The Long Road.
 
 ## Тесты авторов
 
@@ -79,17 +142,8 @@
 ## Подписки без источника событий
 
 `EventCoverageTest` сверяет этот список с подписками и публикациями в байткоде ядра и шимов.
-Для каждого события указан путь относительно `mekanism.port`. Обработчики ядра ожидают подключения на шаге 6.
-
-- `neo.event.tick.EntityTickEvent$Post` — радиация сущностей в `PlayerExposure`.
-- `neo.event.entity.EntityInvulnerabilityCheckEvent` — неуязвимость игрока.
-- `neo.event.entity.living.LivingIncomingDamageEvent` — входящий урон.
-- `neo.event.entity.living.LivingFallEvent` — падение.
-- `neo.event.entity.living.LivingEvent$LivingJumpEvent` — прыжок.
-- `neo.event.entity.player.PlayerEvent$BreakSpeed` — скорость добычи.
-- `neo.event.entity.player.PlayerInteractEvent$RightClickBlock` — взаимодействие с блоком.
-- `core.client.ViewportEvent$ComputeFogColor` — цвет тумана, клиентский обработчик.
-- `core.client.ViewportEvent$RenderFog` — плотность тумана, клиентский обработчик.
+Подписок без источника не осталось. Модуль ночного зрения получает параметры тумана
+через клиентский миксин.
 
 ## Хуки и события NeoForge
 
@@ -100,7 +154,14 @@
 | `TagsUpdatedEvent` и пустой химикат | `ChemicalLifecycle`, сервер, теги и отключение | `ChemicalLifecycleTest`, `MekanismDataTest` | Одиночная игра, удалённое подключение и Essential |
 | `BlockCapabilityCache`, bounding | `BlockApiCache`, наблюдатели до потери валидности | `cachedHandlesRespectDisabledSides`, `boundingBlockTracksMainAndSides` | Крупные многоблочные установки |
 | `onLoad`, выгрузка чанка | События загрузки блочных сущностей обеих сторон и выгрузки чанка сервера | `reloadIntermediary`, `inaccessibleNotUnloaded`, `middleChunkTransitions`, `persistentWorld` | Выгрузка на клиенте |
-| `IEventBus`, отмена и приоритет | Фазы Fabric, однократная подписка объекта на шину | `EventBusTest`, `EventCoverageTest` | Девять обработчиков из списка выше |
+| `IEventBus`, отмена и приоритет | Фазы Fabric, однократная подписка объекта на шину | `EventBusTest`, `EventCoverageTest` | Сторонние подписчики |
+| `EntityTickEvent.Post` | После `tick` и `rideTick` в ServerLevel. Доза игрока по-прежнему обновляется через `PlayerTickEvent.Post` | `exposure` | Случайные эффекты дозы |
+| `EntityInvulnerabilityCheckEvent` | Результат базовой проверки неуязвимости с учётом тега радиации | `radiationImmunity` | Отдельная проверка Robit |
+| `LivingIncomingDamageEvent` | После разрешения Fabric, до щита. Модификатор MekaSuit получает остаток после ванильной брони | `scuba`, `armor` | Комбинации со сторонней бронёй |
+| `LivingFallEvent` | Сервер перед расчётом урона с учётом последнего импульса | `fall` | Взаимодействие с другими модами движения |
+| `LivingJumpEvent` | После успешного прыжка, включая клиентское предсказание | `jump` | Ввод BOOST на клиенте |
+| `PlayerEvent.BreakSpeed` | После ванильных множителей, позиция в пределах вызова из `getDestroyProgress` | `mining` | Удалённый клиент |
+| `RightClickBlock` | `UseBlockCallback` до `FirstUse`, раздельные решения для блока и предмета на сервере и клиенте | `cardboard`, `ClientUseMixinTest` | Реальный ввод и сторонние гаечные ключи |
 | Синхронизация рецептов | Согласование кодеков при входе и обновление индекса перед рассылкой Fabric | `MekanismDataTest`, `LateRecipe` при отказе и успехе `/reload` | Для нового рецепта кодек нужен на обеих сторонах при входе |
 | `DataMapsUpdatedEvent` | Серверный `DataMaps` требует объект `values`, журналирует ошибку и пропускает слой целиком | `DataMapLoaderTest`, `MekanismDataTest` | Синхронизация с клиентом |
 | Шесть `add_features` для руд и соли | `BiomeModifications`, тег `#mekanism:spawn_ores`, шаг `UNDERGROUND_ORES` | `normalOrePlacement` | Совместный стенд с Terralith и Tectonic |
@@ -145,7 +206,7 @@
   подтверждения. Откат восстанавливает состояние блока и бака. Побочные эффекты чужих
   обработчиков изменения мира журнал не отменяет.
 - `BlockBase` регистрирует `AttributeCustomPathType` через Fabric `LandPathTypeRegistry`.
-  Поведение мобов у сформированных многоблочных установок ещё нужно проверить. Остаётся `EntityRobit.onDamageTaken`.
+  Поведение мобов у сформированных многоблочных установок ещё нужно проверить.
 - Временно общие с печью настройки книги рецептов. Состояние кнопок и категории нужно разделить
   перед включением вкладок.
 
@@ -155,15 +216,34 @@
 Версии Fabric Loader, Fabric API, Forge Config API Port и Team Reborn Energy в [gradle.properties](gradle.properties).
 Проверка Oritech требует наличия объекта исходного коммита в локальной истории.
 
+Для обычного сервера, проверок данных и линии нужны `powah.jar` и `cloth-config.jar`.
+По умолчанию `prepareGameTestMods` использует `build/gametest-libs` и при наличии сети
+может загрузить недостающие файлы. Для автономной сборки можно указать каталог вне `build`,
+например `.\gradlew.bat build --offline -PgameTestModsDir=C:/local/mek-tests`.
+В таком режиме каталог используется только для чтения. Задача каждый раз сверяет SHA-256 Powah
+и SHA-512 Cloth Config из [build.gradle](build.gradle), при отсутствии или несовпадении
+останавливает запуск. Остальные файлы каталога в стенд не попадают.
+
 ```powershell
 node tools/import-oritech.mjs
 node tools/test-convert-data.mjs --reference original
 node tools/verify-upstream.mjs
+node tools/check-machine-screens.mjs
 .\gradlew.bat compileMekanismApi validateAccessWidener portTest
 .\gradlew.bat compileJava verifyMekanismData processResources
 .\gradlew.bat runGameTest -PcheckWorldData
 .\gradlew.bat runGameTest -PworldgenGameTest
 .\gradlew.bat runGameTest -PlineGameTest
+.\gradlew.bat runGameTest -PdeepGameTest
+.\gradlew.bat runGameTest -PdeepGameTest -Pcheckpoint=save
+.\gradlew.bat runGameTest -PdeepGameTest -Pcheckpoint=resume
+.\gradlew.bat runGameTest -PeventGameTest
+.\gradlew.bat runGameTest -PstorageGameTest
+.\gradlew.bat runGameTest -PstorageGameTest=save
+.\gradlew.bat runGameTest -PstorageGameTest=resume
+.\gradlew.bat runGameTest -PmachineryGameTest
+.\gradlew.bat runGameTest -PmachineryGameTest=save
+.\gradlew.bat runGameTest -PmachineryGameTest=resume
 .\gradlew.bat test upstreamTest jar verifyInfuserJar
 .\gradlew.bat runGameTest -PupstreamGameTest
 .\gradlew.bat runGameTest
@@ -171,10 +251,32 @@ node tools/verify-upstream.mjs
 .\gradlew.bat runGameTest -Pcheckpoint=resume
 ```
 
-`test` проверяет 16 приёмочных и 6 новых сценариев, `portTest` — 24 проверки адаптеров.
-Полный `build` включает оба набора, `upstreamTest`, обычные 20 GameTest и сверку 7 321
-ресурса в jar (7 319 исходных, включая преобразованные, и два для вёдер). Все серверные прогоны изолированы под `build/gametest`.
+`test` проверяет 16 приёмочных и 13 дополнительных сценариев, `portTest` — 24 проверки адаптеров.
+Полный `build` включает оба набора, `upstreamTest`, обычные 20 GameTest и проверку содержимого jar
+(7 319 исходных ресурсов, включая преобразованные, два для вёдер и служба JEI, всего 7 322).
+Без JEI серверы используют отдельные миры под `build/gametest`. Для каждой пары `save` и `resume`
+нужны один и тот же чистый HEAD, каталог мира и набор модов. У каждого запуска свой XML в `reports`.
+Клиентские тесты без запуска игры компилируют `gametestClasses -PscreenGameTest`,
+`generatorsClientTestJar -PgeneratorsClientTest`, `jeiGameTestJar -PjeiGameTest`
+и `renderGameTestJar -PrenderGameTest` по отдельности. Для варианта с OIT добавьте
+`-PrenderOit` к последней команде. Режим прозрачности проверяется только при запуске клиента.
 
+- `deep` запускает [11 проверок глубокой переработки](src/deepGameTest/README.md) без Generators
+  и Powah. В `deep-checkpoint` две JVM проверяют паузу в середине кристаллизации и выход
+  пяти слитков после повторной загрузки мира.
+- `storage` запускает [14 проверок хранилищ](src/storageGameTest/java/mekanism/port/storage),
+  включая диски QIO, права, маршрутизацию, выгрузку чанка, личный сундук, бак и матрицу.
+  В `storage-world` [отдельный сценарий](src/storageGameTest/java/mekanism/port/storage/WorldTests.java)
+  сохраняет и заново загружает частоты и содержимое, включая 4 294 967 297 предметов одного типа.
+  Фазу задаёт значение `-PstorageGameTest`, добавлять `-Pcheckpoint` не нужно.
+- `events` запускает [восемь проверок игровых событий](src/eventGameTest/java/mekanism/port/tests/GameplayTests.java)
+  с обработчиками ядра и без дополнительных модов стенда. Тестовый миксин считает реальные вызовы
+  `RadiationEntity.update` без подмены выдачи дозы. `ClientUseMixinTest` проверяет только загрузку
+  преобразованного класса клиента в JUnit. Оконная проверка экипировки и кликов не проводилась.
+- `machinery` запускает [11 проверок](src/machineryGameTest/java/mekanism/port/machinery/MachineryTests.java)
+  Digital Miner, Robit, телепортов и команд. Охвачены опыт руды и потеря энергии Robit при уроне выше его запаса здоровья.
+  В `machinery-world` две JVM проверяют выгрузку и восстановление механизмов, заряда, частоты и груза.
+  Фазу задаёт `-PmachineryGameTest=save` или `-PmachineryGameTest=resume` без `-Pcheckpoint`.
 - `data` проверяет 1 968 рецептов, отсутствие неполных рецептов, 2 063 достижения, data map,
   holder химиката и индекс синхронизации крафта, переплавки и типов Mekanism до и после `/reload`.
   В пакете `mekanism_gametest` намеренно ошибочны два слоя. При запуске и после перезагрузки
@@ -185,9 +287,11 @@ node tools/verify-upstream.mjs
   груза в пути (`sendsBackToHome*`) и выгрузка чанка (`reloadIntermediary`, `inaccessibleNotUnloaded`).
 - `upstream` запускает 71 тест авторов и 4 регрессии порта. Gradle сверяет имена сценариев в XML.
 - Оконная проверка запускается отдельно командой `.\gradlew.bat runClient -PscreenGameTest`.
-  В `build/gametest/screens` Fabric создаёт выделенный сервер и снимает 11 экранов в `screenshots`.
+  В `build/gametest/screens` Fabric создаёт выделенный сервер. `MachineMenuChecks` проверяет меню блоков
+  до и после перезагрузки. Снимки пишутся в `screenshots`, их можно сверить командой
+  `node tools/check-machine-screens.mjs <путь-к-журналу-Vulkan>`.
   `LateRecipe` намеренно отклоняет первую перезагрузку и проверяет доставку нового рецепта при второй.
-  Затем на том же соединении проверяются модели установленных блоков и их меню.
+  Затем на том же соединении отдельно проверяются модели и 11 экранов шага 4.
   Для воспроизведения прогона на Vulkan в `options.txt` этого каталога нужен `preferredGraphicsBackend:"vulkan"`.
 - `server` использует Powah и Cloth Config с проверкой хешей. В двух запусках save/resume
   к обычным тестам добавляется 21-й. Нужны чистое дерево, тот же рабочий каталог и одинаковый HEAD в обеих JVM.

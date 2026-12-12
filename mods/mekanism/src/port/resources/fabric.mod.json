@@ -31,6 +31,9 @@
         ],
         "client": [
             "mekanism.port.core.client.MekanismClientFabric"
+        ],
+        "jei_mod_plugin": [
+            "mekanism.client.recipe_viewer.jei.MekanismJEI"
         ]
     },
     "depends": {

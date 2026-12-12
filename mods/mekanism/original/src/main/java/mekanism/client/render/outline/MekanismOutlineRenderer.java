@@ -16,11 +16,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.CommonColors;
 import net.minecraft.world.phys.Vec3;
-import mekanism.port.neo.client.CustomBlockOutlineRenderer;
-import mekanism.port.neo.client.submit.RenderPhaseKey;
-import mekanism.port.neo.client.submit.RenderPhaseKeys;
+import mekanism.port.core.client.OutlineFrame;
+import net.fabricmc.fabric.api.client.rendering.v1.SubmitRenderPhase;
+import net.fabricmc.fabric.api.client.rendering.v1.SubmitRenderPhases;
 
-public class MekanismOutlineRenderer implements CustomBlockOutlineRenderer {
+public class MekanismOutlineRenderer implements OutlineFrame.Renderer {
 
     private static final int DEFAULT_LINE_COLOR = ARGB.black(0x66);
     private final List<Line> outlinesFromModel;
@@ -65,14 +65,14 @@ public class MekanismOutlineRenderer implements CustomBlockOutlineRenderer {
 
     private void submitLineDraw(SubmitNodeCollector nodeCollector, PoseStack poseStack, Collection<Line> toDraw, RenderType renderType, int color, float lineWidth,
           boolean isTranslucent) {
-        RenderPhaseKey<SubmitNode> phase;
+        SubmitRenderPhase<SubmitNode> phase;
         if (ARGB.alpha(color) == 0xFF) {
-            phase = RenderPhaseKeys.SOLID;
+            phase = SubmitRenderPhases.SOLID;
         } else if (isTranslucent) {
-            phase = RenderPhaseKeys.AFTER_TERRAIN;
+            phase = SubmitRenderPhases.AFTER_TERRAIN;
         } else {
-            phase = RenderPhaseKeys.SHAPE_OUTLINES;
+            phase = SubmitRenderPhases.SHAPE_OUTLINES;
         }
-        nodeCollector.submitSpecial(phase, new MekanismOutlineFeatureRender.Submit(poseStack.last().copy(), toDraw, renderType, color, lineWidth));
+        nodeCollector.submitCustom(phase, new MekanismOutlineFeatureRender.Submit(poseStack.last().copy(), toDraw, renderType, color, lineWidth));
     }
 }

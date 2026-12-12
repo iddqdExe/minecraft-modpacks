@@ -4,14 +4,11 @@ import com.mojang.math.Transformation;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
-import mekanism.client.ModelUtil;
 import mekanism.client.model.data.TransmitterModelData;
 import mekanism.client.model.data.TransmitterModelData.VisualConnectionStatus;
 import mekanism.common.Mekanism;
@@ -19,30 +16,23 @@ import mekanism.common.lib.transmitter.ConnectionType;
 import mekanism.common.tile.transmitter.TileEntityTransmitter;
 import mekanism.common.util.EnumUtils;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
-import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.block.dispatch.ModelState;
 import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.client.resources.model.ModelDebugName;
 import net.minecraft.client.resources.model.ResolvedModel;
 import net.minecraft.client.resources.model.SimpleModelWrapper;
-import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.resources.model.sprite.Material;
-import net.minecraft.client.resources.model.sprite.MaterialBaker;
-import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.level.block.state.BlockState;
-import mekanism.port.neo.client.model.ComposedModelState;
 import mekanism.port.neo.client.model.DynamicBlockStateModel;
-import mekanism.port.neo.client.model.block.CustomUnbakedBlockStateModel;
+import mekanism.port.core.client.TransmitterGeometry.Parts;
+import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel;
 import mekanism.port.neo.model.data.ModelData;
-import org.jetbrains.annotations.Contract;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
@@ -77,7 +67,7 @@ public class TransmitterBlockStateModel implements DynamicBlockStateModel {
 
     @Override
     public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockStateModelPart> parts) {
-        ModelData modelData = level.getModelData(pos);
+        ModelData modelData = level == null ? ModelData.EMPTY : ModelData.at(level, pos);
         TransmitterModelData transmitterModelData = modelData.get(TileEntityTransmitter.TRANSMITTER_PROPERTY);
 
         //Fallback to all none if no data
@@ -155,56 +145,46 @@ public class TransmitterBlockStateModel implements DynamicBlockStateModel {
         }
 
         @Override
-        public BlockStateModel bake(ModelBaker modelBakery) {
+        public TransmitterBlockStateModel bake(ModelBaker modelBakery) {
             ResolvedModel baseModel = modelBakery.getModel(base.modelLocation());
             ResolvedModel glassModel = glass == null ? null : modelBakery.getModel(glass);
             PartStorage baseParts = new PartStorage(hideContiguousJoin);
             PartStorage glassParts = glassModel == null ? null : new PartStorage(hideContiguousJoin);
             int materialFlags = 0;
             ModelState modelState = base.modelState().asModelState();
-            Map<String, Boolean> partsVisibility = new HashMap<>(ALL_PART_GROUPS.size());//nb: shared with the delegate
-
-            //start with setting everything invisible (default is true if not in the map)
-            for (String group : ALL_PART_GROUPS) {
-                partsVisibility.put(group, false);
-            }
-
-            //create the delegates to help baking
-            DelegateResolvedModel partVisibilityDelegate = new DelegateResolvedModel(partsVisibility);
-            BakerOverrider noneSegmentOverrider = new BakerOverrider(modelBakery, new NoneSegmentRemap(modelBakery.materials()));
-
-            //now bake all the parts
+            // Геометрия выбирает исходную группу OBJ по состоянию запекания.
             for (VisualConnectionStatus connectionType : VisualConnectionStatus.VALUES) {
                 if (!hideContiguousJoin && (connectionType == VisualConnectionStatus.NONE_CONTIGUOUS || connectionType == VisualConnectionStatus.NONE_CONTIGUOUS_ROTATED)) {
                     continue; //skip as this model doesn't want it and its model data shouldn't contain it
                 }
-                ModelBaker bakerToUse = (connectionType == VisualConnectionStatus.NONE_CONTIGUOUS || connectionType == VisualConnectionStatus.NONE_CONTIGUOUS_ROTATED) ?
-                                        noneSegmentOverrider : modelBakery;
+                boolean contiguous = connectionType == VisualConnectionStatus.NONE_CONTIGUOUS || connectionType == VisualConnectionStatus.NONE_CONTIGUOUS_ROTATED;
                 for (Direction direction : EnumUtils.DIRECTIONS) {
-                    ModelState modelStateToUse = connectionType == VisualConnectionStatus.NONE_CONTIGUOUS_ROTATED ? new ComposedModelState(modelState, makeIconStatusTransform(direction)) : modelState;
+                    Transformation transform = modelState.transformation();
+                    if (connectionType == VisualConnectionStatus.NONE_CONTIGUOUS_ROTATED) {
+                        transform = transform.compose(makeIconStatusTransform(direction));
+                    }
+                    var part = new Parts(Set.of(getPartName(direction, connectionType)), contiguous, transform);
 
-                    //setup visibility
-                    String partName = getPartName(direction, connectionType);
-                    partsVisibility.put(partName, true);
-
-                    //bake core
-                    BlockStateModelPart baked = SimpleModelWrapper.bake(bakerToUse, partVisibilityDelegate.as(baseModel), modelStateToUse);
+                    BlockStateModelPart baked = bakePart(modelBakery, baseModel, part);
                     materialFlags |= baked.materialFlags();
                     baseParts.put(direction, connectionType, baked);
 
                     //if we have glass, bake that
                     if (glassModel != null) {
-                        baked = SimpleModelWrapper.bake(bakerToUse, partVisibilityDelegate.as(glassModel), modelStateToUse);
+                        baked = bakePart(modelBakery, glassModel, part);
                         glassParts.put(direction, connectionType, baked);
                         materialFlags |= baked.materialFlags();
                     }
-
-                    //reset the visibilities for the next round
-                    partsVisibility.put(partName, false);
                 }
             }
 
             return new TransmitterBlockStateModel(baseParts, glassParts, baseModel.resolveParticleMaterial(baseModel.getTopTextureSlots(), modelBakery), materialFlags);
+        }
+
+        private static BlockStateModelPart bakePart(ModelBaker baker, ResolvedModel model, Parts part) {
+            var slots = model.getTopTextureSlots();
+            var quads = model.getTopGeometry().bake(slots, baker, part, model);
+            return new SimpleModelWrapper(quads, model.getTopAmbientOcclusion(), model.resolveParticleMaterial(slots, baker));
         }
 
         private static Transformation makeIconStatusTransform(Direction direction) {
@@ -240,118 +220,4 @@ public class TransmitterBlockStateModel implements DynamicBlockStateModel {
             return parts[direction.ordinal()][status.ordinal()];
         }
     }
-
-    /// Delegate for the actual resolved model, with a mutable delegate
-    ///
-    /// Exists so that we can influence the visible groups without copying lots of vanilla code.
-    ///
-    /// Does not support merging part visibility elements from the actual model
-    private static class DelegateResolvedModel implements ResolvedModel {
-
-        @SuppressWarnings("NotNullFieldNotInitialized")
-        private ResolvedModel delegate;
-        private final Map<String, Boolean> visibilityMap;
-
-        private DelegateResolvedModel(Map<String, Boolean> visibilityMap) {
-            this.visibilityMap = visibilityMap;
-        }
-
-        @Contract(value = "_ -> this", mutates = "this")
-        public DelegateResolvedModel as(ResolvedModel other) {
-            this.delegate = other;
-            return this;
-        }
-
-        @Override
-        public ContextMap getTopAdditionalProperties() {
-            return ModelUtil.partVisibility(this, visibilityMap);
-        }
-
-        @Override
-        public UnbakedModel wrapped() {
-            return delegate.wrapped();
-        }
-
-        @Override
-        @Nullable
-        public ResolvedModel parent() {
-            return delegate.parent();
-        }
-
-        @Override
-        public String debugName() {
-            return "delegate:" + delegate.debugName();
-        }
-    }
-
-    private abstract static class DelegateMaterialBaker extends MaterialBaker {
-
-        private final MaterialBaker upstream;
-
-        private DelegateMaterialBaker(MaterialBaker upstream) {
-            super(upstream.blockAtlas, upstream.itemAtlas);
-            this.upstream = upstream;
-        }
-
-        @Override
-        public Material.@Nullable Baked bake(Material material) {
-            return upstream.bake(material);
-        }
-
-        @Override
-        public Material.Baked resolveSlot(TextureSlots slots, String id, ModelDebugName name) {
-            return super.resolveSlot(slots, remapReference(id), name);
-        }
-
-        protected abstract String remapReference(String id);
-    }
-
-    /// Remaps the texture used in the contiguous NONE sections
-    private static class NoneSegmentRemap extends DelegateMaterialBaker {
-
-        private NoneSegmentRemap(MaterialBaker upstream) {
-            super(upstream);
-        }
-
-        @Override
-        protected String remapReference(String id) {
-            if (isDirectional(id)) {
-                id = id.contains("glass") ? "#side_glass" : "#side";
-            }
-            return id;
-        }
-
-        private static boolean isDirectional(String piece) {
-            return piece.endsWith("down") ||
-                   piece.endsWith("up") ||
-                   piece.endsWith("north") ||
-                   piece.endsWith("south") ||
-                   piece.endsWith("east") ||
-                   piece.endsWith("west");
-        }
-    }
-
-    private record BakerOverrider(ModelBaker delegateBaker, DelegateMaterialBaker materials) implements ModelBaker {
-
-        @Override
-        public ResolvedModel getModel(Identifier location) {
-            return delegateBaker.getModel(location);
-        }
-
-        @Override
-        public BlockStateModelPart missingBlockModelPart() {
-            return delegateBaker.missingBlockModelPart();
-        }
-
-        @Override
-        public Interner interner() {
-            return delegateBaker.interner();
-        }
-
-        @Override
-        public <T> T compute(SharedOperationKey<T> key) {
-            return delegateBaker.compute(key);
-        }
-    }
-
 }

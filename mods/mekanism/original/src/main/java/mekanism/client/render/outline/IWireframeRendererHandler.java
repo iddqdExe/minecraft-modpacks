@@ -12,20 +12,19 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 
 public class IWireframeRendererHandler extends MekanismOutlineRenderer {
 
-    private final IWireFrameRenderer wireFrameRenderer;
-    private final BlockEntity tile;
+    private final PoseStack transform = new PoseStack();
+    private final Collection<Line> movingLines;
 
-    public IWireframeRendererHandler(BlockPos blockPos, List<Line> outlinesFromModel, IWireFrameRenderer wireFrameRenderer, BlockEntity tile) {
+    public IWireframeRendererHandler(BlockPos blockPos, List<Line> outlinesFromModel, IWireFrameRenderer wireFrameRenderer, BlockEntity tile, LevelRenderState state) {
         super(blockPos, outlinesFromModel);
-        this.wireFrameRenderer = wireFrameRenderer;
-        this.tile = tile;
+        movingLines = wireFrameRenderer.applyTransformAndGetFrame(tile, transform, state);
     }
 
     @Override
     protected void submitLineDraw(SubmitNodeCollector submitNodeCollector, PoseStack poseStack, BlockOutlineRenderState state, LevelRenderState levelRenderState) {
         super.submitLineDraw(submitNodeCollector, poseStack, state, levelRenderState);
         poseStack.pushPose();
-        Collection<Line> movingLines = wireFrameRenderer.applyTransformAndGetFrame(tile, poseStack, levelRenderState);
+        poseStack.mulPose(transform.last().pose());
         if (!movingLines.isEmpty()) {
             submitLineDraw(submitNodeCollector, poseStack, state, movingLines);
         }

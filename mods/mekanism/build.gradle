@@ -131,6 +131,8 @@ def verifyJar = tasks.register('verifyInfuserJar') {
             def row = line.split('\\t')
             row[5] == '-' ? [:] : [(row[5]): row[2]]
         }
+        hashes['META-INF/services/mekanism.api.integration.jei.IMekanismJEIHelper'] =
+                'a24af9afadb99424075e8ebc9f98fe904571e2e372bd18c947781131130d20ab'
         fileTree(fabricModelsDir).visit { entry ->
             if (!entry.directory) hashes[entry.path] = MessageDigest.getInstance('SHA-256').digest(entry.file.bytes).encodeHex().toString()
         }
@@ -203,17 +205,22 @@ def fixtures = [
         'https://cdn.modrinth.com/data/9s6osm5g/versions/x10ElkQ0/cloth-config-fabric-26.3.161.jar',
         'SHA-512', '6c258fd152cc37d54d08e39a28bcf1e0bf663079f5c49dcd38d4065d9ec74b902de0c65f2bcea0525ed35e4a25da76b0f4c5e88255799e3abca3426d838f86d5']
 ]
-def fixtureDir = layout.buildDirectory.dir('gametest-libs')
+// Локальные jar могут быть подготовлены до первого запуска. Gradle удаляет такие файлы
+// как устаревшие, если объявить их выходами задачи. Проверяем кэш при каждом запуске.
+def fixtureSource = providers.gradleProperty('gameTestModsDir').orNull
+def fixtureDir = fixtureSource == null ? layout.buildDirectory.dir('gametest-libs').get().asFile : file(fixtureSource)
+def fixtureFiles = files(fixtures.keySet().collect { new File(fixtureDir, it) })
 def offline = gradle.startParameter.offline
 def prepareFixtures = tasks.register('prepareGameTestMods') {
     inputs.property('artifacts', fixtures)
-    outputs.files(fixtures.keySet().collect { fixtureDir.get().file(it) })
     doLast {
         fixtures.each { name, spec ->
-            File target = fixtureDir.get().file(name).asFile
+            File target = new File(fixtureDir, name)
             def digest = { bytes -> MessageDigest.getInstance(spec[1]).digest(bytes).encodeHex().toString() }
             if (!target.isFile() || digest(target.bytes) != spec[2]) {
-                if (offline) throw new GradleException("Нет проверенного файла ${name} для серверного GameTest")
+                if (offline || fixtureSource != null) {
+                    throw new GradleException("Нет проверенного файла ${target} для серверного GameTest (${spec[1]})")
+                }
                 byte[] bytes = new URI(spec[0]).toURL().getBytes(connectTimeout: 20000, readTimeout: 90000)
                 if (digest(bytes) != spec[2]) throw new GradleException("Не совпадает хеш ${name}")
                 target.parentFile.mkdirs()
@@ -223,12 +230,13 @@ def prepareFixtures = tasks.register('prepareGameTestMods') {
     }
 }
 
+def checkDeep = providers.gradleProperty('deepGameTest').isPresent()
 def checkpoint = providers.gradleProperty('checkpoint').orNull
 if (checkpoint != null && !(checkpoint in ['save', 'resume'])) {
     throw new GradleException('Допустимые режимы -Pcheckpoint=save и -Pcheckpoint=resume')
 }
 def checkData = providers.gradleProperty('checkWorldData').isPresent()
-if (checkpoint != null) {
+if (checkpoint != null && !checkDeep) {
     tasks.named('processGametestResources') {
         inputs.property('worldCheckpoint', true)
         filesMatching('fabric.mod.json') {
@@ -244,6 +252,35 @@ def checkWorldgen = providers.gradleProperty('worldgenGameTest').isPresent()
 def checkLine = providers.gradleProperty('lineGameTest').isPresent()
 def generatorsSuite = providers.gradleProperty('generatorsGameTest').orNull
 def checkScreens = providers.gradleProperty('screenGameTest').isPresent()
+if (checkDeep) {
+    if (checkLine || checkData || checkUpstream || checkWorldgen || checkScreens ||
+            generatorsSuite != null || providers.gradleProperty('generatorsClientTest').isPresent() ||
+            providers.gradleProperty('generators').isPresent()) {
+        throw new GradleException('Глубокая переработка проверяется на отдельном сервере ядра')
+    }
+    sourceSets.gametest.java.setSrcDirs(['src/deepGameTest/java', 'src/lineGameTest/java'])
+    sourceSets.gametest.java.include 'mekanism/port/tests/Deep*.java', 'mekanism/port/tests/Rig.java'
+    sourceSets.gametest.resources.setSrcDirs([checkpoint ? 'src/deepGameTest/checkpoint' : 'src/deepGameTest/resources'])
+}
+def checkEvents = providers.gradleProperty('eventGameTest').isPresent()
+if (checkEvents) {
+    if (checkDeep || checkLine || checkData || checkUpstream || checkWorldgen || checkScreens || checkpoint != null ||
+            generatorsSuite != null || providers.gradleProperty('generatorsClientTest').isPresent()) {
+        throw new GradleException('Игровые события проверяются отдельно')
+    }
+    sourceSets.gametest.java.setSrcDirs(['src/eventGameTest/java'])
+    sourceSets.gametest.resources.setSrcDirs(['src/eventGameTest/resources'])
+}
+def storageSuite = providers.gradleProperty('storageGameTest').orNull
+if (storageSuite != null) {
+    if (!(storageSuite in ['', 'save', 'resume']) || checkDeep || checkEvents || checkScreens || checkLine ||
+            checkData || checkUpstream || checkWorldgen || checkpoint != null || generatorsSuite != null ||
+            providers.gradleProperty('generatorsClientTest').isPresent()) {
+        throw new GradleException('Отдельно -PstorageGameTest без значения или с save/resume')
+    }
+    sourceSets.gametest.java.setSrcDirs(['src/storageGameTest/java'])
+    sourceSets.gametest.resources.setSrcDirs([storageSuite ? 'src/storageGameTest/world' : 'src/storageGameTest/resources'])
+}
 if (checkScreens) {
     if (checkLine || checkData || checkUpstream || checkWorldgen || checkpoint != null ||
             generatorsSuite != null || providers.gradleProperty('generatorsClientTest').isPresent()) {
@@ -285,21 +322,61 @@ if (checkData) {
     sourceSets.gametest.resources.setSrcDirs(['src/dataCheck/resources'])
 }
 apply from: 'generators/generators.gradle'
+apply from: 'jei.gradle'
 if (generatorsSuite != null && (!generatorsTests.containsKey(generatorsSuite) || checkUpstream || checkWorldgen || checkLine || checkData || checkpoint != null)) {
     throw new GradleException("Выберите отдельный прогон -PgeneratorsGameTest из ${generatorsTests.keySet()}")
 }
 // У каждой проверки генерации свой мир, иначе повтор проверял бы старые чанки.
 def testRoot = generatorsSuite ? "gametest/generators-${generatorsSuite}" : checkLine ? 'gametest/line' : checkWorldgen ? "gametest/worldgen/${UUID.randomUUID()}" : checkUpstream ? 'gametest/upstream' : checkData ? 'gametest/data' : 'gametest/server'
+if (checkDeep) testRoot = checkpoint ? 'gametest/deep-checkpoint' : 'gametest/deep'
+if (checkEvents) testRoot = 'gametest/events'
+if (storageSuite != null) {
+    testRoot = storageSuite ? 'gametest/storage-world' : 'gametest/storage'
+    if (storageSuite) {
+        // Используем ту же проверку чистого HEAD и отчёты save/resume, что у наполнителя.
+        checkpoint = storageSuite
+    }
+}
 def report = "reports/${checkpoint ?: 'results'}.xml"
+
+// Отдельный сервер механизмов. Для повторного открытия мира используются две JVM.
+def machinery = providers.gradleProperty('machineryGameTest').orNull
+def machineryWorld = machinery in ['save', 'resume']
+def machineryIds = machineryWorld ? ['machinery_world_persistent_machines'] : [
+    'filtered_mining', 'miner_cargo', 'miner_experience', 'miner_ports', 'miner_silk_touch', 'robit_cycle', 'robit_damage',
+    'framed_teleport', 'portable_access', 'cross_dimension', 'server_commands'
+].collect { "machinery_tests_${it}" }
+def machineryCount = machineryIds.size()
+if (machinery != null) {
+    if (!(machinery in ['', 'save', 'resume']) || checkUpstream || checkData || checkLine || checkWorldgen ||
+            checkDeep || checkEvents || storageSuite != null || checkScreens || checkpoint != null ||
+            generatorsSuite != null || providers.gradleProperty('generatorsClientTest').isPresent()) {
+        throw new GradleException('Механизмы проверяются отдельно, -PmachineryGameTest или режим save/resume')
+    }
+    testRoot = machineryWorld ? 'gametest/machinery-world' : 'gametest/machinery'
+    report = "reports/${machinery ?: 'results'}.xml"
+    sourceSets.gametest.java.setSrcDirs(['src/machineryGameTest/java'])
+    sourceSets.gametest.resources.setSrcDirs(['src/machineryGameTest/resources'])
+    tasks.named('processGametestResources') {
+        inputs.property('machineryWorld', machineryWorld)
+        filesMatching('fabric.mod.json') {
+            filter { String line -> line.replace('MachineryTests', machineryWorld ? 'MachineryWorld' : 'MachineryTests') }
+        }
+    }
+}
+// У стенда с JEI свой мир и XML. Для save/resume сохраняем проверяемый суффикс build/gametest/<набор>.
+if (providers.gradleProperty('jeiGameTest').isPresent()) testRoot = "jei/build/${testRoot}"
 loom.runs.named('gameTest') {
     runDir "build/${testRoot}"
     if (checkData) vmArg "-Dmekanism.test.resources=${inventory.asFile.absolutePath}"
     vmArg '-Djava.awt.headless=true'
     vmArg "-Dfabric-api.gametest.report-file=${report}"
     if (checkpoint != null) vmArg "-Dmekanism.test.checkpoint=${checkpoint}"
+    if (machineryWorld) vmArg "-Dmekanism.test.machinery=${machinery}"
 }
-if (!checkUpstream && !checkWorldgen && !checkScreens && !generatorsSuite) {
-    dependencies { gametestRuntimeOnly files(prepareFixtures) }
+if (!checkUpstream && !checkWorldgen && !checkScreens && !generatorsSuite && !checkDeep && !checkEvents &&
+        storageSuite == null && machinery == null) {
+    dependencies { gametestRuntimeOnly fixtureFiles.builtBy(prepareFixtures) }
 }
 
 // Сценарий minecraft:always_pass исполняется и без тестового мода.
@@ -309,14 +386,20 @@ tasks.named('runGameTest') {
         def head = providers.exec { commandLine 'git', 'rev-parse', 'HEAD' }.standardOutput.asText.get().trim()
         def dirty = !providers.exec { commandLine 'git', 'status', '--porcelain', '--untracked-files=normal' }.standardOutput.asText.get().trim().isEmpty()
         logger.lifecycle("Mekanism GameTest HEAD=${head} dirty=${dirty} mode=${checkpoint ?: testRoot}")
-        if (checkpoint != null && dirty) throw new GradleException('Для save/resume нужно чистое рабочее дерево')
+        if ((checkpoint != null || machineryWorld) && dirty) throw new GradleException('Для save/resume нужно чистое рабочее дерево')
         xml.delete()
-        if (checkpoint != null) systemProperty 'mekanism.test.head', head
+        if (checkpoint != null || machineryWorld) systemProperty 'mekanism.test.head', head
     }
     doLast {
         def result = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(xml)
         def tests = result.getElementsByTagName('testcase')
         def count = (0..<tests.length).count { tests.item(it).getAttribute('name').startsWith('mekanism_gametest:') }
+        if (machinery != null) {
+            def names = (0..<tests.length).collect { tests.item(it).getAttribute('name') } as Set
+            if (!names.containsAll(machineryIds.collect { "mekanism_gametest:${it}".toString() })) {
+                throw new GradleException("Не все сценарии механизмов запущены. См. ${xml}")
+            }
+        }
         if (checkUpstream) {
             def names = (0..<tests.length).collect { tests.item(it).getAttribute('name') } as Set
             def expected = layout.buildDirectory.file('generated/upstreamGames/ids.txt').get().asFile.readLines('UTF-8') as Set
@@ -328,9 +411,18 @@ tasks.named('runGameTest') {
                 throw new GradleException("Не все сценарии авторов и регрессии порта запущены. См. ${xml}")
             }
         }
-        if (count != (generatorsSuite ? generatorsTests[generatorsSuite] : checkLine ? 19 : checkUpstream ? 75 : (checkData || checkWorldgen) ? 1 : checkpoint != null ? 21 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
+        def expectedCount = generatorsSuite ? generatorsTests[generatorsSuite] : checkLine ? 19 : checkUpstream ? 75 :
+                (checkData || checkWorldgen) ? 1 : checkpoint != null ? 21 : 20
+        if (checkDeep) expectedCount = checkpoint ? 1 : 11
+        if (checkEvents) expectedCount = 8
+        if (storageSuite != null) expectedCount = storageSuite ? 1 : 14
+        if (machinery != null) expectedCount = machineryCount
+        if (count != expectedCount || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
             throw new GradleException("Неполный прогон GameTest. См. ${xml}")
         }
         logger.lifecycle("Mekanism GameTest — ${count} пройдено (${xml})")
     }
 }
+
+// Отдельный стенд рендера мира, без изменения обычного клиента.
+if (providers.gradleProperty("renderGameTest").isPresent()) apply from: "tools/render-test.gradle"

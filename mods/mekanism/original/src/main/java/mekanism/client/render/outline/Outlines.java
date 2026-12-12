@@ -7,7 +7,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import mekanism.common.Mekanism;
 import mekanism.common.base.ProfilerConstants;
 import mekanism.common.block.BlockBounding;
 import mekanism.common.block.attribute.Attribute;
@@ -31,36 +30,32 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import mekanism.port.api.distmarker.Dist;
-import mekanism.port.bus.api.SubscribeEvent;
-import mekanism.port.fml.common.EventBusSubscriber;
-import mekanism.port.neo.client.event.ExtractBlockOutlineRenderStateEvent;
-import mekanism.port.neo.client.event.ModelEvent;
+import mekanism.port.core.client.OutlineFrame;
+import mekanism.port.neo.client.model.DynamicBlockStateModel;
 import org.joml.Math;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 
-@EventBusSubscriber(modid = Mekanism.MODID, value = Dist.CLIENT)
 public class Outlines {
 
     private static final Map<BlockState, List<Line>> cachedWireFrames = new Reference2ObjectOpenHashMap<>();
 
-    @SubscribeEvent
-    public static void bakingCompleted(ModelEvent.BakingCompleted event) {
+    public static void reset() {
         cachedWireFrames.clear();
     }
 
     private static List<Line> getOutlinesFromModel(ClientLevel level, BlockPos pos, BlockState state) {
+        BlockStateModel model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(state);
+        if (model instanceof DynamicBlockStateModel) return extract(level, pos, state, model);
         List<Line> lines = cachedWireFrames.get(state);
         if (lines == null) {
-            BlockStateModel bakedModel = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(state);
-            lines = extract(level, pos, state, bakedModel);
+            lines = extract(level, pos, state, model);
             cachedWireFrames.put(state, lines);
         }
         return lines;
     }
 
-    public static void onBlockHover(ExtractBlockOutlineRenderStateEvent event, ProfilerFiller profiler) {
+    public static void onBlockHover(OutlineFrame event, ProfilerFiller profiler) {
         profiler.push(ProfilerConstants.MEKANISM_OUTLINE);
         ClientLevel level = event.getLevel();
         BlockPos pos = event.getBlockPos();
@@ -87,7 +82,7 @@ public class Outlines {
                         BlockEntityRenderer<BlockEntity, ?> tileRenderer = Minecraft.getInstance().getBlockEntityRenderDispatcher().getRenderer(tile);
                         if (tileRenderer instanceof IWireFrameRenderer wireFrameRenderer && wireFrameRenderer.hasSelectionBox(actualState)) {
                             List<Line> outlinesFromModel = wireFrameRenderer.isCombined() ? getOutlinesFromModel(level, actualPos, actualState) : Collections.emptyList();
-                            event.addCustomRenderer(new IWireframeRendererHandler(actualPos, outlinesFromModel, wireFrameRenderer, tile));
+                            event.addCustomRenderer(new IWireframeRendererHandler(actualPos, outlinesFromModel, wireFrameRenderer, tile, event.getLevelRenderState()));
                             addedOutline = true;
                         }
                     }
@@ -103,17 +98,16 @@ public class Outlines {
                 CollisionContext context = event.getCollisionContext();
                 boolean highContrast = event.isHighContrast();
                 BlockStateModel blockStateModel = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(actualState);
-                boolean isBlockTranslucent = blockStateModel.hasMaterialFlag(level, actualPos, actualState, BakedQuad.FLAG_TRANSLUCENT);
+                boolean isBlockTranslucent = blockStateModel.hasMaterialFlag(BakedQuad.FLAG_TRANSLUCENT);
                 VoxelShape shape = actualState.getShape(level, actualPos, context);
                 BlockOutlineRenderState proxyState;
                 if (SharedConstants.DEBUG_SHAPES) {
                     VoxelShape collisionShape = actualState.getCollisionShape(level, actualPos, context);
                     VoxelShape occlusionShape = actualState.getOcclusionShape();
                     VoxelShape interactionShape = actualState.getInteractionShape(level, actualPos);
-                    proxyState = new BlockOutlineRenderState(actualPos, isBlockTranslucent, highContrast, shape, collisionShape, occlusionShape, interactionShape,
-                          Collections.emptyList());
+                    proxyState = new BlockOutlineRenderState(actualPos, isBlockTranslucent, highContrast, shape, collisionShape, occlusionShape, interactionShape);
                 } else {
-                    proxyState = new BlockOutlineRenderState(actualPos, isBlockTranslucent, highContrast, shape, Collections.emptyList());
+                    proxyState = new BlockOutlineRenderState(actualPos, isBlockTranslucent, highContrast, shape);
                 }
                 event.addCustomRenderer(new ProxyOutlineRenderer(proxyState, true));
             }
@@ -123,7 +117,11 @@ public class Outlines {
 
     public static List<Line> extract(ClientLevel level, BlockPos pos, BlockState state, BlockStateModel model) {
         List<BlockStateModelPart> parts = new ArrayList<>();
-        model.collectParts(level, pos, state, level.getRandom(), parts);
+        if (model instanceof DynamicBlockStateModel dynamic) {
+            dynamic.collectParts(level, pos, state, level.getRandom(), parts);
+        } else {
+            model.collectParts(level.getRandom(), parts);
+        }
         return extract(parts);
     }
 

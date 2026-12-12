@@ -1,0 +1,12 @@
+{
+    "schemaVersion": 1,
+    "id": "mekanism_render_test",
+    "version": "1.0.0",
+    "name": "Проверка рендера Mekanism",
+    "license": "MIT",
+    "environment": "client",
+    "entrypoints": {
+        "fabric-client-gametest": ["mekanism.render.RenderGameTest"]
+    },
+    "depends": { "mekanism": "*" }
+}

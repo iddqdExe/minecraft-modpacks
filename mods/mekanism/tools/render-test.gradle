@@ -1,0 +1,32 @@
+sourceSets {
+    renderGameTest {
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+    }
+}
+def renderJar = tasks.register('renderGameTestJar', Jar) {
+    destinationDirectory = layout.buildDirectory.dir('client-fixtures')
+    archiveBaseName = 'mekanism-render-test'
+    from sourceSets.renderGameTest.output
+}
+loom.runs.named('client') { runDir 'build/render-client' }
+tasks.named('runClient') {
+    classpath files(renderJar)
+    args '--width', '1136', '--height', '680'
+    def oit = providers.gradleProperty('renderOit').isPresent()
+    systemProperty 'mekanism.test.oit', oit.toString()
+    systemProperty 'fabric.client.gametest', 'true'
+    systemProperty 'fabric.client.gametest.modid', 'mekanism_render_test'
+    systemProperty 'fabric.client.gametest.testModResourcesPath', file('src/renderGameTest/resources').absolutePath
+    doFirst {
+        def head = providers.exec { commandLine 'git', 'rev-parse', 'HEAD' }.standardOutput.asText.get().trim()
+        def dirty = !providers.exec { commandLine 'git', 'status', '--porcelain' }.standardOutput.asText.get().trim().isEmpty()
+        logger.lifecycle("Render runClient HEAD=${head} dirty=${dirty}")
+        def options = file('build/render-client/options.txt')
+        options.parentFile.mkdirs()
+        def lines = options.isFile() ? options.readLines('UTF-8') : ['version:5023']
+        lines.removeAll { it.startsWith('preferredGraphicsBackend:') || it.startsWith('improvedTransparency:') }
+        lines.add("improvedTransparency:${oit}")
+        lines.add('preferredGraphicsBackend:"vulkan"')
+        options.setText(lines.join('\n') + '\n', 'UTF-8')
+    }
+}
