@@ -30,6 +30,7 @@ public class PortalTests {
 	@GameTest
 	public void payOnce(GameTestHelper h) {
 		var f = new PortalFixture(h);
+		new TechScores(f.player).prepare(1, 1);
 		f.frame();
 		var cores = cores(3);
 		h.assertTrue(f.use(cores).consumesAction() && f.open(), "Ядро не открыло готовую рамку");
@@ -49,6 +50,7 @@ public class PortalTests {
 	@GameTest
 	public void lastCoreOffHand(GameTestHelper h) {
 		var f = new PortalFixture(h);
+		new TechScores(f.player).prepare(1, 1);
 		PortalFixture.frame(f.level, f.base, Direction.SOUTH, Blocks.GLOWSTONE);
 		var core = cores(1);
 		f.use(core, InteractionHand.OFF_HAND, f.base.north().above(), Direction.WEST);
@@ -59,6 +61,7 @@ public class PortalTests {
 	@GameTest
 	public void creative(GameTestHelper h) {
 		var f = new PortalFixture(h);
+		new TechScores(f.player).prepare(1, 1);
 		f.frame();
 		f.player.setGameMode(GameType.CREATIVE);
 		var core = cores(1);
@@ -70,6 +73,7 @@ public class PortalTests {
 	@GameTest
 	public void invalidFrames(GameTestHelper h) {
 		var f = new PortalFixture(h);
+		new TechScores(f.player).prepare(1, 1);
 		var core = cores(1);
 		f.level.setBlockAndUpdate(f.base, Blocks.GLOWSTONE.defaultBlockState());
 		f.use(core);
@@ -91,6 +95,7 @@ public class PortalTests {
 	@GameTest
 	public void blockUpdate(GameTestHelper h) {
 		var f = new PortalFixture(h);
+		new TechScores(f.player).prepare(1, 1);
 		f.frame();
 		f.level.setBlockAndUpdate(f.base.above(), Blocks.WATER.defaultBlockState());
 		h.assertTrue(f.level.getBlockState(f.base.above()).is(Blocks.WATER), "Источник воды открыл портал");
@@ -103,6 +108,7 @@ public class PortalTests {
 	@GameTest
 	public void waterClick(GameTestHelper h) {
 		var f = new PortalFixture(h);
+		new TechScores(f.player).clear();
 		var water = new ItemStack(Items.WATER_BUCKET);
 		f.level.setBlockAndUpdate(f.base, Blocks.GLOWSTONE.defaultBlockState());
 		h.assertTrue(!f.use(water).consumesAction(), "Заблокировано ведро вне рамки");
@@ -159,6 +165,7 @@ public class PortalTests {
 	@GameTest
 	public void freeReturn(GameTestHelper h) {
 		var f = new PortalFixture(h);
+		new TechScores(f.player).clear();
 		var isles = f.level.getServer().getLevel(ResourceKey.create(Registries.DIMENSION,
 				Identifier.parse("aether_ii:aether_holy_isles")));
 		h.assertTrue(isles != null, "Нет измерения Holy Isles");
@@ -178,9 +185,12 @@ public class PortalTests {
 	public void replaceDestroyedExit(GameTestHelper h) {
 		// В радиус поиска (128 блоков) не должны попасть порталы из соседних тестов.
 		var f = new PortalFixture(h, 400);
+		var scores = new TechScores(f.player);
+		scores.prepare(1, 1);
 		f.frame();
 		f.use(cores(1));
 		h.assertTrue(f.open(), "Нет портала для перехода");
+		scores.clear();
 		var portal = (Portal) f.portal;
 		var inside = f.base.above();
 		var visitor = h.makeMockServerPlayerInLevel();

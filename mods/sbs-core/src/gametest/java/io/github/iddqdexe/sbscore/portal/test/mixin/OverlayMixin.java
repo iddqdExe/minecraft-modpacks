@@ -14,4 +14,9 @@ abstract class OverlayMixin {
 	private void sbs$capture(Component message, CallbackInfo ci) {
 		PortalFixture.lastOverlay = message;
 	}
+
+	@Inject(method = "sendSystemMessage(Lnet/minecraft/network/chat/Component;)V", at = @At("HEAD"))
+	private void sbs$captureHint(Component message, CallbackInfo ci) {
+		PortalFixture.lastMessage = message;
+	}
 }
