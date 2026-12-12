@@ -5,6 +5,7 @@ import com.aetherteam.aetherii.AetherII;
 import com.aetherteam.aetherii.entity.AetherIIEntityTypes;
 import com.aetherteam.aetherii.entity.passive.Aerbunny;
 import com.aetherteam.aetherii.network.packet.clientbound.RemountAerbunnyPacket;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.ProblemReporter;
@@ -20,10 +21,20 @@ import javax.annotation.Nullable;
 import java.util.Optional;
 
 public class AerbunnyMountAttachment implements ValueIOSerializable {
+    public static final MapCodec<AerbunnyMountAttachment> CODEC = CompoundTag.CODEC.optionalFieldOf("mounted_aerbunny")
+            .xmap(AerbunnyMountAttachment::new, AerbunnyMountAttachment::getMountedAerbunnyTag);
+
     @Nullable
     private Aerbunny mountedAerbunny;
-    private Optional<CompoundTag> mountedAerbunnyTag = Optional.empty();
-    public AerbunnyMountAttachment() { }
+    private Optional<CompoundTag> mountedAerbunnyTag;
+
+    public AerbunnyMountAttachment() {
+        this(Optional.empty());
+    }
+
+    private AerbunnyMountAttachment(Optional<CompoundTag> tag) {
+        this.mountedAerbunnyTag = tag;
+    }
 
     public void login(Player player) {
         this.remountAerbunny(player);

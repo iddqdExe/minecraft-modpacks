@@ -1,5 +1,6 @@
 package com.aetherteam.aetherii.client;
 
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import java.util.ArrayList;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -8,6 +9,7 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import com.aetherteam.aetherii.AetherII;
 import com.aetherteam.aetherii.AetherIIConfig;
 import com.aetherteam.aetherii.attachment.AetherIIDataAttachments;
+import com.aetherteam.aetherii.attachment.player.AbilityBehaviorAttachment;
 import com.aetherteam.aetherii.attachment.player.AetherIIPlayerAttachment;
 import com.aetherteam.aetherii.client.event.hooks.AudioHooks;
 import com.aetherteam.aetherii.client.event.hooks.RenderHooks;
@@ -26,6 +28,7 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.dialog.DialogScreen;
 import net.minecraft.client.player.ClientInput;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundEngine;
@@ -43,6 +46,13 @@ import java.util.UUID;
 
 public class AetherIIClientEventListeners {
     public static void listen() {
+        // При синхронизации Fabric заменяет объект целиком. Сохраняем у своего игрока поля вне STREAM_CODEC.
+        ClientEntityEvents.ENTITY_LOAD.register((entity, level) -> {
+            if (entity instanceof LocalPlayer player) {
+                player.onAttachedSet(AetherIIDataAttachments.PLAYER).register(AetherIIPlayerAttachment::preserveClientState);
+                player.onAttachedSet(AetherIIDataAttachments.ABILITY_BEHAVIOR).register(AbilityBehaviorAttachment::preserveClientState);
+            }
+        });
         ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
             if (!lines.isEmpty()) RenderHooks.addReinforcementTooltip(stack, lines, context, flag);
         });

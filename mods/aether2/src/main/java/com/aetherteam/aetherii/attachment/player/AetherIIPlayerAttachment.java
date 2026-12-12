@@ -103,6 +103,13 @@ public class AetherIIPlayerAttachment extends com.aetherteam.aetherii.attachment
 
     public AetherIIPlayerAttachment() { }
 
+    public static void preserveClientState(AetherIIPlayerAttachment previous, AetherIIPlayerAttachment current) {
+        if (previous == null || current == null) return;
+        current.useToggled = previous.useToggled;
+        current.portalIntensity = previous.portalIntensity;
+        current.oPortalIntensity = previous.oPortalIntensity;
+    }
+
     /**
      * Handles functions when the player logs out of a world from {@link net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent}.
      */

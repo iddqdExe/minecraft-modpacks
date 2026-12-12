@@ -20,6 +20,8 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
+import java.util.ArrayList;
+
 import static com.aetherteam.aetherii.data.resources.registries.AetherIIDataMaps.AMBER_HOURGLASS_FUELS;
 
 @SuppressWarnings("UnstableApiUsage")
@@ -27,7 +29,9 @@ public class AetherMultiplayerGameTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext context) {
         try (TestDedicatedServerContext server = context.worldBuilder().createServer()) {
+            var failures = new ArrayList<String>();
             CompanionFixture companion = null;
+            AerbunnyMountCheck mounted = null;
             for (int visit = 1; visit <= 2; visit++) {
                 // В ClientGameTest клиент и выделенный сервер делят один ConfigTracker.
                 // DISCONNECT выгружает SERVER-конфиги обоих. Перед повторным входом
@@ -60,19 +64,25 @@ public class AetherMultiplayerGameTest implements FabricClientGameTest {
                             check(s.overworld().getEntity(returning.id()) == null, "Дубликат спутника при повторном входе");
                         });
                         context.waitFor(mc -> returning.storedBy(mc.player), 200);
+                        mounted.verify(context, server, "после повторного входа", failures);
                     }
-                    if (visit == 1) checkRespawn(context, server, connection);
+                    if (visit == 1) {
+                        GliderSyncCheck.run(context, server, connection, failures);
+                        checkRespawn(context, server, connection);
+                    }
                     checkGuidebook(context, server, connection, visit);
                     if (visit == 1) {
                         var active = server.computeOnServer(s -> CompanionFixture.spawn(player(s), player(s).blockPosition().south(2)));
                         context.waitFor(mc -> active.activeFor(mc.player), 200);
                         companion = active;
+                        mounted = AerbunnyMountCheck.mount(context, server, connection, failures);
                     }
                 }
                 server.waitFor(s -> s.getPlayerList().getPlayers().isEmpty());
                 var id = companion.id();
                 server.runOnServer(s -> check(s.overworld().getEntity(id) == null, "После выхода владельца спутник остался в мире"));
             }
+            check(failures.isEmpty(), String.join(" | ", failures));
         }
     }
 

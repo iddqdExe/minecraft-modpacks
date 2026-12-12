@@ -85,6 +85,12 @@ public class AbilityBehaviorAttachment extends com.aetherteam.aetherii.attachmen
 
     public AbilityBehaviorAttachment() { }
 
+    public static void preserveClientState(AbilityBehaviorAttachment previous, AbilityBehaviorAttachment current) {
+        if (previous == null || current == null) return;
+        current.canRefuelGlide = previous.canRefuelGlide;
+        current.canRefuelAbilities = new HashMap<>(previous.canRefuelAbilities);
+    }
+
     public void login(Player player) {
         this.shouldSyncAfterJoin = true;
         player.getAttachedOrCreate(AetherIIDataAttachments.ABILITY_BEHAVIOR).gravititeHoldingFloatingBlock = false;

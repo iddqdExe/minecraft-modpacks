@@ -68,6 +68,7 @@ public class AetherIIDataAttachments {
 
     public static final AttachmentType<AerbunnyMountAttachment> AERBUNNY_MOUNT = AttachmentRegistry.<AerbunnyMountAttachment>builder()
             .initializer(AerbunnyMountAttachment::new)
+            .persistent(AerbunnyMountAttachment.CODEC.codec())
             .buildAndRegister(Identifier.fromNamespaceAndPath(AetherII.MODID, "aerbunny_mount"));
 
     public static final AttachmentType<AbilityBehaviorAttachment> ABILITY_BEHAVIOR = AttachmentRegistry.<AbilityBehaviorAttachment>builder()
