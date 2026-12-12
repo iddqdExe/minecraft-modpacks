@@ -248,6 +248,8 @@ KubeJS под 26.3 нет.
   `tools/theseus-to-justquests.mjs`, факты поправлены под сборку. Подробно — PROGRESSION.md, «Книга квестов».
   Проверка: `node tools/check-quests.mjs pack/datapacks/sbs-core --removed pack/config/reliable_remover/the_long_road.json`
   (из корня хаба — с путём `packs/the-long-road/`).
+  Факты текстов против конфигов сборки (меч, печь, ступени кирок, медная броня, авторство) — тест
+  `node --test packs/the-long-road/tests/book.test.mjs`.
 
 Впереди:
 - Роль для «бесполезных» ресурсов: туф, кальцит, капельник, аметист, гранит, диорит, андезит, глина, кость, ламинария и другие.

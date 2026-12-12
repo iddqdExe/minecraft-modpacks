@@ -96,3 +96,12 @@ test('хардлоки и чужие моды в тексте', () => {
     has(run(b), 'forbidden text');
   }
 });
+
+test('предмет, недобываемый в выживании, в цели и в награде — ошибка', () => {
+  const book = cleanBook();
+  book['era_0/flint'].objectives.push(have('smithing_progression:fiber_string', 2));
+  book['era_1/kiln'].rewards.push({ type: 'justquests:give_item', item: 'smithing_progression:fiber_string', count: 4 });
+  const errors = run(book);
+  has(errors, 'sbs_core:era_0/flint: unobtainable item smithing_progression:fiber_string in objective');
+  has(errors, 'sbs_core:era_1/kiln: unobtainable item smithing_progression:fiber_string in reward');
+});

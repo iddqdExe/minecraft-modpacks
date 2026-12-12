@@ -36,7 +36,7 @@
     },
     {
       "type": "justquests:give_item",
-      "item": "smithing_progression:fiber_string",
+      "item": "minecraft:string",
       "count": 4
     },
     {

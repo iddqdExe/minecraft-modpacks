@@ -256,7 +256,7 @@ hash = "bf99718b56b2b2c5c81823c5c30bd1e3299068671fa7a5d7fb5e844ddb026736"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_0/fiber.json"
-hash = "ba593bef9e56f56f5ebd59e87ba9143cade823b9b45389d885b688b66bf61520"
+hash = "6f6a21d469085e73e57486ba6c2e2071fc8ab2304679b30031cf8c75d65fabbf"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_0/flint.json"
@@ -276,7 +276,7 @@ hash = "6c1810c43ab487c503caa4c07052827abcc0c1b08b4ff8e1edd20bfe3184b5f0"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_0/gate.json"
-hash = "994de3e7f78f5851e475ee9bf274e7e389558ec5913412d8e1245fbaa9a87e9d"
+hash = "b5109939eaae538271cc677644cd1d8a4368adff36c52870201769dcdf3954a7"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_0/sticks.json"
@@ -284,7 +284,7 @@ hash = "3e921650c9681c2bdc32a903964ab620ac9484a7f6257278258e69081056eea8"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_0/welcome.json"
-hash = "460090dce73609d9828ae2030863149ebbf4419b029da12ee15479da5fe43402"
+hash = "297a7d8f05284c2317ecf76e7fa7a65b80f6da81d319d336b367c0515cdd2123"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_1/campfire.json"
@@ -292,7 +292,7 @@ hash = "e3aa4f3b321f411d02e68f5fb88350a51953a308a6fcc1b8d62c7bfd3bf8f963"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_1/flint_defense.json"
-hash = "84763d3d3a70800ece085bafcbb9b09317feab64a5be10b302a730477552901a"
+hash = "5291d9fa398a883eb428bbb0f097395fd7440e7cdd08d43ca8c922a69dc0a05d"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_1/gate.json"
@@ -300,15 +300,15 @@ hash = "acc2a9e25e9ea3c9794518d409249a69b1257595d6a0b44ceaf3b22983342f1e"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_1/kiln.json"
-hash = "f130d21d2bcf83d8325449287807bda4b8c2ef3dfb8055fa9faf4fd0a88c02ca"
+hash = "d486e40239fb24f4233f49542d9b04aca5950bb2eccfd6133662614492a7b63c"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_1/stone_furnace.json"
-hash = "67ab6db313c6d1b33ca9e3ad7b8b35ba332e16368530062e15ffaf90244f28f4"
+hash = "1dd794fbb01e71cf1f15af8b7496a6c47711f2838f06636ee14056b1f72554ac"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_2/copper_armor.json"
-hash = "b1f21efa8ae41d80cedddfd5e37a2dd9b80f98c660b108b7fbc9f5a4571ab020"
+hash = "70d711f2a6dab4639c3db18b3a5f896760fa194364ae5f954af7fd8526e6e63e"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_2/copper_chest.json"
@@ -340,7 +340,7 @@ hash = "799595817a39800b389223d70eda07ff09c6d407248003a5867801eeb48c703d"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_3/gold_nuggets.json"
-hash = "2172691958ffb1613698ac63ca5f6855d21d95bb9a80cd7b203c59f3da82e44b"
+hash = "26bd9d23431d7462d504ab6e1a0e9ca5d9d7faf903df6957ad5fdcfb52bdadad"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_4/andesite_alloy.json"
@@ -416,11 +416,11 @@ hash = "89f3040ce67cced3ea93879823e297ce8974335ac04d8e2a17ce5b68a34706ce"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_5/diamond_dust.json"
-hash = "75ac4b49166a8c0e0f978f7ad9e06c7f11165f86e3a79d1e711e39688bdca403"
+hash = "ff56c521e3213443cbbccb6b2c9e8c7da099c8c3170e28fc832b99688d32a114"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_5/diamond_gear.json"
-hash = "0285e255e03ca5ee75735d46f24a81609a5ad195089d2418716420c9fdcd737e"
+hash = "448189f30f2aafa095f59c157301aed1b4df4af79a09c0f7395cfb6cce1e29b9"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_5/electron_tube.json"

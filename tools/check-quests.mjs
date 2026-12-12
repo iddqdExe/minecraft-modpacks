@@ -8,8 +8,8 @@
 // - каждый квест главы N>0 прямо или через цепочку requires требует врата главы N−1;
 // - сумма опыта наград (очки) — в пределах ±10 % от бюджета эпохи.
 // Для всех квестов: есть цели с count > 0; requires ссылаются на существующие квесты; награды не дают
-// железо, золото, алмазы и незерит (чугун можно); нет предметов, убранных Reliable Remover; в текстах нет
-// хардлоков и модов, которых в сборке нет.
+// железо, золото, алмазы и незерит (чугун можно); нет предметов, убранных Reliable Remover, и предметов,
+// которые в выживании не получить (UNOBTAINABLE); в текстах нет хардлоков и модов, которых в сборке нет.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,6 +17,9 @@ import { fileURLToPath } from 'node:url';
 export const XP_BUDGET = { 0: 25, 1: 30, 2: 80, 3: 110, 4: 140, 5: 165 };
 const FORBIDDEN_REWARD = /(iron|gold|diamond|netherite)/;
 const FORBIDDEN_TEXT = /(хардлок|chapters|выбрасыва|simplekiln|emis_kiln|homeostatic|incendium)/i;
+// Предметы, которые есть в реестре, но в выживании не получить: квест с ними не закрыть, награда — дубль-призрак.
+// smithing_progression:fiber_string — в SP 26.3 рецепт из 3 волокон даёт minecraft:string с моделью нити из волокна.
+export const UNOBTAINABLE = new Set(['smithing_progression:fiber_string']);
 
 function* questFiles(dir) {
   if (!fs.existsSync(dir)) return;
@@ -68,12 +71,14 @@ export function checkQuests(datapack, { removed = [] } = {}) {
       for (const key of ['item', 'block', 'entity']) {
         const v = itemId(o[key]);
         if (v && removedSet.has(v)) err(id, `removed item ${v} in objective`);
+        if (v && UNOBTAINABLE.has(v)) err(id, `unobtainable item ${v} in objective`);
       }
     }
     for (const r of quest.requires ?? []) if (!quests.has(r)) err(id, `requires unknown quest ${r}`);
     for (const item of rewardItems(quest.rewards)) {
       if (FORBIDDEN_REWARD.test(item) && !item.includes('cast_iron')) err(id, `forbidden reward ${item}`);
       if (removedSet.has(item)) err(id, `removed item ${item} in reward`);
+      if (UNOBTAINABLE.has(item)) err(id, `unobtainable item ${item} in reward`);
     }
     for (const t of [...texts(quest.title), ...texts(quest.description)]) {
       const m = FORBIDDEN_TEXT.exec(t);
