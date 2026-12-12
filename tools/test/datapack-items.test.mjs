@@ -30,3 +30,34 @@ test('Поле required не отключает проверку результ�
 	const json = { result: { id: furnace, required: false } };
 	assert.equal(checkItems('data/sbs_core/recipe/test.json', json, known).length, 1);
 });
+
+const recipe = 'data/mekanism/recipe/example.json';
+const items = new Set(['mekanism:dust_diamond', 'minecraft:iron_ore', 'mekanism:crystal_iron']);
+const chemicals = new Set(['mekanism:diamond', 'mekanism:sulfuric_acid', 'mekanism:dirty_iron']);
+
+test('Конверсия и окисление алмазной пыли возвращают химикат', () => {
+	for (const type of ['mekanism:chemical_conversion', 'mekanism:oxidizing']) {
+		const json = { type, input: { count: 1, ingredient: 'mekanism:dust_diamond' },
+			output: { amount: 10, id: 'mekanism:diamond' } };
+		assert.deepEqual(checkItems(recipe, json, items, chemicals), []);
+		json.output.id = 'mekanism:dust_diamond';
+		assert.match(checkItems(recipe, json, items, chemicals)[0], /unknown chemical mekanism:dust_diamond/);
+	}
+});
+
+test('Линия ×5 различает предметы, химикаты и рецепты других модов', () => {
+	const json = { type: 'mekanism:dissolution', item_input: { count: 1, ingredient: 'minecraft:iron_ore' },
+		chemical_input: { amount: 1, ingredient: 'mekanism:sulfuric_acid' },
+		output: { amount: 1000, id: 'mekanism:dirty_iron' } };
+	assert.deepEqual(checkItems(recipe, json, items, chemicals), []);
+	json.item_input.ingredient = 'mekanism:diamond';
+	json.chemical_input.ingredient = 'minecraft:iron_ore';
+	const errors = checkItems(recipe, json, items, chemicals);
+	assert.equal(errors.length, 2);
+	assert.match(errors.join(), /unknown item mekanism:diamond/);
+	assert.match(errors.join(), /unknown chemical minecraft:iron_ore/);
+	const crystal = { type: 'mekanism:crystallizing', input: { amount: 200, ingredient: 'mekanism:dirty_iron' },
+		output: { id: 'mekanism:crystal_iron' } };
+	assert.deepEqual(checkItems(recipe, crystal, items, chemicals), []);
+	assert.equal(checkItems(recipe, { ...crystal, type: 'example:crystallizing' }, items, chemicals).length, 1);
+});

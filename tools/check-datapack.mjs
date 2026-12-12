@@ -29,12 +29,15 @@ const jars = [
 ];
 const upstreamData = new Set();
 const knownItems = new Set();
+const knownChemicals = new Set();
 for (const jar of jars) {
 	const entries = execFileSync('unzip', ['-Z1', jar], { encoding: 'utf8', maxBuffer: 1 << 28 }).split(/\r?\n/);
 	for (const entry of entries) {
 		if (/^data\/[^/]+\/(recipe|loot_table|advancement)\/.+\.json$/.test(entry)) upstreamData.add(entry);
 		const item = /^assets\/([^/]+)\/items\/(.+)\.json$/.exec(entry);
 		if (item) knownItems.add(`${item[1]}:${item[2]}`);
+		const chemical = /^data\/([^/]+)\/mekanism\/chemical\/(.+)\.json$/.exec(entry);
+		if (chemical) knownChemicals.add(`${chemical[1]}:${chemical[2]}`);
 	}
 }
 
@@ -58,7 +61,7 @@ for (const file of listJson(join(datapack, 'data'))) {
 		errors.push(`ERROR ${rel}: override target missing (нет такого файла ни в одном jar)`);
 	}
 	if (isRemover(json)) continue;
-	errors.push(...checkItems(rel, json, knownItems));
+	errors.push(...checkItems(rel, json, knownItems, knownChemicals));
 }
 
 for (const [rel, json] of ownFiles) {
