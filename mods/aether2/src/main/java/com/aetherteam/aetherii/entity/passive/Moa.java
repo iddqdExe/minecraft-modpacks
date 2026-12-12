@@ -364,7 +364,8 @@ public class Moa extends MountableAetherAnimal implements ContainerListener, Has
                 }
             }
         }
-        if (this.getRemainingStamina() < this.getMaxStamina()) {
+        // Only stamina is synchronized. Observers do not know when the last jump reset the timer.
+        if (!this.level().isClientSide() && this.getRemainingStamina() < this.getMaxStamina()) {
             if (this.getStaminaHealCooldown() > 0) {
                 int heal = this.onGround() ? 12 : 1;
                 this.setStaminaHealCooldown(this.getStaminaHealCooldown() - heal);

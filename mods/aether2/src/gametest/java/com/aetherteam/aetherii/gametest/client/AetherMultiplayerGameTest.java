@@ -2,6 +2,8 @@ package com.aetherteam.aetherii.gametest.client;
 
 import com.aetherteam.aetherii.attachment.AetherIIDataAttachments;
 import com.aetherteam.aetherii.block.AetherIIBlocks;
+import com.aetherteam.aetherii.entity.AetherIIEntityTypes;
+import com.aetherteam.aetherii.entity.passive.Moa;
 import com.aetherteam.aetherii.client.gui.screen.guidebook.GuidebookEquipmentScreen;
 import com.aetherteam.aetherii.inventory.menu.GuidebookEquipmentMenu;
 import com.aetherteam.aetherii.item.AetherIIItems;
@@ -47,6 +49,12 @@ public class AetherMultiplayerGameTest implements FabricClientGameTest {
                         check(ServerPlayNetworking.canSend(player(s), ClientGrabItemPacket.TYPE), "Клиент не принимает grab_from_inventory");
                     });
                     context.runOnClient(mc -> {
+                        // Наблюдатель получает запас сил Моа, но не серверный таймер восстановления.
+                        var remoteMoa = new Moa(AetherIIEntityTypes.MOA, mc.level);
+                        remoteMoa.setRemainingStamina(1);
+                        remoteMoa.setStaminaHealCooldown(0);
+                        remoteMoa.tick();
+                        check(remoteMoa.getRemainingStamina() == 1, "Наблюдатель самовольно восстановил выносливость Моа");
                         var after = AMBER_HOURGLASS_FUELS.directValues();
                         check(before != after && before.equals(after), "Клиент не получил копию карты топлива");
                         var amber = BuiltInRegistries.ITEM.getResourceKey(AetherIIItems.GOLDEN_AMBER).orElseThrow();
