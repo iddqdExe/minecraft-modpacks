@@ -1,85 +1,80 @@
-# Mekanism для Fabric 26.3 · металлургический наполнитель
+# Mekanism 10.8.0 alpha · Fabric 26.3
 
-Промежуточный порт для проверки первой машины. Версия `10.8.0-alpha+fabric.infuser.1`.
-Основа — [Mekanism 10.8.0 alpha, NeoForge 26.3.0.119](https://github.com/mekanism/Mekanism/tree/376915142d5d18596127dcb0a3e1f656e1b26e17).
-Сохранены [лицензия MIT](upstream/LICENSE), [авторство и благодарности](upstream/README.md).
-Это отдельная реализация на Fabric. Совместимость с мирами NeoForge и двоичным API оригинала не заявлена.
+Порт ядра для эпохи 7 The Long Road на ветке `port/mekanism`. В сборку не добавлен.
+Сейчас компилируются исходные API и ядро, включая [металлургический наполнитель](original/src/main/java/mekanism/common/tile/machine/TileEntityMetallurgicInfuser.java).
+На 12.12.2026 пройдены точки 3a–3d. Исходная машина прошла 20 серверных GameTest,
+включая питание через кабель Powah, и 16 приёмочных JUnit. Клиент и Vulkan не проверены.
 
-## Сборка и проверки
+## Происхождение
 
-Из `mods/mekanism` с JDK 25 в `JAVA_HOME` и Node.js 22. Для запуска мода нужны Fabric Loader 0.20.1,
-Fabric API 0.169.0+26.3 и Forge Config API Port 26.3.1. Team Reborn Energy 5.0.0 вложена в jar.
-Конфиг расхода на сервере — `mekanism-usage.toml`, ключ `metallurgicInfuser`.
+- [Исходники Mekanism для NeoForge 26.3.0.119](https://github.com/mekanism/Mekanism/tree/376915142d5d18596127dcb0a3e1f656e1b26e17),
+  [MIT](original/LICENSE), [авторы](original/README.md). Чистый импорт в `d5a0a6de:mods/mekanism/original`,
+  9 632 файла, 24 938 512 байт. Фильтр [import-upstream.py](tools/import-upstream.py) сверяет ZIP и
+  [SHA-256 каждого файла](tools/original.sha256). Для повторной проверки доступен
+  `python tools/import-upstream.py build/upstream.zip --tree`. Ожидается дерево `ce826b608fb4f5a6f2965b8f4b85242eeaaaf5f5`.
+- Шимы из Oritech под CC0, коммит `b9c8afe0`. [Происхождение всех 73 файлов](tools/oritech.tsv)
+  с хешами до и после смены имён. [Загрузчик data maps](src/port/java/mekanism/port/neo/registries/datamaps)
+  написан для этого порта. Изменения хаба под [MIT](LICENSE).
+- Источники Gradle — `original/src/api/java`, `original/src/main/java`, `src/port/java`.
+  Старый прототип остаётся в `src/main` до следующего ревью, в сборке не участвует.
+  Исторические результаты прототипа к этой версии неприменимы.
+- Оригинальные компоненты, меню и рецепты остаются в ядре. [Примечания к рецептам и сети](tools/recipe-port.md).
+  [Преобразователь](tools/convert-data.mjs) пишет в `build/converted-data` без изменения исходных ресурсов.
+  [Манифест](tools/resources.tsv) связывает исходные файлы с путями и SHA-256 в jar.
+  Добавлены 34 перевода тегов на русский, приоритет у перевода авторов.
+  Одинаковые пустые `ry_UA.json` и `ry_ua.json` сведены к одному пути в нижнем регистре
+  из-за коллизии на Windows. Обе записи проверяются по дереву импорта.
+- В [ModContainer](src/port/java/mekanism/port/fml/ModContainer.java) тип SYNCED сопоставлен с SERVER
+  Forge Config API Port для синхронизации с клиентом. LOCAL соответствует COMMON.
+  При запуске серверного GameTest созданы девять файлов в `config/Mekanism/*.toml`, в том числе
+  `machine-storage.toml` и `machine-usage.toml`.
+
+## Временные исключения 3b, сохраняющиеся на 3d
+
+Компилируются 372 из 374 файлов API и 1 476 из 1 752 файлов main. Ядро и API оригинала содержат
+ссылки на клиентские типы в общих классах, включая описания категорий рецептов.
+[Список 148 ссылок в 61 классе](tools/client-links.tsv) проверяет `verifyInfuserJar`.
+Добавление ссылки или оставшаяся после удаления запись ломает проверку. Классы клиентских
+точек входа и миксинов проверяются отдельно от общих. Прямые обращения к OpenGL запрещены во всём jar.
+
+1. В API вне компиляции `mekanism/api/integration/emi/**` (адаптер EMI и описание пакета).
+   Для JEI используется только API 31.25.0.136 при компиляции.
+2. Из общего ядра исключён `mekanism/common/registries/MekanismDatapackRegistries.java`.
+   Это регистрация ключей генератора данных. Вместо запуска генератора используются готовые данные авторов.
+   В `DatapackRegistryUtils` отложены две фабрики ключей biome/structure modifiers NeoForge.
+3. [Точный перечень 275 временно исключённых клиентских файлов](tools/client-exclusions.txt) читает Gradle.
+   Основные группы — регистрация клиента NeoForge, загрузчики моделей, часть рендера мира, экипировки и машин,
+   прочие экраны и кнопки книги рецептов. Рабочий набор оставляет оригинальный `GuiMetallurgicInfuser`.
+   Расширенные категории книги (27 значений) требуют отдельного переноса, вкладка отключена через Mekanism. Для состояния кнопок используется `RecipeBookType.FURNACE`.
+   Эффекты тумана, молнии, модели модулей и дополнительные взаимодействия экипировки пока подключены частично.
+4. Генератор и тесты авторов импортированы. Подключение `original/src/test` и `original/src/gameTest`
+   отложено до 3e. Generators, Tools, Additions и отдельные исходники внешних интеграций вне объёма этого импорта.
+
+## Повторение проверок
+
+В каталоге `mods/mekanism` с JDK 25 в `JAVA_HOME` и Node.js 22.
+Версии Fabric Loader, Fabric API, Forge Config API Port и Team Reborn Energy в [gradle.properties](gradle.properties).
+Проверка Oritech требует наличия объекта исходного коммита в локальной истории.
 
 ```powershell
+node tools/import-oritech.mjs
+node tools/test-convert-data.mjs --reference original
 node tools/verify-upstream.mjs
+.\gradlew.bat compileMekanismApi validateAccessWidener portTest
+.\gradlew.bat compileJava verifyMekanismData processResources
+.\gradlew.bat runGameTest -PcheckWorldData
 .\gradlew.bat test jar verifyInfuserJar
-.\gradlew.bat build --dry-run
-.\gradlew.bat build
+.\gradlew.bat runGameTest
 .\gradlew.bat runGameTest -Pcheckpoint=save
 .\gradlew.bat runGameTest -Pcheckpoint=resume
 ```
 
-- Первые две строки работают без запуска Minecraft. Задача `verifyInfuserJar` проверяет набор файлов,
-  SHA-256 ресурсов, отсутствие прямых ссылок на OpenGL и клиентские классы из общего кода.
-- `build` включает только серверные GameTest без окна. При первом запуске задача `prepareGameTestMods`
-  получает Powah 26.3.0-alpha+fabric.1 и Cloth Config 26.3.161 в `build/gametest-libs` с проверкой
-  хешей из The Long Road. Обе зависимости используются только на тестовом сервере.
-  С готовым кешем работает `--offline`.
-- Рабочая папка сервера — `build/gametest/server`. Основной прогон восстанавливает блок из NBT в памяти.
-  Последние две команды проверяют запись и чтение `checkpoints/infuser.nbt` в разных JVM.
-  Не очищайте `build` между запусками. Проверяется состояние одной машины на 100-м тике.
-  Полное переоткрытие игрового мира остаётся отдельной проверкой.
-- Отчёты — `build/test-results/test/*.xml`, `build/gametest/server/reports/{results,save,resume}.xml`.
-  Должно быть 16 юнит-тестов и 20 сценариев `mekanism_gametest` в каждом серверном отчёте.
-  Ванильный `minecraft:always_pass` считают отдельно. Сборка лежит в `build/libs/`.
-
-## Эталон и ресурсы
-
-В `upstream/` сохранён срез оригинала, вне путей компиляции и загрузки ресурсов.
-[files.sha256](upstream/files.sha256) описывает 24 файла среза.
-[resources.tsv](upstream/resources.tsv) связывает 316 ресурсов с их ID, путём и хешами до и после переноса.
-Для полной сверки с исходниками можно распаковать архив в отдельный каталог под `build`.
-
-```powershell
-$sha = '376915142d5d18596127dcb0a3e1f656e1b26e17'
-New-Item -ItemType Directory -Force build/reference | Out-Null
-curl.exe -fL "https://codeload.github.com/mekanism/Mekanism/zip/$sha" -o build/upstream.zip
-Get-FileHash build/upstream.zip
-tar.exe -xf build/upstream.zip -C build/reference --strip-components=1 "Mekanism-$sha/src" "Mekanism-$sha/LICENSE" "Mekanism-$sha/README.md" "Mekanism-$sha/gradle.properties"
-node tools/verify-upstream.mjs --reference build/reference
-```
-
-SHA-256 проверенного архива — `1ff11e46e9497e475b3436d8f3ba4a7e6b9cbf7a0fe53b264cb168385851f4f8`.
-При перепаковке GitHub решающими остаются хеши отдельных файлов. Флаг `--write` с `--reference`
-пересоздаёт только список ресурсов. Для трёх конверсий проверяются замена `neoforge:or` на
-`fabric:any` и повторное применение преобразования. Ещё четыре изменения затрагивают
-две локали, тег кирки и перенос состояния через таблицу лута. Остальные 309 файлов совпадают побайтово.
-
-## Проверка машины
-
-У предметов по умолчанию спереди, слева и сверху вход материала, снизу вход реагента, сзади
-батарея, справа выход. Стороны задаются относительно фасада. У блока с фасадом на север выход
-смотрит на запад. Энергия поступает со всех шести граней. Для химии справа выход, на остальных
-гранях вход. Меню по отдельности переключает каналы, грани, автоподачу результата и режим сигнала.
-
-На стенде после допуска к клиенту возьмите `mekanism:metallurgic_infuser` из творческой вкладки
-или соберите из четырёх железных слитков, двух печей, двух порций редстоуна и слитка осмия.
-Проведите `powah:energy_cable_basic` от `powah:energy_cell_creative`. В левый слот положите
-пыль редстоуна, в соседний медный слиток. Через 200 рабочих тиков при 5 FE/тик ожидается
-один `mekanism:alloy_infused`. Две пыли и `mekanism:ingot_osmium` дают `mekanism:basic_control_circuit`.
-Редстоун в слоте питания даёт по рецепту 10 000 FE целиком. В штатную ёмкость 1 000 FE он не помещается.
-
-| Оригинал | Реализация на Fabric | Проверка | Граница этой версии |
-|---|---|---|---|
-| `ChemicalResource`, `ChemicalStack`, `IChemicalTank` | `api/chemical`, `ChemicalTank`, `ChemicalStorage` | `ChemicalCodecTest`, `StorageTest`, загрузка 65 ID | Свойство вещества и ссылки текущего мира. Нет полных data maps |
-| `IEnergyContainer`, `MachineEnergyContainer` | `EnergyBuffer`, Team Reborn Energy, FE 1 к 1 | Лимит int, запас long, откаты, кабель и батарея Powah | Потребитель без собственных сетей и улучшений |
-| `metallurgic_infusing`, `chemical_conversion`, `energy_conversion` | `recipe/`, синхронизация Fabric | 56 рецептов по сети через кодеки и реальные операции | 30 рецептов наполнителя ядра, 19 конверсий реагентов, две энергетические, четыре плавки и крафт |
-| `TileEntityMetallurgicInfuser`, `AttachedSideConfig` | `machine/`, компоненты предмета и NBT | `InfuserGameTests`, `InfuserTransferGameTests`, `SideConfigTest` | Хранение прогресса при сохранении блока. При добыче переносятся запасы и настройки |
-| `GuiMetallurgicInfuser`, модель CyanideX | `InfuserMenu`, `InfuserScreen`, оригинальная модель | `InfuserMenuTest`, `InfuserResourcesTest`, сервер с тестовым игроком | Минимальный интерфейс RU/EN. Внешний вид и игра вдвоём требуют стенда |
-
-В этом срезе нет генерации осмия, полной цепочки сырья, других машин, модулей Generators,
-Tools и Additions, интеграции JEI или изменений сборки. Часть входов доступна через творчество.
-Для визуальной проверки нужны вращение модели и предмет в руке, шкалы, клики и подсказки на
-обоих языках, смена ресурсов, подключение второго игрока и повторная загрузка мира.
-Проверка Vulkan с Sodium и Aetherium пока не проводилась.
+`portTest` отдельно проверяет шимы. Приёмка — 16 JUnit в `test` и 20 серверных GameTest.
+Для проверки всех 1 968 рецептов и 2 063 достижений выделен отдельный серверный тест в
+`build/gametest/data`. Сценарии машины используют `build/gametest/server`, Powah и Cloth Config
+с проверкой контрольных сумм. Задача проверяет XML каждого запуска. Для пары save/resume
+нужно сохранить рабочий каталог между двумя JVM. Проверка использует `checkpoints/infuser.nbt`
+и не покрывает повторное открытие всего сохранения мира. Полный `build` включает обычный серверный
+GameTest. На 3d также прошли 18 отдельных JUnit для шимов, проверка class tweaker и сверка 7 319
+ресурсов в jar. Реальное сетевое соединение клиента, перезагрузка через `/reload`, клиентская
+синхронизация data maps и работа остальных машин требуют отдельной проверки.
