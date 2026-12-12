@@ -1,0 +1,33 @@
+// Из mods/sbs-core: gradlew runGameTest --no-configuration-cache -PacceptGameTestEula=true -I ../../packs/the-long-road/tests/bosses/init.gradle
+// Только для отдельного тестового сервера. В jar мода и в pack/ обвязка не попадает.
+beforeProject { project ->
+	if (project.name != 'sbs-core') return
+	project.afterEvaluate {
+		def tests = project.file('../../packs/the-long-road/tests/bosses')
+		project.fabricApi.configureTests {
+			createSourceSet = true
+			modId = 'tlr_bosses_test'
+			enableGameTests = true
+			enableClientGameTests = false
+			eula = project.providers.gradleProperty('acceptGameTestEula').map { it.toBoolean() }.getOrElse(false)
+		}
+		project.sourceSets.gametest {
+			java.setSrcDirs([new File(tests, 'java')])
+			resources.setSrcDirs([new File(tests, 'resources')])
+		}
+		project.tasks.named('processGametestResources') {
+			from(new File(tests, '../../pack/datapacks/sbs-core')) {
+				include 'data/sbs_core/advancement/bosses/**', 'data/sbs_core/function/bosses/**'
+			}
+		}
+		project.tasks.withType(JavaExec).configureEach {
+			if (name == 'runGameTest') {
+				systemProperty 'java.awt.headless', 'true'
+				systemProperty 'fabric-api.gametest.report-file', project.file('build/bosses.xml').absolutePath
+				if (project.hasProperty('bossMods')) {
+					systemProperty 'fabric.addMods', project.property('bossMods')
+				}
+			}
+		}
+	}
+}
