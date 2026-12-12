@@ -10,7 +10,7 @@ import java.util.UUID;
 @Mixin(EntityRenderState.class)
 public class EntityRenderStateMixin implements EntityRenderStateExtension {
     @Unique
-    private UUID uuid = UUID.randomUUID();
+    private UUID uuid = net.minecraft.util.Util.NIL_UUID;
 
     @Override
     public UUID cumulus$getUUID() {

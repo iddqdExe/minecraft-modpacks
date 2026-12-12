@@ -4,15 +4,24 @@ import com.aetherteam.aetherii.block.AetherIIBlocks;
 import com.aetherteam.aetherii.block.portal.AetherPortalForcer;
 import com.aetherteam.aetherii.client.AetherIIAtlases;
 import com.aetherteam.aetherii.client.gui.screen.inventory.AltarScreen;
+import com.aetherteam.aetherii.client.sound.AetherIISoundEvents;
+import com.aetherteam.aetherii.client.sound.instance.MusicSoundInstance;
 import com.aetherteam.aetherii.inventory.menu.AltarMenu;
 import com.aetherteam.aetherii.item.AetherIIItems;
+import com.aetherteam.aetherii.mixin.mixins.client.accessor.MusicManagerAccessor;
+import com.aetherteam.cumulus.mixin.extensions.EntityRenderStateExtension;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.chunk.SectionMesh;
 import net.minecraft.client.renderer.item.MissingItemModel;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.client.sounds.MusicManager;
+import net.minecraft.core.Holder;
+import net.minecraft.sounds.Music;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
@@ -233,8 +242,29 @@ public class AetherClientGameTest implements FabricClientGameTest {
         return portal;
     }
 
+    private static SoundInstance menuTrack;
+
+    public static void recordMusic(SoundInstance sound) {
+        if (sound.getIdentifier().equals(AetherIISoundEvents.MUSIC_MENU.location())) {
+            menuTrack = sound;
+        }
+    }
+
     private static void checkAssets(Minecraft mc) {
+        menuTrack = null;
+        var manager = new MusicManager(mc);
+        manager.startPlaying(new Music(Holder.direct(AetherIISoundEvents.MUSIC_MENU), 0, 0, true));
+        var current = ((MusicManagerAccessor) manager).aether_ii$getCurrentMusic();
+        manager.stopPlaying();
+        check(current == menuTrack && menuTrack instanceof MusicSoundInstance, "SoundManager получил другой трек, чем MusicManager");
+        check(((MusicManagerAccessor) manager).aether_ii$getCurrentMusic() == null, "После stopPlaying остался трек");
+        var stateId = (EntityRenderStateExtension) new EntityRenderState();
+        check(Util.NIL_UUID.equals(stateId.cumulus$getUUID()), "Cumulus генерирует случайный UUID для пустого кадра");
+        stateId.cumulus$setUUID(mc.player.getUUID());
+        check(mc.player.getUUID().equals(stateId.cumulus$getUUID()), "Cumulus не подставил UUID сущности");
         for (String path : List.of("aether_ii:models/block/skyroot_sign_rot_0.json",
+                "minecraft:models/block/frosted_ice_0.json", "minecraft:models/block/frosted_ice_1.json",
+                "minecraft:models/block/frosted_ice_2.json", "minecraft:models/block/frosted_ice_3.json",
                 "aether_ii:textures/palettes/armor_styles/color_palettes/arkenium.png",
                 "aether_ii:shaders/core/cloud_cover.fsh", "aether_ii:shaders/core/entity_dither.fsh",
                 "nitrogen_internals:lang/en_us.json")) {

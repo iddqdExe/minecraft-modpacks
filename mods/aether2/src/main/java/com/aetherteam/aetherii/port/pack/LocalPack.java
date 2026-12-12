@@ -61,7 +61,9 @@ public final class LocalPack extends AbstractPackMetadataResources implements Pa
             }
         };
         Pack pack = Pack.readMetaAndCreate(location, supplier, type,
-                new PackSelectionConfig(true, Pack.Position.BOTTOM, true));
+                type == PackType.CLIENT_RESOURCES
+                        ? new PackSelectionConfig(true, Pack.Position.TOP, false)
+                        : new PackSelectionConfig(true, Pack.Position.BOTTOM, true));
         if (pack == null) throw new IllegalStateException("Не прочитаны метаданные " + location.id());
         return pack;
     }
