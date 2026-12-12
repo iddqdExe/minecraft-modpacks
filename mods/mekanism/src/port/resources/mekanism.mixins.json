@@ -25,6 +25,7 @@
     "MouseHandlerMixin",
     "RecipeViewerScreenMixin",
     "RecipeViewerRecipesMixin",
+    "BoilerRecipeViewerMixin",
     "TextureAtlasMixin",
     "SoundEngineMixin",
     "MekanismClientUseMixin"
