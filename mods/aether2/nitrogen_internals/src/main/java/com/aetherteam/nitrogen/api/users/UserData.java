@@ -7,9 +7,9 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -163,7 +163,9 @@ public final class UserData { //TODO VERIFY
                         User user = new User(Optional.of(currentTier), Optional.of(highestPastTier), ZonedDateTime.now(ZoneId.of("UTC")).plusDays(1).format(User.DATE_FORMAT), Optional.of(highestGroup));
                         modifySavedData(server, uuid, user);
                         STORED_USERS.put(uuid, user);
-                        PacketDistributor.sendToPlayer(serverPlayer, new UpdateUserInfoPacket(user));
+                        if (ServerPlayNetworking.canSend(serverPlayer, UpdateUserInfoPacket.TYPE)) {
+                            ServerPlayNetworking.send(serverPlayer, new UpdateUserInfoPacket(user));
+                        }
                     }
                 }
             }
@@ -184,7 +186,8 @@ public final class UserData { //TODO VERIFY
      * @return A {@link Map} of {@link UUID}s and {@link User}s.
      */
     private static Map<UUID, User> getSavedMap(MinecraftServer server) {
-        return getSavedData(server).getStoredUsers();
+        UserSavedData savedData = getSavedData(server);
+        return savedData != null ? savedData.getStoredUsers() : new HashMap<>();
     }
 
     /**
@@ -195,7 +198,10 @@ public final class UserData { //TODO VERIFY
      * @param user   The {@link User}.
      */
     private static void modifySavedData(MinecraftServer server, UUID uuid, User user) {
-        getSavedData(server).modifyStoredUsers(uuid, user);
+        UserSavedData savedData = getSavedData(server);
+        if (savedData != null) {
+            savedData.modifyStoredUsers(uuid, user);
+        }
     }
 
     /**
@@ -205,7 +211,10 @@ public final class UserData { //TODO VERIFY
      * @param uuid   The player {@link UUID}.
      */
     private static void removeSavedData(MinecraftServer server, UUID uuid) {
-        getSavedData(server).removeStoredUsers(uuid);
+        UserSavedData savedData = getSavedData(server);
+        if (savedData != null) {
+            savedData.removeStoredUsers(uuid);
+        }
     }
 
     /**
@@ -213,6 +222,9 @@ public final class UserData { //TODO VERIFY
      * @return The {@link UserSavedData} for the "users.dat" file of the world.
      */
     private static UserSavedData getSavedData(MinecraftServer server) {
+        if (server == null || server.overworld() == null) {
+            return null;
+        }
         return server.overworld().getDataStorage().computeIfAbsent(UserSavedData.TYPE);
     }
 }

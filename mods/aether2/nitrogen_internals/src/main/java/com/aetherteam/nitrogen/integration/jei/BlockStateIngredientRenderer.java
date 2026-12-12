@@ -1,17 +1,12 @@
 package com.aetherteam.nitrogen.integration.jei;
 
 import com.aetherteam.nitrogen.Nitrogen;
-import com.aetherteam.nitrogen.client.renderer.state.BlockStateRenderState;
 import com.aetherteam.nitrogen.recipe.BlockPropertyPair;
 import com.aetherteam.nitrogen.recipe.BlockStateRecipeUtil;
 import com.google.common.collect.Lists;
 import mezz.jei.api.ingredients.IIngredientRenderer;
-import mezz.jei.common.platform.IPlatformRenderHelper;
-import mezz.jei.common.platform.Services;
-import mezz.jei.common.util.ErrorUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -19,6 +14,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.Block;
@@ -34,28 +30,22 @@ import java.util.stream.Stream;
 public record BlockStateIngredientRenderer(BlockPropertyPair... pairs) implements IIngredientRenderer<ItemStack> {
     @Override
     public void render(GuiGraphicsExtractor graphics, @Nullable ItemStack ingredient) {
-        BlockPropertyPair pair = this.getMatchingPair(ingredient);
-
-        if (pair.block() != null && Minecraft.getInstance().level != null) {
-            BlockState blockState = pair.block().defaultBlockState();
-            if (pair.properties().isPresent()) {
-                for (Property.Value<?> propertyEntry : pair.properties().get()) {
-                    blockState = BlockStateRecipeUtil.setHelper(propertyEntry, blockState);
-                }
-            }
-
-            //grab the x and y translation from the matrix for proper positioning
+        if (ingredient != null) {
             int x = (int) graphics.pose().m20();
             int y = (int) graphics.pose().m21();
-
-            graphics.submitPictureInPictureRenderState(new BlockStateRenderState(blockState, x, y, x + 16, y + 16, graphics.peekScissorStack()));
+            graphics.fakeItem(ingredient, x, y);
         }
     }
 
+    // Kept only because JEI still declares this overload abstract; JEI calls the context-aware overload below
     @Override
+    @SuppressWarnings("removal")
     public List<Component> getTooltip(ItemStack ingredient, TooltipFlag tooltipFlag) {
-        Minecraft minecraft = Minecraft.getInstance();
-        Player player = minecraft.player;
+        return this.getTooltip(ingredient, Item.TooltipContext.of(Minecraft.getInstance().level), Minecraft.getInstance().player, tooltipFlag);
+    }
+
+    @Override
+    public List<Component> getTooltip(ItemStack ingredient, Item.TooltipContext tooltipContext, @Nullable Player player, TooltipFlag tooltipFlag) {
         try {
             List<Component> list = Lists.newArrayList();
 
@@ -65,7 +55,7 @@ public record BlockStateIngredientRenderer(BlockPropertyPair... pairs) implement
 
             if (block != null) {
                 // Display block name.
-                MutableComponent mutablecomponent = Component.empty().append(block.getName()).withStyle(ingredient.getRarity().getStyleModifier());
+                MutableComponent mutablecomponent = Component.empty().append(block.getName()).withStyle(ingredient.getRarity().color());
                 list.add(mutablecomponent);
                 if (tooltipFlag.isAdvanced()) {
                     Identifier blockKey = BuiltInRegistries.BLOCK.getKey(block);
@@ -85,19 +75,13 @@ public record BlockStateIngredientRenderer(BlockPropertyPair... pairs) implement
             }
             return list;
         } catch (RuntimeException | LinkageError e) {
-            String itemStackInfo = ErrorUtil.getItemStackInfo(ingredient);
+            String itemStackInfo = ingredient != null ? ingredient.toString() : "null";
             Nitrogen.LOGGER.error("Failed to get tooltip: {}", itemStackInfo, e);
             List<Component> list = new ArrayList<>();
             MutableComponent crash = Component.translatable("jei.tooltip.error.crash");
             list.add(crash.withStyle(ChatFormatting.RED));
             return list;
         }
-    }
-
-    @Override
-    public Font getFontRenderer(Minecraft minecraft, ItemStack ingredient) {
-        IPlatformRenderHelper renderHelper = Services.PLATFORM.getRenderHelper();
-        return renderHelper.getFontRenderer(minecraft, ingredient);
     }
 
     @Override
@@ -116,7 +100,7 @@ public record BlockStateIngredientRenderer(BlockPropertyPair... pairs) implement
         HashSet<Property.Value<?>> propertiesMap = null;
         if (Minecraft.getInstance().level != null) {
             for (Map.Entry<Block, HashSet<Property.Value<?>>> entry : pairsMap.entrySet()) {
-                ItemStack stack = entry.getKey().getCloneItemStack(Minecraft.getInstance().level, BlockPos.ZERO, entry.getKey().defaultBlockState(), true, Minecraft.getInstance().player);
+                ItemStack stack = entry.getKey().getCloneItemStack(Minecraft.getInstance().level, BlockPos.ZERO, entry.getKey().defaultBlockState(), true);
                 stack = stack.isEmpty() ? new ItemStack(Blocks.STONE) : stack;
                 if (stack.getItem() == ingredient.getItem()) {
                     block = entry.getKey();

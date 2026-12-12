@@ -85,7 +85,7 @@ public class WorldPreviewListener {
         });
         LevelRenderEvents.END_MAIN.register(context -> onRenderLevelLast());
         ClientTickEvents.END_CLIENT_TICK.register(client -> WorldPreviewListener.onClientTick());
-        PlayerRenderEvents.BEFORE_RENDER.register((player, renderer, partialTick, poseStack, multiBufferSource, packedLight, callback) -> WorldPreviewListener.onRenderPlayer(renderer, callback));
+        PlayerRenderEvents.BEFORE_RENDER.register((player, renderer, partialTick, poseStack, submitNodeCollector, callback) -> WorldPreviewListener.onRenderPlayer(renderer, callback));
         LivingEntityRenderEvents.BEFORE_RENDER.register((entityRenderState, renderer, partialTick, poseStack, callback) -> onRenderEntity(entityRenderState, renderer, partialTick, callback));
     }
 }

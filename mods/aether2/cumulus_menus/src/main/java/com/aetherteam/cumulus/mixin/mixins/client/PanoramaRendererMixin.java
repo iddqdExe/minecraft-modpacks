@@ -18,12 +18,11 @@ public class PanoramaRendererMixin {
      * @param guiGraphics The rendering {@link GuiGraphicsExtractor}.
      * @param width The {@link Integer} for the screen width.
      * @param height The {@link Integer} for the screen height.
-     * @param spin A {@link Boolean} for whether the panorama spins.
      * @param ci        The {@link CallbackInfo} for the void method return.
      * @see WorldDisplayHelper#isActive()
      */
-    @Inject(at = @At(value = "HEAD"), method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IIZ)V", cancellable = true)
-    public void render(GuiGraphicsExtractor guiGraphics, int width, int height, boolean spin, CallbackInfo ci) {
+    @Inject(at = @At(value = "HEAD"), method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V", cancellable = true)
+    public void render(GuiGraphicsExtractor guiGraphics, int width, int height, CallbackInfo ci) {
         if (Minecraft.getInstance().level != null && WorldDisplayHelper.isActive()) {
             ci.cancel();
         }

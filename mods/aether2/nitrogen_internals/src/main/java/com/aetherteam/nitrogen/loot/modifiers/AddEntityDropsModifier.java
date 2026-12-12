@@ -12,8 +12,6 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunctions;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
-import net.neoforged.neoforge.common.loot.LootModifier;
 
 import java.util.List;
 
@@ -21,7 +19,7 @@ import java.util.List;
  * Adds an item to an entity's drop loot.
  */
 public class AddEntityDropsModifier extends LootModifier {
-    private static final Codec<LootItemFunction[]> LOOT_FUNCTIONS_CODEC = LootItemFunctions.ROOT_CODEC.listOf().xmap(list -> list.toArray(LootItemFunction[]::new), List::of);
+    private static final Codec<LootItemFunction[]> LOOT_FUNCTIONS_CODEC = LootItemFunctions.DIRECT_CODEC.listOf().xmap(list -> list.toArray(LootItemFunction[]::new), List::of);
     public static final MapCodec<AddEntityDropsModifier> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
             ItemStack.CODEC.fieldOf("item").forGetter(modifier -> modifier.itemStack),
             AddEntityDropsModifier.LOOT_FUNCTIONS_CODEC.fieldOf("functions").forGetter(modifier -> modifier.functions),
@@ -58,4 +56,3 @@ public class AddEntityDropsModifier extends LootModifier {
         return typed.getValue() instanceof JsonElement ? (JsonElement) typed.getValue() : typed.getOps().convertTo(JsonOps.INSTANCE, typed.getValue());
     }
 }
-

@@ -1,6 +1,7 @@
 package com.aetherteam.cumulus.api;
 
 import com.aetherteam.cumulus.CumulusConfig;
+import com.aetherteam.cumulus.mixin.mixins.client.accessor.CubeMapAccessor;
 import com.aetherteam.cumulus.mixin.mixins.client.accessor.GameRendererAccessor;
 import com.aetherteam.cumulus.mixin.mixins.client.accessor.GuiRendererAccessor;
 import com.aetherteam.cumulus.mixin.mixins.client.accessor.SplashRendererAccessor;
@@ -10,6 +11,8 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.renderer.CubeMap;
 import net.minecraft.client.renderer.Panorama;
+import net.minecraft.client.renderer.texture.CubeMapTexture;
+import net.minecraft.resources.Identifier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.Music;
 import org.jetbrains.annotations.Nullable;
@@ -63,6 +66,9 @@ public class MenuHelper {
                 CubeMap panorama = menu.panorama().get();
                 if (panorama == null) {
                     panorama = ((GuiRendererAccessor) ((GameRendererAccessor) Minecraft.getInstance().gameRenderer).cumulus$getGuiRenderer()).cumulus$getCubeMap();
+                } else if (Minecraft.getInstance().getTextureManager() != null) {
+                    Identifier loc = ((CubeMapAccessor) panorama).cumulus$getLocation();
+                    Minecraft.getInstance().getTextureManager().registerAndLoad(loc, new CubeMapTexture(loc));
                 }
                 ((GuiRendererAccessor) ((GameRendererAccessor) Minecraft.getInstance().gameRenderer).cumulus$getGuiRenderer()).cumulus$setCubeMap(panorama);
                 ((GameRendererAccessor) Minecraft.getInstance().gameRenderer).cumulus$setPanorama(new Panorama());
@@ -154,7 +160,7 @@ public class MenuHelper {
     public void migrateSplash(Component originalSplash, TitleScreen newScreen) {
         TitleScreenAccessor newScreenAccessor = (TitleScreenAccessor) newScreen;
         if (newScreenAccessor.cumulus$getSplash() == null) {
-            newScreenAccessor.setSplash(Minecraft.getInstance().getSplashManager().getSplash());
+            newScreenAccessor.setSplash(Minecraft.getInstance().gui.splashManager().getSplash());
         }
         SplashRendererAccessor splashRendererAccessor = (SplashRendererAccessor) newScreenAccessor.cumulus$getSplash();
         splashRendererAccessor.cumulus$setSplash(originalSplash);

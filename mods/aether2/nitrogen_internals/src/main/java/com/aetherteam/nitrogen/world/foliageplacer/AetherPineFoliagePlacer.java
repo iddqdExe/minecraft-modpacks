@@ -7,7 +7,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.IntProviders;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
 
@@ -27,11 +27,11 @@ public class AetherPineFoliagePlacer extends FoliagePlacer {
 
     @Override
     protected FoliagePlacerType<?> type() {
-        return NitrogenFoliagePlacerTypes.AETHER_PINE_FOLIAGE_PLACER.get();
+        return NitrogenFoliagePlacerTypes.AETHER_PINE_FOLIAGE_PLACER;
     }
 
     @Override
-    protected void createFoliage(WorldGenLevel level, FoliagePlacer.FoliageSetter setter, RandomSource random, TreeConfiguration configuration, int maxTreeHeight, FoliagePlacer.FoliageAttachment attachment, int foliageHeight, int foliageRadius, int offset) {
+    protected void createFoliage(WorldGenLevel level, FoliagePlacer.FoliageSetter setter, RandomSource random, TreeFeature tree, int maxTreeHeight, FoliagePlacer.FoliageAttachment attachment, int foliageHeight, int foliageRadius, int offset) {
         BlockPos blockpos = attachment.pos();
         int i = 0;
         int j = 2;
@@ -42,10 +42,10 @@ public class AetherPineFoliagePlacer extends FoliagePlacer {
         }
 
         for (int l = offset; l >= -foliageHeight; --l) {
-            this.placeLeavesRow(level, setter, random, configuration, blockpos, i, l, attachment.doubleTrunk());
+            this.placeLeavesRow(level, setter, random, tree, blockpos, i, l, attachment.doubleTrunk());
             if (i >= j) {
                 i = k;
-                j = Math.min(j + 1, foliageRadius + attachment.radiusOffset());
+                j = Math.min(j + 1, foliageRadius + attachment.radiusOffsetXZ());
             } else {
                 ++i;
             }
@@ -53,7 +53,7 @@ public class AetherPineFoliagePlacer extends FoliagePlacer {
     }
 
     @Override
-    public int foliageHeight(RandomSource random, int height, TreeConfiguration configuration) {
+    public int foliageHeight(RandomSource random, int height, TreeFeature tree) {
         int value = height - this.trunkHeight.sample(random);
         return Math.max(3, value);
     }

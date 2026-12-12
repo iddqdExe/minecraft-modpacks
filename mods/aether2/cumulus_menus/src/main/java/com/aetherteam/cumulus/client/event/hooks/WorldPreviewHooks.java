@@ -51,7 +51,7 @@ public class WorldPreviewHooks {
     public static void renderMenuWithWorld() {
         Minecraft minecraft = Minecraft.getInstance();
         if (WorldDisplayHelper.isActive()) {
-            if (minecraft.screen == null || minecraft.screen instanceof PauseScreen) { // The menu can only be rendered if there is no screen or a PauseScreen when the level loads.
+            if (minecraft.gui.screen() == null || minecraft.gui.screen() instanceof PauseScreen) { // The menu can only be rendered if there is no screen or a PauseScreen when the level loads.
                 WorldDisplayHelper.setupLevelForDisplay();
             }
         }
@@ -66,7 +66,6 @@ public class WorldPreviewHooks {
         if (minecraft.level != null && minecraft.player != null) {
             if (WorldDisplayHelper.isActive() && minecraft.isPaused()) {
                 minecraft.gameRenderer.tick();
-                minecraft.levelRenderer.tick(minecraft.gameRenderer.getMainCamera());
                 minecraft.getMusicManager().tick();
                 minecraft.getSoundManager().tick(false);
                 minecraft.level.animateTick(minecraft.player.getBlockX(), minecraft.player.getBlockY(), minecraft.player.getBlockZ());

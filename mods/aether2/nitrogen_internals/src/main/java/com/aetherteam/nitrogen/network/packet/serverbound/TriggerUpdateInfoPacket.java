@@ -2,14 +2,13 @@ package com.aetherteam.nitrogen.network.packet.serverbound;
 
 import com.aetherteam.nitrogen.Nitrogen;
 import com.aetherteam.nitrogen.api.users.UserData;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 import java.util.UUID;
 
@@ -39,8 +38,8 @@ public record TriggerUpdateInfoPacket(int playerID) implements CustomPacketPaylo
         return TYPE;
     }
 
-    public static void execute(TriggerUpdateInfoPacket payload, IPayloadContext context) {
-        Player player = context.player();
+    public static void execute(TriggerUpdateInfoPacket payload, ServerPlayNetworking.Context context) {
+        ServerPlayer player = context.player();
         if (player.level().getServer() != null && player.level().getEntity(payload.playerID()) instanceof ServerPlayer serverPlayer) {
             UserData.Server.sendUserRequest(serverPlayer.level().getServer(), serverPlayer, serverPlayer.getGameProfile().id());
         }

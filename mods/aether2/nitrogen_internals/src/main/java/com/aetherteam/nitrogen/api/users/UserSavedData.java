@@ -21,11 +21,12 @@ public final class UserSavedData extends SavedData { //TODO VERIFY
     public static final SavedDataType<UserSavedData> TYPE = new SavedDataType<>(
         Identifier.fromNamespaceAndPath(Nitrogen.MODID, "nitrogen_users"),
         UserSavedData::new,
-        ctx -> CODEC
+        CODEC,
+        null
     );
     private Map<UUID, User> storedUsers;
 
-    private UserSavedData(ServerLevel level) {
+    public UserSavedData() {
         this(new HashMap<>());
     }
 

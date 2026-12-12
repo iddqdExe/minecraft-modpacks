@@ -2,9 +2,8 @@ package com.aetherteam.cumulus.client;
 
 import com.aetherteam.cumulus.Cumulus;
 import com.aetherteam.cumulus.CumulusConfig;
-import com.aetherteam.cumulus.mixin.mixins.client.accessor.MinecraftAccessor;
 import com.aetherteam.cumulus.mixin.mixins.common.accessor.MinecraftServerAccessor;
-import com.mojang.blaze3d.systems.TimerQuery;
+import com.aetherteam.cumulus.mixin.mixins.client.accessor.MinecraftAccessor;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.toasts.SystemToast;
@@ -52,7 +51,7 @@ public class WorldDisplayHelper {
     public static void enableWorldPreview() {
         Minecraft minecraft = Minecraft.getInstance();
         if (Cumulus.SERVER_INSTANCE != null && !menuActive) {
-            Minecraft.getInstance().getToastManager().addToast(
+            Minecraft.getInstance().gui.toastManager().addToast(
                     new SystemToast(
                             SystemToast.SystemToastId.WORLD_ACCESS_FAILURE,
                             Component.translatable("cumulus_menus.world_preview.toast.title"),
@@ -136,13 +135,9 @@ public class WorldDisplayHelper {
      * Sets up a menu through Cumulus and forces it as the current screen.
      */
     public static void setMenu() {
-        MinecraftAccessor minecraftAccessor = (MinecraftAccessor) Minecraft.getInstance();
         CumulusClient.MENU_HELPER.setShouldFade(false);
         Screen screen = CumulusClient.MENU_HELPER.applyMenu(CumulusClient.MENU_HELPER.getActiveMenu());
         if (screen != null) {
-            if ((minecraftAccessor.cumulus$getCurrentFrameProfile() != null && ((!minecraftAccessor.cumulus$getCurrentFrameProfile().isDone()) || TimerQuery.getInstance().isRecording()))) {
-                TimerQuery.getInstance().endProfile();
-            }
             Minecraft.getInstance().setScreenAndShow(screen);
         }
     }
@@ -218,7 +213,9 @@ public class WorldDisplayHelper {
      * Re-enables the player's GUI and sets their camera perspective back to first person.
      */
     public static void resetPlayerState() {
-        Minecraft.getInstance().options.hideGui = false;
+        if (Minecraft.getInstance().gui.hud.isHidden()) {
+            Minecraft.getInstance().gui.hud.toggle();
+        }
         Minecraft.getInstance().options.setCameraType(CameraType.FIRST_PERSON);
     }
 
@@ -259,7 +256,9 @@ public class WorldDisplayHelper {
         Minecraft minecraft = Minecraft.getInstance();
         IntegratedServer server = minecraft.getSingleplayerServer();
         if (server != null) {
-            Minecraft.getInstance().options.hideGui = true;
+            if (!Minecraft.getInstance().gui.hud.isHidden()) {
+                Minecraft.getInstance().gui.hud.toggle();
+            }
             Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK);
             WorldDisplayHelper.setMenu();
         }

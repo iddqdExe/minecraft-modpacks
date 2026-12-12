@@ -2,14 +2,19 @@ package com.aetherteam.nitrogen.loot.modifiers;
 
 import com.aetherteam.nitrogen.Nitrogen;
 import com.mojang.serialization.MapCodec;
-import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 
 public class NitrogenLootModifiers {
-    public static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> GLOBAL_LOOT_MODIFIERS = DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, Nitrogen.MODID);
+    public static final ResourceKey<Registry<MapCodec<? extends IGlobalLootModifier>>> REGISTRY_KEY = ResourceKey.createRegistryKey(Identifier.fromNamespaceAndPath(Nitrogen.MODID, "global_loot_modifiers"));
+    public static final Registry<MapCodec<? extends IGlobalLootModifier>> GLOBAL_LOOT_MODIFIERS = FabricRegistryBuilder.create(REGISTRY_KEY).buildAndRegister();
 
-    public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<AddDungeonLootModifier>> ADD_DUNGEON_LOOT = GLOBAL_LOOT_MODIFIERS.register("add_dungeon_loot", () -> AddDungeonLootModifier.CODEC);
-    public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<AddEntityDropsModifier>> ADD_ENTITY_DROPS = GLOBAL_LOOT_MODIFIERS.register("add_entity_drops", () -> AddEntityDropsModifier.CODEC);
+    public static final MapCodec<AddDungeonLootModifier> ADD_DUNGEON_LOOT = Registry.register(GLOBAL_LOOT_MODIFIERS, Identifier.fromNamespaceAndPath(Nitrogen.MODID, "add_dungeon_loot"), AddDungeonLootModifier.CODEC);
+    public static final MapCodec<AddEntityDropsModifier> ADD_ENTITY_DROPS = Registry.register(GLOBAL_LOOT_MODIFIERS, Identifier.fromNamespaceAndPath(Nitrogen.MODID, "add_entity_drops"), AddEntityDropsModifier.CODEC);
+
+    public static void init() {
+        LootModifierManager.register();
+    }
 }

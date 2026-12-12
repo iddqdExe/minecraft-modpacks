@@ -7,6 +7,7 @@ import net.minecraft.core.UUIDUtil;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -84,7 +85,7 @@ public record BossRoomTracker(Vec3 originCoordinates, Vec3 minBounds, Vec3 maxBo
      */
     public <T extends Mob & BossMob<T>> void trackPlayers(@Nullable T boss) {
         if (boss != null) {
-            boss.level().getEntities(EntityType.PLAYER, this.roomBounds(), Entity::isAlive).forEach(player -> {
+            boss.level().getEntities(EntityTypes.PLAYER, this.roomBounds(), Entity::isAlive).forEach(player -> {
                 if (!this.isPlayerTracked(boss, player)) {
                     boss.onDungeonPlayerAdded(player);
                     this.dungeonPlayers().add(player.getUUID());

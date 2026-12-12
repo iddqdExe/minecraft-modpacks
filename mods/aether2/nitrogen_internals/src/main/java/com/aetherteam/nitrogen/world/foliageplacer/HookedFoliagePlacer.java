@@ -7,7 +7,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.IntProviders;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacerType;
 
@@ -27,17 +27,17 @@ public class HookedFoliagePlacer extends FoliagePlacer {
 
     @Override
     protected FoliagePlacerType<?> type() {
-        return NitrogenFoliagePlacerTypes.HOOKED_FOLIAGE_PLACER.get();
+        return NitrogenFoliagePlacerTypes.HOOKED_FOLIAGE_PLACER;
     }
 
     @Override
-    protected void createFoliage(WorldGenLevel level, FoliagePlacer.FoliageSetter setter, RandomSource random, TreeConfiguration configuration, int maxTreeHeight, FoliagePlacer.FoliageAttachment attachment, int foliageHeight, int foliageRadius, int offset) {
+    protected void createFoliage(WorldGenLevel level, FoliagePlacer.FoliageSetter setter, RandomSource random, TreeFeature tree, int maxTreeHeight, FoliagePlacer.FoliageAttachment attachment, int foliageHeight, int foliageRadius, int offset) {
         BlockPos blockpos = attachment.pos();
-        this.placeLeavesRow(level, setter, random, configuration, blockpos, attachment.radiusOffset(), 0, attachment.doubleTrunk());
+        this.placeLeavesRow(level, setter, random, tree, blockpos, attachment.radiusOffsetXZ(), 0, attachment.doubleTrunk());
     }
 
     @Override
-    public int foliageHeight(RandomSource random, int height, TreeConfiguration configuration) {
+    public int foliageHeight(RandomSource random, int height, TreeFeature tree) {
         int value = height - this.trunkHeight.sample(random);
         return Math.max(3, value);
     }

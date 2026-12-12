@@ -9,7 +9,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.TreeFeature;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacer;
@@ -49,7 +48,7 @@ public abstract class BaseHookedTrunkPlacer extends TrunkPlacer {
         return list;
     }
 
-    public List<FoliagePlacer.FoliageAttachment> placeBranches(WorldGenLevel level, BiConsumer<BlockPos, BlockState> blockSetter, RandomSource random, int height, BlockPos pos, TreeConfiguration config) {
+    public List<FoliagePlacer.FoliageAttachment> placeBranches(WorldGenLevel level, BiConsumer<BlockPos, BlockState> blockSetter, RandomSource random, int height, BlockPos pos, TreeFeature tree) {
         List<FoliagePlacer.FoliageAttachment> list = Lists.newArrayList();
 
         int bound = 3;
@@ -61,7 +60,7 @@ public abstract class BaseHookedTrunkPlacer extends TrunkPlacer {
             int offset = random.nextInt(bound) + 2;
             for (int l = 0; l < offset; l++) {
                 BlockPos blockpos = pos.offset(j * l, i, k * l);
-                this.placeBranch(level, blockSetter, random, blockpos, config);
+                this.placeBranch(level, blockSetter, random, blockpos, tree);
                 list.add(new FoliagePlacer.FoliageAttachment(blockpos.above(), 0, false));
                 list.add(new FoliagePlacer.FoliageAttachment(blockpos, 1, false));
                 list.add(new FoliagePlacer.FoliageAttachment(blockpos.below(), 0, false));
@@ -75,7 +74,7 @@ public abstract class BaseHookedTrunkPlacer extends TrunkPlacer {
                     list.add(new FoliagePlacer.FoliageAttachment(pos.offset(j * (offset - 1) + k, i + l, k * (offset - 1) + j), 0, false));
                 }
                 BlockPos blockpos = pos.offset(j * offset, i + l, k * offset);
-                this.placeBranch(level, blockSetter, random, blockpos, config);
+                this.placeBranch(level, blockSetter, random, blockpos, tree);
                 list.add(new FoliagePlacer.FoliageAttachment(blockpos, 1, false));
                 list.add(new FoliagePlacer.FoliageAttachment(blockpos.above(), 0, false));
             }
@@ -98,13 +97,13 @@ public abstract class BaseHookedTrunkPlacer extends TrunkPlacer {
         }
     }
 
-    protected boolean placeBranch(WorldGenLevel level, BiConsumer<BlockPos, BlockState> blockSetter, RandomSource random, BlockPos pos, TreeConfiguration config) {
-        return this.placeBranch(level, blockSetter, random, pos, config, Function.identity());
+    protected boolean placeBranch(WorldGenLevel level, BiConsumer<BlockPos, BlockState> blockSetter, RandomSource random, BlockPos pos, TreeFeature tree) {
+        return this.placeBranch(level, blockSetter, random, pos, tree, Function.identity());
     }
 
-    protected boolean placeBranch(WorldGenLevel level, BiConsumer<BlockPos, BlockState> blockSetter, RandomSource random, BlockPos pos, TreeConfiguration config, Function<BlockState, BlockState> propertySetter) {
+    protected boolean placeBranch(WorldGenLevel level, BiConsumer<BlockPos, BlockState> blockSetter, RandomSource random, BlockPos pos, TreeFeature tree, Function<BlockState, BlockState> propertySetter) {
         if (this.validBranchPos(level, pos)) {
-            blockSetter.accept(pos, propertySetter.apply(config.trunkProvider.getState(level, random, pos)));
+            blockSetter.accept(pos, propertySetter.apply(tree.trunkProvider().value().getState(level, random, pos)));
             return true;
         } else {
             return false;

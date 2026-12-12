@@ -61,7 +61,7 @@ public class MenuSelectionScreen extends Screen {
             CumulusConfig.CLIENT.active_menu.set(entry.getMenu().toString());
             CumulusConfig.CLIENT.active_menu.save();
             CumulusClient.MENU_HELPER.setShouldFade(true);
-            Minecraft.getInstance().setScreen(CumulusClient.MENU_HELPER.applyMenu(entry.getMenu()));
+            Minecraft.getInstance().gui.setScreen(CumulusClient.MENU_HELPER.applyMenu(entry.getMenu()));
             Minecraft.getInstance().getMusicManager().stopPlaying();
         }
     }
@@ -102,6 +102,6 @@ public class MenuSelectionScreen extends Screen {
 
     @Override
     public void onClose() {
-        this.minecraft.setScreen(this.parentScreen);
+        this.minecraft.gui.setScreen(this.parentScreen);
     }
 }

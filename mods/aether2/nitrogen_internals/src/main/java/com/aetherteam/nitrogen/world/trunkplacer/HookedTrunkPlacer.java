@@ -8,7 +8,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.foliageplacers.FoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.TrunkPlacerType;
 
@@ -27,17 +27,17 @@ public class HookedTrunkPlacer extends BaseHookedTrunkPlacer {
 
     @Override
     protected TrunkPlacerType<?> type() {
-        return NitrogenTrunkPlacerTypes.HOOKED_TRUNK_PLACER.get();
+        return NitrogenTrunkPlacerTypes.HOOKED_TRUNK_PLACER;
     }
 
     @Override
-    public List<FoliagePlacer.FoliageAttachment> placeTrunk(WorldGenLevel level, BiConsumer<BlockPos, BlockState> blockSetter, RandomSource random, int height, BlockPos pos, TreeConfiguration config) {
+    public List<FoliagePlacer.FoliageAttachment> placeTrunk(WorldGenLevel level, BiConsumer<BlockPos, BlockState> blockSetter, RandomSource random, int height, BlockPos pos, TreeFeature tree) {
         List<FoliagePlacer.FoliageAttachment> list = Lists.newArrayList();
 
-        placeBelowTrunkBlock(level, blockSetter, random, pos.below(), config);
+        placeBelowTrunkBlock(level, blockSetter, random, pos.below(), tree);
 
-        list.addAll(this.placeVerticalTrunk(level, blockSetter, random, height, pos, config.trunkProvider));
-        list.addAll(this.placeBranches(level, blockSetter, random, height, pos, config));
+        list.addAll(this.placeVerticalTrunk(level, blockSetter, random, height, pos, tree.trunkProvider().value()));
+        list.addAll(this.placeBranches(level, blockSetter, random, height, pos, tree));
 
         return list;
     }

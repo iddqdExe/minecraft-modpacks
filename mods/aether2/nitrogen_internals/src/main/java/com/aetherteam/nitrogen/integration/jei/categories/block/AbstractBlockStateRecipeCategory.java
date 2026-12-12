@@ -74,14 +74,14 @@ public abstract class AbstractBlockStateRecipeCategory<T extends AbstractBlockSt
                     resultState = BlockStateRecipeUtil.setHelper(propertyEntry, resultState);
                 }
             }
-            stack = recipeResult.block().getCloneItemStack(Minecraft.getInstance().level, BlockPos.ZERO, resultState, true, Minecraft.getInstance().player);
+            stack = recipeResult.block().getCloneItemStack(Minecraft.getInstance().level, BlockPos.ZERO, resultState, true);
         }
         return stack.isEmpty() ? new ItemStack(Blocks.STONE) : stack;
     }
 
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, T recipe, IFocusGroup focuses) {
-        builder.addRecipeArrow().setPosition(30, 6);
+        builder.addRecipeArrowWidget().setPosition(30, 6);
     }
 
     protected void populateAdditionalInformation(T recipe, ITooltipBuilder tooltip) {
