@@ -40,7 +40,15 @@ final class DataMapLoader<R, T> {
         this.ops = ops;
     }
 
-    void apply(JsonObject layer) {
+    // Изменения replace, values и remove становятся видны вместе, только после разбора всего слоя.
+    DataMapLoader<R, T> withLayer(JsonObject layer) {
+        var next = new DataMapLoader<>(type, registry, ops);
+        next.entries.putAll(entries);
+        next.apply(layer);
+        return next;
+    }
+
+    private void apply(JsonObject layer) {
         if (layer.has(ResourceConditions.CONDITIONS_KEY)) {
             var condition = ResourceCondition.CONDITION_CODEC.parse(ops, layer.get(ResourceConditions.CONDITIONS_KEY)).getOrThrow();
             if (!condition.test(ops::getter)) return;

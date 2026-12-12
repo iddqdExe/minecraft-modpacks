@@ -2,6 +2,8 @@ package mekanism.port.bus.api;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Modifier;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.function.Consumer;
 import net.fabricmc.fabric.api.event.EventFactory;
 
@@ -15,6 +17,7 @@ public final class IEventBus {
         }
     }
 
+    private final Set<Object> registered = new HashSet<>();
     private final net.fabricmc.fabric.api.event.Event<Consumer<Object>> listeners;
 
     @SuppressWarnings({"rawtypes", "unchecked"})
@@ -48,7 +51,8 @@ public final class IEventBus {
         listeners.register(phase(priority), listener::receive);
     }
 
-    public void register(Object source) {
+    public synchronized void register(Object source) {
+        if (registered.contains(source)) return;
         boolean isClass = source instanceof Class<?>;
         var owner = isClass ? (Class<?>) source : source.getClass();
         for (var method : owner.getDeclaredMethods()) {
@@ -71,6 +75,7 @@ public final class IEventBus {
                 }
             });
         }
+        registered.add(source);
     }
 
     public <E> E post(E event) {

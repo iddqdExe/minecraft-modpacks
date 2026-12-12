@@ -1,0 +1,14 @@
+{
+    "schemaVersion": 1,
+    "id": "mekanism_gametest",
+    "version": "1.0.0",
+    "name": "Mekanism production line checks",
+    "license": "MIT",
+    "environment": "server",
+    "entrypoints": {
+        "main": ["mekanism.port.tests.Rig"],
+        "fabric-gametest": ["mekanism.port.tests.NetworkTests", "mekanism.port.tests.ProductionTests"]
+    },
+    "mixins": ["line-tests.mixins.json"],
+    "depends": { "mekanism": "*", "powah": "*" }
+}

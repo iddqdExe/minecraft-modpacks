@@ -43,7 +43,6 @@ public class CommandMek {
               .then(BuildCommand.COMMAND)
               .then(ChunkCommand.register())
               .then(DebugCommand.register())
-              .then(ForceRetrogenCommand.register())
               .then(GiveGearCommand.register(context))
               .then(RadiationCommand.register())
               .then(TestRulesCommand.register(context))

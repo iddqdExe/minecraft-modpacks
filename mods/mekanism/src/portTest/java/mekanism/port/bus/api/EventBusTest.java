@@ -35,6 +35,20 @@ class EventBusTest {
     }
 
     @Test
+    void registersEachSubscriberOncePerBus() {
+        var bus = new IEventBus();
+        var other = new IEventBus();
+        var subscriber = new Subscriber();
+        bus.register(subscriber);
+        bus.register(subscriber);
+        other.register(subscriber);
+        bus.post(new Action());
+        assertEquals(List.of("cancel", "observe"), subscriber.calls);
+        other.post(new Action());
+        assertEquals(List.of("cancel", "observe", "cancel", "observe"), subscriber.calls);
+    }
+
+    @Test
     void rejectsInstanceHandlerRegisteredByClassAndViceVersa() {
         class StaticListener {
             @SubscribeEvent static void test(Action action) {}

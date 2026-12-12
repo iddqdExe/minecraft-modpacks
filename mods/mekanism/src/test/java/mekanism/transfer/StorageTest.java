@@ -38,6 +38,24 @@ class StorageTest {
     }
 
     @Test
+    void safeTransactionFollowsNestedFabricScopeInsideAdapter() {
+        var buffer = BasicEnergyContainer.create(1000, _ -> true, _ -> true, null);
+        try (var root = mekanism.port.neo.transfer.transaction.Transaction.openRoot()) {
+            try (var foreign = root.fabric().openNested()) {
+                try (var inner = mekanism.common.lib.transaction.TransactionHelper.openTransactionSafe()) {
+                    assertEquals(foreign.nestingDepth() + 1, inner.depth());
+                    assertEquals(12, buffer.insert(12, inner, AutomationType.INTERNAL));
+                    inner.commit();
+                }
+                assertEquals(12, buffer.getAmountAsLong());
+            }
+            assertEquals(0, buffer.getAmountAsLong());
+            assertSame(root, mekanism.port.neo.transfer.transaction.Transaction.getCurrentOpenedTransaction());
+            root.commit();
+        }
+    }
+
+    @Test
     void safeTransactionJoinsForeignFabricTransaction() {
         var buffer = BasicEnergyContainer.create(1000, _ -> true, _ -> true, null);
         try (var outer = Transaction.openOuter()) {

@@ -4,6 +4,7 @@ import mekanism.port.neo.capabilities.Capabilities;
 import mekanism.port.neo.common.SoundActions;
 import mekanism.port.neo.fluids.FluidStack;
 import mekanism.port.neo.fluids.FluidType;
+import mekanism.port.neo.fluids.StatefulBucketPickup;
 import mekanism.port.neo.transfer.ResourceHandler;
 import mekanism.port.neo.transfer.ResourceHandlerUtil;
 import mekanism.port.neo.transfer.access.ItemAccess;
@@ -55,7 +56,8 @@ public final class FluidUtil {
             if (handler.insert(resource, FluidType.BUCKET_VOLUME, tx) != FluidType.BUCKET_VOLUME) return FluidStack.EMPTY;
             new RootCommitJournal(() -> {
                 if (!pickup.pickupBlock(player, level, at, state).isEmpty()) {
-                    pickup.getPickupSound().ifPresent(sound -> level.playSound(null, at, sound, SoundSource.BLOCKS, 1, 1));
+                    var pickupSound = pickup instanceof StatefulBucketPickup block ? block.getPickupSound(state) : pickup.getPickupSound();
+                    pickupSound.ifPresent(sound -> level.playSound(null, at, sound, SoundSource.BLOCKS, 1, 1));
                 }
             }).updateSnapshots(tx);
             tx.commit();

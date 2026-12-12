@@ -14,7 +14,10 @@
     "TypedInstanceMixin",
     "RecipeMapMixin",
     "ResultSlotMixin",
+    "SideConfigurationMixin",
+    "MachinePushReactionMixin",
     "BoundingResistanceMixin",
+    "BucketSoundMixin",
     "BlockEntityMixin"
   ],
   "client": [

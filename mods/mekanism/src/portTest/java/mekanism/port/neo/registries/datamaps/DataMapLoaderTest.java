@@ -94,7 +94,7 @@ class DataMapLoaderTest {
     }
 
     @Test
-    void replacementClearsEarlierLayersAndReportsInvalidValues() throws IOException {
+    void replacementClearsEarlierLayers() throws IOException {
         var registry = registry();
         var result = read(registry, NUMBERS, """
                 {"values":{"#test:all": 1}}
@@ -102,12 +102,19 @@ class DataMapLoaderTest {
                 {"replace":true, "values":{"test:b": 5}}
                 """);
         assertEquals(Map.of(B, 5), result.values());
-        var failure = assertThrows(IllegalStateException.class, () -> read(registry, NUMBERS, """
-                {"values":{"test:a":"bad"}}
-                """));
-        assertTrue(failure.getMessage().contains("layer-0"));
-        assertTrue(failure.getMessage().contains("attributes.json"));
         assertEquals(5, result.get(registry.getOrThrow(B)));
+    }
+
+    @Test
+    void skipsWholeInvalidLayersEvenAfterReplaceAndPartialWrites() throws IOException {
+        var result = read(registry(), NUMBERS, """
+                {"values":{"test:a": 1}}
+                """, """
+                {"replace":true, "values":{"test:a": 7, "test:b":"bad"}}
+                """, "{", """
+                {"values":{"test:b": 5}}
+                """);
+        assertEquals(Map.of(A, 1, B, 5), result.values());
     }
 
     @Test

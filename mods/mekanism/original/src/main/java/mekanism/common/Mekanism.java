@@ -349,7 +349,7 @@ public class Mekanism {
         });
 
         //Register player tracker
-        new CommonPlayerTracker(); // Конструктор сам регистрирует обработчик.
+        NeoForge.EVENT_BUS.register(new CommonPlayerTracker());
         NeoForge.EVENT_BUS.register(new CommonPlayerTickHandler());
         NeoForge.EVENT_BUS.register(worldTickHandler);
 

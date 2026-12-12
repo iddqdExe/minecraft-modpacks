@@ -5,7 +5,6 @@ import mekanism.common.lib.multiblock.MultiblockManager;
 import mekanism.common.lib.radiation.MeltdownLevelData;
 import mekanism.common.lib.radiation.PlayerExposure;
 import mekanism.common.lib.transmitter.TransmitterNetworkRegistry;
-import mekanism.common.world.QueuedRegenLevelData;
 import mekanism.port.neo.common.NeoForge;
 import mekanism.port.neo.event.OnDatapackSyncEvent;
 import mekanism.port.neo.event.RegisterCommandsEvent;
@@ -40,7 +39,7 @@ final class ServerEvents {
 
     static void register() {
         var bus = NeoForge.EVENT_BUS;
-        bus.register(QueuedRegenLevelData.class);
+        // Генерируем только новые чанки. Очередь ретрогенерации не подключена.
         bus.register(TransmitterNetworkRegistry.class);
         bus.register(PersonalStorageManager.class);
         bus.register(PlayerExposure.class);

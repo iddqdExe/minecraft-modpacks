@@ -12,16 +12,21 @@ import mekanism.api.chemical.ChemicalIds;
 import mekanism.api.chemical.ChemicalResource;
 import mekanism.api.datamaps.IMekanismDataMapTypes;
 import mekanism.api.datamaps.MekaSuitAbsorption;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.minecraft.world.damagesource.DamageTypes;
 import mekanism.common.recipe.MekanismRecipeType;
 import mekanism.port.core.RecipeSerializersPayload;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.fabricmc.fabric.impl.recipe.sync.RecipeSyncImpl;
 import net.fabricmc.fabric.impl.recipe.sync.SyncedSerializerAwarePreparedRecipe;
 import net.fabricmc.fabric.mixin.recipe.sync.RecipeManagerAccessor;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.item.crafting.RecipeType;
-import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 
 public class MekanismDataTest {
     @GameTest(maxTicks = 2000)
@@ -48,6 +53,11 @@ public class MekanismDataTest {
     private static void verifyLoaded(GameTestHelper test) throws IOException {
         var level = test.getLevel();
         var registries = level.registryAccess();
+        // В плоском мире нет гарантии появления моба, который загрузит обе перегрузки EnchantmentHelper.
+        var pick = new ItemStack(Items.IRON_PICKAXE);
+        var efficiency = registries.getOrThrow(Enchantments.EFFICIENCY);
+        pick.enchant(efficiency, 2);
+        test.assertValueEqual(2, EnchantmentHelper.getItemEnchantmentLevel(efficiency, pick), "Уровень зачарования");
         test.assertTrue(ChemicalResource.EMPTY.typeHolder() == registries.getOrThrow(ChemicalIds.EMPTY), "Устаревший holder пустого химиката");
         var absorption = IMekanismDataMapTypes.INSTANCE.mekaSuitAbsorption().get(registries.getOrThrow(DamageTypes.SONIC_BOOM));
         test.assertValueEqual(new MekaSuitAbsorption(0.75F), absorption, "Серверная data map поглощения урона");
@@ -61,14 +71,18 @@ public class MekanismDataTest {
         } finally {
             buffer.release();
         }
+        var expected = new TreeSet<net.minecraft.resources.Identifier>();
         for (var holder : manager.getRecipes()) {
             var type = holder.value().getType();
-            if (type == RecipeType.CRAFTING || type == RecipeType.SMELTING) {
+            if (type == RecipeType.CRAFTING || type == RecipeType.SMELTING || type instanceof MekanismRecipeType<?, ?, ?, ?, ?>) {
                 var serializer = holder.value().getSerializer();
-                test.assertTrue(packet.serializers().contains(BuiltInRegistries.RECIPE_SERIALIZER.getKey(serializer))
+                expected.add(BuiltInRegistries.RECIPE_SERIALIZER.getKey(serializer));
+                test.assertTrue(RecipeSyncImpl.isSynced(serializer)
                         && prepared.fabric_getRecipesBySyncedSerializer(serializer).contains(holder), "Нет в синхронизации " + holder.id());
             }
         }
+        test.assertValueEqual(java.util.List.copyOf(expected), packet.serializers(), "Точный набор сериализаторов по типу рецепта");
+        System.out.println("Mekanism synced serializers=" + expected.size() + " thread=" + Thread.currentThread().getName());
         var recipes = level.recipeAccess().getRecipes().stream().map(recipe -> recipe.id().identifier().toString()).collect(Collectors.toSet());
         var advancements = level.getServer().getAdvancements().getAllAdvancements().stream().map(adv -> adv.id().toString()).collect(Collectors.toSet());
         check("recipe", recipes, 1968);
