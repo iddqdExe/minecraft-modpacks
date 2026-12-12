@@ -31,6 +31,15 @@ test('книга объясняет активацию и повторное и�
   }
 });
 
+test('книга называет четыре цели Smithing и три дополнительных маршрута', () => {
+  const { description } = quest('eyes');
+  for (const goal of [/монумент/i, /аванпост/i, /крепость Незера/i, /бастион/i,
+    /деревн/i, /Sentry Ruins/i, /крепость с порталом в Энд/i]) {
+    assert.match(description, goal);
+  }
+  assert.match(description, /компасы Smithing/i);
+});
+
 test('19 квестов связаны с вратами 7. Все испытания доступны независимо друг от друга', () => {
   const names = list();
   assert.deepEqual(names.sort(), [...eyes, 'eyes', 'dragon', 'gate'].sort());
