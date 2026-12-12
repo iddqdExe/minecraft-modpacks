@@ -2,7 +2,7 @@ package mekanism.client.render.tileentity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import mekanism.client.model.MekanismModelCache;
+import mekanism.port.core.client.MachineModels;
 import mekanism.client.render.tileentity.RenderEnergyCube.EnergyCubeRenderState;
 import mekanism.common.tile.TileEntityEnergyCube;
 import mekanism.common.util.MekanismUtils;
@@ -46,7 +46,7 @@ public class RenderEnergyCube extends MekanismTileEntityRenderer<TileEntityEnerg
         float scaledTime = 4 * state.animationTime;
         poseStack.rotateDegrees(Axis.YP, scaledTime);
         poseStack.rotateDegrees(coreVec, 36 + scaledTime);
-        nodeCollector.submitBlockModel(poseStack, Sheets.translucentBlockItemSheet(), MekanismModelCache.INSTANCE.ENERGY_CORE.getBakedModel(),
+        nodeCollector.submitBlockModel(poseStack, Sheets.translucentBlockItemSheet(), MachineModels.ENERGY_CORE.getBakedModel(),
               new int[]{state.coreTint}, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, EntityRenderState.NO_OUTLINE);
         poseStack.popPose();
     }

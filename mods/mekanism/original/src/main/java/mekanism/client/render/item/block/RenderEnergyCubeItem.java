@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.function.Consumer;
 import mekanism.api.RelativeSide;
 import mekanism.client.ModelUtil;
-import mekanism.client.model.MekanismModelCache;
+import mekanism.port.core.client.MachineModels;
 import mekanism.client.model.blockstate.EnergyCubeModel;
 import mekanism.client.render.MekanismRenderer;
 import mekanism.client.render.tileentity.RenderEnergyCube;
@@ -66,7 +66,7 @@ public class RenderEnergyCubeItem implements SpecialModelRenderer<RenderEnergyCu
             poseStack.translate(0, Math.sin(Math.toRadians(3 * state.ticks())) / 7, 0);
             poseStack.rotateDegrees(Axis.YP, scaledTicks);
             poseStack.rotateDegrees(RenderEnergyCube.coreVec, 36F + scaledTicks);
-            nodeCollector.submitBlockModel(poseStack, Sheets.translucentBlockItemSheet(), MekanismModelCache.INSTANCE.ENERGY_CORE.getBakedModel(),
+            nodeCollector.submitBlockModel(poseStack, Sheets.translucentBlockItemSheet(), MachineModels.ENERGY_CORE.getBakedModel(),
               new int[]{state.coreTint}, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, EntityRenderState.NO_OUTLINE);
             poseStack.popPose();
         }
@@ -108,7 +108,7 @@ public class RenderEnergyCubeItem implements SpecialModelRenderer<RenderEnergyCu
             modelRenderState.tintLayers().add(tier.getBaseTier().getPackedColor());
         } else {
             //weird, but ok, try to render something
-            mc().getBlockModelResolver().update(modelRenderState, blockState, ModelUtil.BLOCK_DISPLAY_NO_CONTEXT);
+            mekanism.port.core.client.MachineModels.collect(modelRenderState, blockState);
         }
 
         float ticks = mc().gameRenderer.gameRenderState().levelRenderState.gameTime + MekanismRenderer.getPartialTick();

@@ -69,7 +69,7 @@ public class ComponentItemModel<TYPE> implements ItemModel {
     public void update(ItemStackRenderState renderState, ItemStack stack, ItemModelResolver modelResolver, ItemDisplayContext displayContext, @Nullable ClientLevel level,
           @Nullable ItemOwner owner, int seed) {
         ItemModel model = missingItemModel;
-        Holder<TYPE> typeHolder = stack.get(componentType);
+        Holder<TYPE> typeHolder = stack.get(componentType.get());
         if (typeHolder != null) {
             Either<ResourceKey<TYPE>, TYPE> value = typeHolder.unwrap();
             Optional<ResourceKey<TYPE>> resourceKey = value.left();
@@ -88,7 +88,7 @@ public class ComponentItemModel<TYPE> implements ItemModel {
         Identifier texture = key.identifier().withPrefix("item/" + componentName + "/");
         TextureSlots textureSlots = ModelUtil.makeTextureSlots(resolvedBaseModel, DEBUG_NAME, componentName, texture);
         ModelRenderProperties properties = ModelRenderProperties.fromResolvedModel(baker, resolvedBaseModel, textureSlots);
-        QuadCollection quads = resolvedBaseModel.getTopGeometry().bake(textureSlots, baker, BlockModelRotation.IDENTITY, DEBUG_NAME, resolvedBaseModel.getTopAdditionalProperties());
+        QuadCollection quads = resolvedBaseModel.getTopGeometry().bake(textureSlots, baker, BlockModelRotation.IDENTITY, DEBUG_NAME);
         return new CuboidItemModelWrapper(tints, quads, properties, transformation);
     }
 

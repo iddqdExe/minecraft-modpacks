@@ -78,7 +78,7 @@ public class RenderFluidTankItem implements SpecialModelRenderer<RenderFluidTank
         //TODO - 26.3: do this with the block model from model manager (copy Energy cube item)
         BlockState blockState = ((BlockItem) stack.getItem()).getBlock().defaultBlockState();
         FoilableBlockModelRenderState modelRenderState = new FoilableBlockModelRenderState();
-        mc().getBlockModelResolver().update(modelRenderState, blockState, ModelUtil.BLOCK_DISPLAY_NO_CONTEXT);
+        mekanism.port.core.client.MachineModels.collect(modelRenderState, blockState);
         //blockModel.tintLayers().add(tierTint);
         return new TankRenderState(fluidLight, fluidColor, contentsMaxY, fluidTexture, modelRenderState);
     }

@@ -23,7 +23,6 @@ import net.minecraft.client.renderer.block.dispatch.ModelState;
 import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.ResolvableModel;
-import net.minecraft.client.resources.model.ResolvedModel;
 import net.minecraft.client.resources.model.SimpleModelWrapper;
 import net.minecraft.client.resources.model.geometry.BakedQuad.MaterialFlags;
 import net.minecraft.client.resources.model.sprite.Material.Baked;
@@ -33,7 +32,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.util.Util;
 import net.minecraft.world.level.block.state.BlockState;
 import mekanism.port.neo.client.model.DynamicBlockStateModel;
-import mekanism.port.neo.client.model.block.CustomUnbakedBlockStateModel;
+import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel;
 import mekanism.port.neo.model.data.ModelData;
 import org.jspecify.annotations.Nullable;
 
@@ -54,7 +53,7 @@ public class EnergyCubeModel implements DynamicBlockStateModel {
 
     @Override
     public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockStateModelPart> parts) {
-        ModelData modelData = level.getModelData(pos);
+        ModelData modelData = level == null ? ModelData.EMPTY : ModelData.at(level, pos);
         collectParts(parts, modelData.get(TileEntityEnergyCube.SIDE_STATE_PROPERTY));
     }
 
@@ -64,7 +63,9 @@ public class EnergyCubeModel implements DynamicBlockStateModel {
             sideStates = INACTIVE;
         }
         int key = CacheKey.pack(sideStates);
-        parts.addAll(cache.computeIfAbsent(key, partGenerator));
+        synchronized (cache) {
+            parts.addAll(cache.computeIfAbsent(key, partGenerator));
+        }
     }
 
     private List<BlockStateModelPart> generateParts(int key) {
@@ -132,7 +133,7 @@ public class EnergyCubeModel implements DynamicBlockStateModel {
         @Override
         public EnergyCubeModel bake(ModelBaker baker) {
             Map<RelativeSide, Map<CubeSideState, BlockStateModelPart>> dynamicParts = new EnumMap<>(RelativeSide.class);
-            ResolvedModel model = baker.getModel(tierModel.modelLocation());
+            Identifier model = tierModel.modelLocation();
 
             ModelState tierModelState = tierModel.modelState().asModelState();
             BlockStateModelPart frame = SimpleModelWrapper.bake(baker, model, tierModelState);
@@ -148,7 +149,7 @@ public class EnergyCubeModel implements DynamicBlockStateModel {
             return new EnergyCubeModel(frame, dynamicParts);
         }
 
-        private static void addSideState(ModelBaker baker, RelativeSide side, Map<CubeSideState, BlockStateModelPart> sideMap, ResolvedModel model, ModelState tierModelState, CubeSideState sideState) {
+        private static void addSideState(ModelBaker baker, RelativeSide side, Map<CubeSideState, BlockStateModelPart> sideMap, Identifier model, ModelState tierModelState, CubeSideState sideState) {
             sideMap.put(sideState, SimpleModelWrapper.bake(baker, model, new CubeSideModelState(tierModelState, side, sideState)));
         }
 

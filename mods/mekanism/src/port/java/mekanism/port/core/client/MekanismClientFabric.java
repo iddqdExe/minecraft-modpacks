@@ -31,6 +31,7 @@ public final class MekanismClientFabric implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ClientPayloadHandlers.registerAll();
+        MachineModels.register();
         ClientConfigurationNetworking.registerGlobalReceiver(RecipeSerializersPayload.TYPE,
                 (payload, context) -> payload.enableKnownSerializers());
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientBlockEntityEvents.BLOCK_ENTITY_LOAD.register((tile, level) -> {

@@ -1,10 +1,8 @@
 package mekanism.client;
 
 import java.util.List;
-import java.util.Map;
 import mekanism.common.registration.impl.BlockRegistryObject;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.block.BlockModelRenderState;
 import net.minecraft.client.renderer.block.model.BlockDisplayContext;
 import net.minecraft.client.renderer.item.CuboidItemModelWrapper;
 import net.minecraft.client.resources.model.ModelDebugName;
@@ -13,8 +11,6 @@ import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.context.ContextMap;
-import mekanism.port.neo.client.model.NeoForgeModelProperties;
 import org.joml.Matrix4f;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
@@ -28,26 +24,11 @@ public class ModelUtil {
     public static final BlockDisplayContext BLOCK_DISPLAY_NO_CONTEXT = BlockDisplayContext.create();
 
     public static Vector3fc[] computeExtents(BlockRegistryObject<?, ?> blockRegistryObject) {
-        BlockModelRenderState state = new BlockModelRenderState();
-        Minecraft.getInstance().getBlockModelResolver().update(state, blockRegistryObject.defaultState(), BLOCK_DISPLAY_NO_CONTEXT);
-        List<BakedQuad> bakedQuads = state.setupModel(IDENTITY, false).stream().flatMap(part -> part.getQuads(null).stream()).toList();
+        var model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(blockRegistryObject.defaultState());
+        var parts = new java.util.ArrayList<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart>();
+        model.collectParts(net.minecraft.util.RandomSource.create(42), parts);
+        List<BakedQuad> bakedQuads = parts.stream().flatMap(part -> part.getQuads(null).stream()).toList();
         return CuboidItemModelWrapper.computeExtents(bakedQuads);
-    }
-
-    public static ContextMap partVisibility(ResolvedModel resolvedModel, Map<String, Boolean> visibilityMap) {
-        ContextMap.Builder builder = ContextMap.builder();
-        fillAdditionalProperties(resolvedModel, builder);
-        builder.set(NeoForgeModelProperties.PART_VISIBILITY, visibilityMap);
-        return builder.build();
-    }
-
-    /// copied from Neo [mekanism.port.neo.client.extensions.ResolvedModelExtension] as it's private
-    private static void fillAdditionalProperties(@Nullable ResolvedModel model, ContextMap.Builder propertiesBuilder) {
-        if (model != null) {
-            fillAdditionalProperties(model.parent(), propertiesBuilder);
-            //noinspection OverrideOnly
-            model.wrapped().fillAdditionalProperties(propertiesBuilder);
-        }
     }
 
     public static TextureSlots makeTextureSlots(ResolvedModel resolvedModel, String slot, Identifier texture) {

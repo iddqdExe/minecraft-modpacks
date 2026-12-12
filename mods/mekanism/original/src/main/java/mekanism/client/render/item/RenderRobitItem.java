@@ -5,9 +5,10 @@ import com.mojang.serialization.MapCodec;
 import java.util.List;
 import java.util.function.Consumer;
 import mekanism.api.robit.RobitSkin;
-import mekanism.client.model.robit.RobitSkinManager;
-import mekanism.client.model.robit.RobitSkinManager.BakeResult;
-import mekanism.client.render.entity.RenderRobit;
+import mekanism.port.core.client.RobitModels;
+import mekanism.port.core.client.RobitModels.BakeResult;
+import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.block.BlockModelRenderState;
 import mekanism.common.Mekanism;
 import mekanism.common.registries.MekanismDataComponents;
 import mekanism.common.registries.MekanismRobitSkins;
@@ -32,13 +33,18 @@ public class RenderRobitItem implements SpecialModelRenderer<BakeResult> {
         if (argument == null) {
             return;
         }
-        RenderRobit.submitRobitSkin(argument, poseStack, submitNodeCollector, overlayCoords, lightCoords, outlineColor, hasFoil);
+        submitNodeCollector.submitBlockModel(poseStack, Sheets.cutoutBlockItemSheet(), argument.model(), BlockModelRenderState.EMPTY_TINTS,
+              lightCoords, overlayCoords, outlineColor);
+        if (hasFoil) {
+            submitNodeCollector.submitBlockModel(poseStack, Sheets.cutoutBlockItemGlintSheet(), argument.model(),
+                  BlockModelRenderState.EMPTY_TINTS, lightCoords, overlayCoords, outlineColor);
+        }
     }
 
     @Override
     public void getExtents(Consumer<Vector3fc> output) {
         if (extents == null) {
-            extents = RobitSkinManager.get().getExtents();
+            extents = RobitModels.getExtents();
         }
         for (Vector3fc extent : extents) {
             output.accept(extent);
@@ -59,7 +65,7 @@ public class RenderRobitItem implements SpecialModelRenderer<BakeResult> {
 
             List<Identifier> textures = skin.textures();
 
-            return RobitSkinManager.get().getBaked(skin, textures.isEmpty() ? null : textures.getFirst());
+            return RobitModels.getBaked(skin, textures.isEmpty() ? null : textures.getFirst());
         } catch (Exception e) {
             Mekanism.logger.error("Failed to get robit item skin", e);
             return null;

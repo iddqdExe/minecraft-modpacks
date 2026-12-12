@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.block.dispatch.ModelState;
 import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.client.resources.model.ResolvedModel;
 import net.minecraft.client.resources.model.SimpleModelWrapper;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.client.resources.model.sprite.Material;
@@ -20,7 +19,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import mekanism.port.neo.client.model.DynamicBlockStateModel;
-import mekanism.port.neo.client.model.block.CustomUnbakedBlockStateModel;
+import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel;
 import mekanism.port.neo.model.data.ModelData;
 
 public class QIORedstoneAdapterModel implements DynamicBlockStateModel {
@@ -35,7 +34,7 @@ public class QIORedstoneAdapterModel implements DynamicBlockStateModel {
 
     @Override
     public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockStateModelPart> parts) {
-        ModelData modelData = level.getModelData(pos);
+        ModelData modelData = level == null ? ModelData.EMPTY : ModelData.at(level, pos);
         boolean emitting = Boolean.TRUE.equals(modelData.get(TileEntityQIORedstoneAdapter.EMITTING));
         if (emitting) {
             parts.add(litPart);
@@ -76,8 +75,7 @@ public class QIORedstoneAdapterModel implements DynamicBlockStateModel {
         }
 
         private static BlockStateModelPart bakePart(ModelBaker baker, ModelState modelState, Identifier identifier) {
-            ResolvedModel model = baker.getModel(identifier);
-            return SimpleModelWrapper.bake(baker, model, modelState);
+            return SimpleModelWrapper.bake(baker, identifier, modelState);
         }
 
         @Override

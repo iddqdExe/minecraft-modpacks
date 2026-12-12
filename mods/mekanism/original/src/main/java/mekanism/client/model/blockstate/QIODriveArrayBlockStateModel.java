@@ -11,7 +11,6 @@ import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.block.dispatch.ModelState;
 import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.client.resources.model.ResolvedModel;
 import net.minecraft.client.resources.model.SimpleModelWrapper;
 import net.minecraft.client.resources.model.geometry.BakedQuad.MaterialFlags;
 import net.minecraft.client.resources.model.sprite.Material.Baked;
@@ -20,8 +19,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import mekanism.port.neo.client.model.DynamicBlockStateModel;
-import mekanism.port.neo.client.model.UnbakedElementsHelper;
-import mekanism.port.neo.client.model.block.CustomUnbakedBlockStateModel;
+import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel;
 import mekanism.port.neo.model.data.ModelData;
 import org.joml.Vector3f;
 
@@ -30,8 +28,8 @@ public record QIODriveArrayBlockStateModel(BlockStateModelPart basePart, BlockSt
     @Override
     public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random, List<BlockStateModelPart> parts) {
         parts.add(basePart);
-        ModelData data = level.getModelData(pos);
-        if (!data.has(TileEntityQIODriveArray.DRIVE_STATUS_PROPERTY)) {
+        ModelData data = level == null ? ModelData.EMPTY : ModelData.at(level, pos);
+        if (data.get(TileEntityQIODriveArray.DRIVE_STATUS_PROPERTY) == null) {
             return;
         }
         long driveStatus = Objects.requireNonNullElse(data.get(TileEntityQIODriveArray.DRIVE_STATUS_PROPERTY), 0L);
@@ -91,7 +89,7 @@ public record QIODriveArrayBlockStateModel(BlockStateModelPart basePart, BlockSt
         @Override
         public QIODriveArrayBlockStateModel bake(ModelBaker baker) {
             ModelState baseTransforms = baseModel.modelState().asModelState();
-            ResolvedModel model = baker.getModel(baseModel.modelLocation());
+            Identifier model = baseModel.modelLocation();
             BlockStateModelPart bakedBase = SimpleModelWrapper.bake(baker, model, baseTransforms);
             BlockStateModelPart[][] slotToBakedDrive = new BlockStateModelPart[TileEntityQIODriveArray.DRIVE_SLOTS][];
             for (int slot = 0; slot < TileEntityQIODriveArray.DRIVE_SLOTS; slot++) {
@@ -104,7 +102,12 @@ public record QIODriveArrayBlockStateModel(BlockStateModelPart basePart, BlockSt
                         continue;
                     }
                     Transformation drivePlacement = DRIVE_PLACEMENTS[slot];
-                    ModelState driveModelState = UnbakedElementsHelper.composeRootTransformIntoModelState(baseTransforms, drivePlacement);
+                    ModelState driveModelState = new ModelState() {
+                        @Override
+                        public Transformation transformation() {
+                            return baseTransforms.transformation().compose(drivePlacement);
+                        }
+                    };
                     slotBakedParts[statusOrdinal] = SimpleModelWrapper.bake(baker, statusModel, driveModelState);
                 }
             }

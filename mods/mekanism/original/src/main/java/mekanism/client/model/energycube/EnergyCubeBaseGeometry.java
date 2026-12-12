@@ -23,13 +23,12 @@ import net.minecraft.client.resources.model.geometry.QuadCollection;
 import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.core.Direction;
 import net.minecraft.util.GsonHelper;
-import net.minecraft.util.context.ContextMap;
-import mekanism.port.neo.client.model.ExtendedUnbakedGeometry;
+import net.minecraft.client.resources.model.geometry.UnbakedGeometry;
 import org.joml.Matrix4fc;
 
 // Holds the unbaked quads to render
 // Other information that is stored in the unbaked model should be passed to the context map
-public class EnergyCubeBaseGeometry implements ExtendedUnbakedGeometry {
+public class EnergyCubeBaseGeometry implements UnbakedGeometry {
 
     private final UnbakedCuboidGeometry frame;
     private final Map<RelativeSide, UnbakedCuboidGeometry> leds;
@@ -51,9 +50,9 @@ public class EnergyCubeBaseGeometry implements ExtendedUnbakedGeometry {
     // - The name of the model.
     // - A ContextMap of settings provided by NeoForge and your unbaked model. See the 'NeoForgeModelProperties' class for all available properties.
     @Override
-    public QuadCollection bake(TextureSlots textureSlots, ModelBaker baker, ModelState state, ModelDebugName debugName, ContextMap additionalProperties) {
+    public QuadCollection bake(TextureSlots textureSlots, ModelBaker baker, ModelState state, ModelDebugName debugName) {
         if (!(state instanceof CubeSideModelState cubeState)) {
-            return frame.bake(textureSlots, baker, state, debugName, additionalProperties);
+            return frame.bake(textureSlots, baker, state, debugName);
         }
 
         // The builder to create the collection
@@ -62,12 +61,12 @@ public class EnergyCubeBaseGeometry implements ExtendedUnbakedGeometry {
 
         CubeSideState sideState = cubeState.state;
         if (sideState == CubeSideState.ACTIVE_LIT) {
-            builder.addAll(ledsLit.get(cubeState.side).bake(textureSlots, baker, state, debugName, additionalProperties));
+            builder.addAll(ledsLit.get(cubeState.side).bake(textureSlots, baker, state, debugName));
         } else {
-            builder.addAll(leds.get(cubeState.side).bake(textureSlots, baker, state, debugName, additionalProperties));
+            builder.addAll(leds.get(cubeState.side).bake(textureSlots, baker, state, debugName));
         }
         if (sideState != CubeSideState.INACTIVE) {
-            builder.addAll(ports.get(cubeState.side).bake(textureSlots, baker, state, debugName, additionalProperties));
+            builder.addAll(ports.get(cubeState.side).bake(textureSlots, baker, state, debugName));
         }
 
         // Create the quad collection
@@ -89,8 +88,7 @@ public class EnergyCubeBaseGeometry implements ExtendedUnbakedGeometry {
                         remapLedUVs(unlit, ledUShift, ledVShift),
                         unlit.rotation(),
                         Direction.UP,
-                        15,
-                        unlit.faceData()
+                        15
                   ))
                   .toList();
             ledsLit.put(entry.getKey(), new UnbakedCuboidGeometry(litElements));
@@ -120,9 +118,7 @@ public class EnergyCubeBaseGeometry implements ExtendedUnbakedGeometry {
                         origFace.tintIndex(),
                         origFace.texture(),
                         newUVs,
-                        origFace.rotation(),
-                        origFace.faceData(),
-                        origFace.parent()
+                        origFace.rotation()
                   );
                   //zip it back up
                   return Map.entry(faceEntry.getKey(), newFace);
@@ -170,9 +166,5 @@ public class EnergyCubeBaseGeometry implements ExtendedUnbakedGeometry {
             return parent.inverseFaceTransformation(face);
         }
 
-        @Override
-        public boolean mayApplyArbitraryRotation() {
-            return parent.mayApplyArbitraryRotation();
-        }
     }
 }
