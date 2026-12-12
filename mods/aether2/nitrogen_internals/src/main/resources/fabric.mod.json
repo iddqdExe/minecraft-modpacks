@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "nitrogen_internals",
+  "version": "${version}",
+  "name": "Nitrogen",
+  "description": "A library used for the Aether series of mods.",
+  "authors": [
+    "AlphaMode",
+    "baguchan",
+    "bconlon",
+    "Blodhgarm"
+  ],
+  "contact": {
+    "sources": "https://github.com/The-Aether-Team/Nitrogen"
+  },
+  "license": "LGPL-3.0-only",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.aetherteam.nitrogen.Nitrogen"
+    ],
+    "client": [
+      "com.aetherteam.nitrogen.client.NitrogenClient"
+    ]
+  },
+  "mixins": [
+    "nitrogen_internals.mixins.json"
+  ],
+  "accessWidener": "nitrogen_internals.classtweaker",
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "fabric-api": ">=0.169.0",
+    "java": ">=25"
+  },
+  "contributors": [
+    "Glitch (roggy666, Fabric 26.3)",
+    "iddqdExe (неофициальный порт, 12.12.2026)"
+  ]
+}

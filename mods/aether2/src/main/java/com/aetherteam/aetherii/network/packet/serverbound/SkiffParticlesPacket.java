@@ -1,0 +1,32 @@
+package com.aetherteam.aetherii.network.packet.serverbound;
+
+import com.aetherteam.aetherii.AetherII;
+import com.aetherteam.aetherii.entity.vehicle.CloudSkiff;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+
+public record SkiffParticlesPacket(int entityID) implements CustomPacketPayload {
+    public static final Type<SkiffParticlesPacket> TYPE = new Type<>(Identifier.fromNamespaceAndPath(AetherII.MODID, "skiff_particles"));
+    private static final OncePerTick LIMIT = new OncePerTick(TYPE);
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, SkiffParticlesPacket> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.INT, SkiffParticlesPacket::entityID,
+            SkiffParticlesPacket::new
+    );
+
+    @Override
+    public Type<SkiffParticlesPacket> type() {
+        return TYPE;
+    }
+
+    public static void handleServer(SkiffParticlesPacket payload, ServerPlayer player) {
+        if (player.getVehicle() instanceof CloudSkiff skiff && skiff.getId() == payload.entityID()
+                && skiff.getControllingPassenger() == player && LIMIT.accept(player)) {
+            skiff.level().broadcastEntityEvent(skiff, (byte) CloudSkiff.PARTICLE_EVENT);
+        }
+    }
+}

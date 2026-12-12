@@ -1,0 +1,32 @@
+package com.aetherteam.aetherii.network.packet.serverbound;
+
+import com.aetherteam.aetherii.AetherII;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+
+public record ClearItemPacket() implements CustomPacketPayload {
+    public static final Type<ClearItemPacket> TYPE = new Type<>(Identifier.fromNamespaceAndPath(AetherII.MODID, "clear_items"));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, ClearItemPacket> STREAM_CODEC = CustomPacketPayload.codec(ClearItemPacket::write, ClearItemPacket::decode);
+
+    public void write(RegistryFriendlyByteBuf buf) { }
+
+    public static ClearItemPacket decode(RegistryFriendlyByteBuf buf) {
+        return new ClearItemPacket();
+    }
+
+    @Override
+    public Type<ClearItemPacket> type() {
+        return TYPE;
+    }
+
+    public static void handleServer(ClearItemPacket payload, ServerPlayer player) {
+        if (player.isCreative() && player.isAlive() && player.containerMenu instanceof com.aetherteam.aetherii.inventory.menu.GuidebookEquipmentMenu menu) {
+            menu.setCarried(ItemStack.EMPTY);
+        }
+    }
+}

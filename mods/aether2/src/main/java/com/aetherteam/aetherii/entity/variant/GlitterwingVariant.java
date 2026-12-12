@@ -1,0 +1,36 @@
+package com.aetherteam.aetherii.entity.variant;
+
+import net.minecraft.core.registries.codec.RegistryCodecs;
+import com.aetherteam.aetherii.api.registries.AetherIIRegistries;
+import com.aetherteam.aetherii.data.resources.registries.AetherIIGlitterwingVariants;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.Holder;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.variant.PriorityProvider;
+import net.minecraft.world.entity.variant.SpawnCondition;
+import net.minecraft.world.entity.variant.SpawnContext;
+import net.minecraft.world.entity.variant.SpawnPrioritySelectors;
+
+import java.util.List;
+import java.util.Optional;
+
+public record GlitterwingVariant(Identifier texture, Optional<Identifier> emissiveTexture, SpawnPrioritySelectors spawnConditions, float wingXOffset, float wingZRotation) implements PriorityProvider<SpawnContext, SpawnCondition> {
+    public static final Codec<GlitterwingVariant> DIRECT_CODEC = RecordCodecBuilder.create((instance) -> instance.group(
+            Identifier.CODEC.fieldOf("texture").forGetter(GlitterwingVariant::texture),
+            Identifier.CODEC.optionalFieldOf("emissive_texture").forGetter(GlitterwingVariant::emissiveTexture),
+            SpawnPrioritySelectors.CODEC.fieldOf("spawn_conditions").fieldOf("spawn_biomes").forGetter(GlitterwingVariant::spawnConditions),
+            Codec.FLOAT.fieldOf("wing_x_offset").forGetter(GlitterwingVariant::wingXOffset),
+            Codec.FLOAT.fieldOf("wing_z_rotation").forGetter(GlitterwingVariant::wingZRotation)
+    ).apply(instance, GlitterwingVariant::new));
+    public static final StreamCodec<RegistryFriendlyByteBuf, GlitterwingVariant> DIRECT_STREAM_CODEC = ByteBufCodecs.registry(AetherIIRegistries.GLITTERWING_VARIANT);
+    public static final Codec<Holder<GlitterwingVariant>> CODEC = RegistryCodecs.holder(AetherIIRegistries.GLITTERWING_VARIANT, DIRECT_CODEC);
+    public static final StreamCodec<RegistryFriendlyByteBuf, Holder<GlitterwingVariant>> STREAM_CODEC = ByteBufCodecs.holder(AetherIIRegistries.GLITTERWING_VARIANT, DIRECT_STREAM_CODEC);
+
+    public List<Selector<SpawnContext, SpawnCondition>> selectors() {
+        return this.spawnConditions.selectors();
+    }
+}

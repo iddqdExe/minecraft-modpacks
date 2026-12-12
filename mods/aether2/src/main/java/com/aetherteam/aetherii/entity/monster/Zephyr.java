@@ -1,0 +1,362 @@
+package com.aetherteam.aetherii.entity.monster;
+
+import com.aetherteam.aetherii.AetherIITags;
+import com.aetherteam.aetherii.client.particle.AetherIIParticleTypes;
+import com.aetherteam.aetherii.client.sound.AetherIISoundEvents;
+import com.aetherteam.aetherii.effect.AetherIIMobEffects;
+import com.aetherteam.aetherii.entity.ai.controller.FlyingMoveControl;
+import com.aetherteam.aetherii.entity.ai.goal.FlyingLookGoal;
+import com.aetherteam.aetherii.entity.projectile.ZephyrWebbingBall;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.EnumSet;
+import java.util.List;
+
+public class Zephyr extends Mob implements Enemy {
+    public static int BLOW_ATTACK_EVENT = 100;
+    public static int SHOOT_ATTACK_EVENT = 101;
+
+    private static final EntityDataAccessor<Integer> DATA_PROJECTILE_CHARGE_ID = SynchedEntityData.defineId(Zephyr.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_BLOW_CHARGE_ID = SynchedEntityData.defineId(Zephyr.class, EntityDataSerializers.INT);
+
+    public AnimationState blowAnimationState = new AnimationState();
+    public AnimationState webAnimationState = new AnimationState();
+
+    public Zephyr(EntityType<? extends Zephyr> type, Level level) {
+        super(type, level);
+        this.moveControl = new FlyingMoveControl(this);
+        this.xpReward = 5;
+    }
+
+    @Override
+    protected void registerGoals() {
+        this.goalSelector.addGoal(4, new ZephyrBlowAwayGoal(this, 8));
+        this.goalSelector.addGoal(5, new ZephyrShootSnowballGoal(this, 8, 40));
+        this.goalSelector.addGoal(6, new RandomFloatAroundGoal(this));
+        this.goalSelector.addGoal(7, new FlyingLookGoal(this));
+        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true, false));
+    }
+
+    public static AttributeSupplier.Builder createMobAttributes() {
+        return Mob.createMobAttributes()
+                .add(Attributes.FOLLOW_RANGE, 30.0);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_PROJECTILE_CHARGE_ID, -40);
+        builder.define(DATA_BLOW_CHARGE_ID, -40);
+    }
+
+    public static boolean checkZephyrSpawnRules(EntityType<? extends Zephyr> zephyr, LevelAccessor level, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
+        return level.getDifficulty() != Difficulty.PEACEFUL
+                && (reason != EntitySpawnReason.NATURAL || random.nextInt(11) == 0)
+                && level.canSeeSky(pos);
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == BLOW_ATTACK_EVENT) {
+            this.webAnimationState.stop();
+            this.blowAnimationState.start(this.tickCount);
+        } else if (id == SHOOT_ATTACK_EVENT) {
+            this.blowAnimationState.stop();
+            this.webAnimationState.start(this.tickCount);
+        } else {
+            super.handleEntityEvent(id);
+        }
+    }
+
+    @Override
+    public void travel(Vec3 p_415638_) {
+        this.travelFlying(p_415638_, 0.02F);
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (this.getBlowChargeTime() >= 25 && this.getBlowChargeTime() < 50) {
+            Vec3 look = this.getViewVector(1.0F);
+            List<Entity> list = this.level().getEntities(this, this.getBoundingBox().inflate(5, 0, 5).expandTowards(0, -2, 0).move(look.scale(10.5F)), entity -> entity != this && !entity.getType().builtInRegistryHolder().is(AetherIITags.EntityTypes.ZEPHYR_BLOW_BLACKLIST));
+            list.forEach(entity -> {
+                if (entity instanceof LivingEntity livingEntity) {
+                    if (livingEntity.getItemBySlot(EquipmentSlot.FEET).is(AetherIITags.Items.SENTRY_ARMOR)) {
+                        entity.setDeltaMovement(entity.getDeltaMovement().add(look.scale(0.05F)));
+                    } else if (livingEntity.hasEffect(AetherIIMobEffects.WEBBED)) {
+                        entity.setDeltaMovement(entity.getDeltaMovement().add(look.scale(1.2F).add(0, 0.05F, 0)));
+                    } else {
+                        entity.setDeltaMovement(entity.getDeltaMovement().add(look.scale(0.2F).add(0, 0.05F, 0)));
+                    }
+                } else {
+                    entity.setDeltaMovement(entity.getDeltaMovement().add(look.scale(0.2F).add(0, 0.05F, 0)));
+                }
+            });
+
+            if (this.level().isClientSide()) {
+                this.level().addParticle(AetherIIParticleTypes.ZEPHYR_SNOWFLAKE,
+                        this.getX(), this.getY(0.45F), this.getZ(),
+                        look.x * 1.5F + this.getRandom().nextFloat() * 0.1F,
+                        look.y * 1.5F + this.getRandom().nextFloat() * 0.1F,
+                        look.z * 1.5F + this.getRandom().nextFloat() * 0.1F);
+            }
+            this.setDeltaMovement(Vec3.ZERO);
+        }
+    }
+
+    @Override
+    public int getMaxSpawnClusterSize() {
+        return 1;
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
+        return true;
+    }
+
+    public int getProjectileChargeTime() {
+        return this.getEntityData().get(DATA_PROJECTILE_CHARGE_ID);
+    }
+
+    public void setProjectileChargeTime(int chargeTime) {
+        this.getEntityData().set(DATA_PROJECTILE_CHARGE_ID, chargeTime);
+    }
+
+    public int getBlowChargeTime() {
+        return this.getEntityData().get(DATA_BLOW_CHARGE_ID);
+    }
+
+    public void setBlowChargeTime(int chargeTime) {
+        this.getEntityData().set(DATA_BLOW_CHARGE_ID, chargeTime);
+    }
+
+    @Override
+    protected float getSoundVolume() {
+        return 3.0F;
+    }
+
+    @Override
+    public int getAmbientSoundInterval() {
+        return 450;
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return AetherIISoundEvents.ENTITY_ZEPHYR_AMBIENT;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource damageSource) {
+        return AetherIISoundEvents.ENTITY_ZEPHYR_HURT;
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return AetherIISoundEvents.ENTITY_ZEPHYR_DEATH;
+    }
+
+    @Override
+    public boolean onClimbable() {
+        return false;
+    }
+
+    protected static class ZephyrBlowAwayGoal extends Goal {
+        private final Zephyr zephyr;
+        private final float attackThreshold;
+        private final float attackThresholdSqr;
+        private LivingEntity trackedTarget;
+
+        public ZephyrBlowAwayGoal(Zephyr zephyr, float attackThreshold) {
+            this.zephyr = zephyr;
+            this.attackThreshold = attackThreshold;
+            this.attackThresholdSqr = attackThreshold * attackThreshold;
+        }
+
+        @Override
+        public boolean canUse() {
+            return this.zephyr.getTarget() != null && this.zephyr.getTarget().isAlive() && this.zephyr.distanceToSqr(this.zephyr.getTarget()) < this.attackThresholdSqr && this.zephyr.getProjectileChargeTime() == -40;
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.trackedTarget != null && this.zephyr.getProjectileChargeTime() == -40;
+        }
+
+        @Override
+        public void start() {
+            this.zephyr.setBlowChargeTime(-40);
+            this.trackedTarget = this.zephyr.getTarget();
+        }
+
+        @Override
+        public void stop() {
+            this.zephyr.setBlowChargeTime(-40);
+            this.trackedTarget = null;
+        }
+
+        @Override
+        public void tick() {
+            if (this.trackedTarget != null) {
+                boolean canSee = this.zephyr.hasLineOfSight(this.trackedTarget);
+
+                this.zephyr.setBlowChargeTime(this.zephyr.getBlowChargeTime() + 1);
+
+                if (this.zephyr.distanceTo(this.trackedTarget) < this.attackThreshold) {
+                    double d0 = this.zephyr.getX() + (this.zephyr.getRandom().nextFloat() * 2.0F - 1.0F) * 4.0F;
+                    double d2 = this.zephyr.getZ() + (this.zephyr.getRandom().nextFloat() * 2.0F - 1.0F) * 4.0F;
+                    this.zephyr.getMoveControl().setWantedPosition(d0, this.trackedTarget.getY(), d2, 0.1);
+                }
+
+                if (this.zephyr.getBlowChargeTime() == 1) {
+                    this.zephyr.level().broadcastEntityEvent(this.zephyr, (byte) BLOW_ATTACK_EVENT);
+
+                } else if (this.zephyr.getBlowChargeTime() == 10) {
+                    if (this.zephyr.getAmbientSound() != null) {
+                        this.zephyr.playSound(this.zephyr.getAmbientSound(), this.zephyr.getSoundVolume(), (this.zephyr.getRandom().nextFloat() - this.zephyr.getRandom().nextFloat()) * 0.2F + 1.0F);
+                    }
+                }  else if (this.zephyr.getBlowChargeTime() == 60) {
+                    this.zephyr.setBlowChargeTime(-40);
+
+                    if (!canSee || this.zephyr.getTarget() == null || !this.zephyr.getTarget().isAlive() || this.zephyr.distanceToSqr(this.trackedTarget) >= this.attackThresholdSqr) {
+                        this.trackedTarget = null;
+                    }
+                }
+            }
+        }
+    }
+
+    protected static class ZephyrShootSnowballGoal extends Goal {
+        private final Zephyr zephyr;
+        private final float attackThresholdSqr;
+        private final float attackFarLimitSqr;
+        private LivingEntity trackedTarget;
+
+        public ZephyrShootSnowballGoal(Zephyr zephyr, float attackThreshold, float attackFarLimit) {
+            this.zephyr = zephyr;
+            this.attackThresholdSqr = attackThreshold * attackThreshold;
+            this.attackFarLimitSqr = attackFarLimit * attackFarLimit;
+        }
+
+        @Override
+        public boolean canUse() {
+            return this.zephyr.getTarget() != null && this.zephyr.getTarget().isAlive() && this.zephyr.distanceToSqr(this.zephyr.getTarget()) >= this.attackThresholdSqr && this.zephyr.distanceToSqr(this.zephyr.getTarget()) < this.attackFarLimitSqr && this.zephyr.getBlowChargeTime() == -40 && !this.zephyr.getTarget().hasEffect(AetherIIMobEffects.WEBBED);
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return this.trackedTarget != null && this.zephyr.getBlowChargeTime() == -40;
+        }
+
+        @Override
+        public void start() {
+            this.zephyr.setProjectileChargeTime(-40);
+            this.trackedTarget = this.zephyr.getTarget();
+        }
+
+        @Override
+        public void stop() {
+            this.zephyr.setProjectileChargeTime(-40);
+            this.trackedTarget = null;
+        }
+
+        @Override
+        public void tick() {
+            if (this.trackedTarget != null) {
+                this.zephyr.setProjectileChargeTime(this.zephyr.getProjectileChargeTime() + 1);
+
+                if (this.zephyr.distanceToSqr(this.trackedTarget) < this.attackThresholdSqr) {
+                    double d0 = this.zephyr.getX() + (this.zephyr.getRandom().nextFloat() * 2.0F - 1.0F) * 16.0F;
+                    double d1 = this.zephyr.getY() + (this.zephyr.getRandom().nextFloat() * 2.0F - 1.0F) * 16.0F;
+                    double d2 = this.zephyr.getZ() + (this.zephyr.getRandom().nextFloat() * 2.0F - 1.0F) * 16.0F;
+                    this.zephyr.getMoveControl().setWantedPosition(d0, d1, d2, 1.0);
+                }
+
+                if (this.zephyr.getProjectileChargeTime() == 10) {
+                    if (this.zephyr.getAmbientSound() != null) {
+                        this.zephyr.playSound(this.zephyr.getAmbientSound(), this.zephyr.getSoundVolume(), (this.zephyr.getRandom().nextFloat() - this.zephyr.getRandom().nextFloat()) * 0.2F + 1.0F);
+                    }
+                } else if (this.zephyr.getProjectileChargeTime() == 13) {
+                    this.zephyr.level().broadcastEntityEvent(this.zephyr, (byte) SHOOT_ATTACK_EVENT);
+
+                } else if (this.zephyr.getProjectileChargeTime() == 20) {
+                    Vec3 look = this.zephyr.getViewVector(1.0F);
+                    double accelX = this.trackedTarget.getX() - (this.zephyr.getX() + look.x() * 1.5);
+                    double accelY = this.trackedTarget.getY() - (this.zephyr.getY() + 0.35);
+                    double accelZ = this.trackedTarget.getZ() - (this.zephyr.getZ() + look.z() * 1.5);
+                    this.zephyr.playSound(AetherIISoundEvents.ENTITY_ZEPHYR_SHOOT, this.zephyr.getSoundVolume(), (this.zephyr.getRandom().nextFloat() - this.zephyr.getRandom().nextFloat()) * 0.2F + 1.0F);
+                    ZephyrWebbingBall snowball = new ZephyrWebbingBall(this.zephyr.level(), this.zephyr, accelX, accelY, accelZ);
+                    snowball.setPos(this.zephyr.getX() + look.x() * 1.55, this.zephyr.getY() + 0.35, this.zephyr.getZ() + look.z() * 1.55);
+                    this.zephyr.level().addFreshEntity(snowball);
+                    this.zephyr.setProjectileChargeTime(-40);
+
+                    if (!this.zephyr.hasLineOfSight(this.trackedTarget)
+                            || this.zephyr.getTarget() == null
+                            || !this.zephyr.getTarget().isAlive()
+                            || this.zephyr.distanceToSqr(this.trackedTarget) < this.attackThresholdSqr
+                            || this.zephyr.distanceToSqr(this.zephyr.getTarget()) >= this.attackFarLimitSqr
+                            || this.zephyr.getTarget().hasEffect(AetherIIMobEffects.WEBBED)) {
+                        this.trackedTarget = null;
+                    }
+                }
+            }
+        }
+    }
+
+    public static class RandomFloatAroundGoal extends Goal {
+        private final Zephyr flyer;
+
+        public RandomFloatAroundGoal(Zephyr zephyr) {
+            flyer = zephyr;
+            setFlags(EnumSet.of(Flag.MOVE));
+        }
+
+        @Override
+        public boolean canUse() {
+            return FlyingMoveControl.needsCourse(flyer);
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return false;
+        }
+
+        @Override
+        public void start() {
+            var target = flyer.getTarget();
+            var rng = flyer.getRandom();
+            if (target == null) {
+                var point = flyer.position().offsetRandom(rng, 32);
+                flyer.getMoveControl().setWantedPosition(point.x, point.y, point.z, 1);
+                return;
+            }
+            boolean circle = flyer.getProjectileChargeTime() == -40 && rng.nextInt(6) > 0;
+            circle |= target.hasEffect(AetherIIMobEffects.WEBBED);
+            if (!circle && flyer.getBlowChargeTime() != -40) return;
+            var point = target.position().offsetRandom(rng, circle ? 12 : 24);
+            double y = target.getY() + (rng.nextFloat() - 0.5f) * (circle ? 2 : 12);
+            flyer.getMoveControl().setWantedPosition(point.x, y, point.z, circle ? 1 : 1.5);
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+    }
+}

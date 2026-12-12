@@ -1,0 +1,302 @@
+package com.aetherteam.aetherii.entity.vehicle;
+
+import com.aetherteam.aetherii.block.EntityFrictionBlock;
+import com.aetherteam.aetherii.AetherIITags;
+import com.aetherteam.aetherii.block.natural.AercloudBlock;
+import com.aetherteam.aetherii.client.particle.AetherIIParticleTypes;
+import com.aetherteam.aetherii.entity.AetherIIDataSerializers;
+import com.aetherteam.aetherii.entity.passive.Sheepuff;
+import com.aetherteam.aetherii.item.AetherIIItems;
+import com.aetherteam.aetherii.mixin.mixins.common.accessor.AbstractBoatAccessor;
+import com.aetherteam.aetherii.network.packet.serverbound.SkiffParticlesPacket;
+import com.aetherteam.aetherii.network.packet.serverbound.SkiffSteeringPacket;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.ByIdMap;
+import net.minecraft.util.Mth;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.LilyPadBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.BooleanOp;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import com.aetherteam.aetherii.network.AetherIIPackets;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.function.IntFunction;
+
+public class CloudSkiff extends AbstractBoat implements RiderSitContext {
+    public static int UNFOLD_EVENT = 99;
+    public static int FOLD_EVENT = 100;
+    public static int PARTICLE_EVENT = 101;
+
+    protected static final EntityDataAccessor<Boolean> DATA_ANIMATE_UNFOLD = SynchedEntityData.defineId(CloudSkiff.class, EntityDataSerializers.BOOLEAN);
+    protected static final EntityDataAccessor<Integer> DATA_FOLD_START_TICK = SynchedEntityData.defineId(CloudSkiff.class, EntityDataSerializers.INT);
+    protected static final EntityDataAccessor<SteeringState> DATA_STEERING_STATE = SynchedEntityData.defineId(CloudSkiff.class, AetherIIDataSerializers.CLOUD_SKIFF_STEERING_STATE);
+    public AnimationState unfoldAnimationState = new AnimationState();
+    public AnimationState foldAnimationState = new AnimationState();
+    public float steering = 0.0F;
+    public float steeringO = 0.0F;
+    public float wingLift = 0.0F;
+    public float wingLiftO = 0.0F;
+
+    public CloudSkiff(EntityType<CloudSkiff> entityType, Level level) {
+        super(entityType, level, () -> AetherIIItems.CLOUD_SKIFF);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_ANIMATE_UNFOLD, false);
+        builder.define(DATA_FOLD_START_TICK, 0);
+        builder.define(DATA_STEERING_STATE, SteeringState.NONE);
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == UNFOLD_EVENT) {
+            this.unfoldAnimationState.start(this.tickCount);
+        } else if (id == FOLD_EVENT) {
+            this.foldAnimationState.start(this.tickCount);
+        } else if (id == PARTICLE_EVENT) {
+            this.spawnRudderParticles();
+        } else {
+            super.handleEntityEvent(id);
+        }
+    }
+
+    @Override
+    public void tick() {
+        if (this.level() instanceof ServerLevel serverLevel) {
+            if (!(this.getControllingPassenger() instanceof Player)) this.setSteeringState(SteeringState.NONE);
+            if (this.animateUnfold()) {
+                serverLevel.broadcastEntityEvent(this, (byte) UNFOLD_EVENT);
+                this.setAnimateUnfold(false);
+            }
+            if (this.getFoldStartTick() > 0 && this.tickCount > this.getFoldStartTick() + 10) {
+                super.destroy(serverLevel, this.getDropItem());
+            }
+        }
+        AbstractBoatAccessor accessor = (AbstractBoatAccessor) this;
+        if (this.getControllingPassenger() instanceof Player || !this.level().isClientSide()) {
+            if (this.getInBlockState().is(AetherIITags.Blocks.AERCLOUDS)) {
+                this.setDeltaMovement(new Vec3(this.getDeltaMovement().x(), 0.2F, this.getDeltaMovement().z()));
+            } else if (this.getBlockStateOn().is(AetherIITags.Blocks.AERCLOUDS) && this.getBlockStateOn().getBlock() instanceof AercloudBlock aercloudBlock) {
+                aercloudBlock.runAercloudEffect(this.getBlockStateOn(), this.level(), this.getOnPos(), this);
+            }
+        }
+        super.tick();
+
+        if (this.level().isClientSide()) {
+            SteeringState clientState = SteeringState.NONE;
+            if (accessor.aether$getInputRight()) {
+                clientState = SteeringState.RIGHT;
+            } else if (accessor.aether$getInputLeft()) {
+                clientState = SteeringState.LEFT;
+            }
+            if (clientState != this.getSteeringState() && this.getControllingPassenger() instanceof Player driver && driver.isLocalPlayer()) {
+                AetherIIPackets.sendToServer(new SkiffSteeringPacket(this.getId(), clientState));
+            }
+
+            this.steeringO = this.steering;
+            switch (this.getSteeringState()) {
+                case RIGHT -> {
+                    this.steering = Math.clamp(this.steering - 3, -45.0F, 45.0F);
+                }
+                case LEFT -> {
+                    this.steering = Math.clamp(this.steering + 3, -45.0F, 45.0F);
+                }
+                case NONE -> {
+                    if (this.steering > 0) {
+                        this.steering--;
+                    } else if (this.steering < 0) {
+                        this.steering++;
+                    }
+                }
+            }
+        }
+
+        this.wingLiftO = this.wingLift;
+        if (accessor.callGetStatus() == Status.IN_AIR || accessor.callGetStatus() == Status.UNDER_WATER) {
+            this.wingLift = Mth.lerp(0.1F, this.wingLift, -0.2618F * Mth.RAD_TO_DEG);
+        } else {
+            this.wingLift = Mth.lerp(0.25F, this.wingLift, 0.0F);
+        }
+
+        if (this.level().isClientSide()) {
+            if (accessor.aether$getInputUp() || accessor.aether$getInputRight() || accessor.aether$getInputLeft()) {
+                AetherIIPackets.sendToServer(new SkiffParticlesPacket(this.getId()));
+            }
+        }
+    }
+
+    private void spawnRudderParticles() {
+        Vec3 particleOffset = new Vec3(0.0, 0.0, -1.1).yRot(-this.getYRot() * Mth.DEG_TO_RAD);
+        Vec3 vec3 = this.getDeltaMovement();
+
+        if (this.isInWater()) {
+            ParticleOptions splashParticle = ParticleTypes.SPLASH;
+            if (this.level() instanceof ClientLevel clientLevel && clientLevel.getBiome(this.blockPosition()).is(AetherIITags.Biomes.THE_AETHER)) {
+                splashParticle = AetherIIParticleTypes.SPLASH;
+            }
+            for (int i = 0; i < 20; i++) {
+                this.level().addParticle(splashParticle, this.position().x() + particleOffset.x(), this.position().y(), this.position().z() + particleOffset.z(), vec3.x * -4.0, 1.5, vec3.z * -4.0);
+            }
+        } else {
+            BlockPos pos = this.getOnPosLegacy();
+            BlockState state = this.level().getBlockState(pos);
+            this.level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, state), this.position().x() + particleOffset.x(), this.position().y(), this.position().z() + particleOffset.z(), vec3.x * -4.0, 1.5, vec3.z * -4.0);
+        }
+    }
+
+    @Override
+    protected void destroy(ServerLevel level, DamageSource damageSource) {
+        this.setFoldStartTick(this.tickCount);
+        level.broadcastEntityEvent(this, (byte) FOLD_EVENT);
+    }
+
+    @Override
+    public float getGroundFriction() {
+        AABB bounds = this.getBoundingBox();
+        AABB expandedBounds = new AABB(bounds.minX, bounds.minY - 0.001, bounds.minZ, bounds.maxX, bounds.minY, bounds.maxZ);
+        int minX = Mth.floor(expandedBounds.minX) - 1;
+        int maxX = Mth.ceil(expandedBounds.maxX) + 1;
+        int minY = Mth.floor(expandedBounds.minY) - 1;
+        int maxY = Mth.ceil(expandedBounds.maxY) + 1;
+        int minZ = Mth.floor(expandedBounds.minZ) - 1;
+        int maxZ = Mth.ceil(expandedBounds.maxZ) + 1;
+        VoxelShape expandedShape = Shapes.create(expandedBounds);
+        float friction = 0.0F;
+        int amount = 0;
+        BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos();
+
+        for (int x = minX; x < maxX; ++x) {
+            for (int z = minZ; z < maxZ; ++z) {
+                int horizontal = (x != minX && x != maxX - 1 ? 0 : 1) + (z != minZ && z != maxZ - 1 ? 0 : 1);
+                if (horizontal != 2) {
+                    for (int y = minY; y < maxY; ++y) {
+                        if (horizontal <= 0 || y != minY && y != maxY - 1) {
+                            mutablePos.set(x, y, z);
+                            BlockState blockState = this.level().getBlockState(mutablePos);
+                            if (!(blockState.getBlock() instanceof LilyPadBlock) && Shapes.joinIsNotEmpty(blockState.getCollisionShape(this.level(), mutablePos, CollisionContext.of(this)).move(mutablePos), expandedShape, BooleanOp.AND)) {
+                                friction += EntityFrictionBlock.friction(blockState, this.level(), mutablePos, this);
+                                ++amount;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return friction / (float) amount;
+    }
+
+    @Override
+    protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float partialTick) {
+        float z = this.getSinglePassengerXOffset();
+        int i = this.getPassengers().indexOf(passenger);
+        if (i == 0) {
+            return new Vec3(0.0F, this.rideHeight(dimensions) + passenger.getVehicleAttachmentPoint(this).y(), z - 0.125F).yRot(-this.getYRot() * Mth.DEG_TO_RAD);
+        } else {
+            return new Vec3(0.0F, this.rideHeight(dimensions), z + 0.55F).yRot(-this.getYRot() * Mth.DEG_TO_RAD);
+        }
+    }
+
+    @Override
+    protected double rideHeight(EntityDimensions entityDimensions) {
+        return entityDimensions.height();
+    }
+
+    @Override
+    public boolean shouldRiderSit(Entity vehicle, LivingEntity passenger) {
+        int i = this.getPassengers().indexOf(passenger);
+        return i != 0;
+    }
+
+    @Override
+    public Vec3 getDismountLocationForPassenger(LivingEntity livingEntity) {
+        return this.position().add(0, 0.25, 0);
+    }
+
+    @Nullable
+    @Override
+    protected SoundEvent getPaddleSound() {
+        AbstractBoatAccessor accessor = (AbstractBoatAccessor) this;
+        if (accessor.callGetStatus() == Status.ON_LAND && !this.getBlockStateOn().is(AetherIITags.Blocks.AERCLOUDS)) {
+            return super.getPaddleSound();
+        }
+        return null;
+    }
+
+    @Override
+    public Vec3 getLeashOffset() {
+        return new Vec3(0.0F, 0.88F * this.getBbHeight(), 0.57F * this.getBbWidth());
+    }
+
+    @Override
+    public Vec3[] getQuadLeashOffsets() {
+        return Leashable.createQuadLeashOffsets(this, 0.0F, 0.57F, 0.382, 0.88);
+    }
+
+    @Override
+    public boolean isPickable() {
+        return this.getFoldStartTick() == 0;
+    }
+
+    public boolean animateUnfold() {
+        return this.getEntityData().get(DATA_ANIMATE_UNFOLD);
+    }
+
+    public void setAnimateUnfold(boolean animate) {
+        this.getEntityData().set(DATA_ANIMATE_UNFOLD, animate);
+    }
+
+    public int getFoldStartTick() {
+        return this.getEntityData().get(DATA_FOLD_START_TICK);
+    }
+
+    public void setFoldStartTick(int tick) {
+        this.getEntityData().set(DATA_FOLD_START_TICK, tick);
+    }
+
+    public SteeringState getSteeringState() {
+        return this.getEntityData().get(DATA_STEERING_STATE);
+    }
+
+    public void setSteeringState(SteeringState state) {
+        this.getEntityData().set(DATA_STEERING_STATE, state);
+    }
+
+    public enum SteeringState implements StringRepresentable {
+        RIGHT,
+        LEFT,
+        NONE;
+
+        public static final IntFunction<SteeringState> BY_ORDINAL = ByIdMap.continuous(SteeringState::ordinal, SteeringState.values(), ByIdMap.OutOfBoundsStrategy.ZERO);
+        public static final StringRepresentable.EnumCodec<SteeringState> CODEC = StringRepresentable.fromEnum(SteeringState::values);
+        public static final StreamCodec<ByteBuf, SteeringState> STREAM_CODEC = ByteBufCodecs.idMapper(BY_ORDINAL, SteeringState::ordinal);
+
+        @Override
+        public String getSerializedName() {
+            return this.name();
+        }
+    }
+}

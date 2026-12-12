@@ -1,0 +1,123 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+def versions = [aether2: '26.3.0-alpha.4.2+fabric.1', nitrogen_internals: '1.3.5+fabric.26.3.1', cumulus_menus: '2.0.15+fabric.26.3.1']
+def ids = [aether2: 'aether_ii', nitrogen_internals: 'nitrogen_internals', cumulus_menus: 'cumulus_menus']
+
+allprojects {
+    apply plugin: 'net.fabricmc.fabric-loom'
+    group = 'com.aetherteam'
+    version = versions[project.name]
+    def modId = ids[project.name]
+    base.archivesName = "${modId}-fabric"
+
+    repositories {
+        exclusiveContent {
+            forRepository { maven { name = 'BlameJared'; url = 'https://maven.blamejared.com/' } }
+            filter { includeGroup 'mezz.jei'; includeGroup 'net.mezzdev.config' }
+        }
+        exclusiveContent {
+            forRepository { maven { name = 'Fuzs'; url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/' } }
+            filter { includeGroup 'fuzs.forgeconfigapiport' }
+        }
+        exclusiveContent {
+            forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+            filter { includeGroup 'maven.modrinth' }
+        }
+        mavenCentral()
+    }
+
+    java {
+        toolchain.languageVersion = JavaLanguageVersion.of(25)
+    }
+    if (modId != 'cumulus_menus') {
+        loom.accessWidenerPath = file("src/main/resources/${modId}.classtweaker")
+    }
+    dependencies {
+        minecraft "com.mojang:minecraft:${minecraft_version}"
+        implementation "net.fabricmc:fabric-loader:${loader_version}"
+        implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+        compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+        if (modId != 'nitrogen_internals') {
+            implementation("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${forge_config_api_port_version}") {
+                exclude group: 'net.fabricmc.fabric-api'
+            }
+        }
+        if (modId != 'cumulus_menus') {
+            compileOnly "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
+        }
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = 25
+        options.compilerArgs += ['-Xmaxerrs', '1000']
+    }
+    processResources {
+        def modVersion = project.version
+        inputs.property 'version', modVersion
+        filesMatching('fabric.mod.json') { expand(version: modVersion) }
+        exclude '.cache/**'
+    }
+    jar {
+        // Ресурсы Aether II и Nitrogen читаются из локального оригинала, включая готовые данные.
+        eachFile { entry ->
+            String path = entry.path
+            boolean menuAsset = modId == 'cumulus_menus' && path.startsWith('assets/cumulus_menus/')
+            if (path.startsWith('data/') || path.endsWith('.jar') || (path.startsWith('assets/') && !menuAsset)) {
+                throw new GradleException("Недопустимый ресурс в $modId — $path")
+            }
+        }
+        from('LICENSE.txt') { rename { "LICENSE-${modId}.txt" } }
+        from(rootProject.file('GPL-3.0.txt'))
+        manifest.attributes('Implementation-Version': project.version, 'Implementation-Vendor': 'The Aether Team / Glitch / iddqdExe')
+    }
+}
+
+dependencies {
+    implementation project(':nitrogen_internals')
+    implementation project(':cumulus_menus')
+    compileOnly "maven.modrinth:sodium:${sodium_version}"
+    testImplementation platform('org.junit:junit-bom:5.12.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    maxHeapSize = '2g'
+    if (providers.systemProperty('aether.original').isPresent()) {
+        def reference = file(providers.systemProperty('aether.original').get())
+        inputs.file(reference)
+        systemProperty 'aether.original', reference.absolutePath
+    }
+}
+
+tasks.withType(JavaExec).configureEach {
+    if (name == 'runClientGameTest') {
+        // Считать пакет для ещё не существующей сущности ошибкой теста.
+        systemProperty 'fabric.attachment.disconnect_on_unknown_targets', 'true'
+    }
+    if (name == 'runGameTest') {
+        def report = layout.buildDirectory.file('test-results/gametest/server.xml')
+        systemProperty 'fabric-api.gametest.report-file', report.get().asFile.absolutePath
+        doFirst { report.get().asFile.parentFile.mkdirs() }
+    }
+    if (providers.systemProperty('aether.original').isPresent()) {
+        systemProperty 'aether.original', file(providers.systemProperty('aether.original').get()).absolutePath
+    }
+    if (providers.systemProperty('nitrogen.offline').isPresent()) {
+        systemProperty 'nitrogen.offline', providers.systemProperty('nitrogen.offline').get()
+    }
+}
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'aether_ii_gametest'
+        enableGameTests = true
+        enableClientGameTests = true
+        eula = providers.gradleProperty('aether.acceptGameTestEula').map { it.toBoolean() }.getOrElse(false)
+    }
+}

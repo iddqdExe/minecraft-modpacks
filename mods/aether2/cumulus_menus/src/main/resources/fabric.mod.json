@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "cumulus_menus",
+  "version": "${version}",
+  "name": "Cumulus",
+  "description": "A library for custom menu registration.",
+  "authors": [
+    "AlphaMode",
+    "bconlon",
+    "Blodhgarm"
+  ],
+  "contributors": [
+    "The Aether Team",
+    "kingbdogz (Main Menu API)",
+    "Glitch (roggy666, Fabric 26.3)",
+    "iddqdExe (неофициальный порт, 12.12.2026)"
+  ],
+  "contact": {
+    "sources": "https://github.com/The-Aether-Team/Cumulus"
+  },
+  "license": "LGPL-3.0-only",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "com.aetherteam.cumulus.CumulusFabric"
+    ],
+    "client": [
+      "com.aetherteam.cumulus.CumulusFabric"
+    ]
+  },
+  "mixins": [
+    "cumulus_menus.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.169.0",
+    "forgeconfigapiport": "*"
+  }
+}

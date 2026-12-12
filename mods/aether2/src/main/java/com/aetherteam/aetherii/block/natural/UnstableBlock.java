@@ -1,0 +1,61 @@
+package com.aetherteam.aetherii.block.natural;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+
+public class UnstableBlock extends Block {
+    public UnstableBlock(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (random.nextInt(5) == 0) {
+            level.levelEvent(2001, pos, Block.getId(state));
+        }
+        level.removeBlock(pos, false);
+        super.tick(state, level, pos, random);
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess scheduledTickAccess, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
+        if (neighborState.is(Blocks.AIR)) {
+            scheduledTickAccess.scheduleTick(pos, this, 1);
+        }
+        return super.updateShape(state, level, scheduledTickAccess, pos, direction, neighborPos, neighborState, random);
+    }
+
+    @Override
+    public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
+        if (entity instanceof Player player && !player.isCrouching()) {
+            if (entity.tickCount % 5 == 0) {
+                level.levelEvent(2001, pos, Block.getId(state));
+            }
+            level.scheduleTick(pos, this, 20);
+        }
+        super.stepOn(level, pos, state, entity);
+    }
+
+    @Override
+    protected void onProjectileHit(Level level, BlockState state, BlockHitResult hit, Projectile projectile) {
+        if (projectile.is(EntityTypeTags.IMPACT_PROJECTILES)) {
+            BlockPos pos = hit.getBlockPos();
+            level.levelEvent(2001, pos, Block.getId(state));
+            level.scheduleTick(pos, this, 2);
+        }
+        super.onProjectileHit(level, state, hit, projectile);
+    }
+}

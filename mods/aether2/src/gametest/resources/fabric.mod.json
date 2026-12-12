@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "aether_ii_gametest",
+  "version": "1.0.0",
+  "name": "Aether II GameTests",
+  "environment": "*",
+  "mixins": ["aether_ii_gametest.mixins.json"],
+  "license": "LGPL-3.0-only",
+  "entrypoints": {
+    "fabric-gametest": [
+      "com.aetherteam.aetherii.gametest.ArkeniumForgeGameTests",
+      "com.aetherteam.aetherii.gametest.GuidebookGameTests",
+      "com.aetherteam.aetherii.gametest.ShieldGameTests",
+      "com.aetherteam.aetherii.gametest.NetworkGameTests",
+      "com.aetherteam.aetherii.gametest.AetherMechanicsGameTests",
+      "com.aetherteam.aetherii.gametest.TerrainGameTests",
+      "com.aetherteam.aetherii.gametest.LakeGameTests",
+      "com.aetherteam.aetherii.gametest.InteractionGameTests",
+      "com.aetherteam.aetherii.gametest.PastureGameTests",
+      "com.aetherteam.aetherii.gametest.FlightGameTests",
+      "com.aetherteam.aetherii.block.portal.PortalEffectsTests",
+      "com.aetherteam.aetherii.gametest.AetherDataGameTests"
+    ],
+    "fabric-client-gametest": [
+      "com.aetherteam.aetherii.gametest.client.AetherClientGameTest",
+      "com.aetherteam.aetherii.gametest.client.AetherMultiplayerGameTest"
+    ]
+  },
+  "depends": {
+    "aether_ii": "*"
+  }
+}
