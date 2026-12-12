@@ -57,6 +57,7 @@ public class SharedLivesGameTest {
 		var sequence = test.startSequence();
 		rescueAndTimeout(sequence);
 		rejoinDuringKnockout(sequence);
+		sameTickDeathAndLateRescue(sequence);
 		lastLives(sequence);
 		sequence.thenSucceed();
 	}
@@ -118,6 +119,31 @@ public class SharedLivesGameTest {
 		}).thenExecuteAfter(3, () -> {
 			test.assertFalse(patient.isSpectator(), "Игрок выбрал возрождение");
 			pool(2, "Отказ от спасения после перезахода");
+		});
+	}
+
+	private void sameTickDeathAndLateRescue(GameTestSequence sequence) {
+		sequence.thenExecute(() -> {
+			patient.snapTo(partner.getX() + 1, partner.getY(), partner.getZ());
+			knockOut();
+		}).thenExecuteAfter(1198, () -> {
+			// Доводим Smithing до конца отсчёта и убиваем наблюдателя до следующего тика датапака.
+			test.assertTrue(Crawling.active(patient), "Отсчёт ещё идёт");
+			for (int i = 0; i < 5 && Crawling.active(patient); i++) Crawling.tick(patient);
+			test.assertTrue(patient.isSpectator(), "Таймаут с созданием тела");
+			patient.kill(test.getLevel());
+			test.assertFalse(patient.isAlive(), "Смерть в том же тике");
+		}).thenExecuteAfter(2, () -> {
+			pool(1, "Таймаут и смерть в одном тике");
+			vanillaRespawn();
+			rescue(test.findOneEntity(EntityTypes.MANNEQUIN));
+		}).thenExecuteAfter(3, () -> {
+			test.assertFalse(patient.isSpectator(), "Напарник вернул игрока после таймаута");
+			pool(1, "Позднее спасение не возвращает жизнь");
+			// Ещё одна жизнь для проверки двух последних исходов.
+			var functions = test.getLevel().getServer().getFunctions();
+			functions.execute(functions.get(Identifier.parse("sbs_lives:add")).orElseThrow(), functions.getGameLoopSender());
+			pool(2, "Подготовка к проверке последних жизней");
 		});
 	}
 
