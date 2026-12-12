@@ -1,0 +1,27 @@
+{
+  "title": "Джетпак Oritech",
+  "description": "Свобода полёта\n• Jetpack Oritech заправляется топливом, а без него тратит энергию, и даёт свободу полёта при строительстве огромных заводов!\nДля рецепта нужна Продвинутая батарея (Advanced Battery).",
+  "icon": "oritech:jetpack",
+  "sort": 140,
+  "requires": [
+    "sbs_core:era_6/oil_refinery"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "oritech:jetpack",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 40
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:cooked_porkchop",
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Никель и Магнитные катушки",
+  "description": "Сырьё электрической эры\nДобро пожаловать в эпоху энергии! Начинаем строить электрическую промышленность.\n1) Накопай Никелевую руду (она глубоко под землёй, ниже 40-го уровня) и переплавь в слитки: печь плавит её 1:1.\n2) Скрафти Магнитные катушки (Magnetic Coil) из никеля и чугуна Primity — они нужны для электромоторов и всех станков Oritech.\n3) Заодно примечай чёрные нефтяные источники — скоро займёмся нефтепереработкой!",
+  "icon": "oritech:nickel_ingot",
+  "sort": 10,
+  "requires": [
+    "sbs_core:era_5/gate"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "oritech:nickel_ingot",
+      "count": 16
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "oritech:magnetic_coil",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 35
+    }
+  ]
+}

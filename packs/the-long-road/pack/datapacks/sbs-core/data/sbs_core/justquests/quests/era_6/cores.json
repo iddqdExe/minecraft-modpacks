@@ -1,0 +1,27 @@
+{
+  "title": "Ядра машин Oritech (Core 2 → 3)",
+  "description": "Как строятся мультиблоки Oritech\nКрупные станки Oritech — литейная печь, сборщик, центрифуга, нефтезавод и большие генераторы — это МУЛЬТИБЛОКИ!\nКАК СОБИРАТЬ: поставь главный блок станка — вокруг появятся полупрозрачные подсказки. Заполни их блоками Machine Core. Чем выше тир ядер, тем больше слоёв расширителей с аддонами можно подключить к станку.\nРЕЦЕПТ НАШЕГО ДАТАПАКА: Machine Core 2 собирается вокруг Латунного корпуса Create (с медью или железом). Core 3 — из никеля и редстоуна (или из углеволокна).",
+  "icon": "oritech:machine_core_2",
+  "sort": 30,
+  "requires": [
+    "sbs_core:era_6/motor"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "oritech:machine_core_2",
+      "count": 4
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "oritech:machine_core_3",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 40
+    }
+  ]
+}

@@ -548,7 +548,7 @@ hash = "95ef9675c36f0b8db1e0095da81ee7c135d1f3095d567b9ea56497acb6fdb334"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_5/gate.json"
-hash = "8a3a22e331e5694d0b5d759ebf7e1d149180b8a2a0db80331d81ff46476fc794"
+hash = "c28caa1bc1829aa4579933cb6100f9801e385bbc73e571a21592dd20652a61c1"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_5/nether_portal.json"
@@ -573,6 +573,66 @@ hash = "dd469306058b1f43815a0ef54b948f402571fcd509190c4c2b4b70e9b11c06ba"
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_5/trains.json"
 hash = "aa904c180bbd26bfc5028cda64568673e5db19e9922c1eab23095850758418da"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/addons.json"
+hash = "e9feb0e531da3018f5cc55dba420851b08daba7fb889ae7f2f48a03868dd55eb"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/assembler.json"
+hash = "435a7913fede19e0f3f87d9c4ee5283ee2c799c3cae9fa5ae6ec45ad1806c366"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/cores.json"
+hash = "08104061f758993581f8cfb1bc84105076636c27cee3d275857eadcb4b8f21bc"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/dielectric.json"
+hash = "1e15f9c3d05524b59752411644fc03dcfccb5ff2457ae8cbb7565b365d4bb6c3"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/gate.json"
+hash = "99af62cefe6609191b013d337da18a94cd5cd48ae2b3e012f7b28030a1710517"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/jetpack.json"
+hash = "cf1faf6f2e5959d8c4f5acec10250ca0985d6c1e5cb022e4330fbfe867510816"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/motor.json"
+hash = "d08aeaa07f32de37ea0c28145a46f445b270f3e973f2bbb2cdebc5e270a089e6"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/nickel_coil.json"
+hash = "730bcd368c4b5088548dca9a3fb4d71db1eec463a70afbf5e54104f464792ae2"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/oil_refinery.json"
+hash = "bd5a67ccd172acd9a856f8c2b5c6149c0a9d0a569415dee6f391d0027c18213b"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/ore_doubling.json"
+hash = "5081d974d790f670eaeba9e2852f786af24ee57d43437fc9e6abd8793c9cf9c7"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/powah_gen.json"
+hash = "c7835e8c5c7d728a51a09c6b61e29b04bda3e493471a8dc9c5351235a1e15a60"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/powah_orb.json"
+hash = "77a5eafeefc0219070e46d5dd318345106df82b16e3c436994f071d32315d531"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/powah_tiers.json"
+hash = "df11ba903f8e58357d964eae63baa8ebea16a553e9b3fa479dc1fc4ac4d1fa55"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/pulverizer_foundry.json"
+hash = "5ee5ca7ba58ccc7b8aab93ffa1c4b879717cee603f6b435a1655f1f72a906d1b"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/unified_steel.json"
+hash = "3e6010c4d8383209bb7d9fed9fd56ec56075975c196f9196ac662aaceac9d4f1"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/recipe/diamond_from_dust.json"

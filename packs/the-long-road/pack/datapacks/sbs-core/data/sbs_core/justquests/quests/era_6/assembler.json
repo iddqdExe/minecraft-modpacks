@@ -1,0 +1,22 @@
+{
+  "title": "Сборочный комплекс (Assembler)",
+  "description": "Массовая электроника и дешёвые Моторы ×2\nПострой мультиблок Assembler (ядра машин вокруг). Для его рецепта нужен Адамантовый слиток: алмаз + никель в литейной печи.\nЗачем он важен:\n• Делает 2 Мотора Oritech из 1 Точного механизма!\n• Производит Processing Unit, сверхпроводники, пластины, флюкс-врата и батареи.",
+  "icon": "oritech:assembler",
+  "sort": 110,
+  "requires": [
+    "sbs_core:era_6/unified_steel"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "oritech:assembler",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 50
+    }
+  ]
+}

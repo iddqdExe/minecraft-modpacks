@@ -1,0 +1,37 @@
+{
+  "title": "Ступени Powah: закалённая и пламенная",
+  "description": "Генераторы и накопители мощнее\n• Закалённая (Hardened) ступень — из Заряженной стали: железо + золото в сфере энергизации.\n• Пламенная (Blazing) — из Кристаллов сполоха: 4 огненных порошка или стержень сполоха в сфере.\n• Каждая ступень собирается из предыдущей: базовый генератор → закалённый → пламенный.\nСтупени выше (ниотическая, спиритическая, нитро) и реактор Powah — следующая эпоха.",
+  "icon": "powah:crystal_blazing",
+  "sort": 70,
+  "requires": [
+    "sbs_core:era_6/powah_orb"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "powah:steel_energized",
+      "count": 16
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "powah:crystal_blazing",
+      "count": 8
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "powah:energy_cell_hardened",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 50
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:cooked_porkchop",
+      "count": 8
+    }
+  ]
+}

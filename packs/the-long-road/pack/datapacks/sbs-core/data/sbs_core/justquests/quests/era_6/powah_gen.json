@@ -1,0 +1,32 @@
+{
+  "title": "Первая электроэнергия (FE/RF)",
+  "description": "Запитываем заводы Oritech\nПострой первый генератор Powah и накопитель энергии:\n• Furnator (Basic) — сжигает уголь и любое печное топливо.\n• Альтернатива: Thermo Generator — ставь его на источник тепла (лава, магма) и подавай воду для охлаждения: энергия без топлива!\n• Energy Cell — буфер энергии. Соединяй станки кабелями Powah или Energy Pipe из Oritech.",
+  "icon": "powah:furnator_basic",
+  "sort": 50,
+  "requires": [
+    "sbs_core:era_6/dielectric"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "powah:furnator_basic",
+      "count": 1
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "powah:energy_cell_basic",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 40
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:baked_potato",
+      "count": 12
+    }
+  ]
+}

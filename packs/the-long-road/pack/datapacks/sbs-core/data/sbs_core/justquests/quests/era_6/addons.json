@@ -1,0 +1,33 @@
+{
+  "title": "Ускорение станков: Extender и Аддоны",
+  "description": "Разгон станков Oritech\nУ станков Oritech есть места для аддонов — смотри подсказки в интерфейсе машины.\nПоставь Machine Extender на такое место, а вокруг него — Speed Addon (ускорение) и Efficiency Addon (экономия энергии). Чем выше тир ядер мультиблока, тем больше слоёв расширителей.\nExtender дорогой: нужен Дуратий — платина + незеритовый слиток в литейной печи. Аддонам нужен пластик.",
+  "icon": "oritech:machine_speed_addon",
+  "sort": 130,
+  "requires": [
+    "sbs_core:era_6/assembler",
+    "sbs_core:era_6/oil_refinery"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "oritech:machine_extender",
+      "count": 2
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "oritech:machine_speed_addon",
+      "count": 1
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "oritech:machine_efficiency_addon",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 40
+    }
+  ]
+}

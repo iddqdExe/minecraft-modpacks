@@ -1,0 +1,27 @@
+{
+  "title": "Энергизирующая сфера Powah",
+  "description": "Открывает ступени Hardened и Blazing\nКАК ПОСТРОИТЬ:\n1) Поставь Energizing Orb на землю.\n2) Рядом поставь 2+ Energizing Rod, подключённых к электросети, — они сами наведутся лучом на сферу!\n3) Закидывай в сферу железный и золотой слитки → получишь 2 Заряженной стали (Energized Steel) для закалённой ступени генераторов и накопителей Powah!",
+  "icon": "powah:energizing_orb",
+  "sort": 60,
+  "requires": [
+    "sbs_core:era_6/powah_gen"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "powah:energizing_orb",
+      "count": 1
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "powah:energizing_rod_basic",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 45
+    }
+  ]
+}

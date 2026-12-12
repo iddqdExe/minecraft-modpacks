@@ -1,0 +1,49 @@
+{
+  "title": "ВРАТА ЭПОХИ 7: Индустрия",
+  "description": "Энергия освоена\nКомандный квест: прими его кнопкой в чате — засчитываются вещи любого из вас.\nТвои заводы Oritech и энергосеть Powah работают на полную мощность! Собери комплект для машин следующей эпохи: 4 Мотора Oritech, 4 Ядра 3-го тира и 4 Диэлектрических корпуса Powah.\nНаграду получит каждый, а мир перейдёт в «Эпоху 7 · Индустрия». Её главы — Mekanism и вершина Oritech и Powah — появятся в книге вместе с портом Mekanism.",
+  "icon": "oritech:machine_core_3",
+  "sort": 150,
+  "team": true,
+  "requires": [
+    "sbs_core:era_6/assembler",
+    "sbs_core:era_6/powah_tiers",
+    "sbs_core:era_6/ore_doubling"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "oritech:motor",
+      "count": 4
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "oritech:machine_core_3",
+      "count": 4
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "powah:dielectric_casing",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 60
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:cooked_beef",
+      "count": 12
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "oritech:energy_pipe",
+      "count": 32
+    },
+    {
+      "type": "justquests:command",
+      "command": "function sbs_core:era/open_7"
+    }
+  ]
+}

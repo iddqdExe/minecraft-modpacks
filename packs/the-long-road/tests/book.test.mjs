@@ -36,3 +36,37 @@ test('приветствие не приписывает другу все кв�
   assert.doesNotMatch(text('era_0/welcome'), /написал WurfilaXDD/);
   assert.match(text('era_0/welcome'), /основаны/);
 });
+
+// Глава 6 «Энергия» (эпоха 6): квесты друга по Oritech и Powah под эту сборку.
+const era6 = () => fs.readdirSync(path.join(quests, 'era_6')).map((f) => `era_6/${f.replace(/\.json$/, '')}`);
+
+test('глава 6 не ссылается на номера эпох друга (у него Oritech — эпоха 3, Mekanism — 4)', () => {
+  for (const id of era6()) assert.doesNotMatch(text(id), /Эпох[а-яё]* [34]\b/, id);
+});
+
+test('глава 6: Mekanism ещё не в сборке — о нём только врата', () => {
+  for (const id of era6().filter((q) => q !== 'era_6/gate')) assert.doesNotMatch(text(id), /Mekanism/i, id);
+});
+
+test('измельчитель — не мультиблок: ядра машин нужны литейной печи, не ему', () => {
+  assert.doesNotMatch(text('era_6/pulverizer_foundry'), /измельчител[а-яё]*[^.]*ядр/i);
+});
+
+test('джетпак без дронов: дрон-порт — эпоха 7', () => {
+  assert.doesNotMatch(text('era_6/jetpack'), /дрон/i);
+});
+
+test('руды ×2: 2 пыли с сырого металла и алмазная пыль', () => {
+  assert.match(text('era_6/ore_doubling'), /2 пыл/);
+  assert.match(text('era_6/ore_doubling'), /алмазн[а-яё]* пыл/i);
+});
+
+test('мотор руками — из чугуна и точного механизма', () => {
+  assert.match(text('era_6/motor'), /чугун/i);
+  assert.match(text('era_6/motor'), /точн[а-яё]* механизм/i);
+});
+
+test('врата 5 не обещают главу энергии «вместе с портами»: она уже в книге', () => {
+  assert.doesNotMatch(text('era_5/gate'), /появятся в книге вместе с портами/);
+  assert.match(text('era_5/gate'), /Эпох[а-яё]* 6 · Энергия/);
+});

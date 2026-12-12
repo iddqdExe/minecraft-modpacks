@@ -1,0 +1,37 @@
+{
+  "title": "Нефтепереработка: Центрифуга и НПЗ",
+  "description": "Пластик, дизель и кислота\nПострой Центрифугу (Centrifuge; для рецепта нужен Processing Unit из сборщика) и Нефтеперерабатывающий завод (Refinery).\n• Поставь модули колонны (Refinery Chamber Module) сверху на Refinery и закачай нефть — получишь тяжёлое масло, нафту, дизель и серную кислоту. Дизель — топливо для генераторов.\n• Центрифуга делает из нафты и песка полимерную смолу — переплавь её в Пластик (Plastic Sheet). Без нефти: прессованная пшеница в центрифуге с водой тоже даёт сырьё для пластика.",
+  "icon": "oritech:refinery",
+  "sort": 120,
+  "requires": [
+    "sbs_core:era_6/assembler"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "oritech:centrifuge",
+      "count": 1
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "oritech:refinery",
+      "count": 1
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "oritech:plastic_sheet",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 50
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:baked_potato",
+      "count": 12
+    }
+  ]
+}

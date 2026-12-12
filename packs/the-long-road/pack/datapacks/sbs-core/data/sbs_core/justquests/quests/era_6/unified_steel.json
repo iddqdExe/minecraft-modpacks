@@ -1,0 +1,27 @@
+{
+  "title": "Сталь Oritech",
+  "description": "Сталь — только в литейной печи\nЗагрузи в Литейную печь (Foundry) Железный слиток + Угольную пыль (уголь из измельчителя) → получишь Стальной слиток!\nВ верстаке сталь не делается — это правило нашего датапака. Сталь нужна сборщику, центрифуге, нефтезаводу и аддонам.",
+  "icon": "oritech:steel_ingot",
+  "sort": 100,
+  "requires": [
+    "sbs_core:era_6/pulverizer_foundry"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "oritech:steel_ingot",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 40
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:cooked_beef",
+      "count": 8
+    }
+  ]
+}
