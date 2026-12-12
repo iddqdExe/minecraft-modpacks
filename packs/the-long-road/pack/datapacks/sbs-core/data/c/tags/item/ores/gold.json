@@ -1,0 +1,6 @@
+{
+  "replace": true,
+  "values": [
+    "#sbs_core:overworld_gold_ores"
+  ]
+}

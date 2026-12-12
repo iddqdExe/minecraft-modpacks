@@ -35,6 +35,10 @@ hash = "44d490da6fb9fcd6f464a6f69b7ee6cfcb3365ab9893dfeb6ac5c6f7771801b6"
 metafile = true
 
 [[files]]
+file = "datapacks/sbs-core/data/c/tags/item/ores/gold.json"
+hash = "7b9e9bc07dbeb671ea4a25196417104eda04e553558a73df761a8fb20085df8a"
+
+[[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/asurine.json"
 hash = "e40e641cdaa6e3bf29e8b11311e73776df0dd941097e69b7986067527b423ede"
 
