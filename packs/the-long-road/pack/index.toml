@@ -1148,7 +1148,7 @@ hash = "ecc5c3919732a5edc54e60cf524ce499d3a1a2aa40a5252037a179baface8ae5"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_9/upgrade.json"
-hash = "03a2f59fef02735ee28359009ad946c351c8207eda25e6306dd5dff776f5cfa2"
+hash = "704dec00b4ac7caeac25245679d99489b2d8710849fb47a08530f2e0ff806e52"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/predicate/era_7/five.json"
