@@ -81,7 +81,14 @@ public class AetherClientGameTest implements FabricClientGameTest {
                 var player = s.getPlayerList().getPlayers().getFirst();
                 check(player.level() == s.getLevel(AETHER_HOLY_ISLES_LEVEL), "Сервер остался в исходном мире");
             });
-            connection.waitForChunksRender(1800);
+            // Ждём загрузку чанка с выходом и видимые секции независимо от отрисовки дальних чанков.
+            context.waitFor(mc -> mc.level != null && mc.level.dimension() == AETHER_HOLY_ISLES_LEVEL
+                    && mc.player != null && mc.level.hasChunkAt(mc.player.blockPosition())
+                    && !mc.levelRenderer.visibleSections().isEmpty()
+                    && BlockPos.betweenClosedStream(mc.player.blockPosition().offset(-2, -2, -2),
+                            mc.player.blockPosition().offset(2, 2, 2))
+                    .anyMatch(pos -> mc.level.getBlockState(pos).is(AetherIIBlocks.AETHER_PORTAL)), 600);
+            context.waitTicks(20);
             context.takeScreenshot("aether-holy-isles");
 
             server.runOnServer(s -> {

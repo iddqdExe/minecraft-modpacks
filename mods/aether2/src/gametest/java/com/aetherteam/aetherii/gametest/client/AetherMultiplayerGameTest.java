@@ -7,6 +7,7 @@ import com.aetherteam.aetherii.item.AetherIIItems;
 import com.aetherteam.aetherii.network.packet.clientbound.ClientGrabItemPacket;
 import com.aetherteam.aetherii.network.packet.clientbound.DataMapSyncPacket;
 import com.aetherteam.aetherii.network.packet.serverbound.OpenGuidebookPacket;
+import fuzs.forgeconfigapiport.fabric.impl.handler.ServerLifecycleHandler;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestDedicatedServerConnection;
@@ -26,6 +27,10 @@ public class AetherMultiplayerGameTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext context) {
         try (TestDedicatedServerContext server = context.worldBuilder().createServer()) {
             for (int visit = 1; visit <= 2; visit++) {
+                // В ClientGameTest клиент и выделенный сервер делят один ConfigTracker.
+                // DISCONNECT выгружает SERVER-конфиги обоих. Перед повторным входом
+                // восстанавливаем их из файлов сервера для настоящего sync_config.
+                if (visit > 1) server.runOnServer(ServerLifecycleHandler::onServerStarting);
                 // Процесс общий. Сохраняем карту до JOIN, чтобы обнаружить отсутствие декодирования на клиенте.
                 var before = server.computeOnServer(s -> AMBER_HOURGLASS_FUELS.directValues());
                 try (TestDedicatedServerConnection connection = server.connect()) {
