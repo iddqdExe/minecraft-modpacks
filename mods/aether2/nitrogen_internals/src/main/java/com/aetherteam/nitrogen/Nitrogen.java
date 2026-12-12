@@ -22,7 +22,6 @@ import org.slf4j.Logger;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
-import java.util.Map;
 import java.util.UUID;
 
 public class Nitrogen implements ModInitializer {
@@ -41,6 +40,7 @@ public class Nitrogen implements ModInitializer {
         BiomeModifierManager.register();
 
         ServerLifecycleEvents.SERVER_STARTED.register(UserData.Server::initializeFromCache);
+        ServerLifecycleEvents.SERVER_STOPPED.register(UserData.Server::clearCache);
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> playerLoggedIn(handler.player));
     }
 
@@ -53,19 +53,11 @@ public class Nitrogen implements ModInitializer {
 
     public static void playerLoggedIn(ServerPlayer serverPlayer) {
         UUID uuid = serverPlayer.getGameProfile().id();
-        Map<UUID, User> userData = UserData.Server.getStoredUsers();
-        User user;
-        if (userData.containsKey(uuid)) {
-            user = userData.get(uuid);
-            if (user != null && user.getRenewalDate() != null && isAfterRenewalTime(user)) {
-                UserData.Server.sendUserRequest(serverPlayer.level().getServer(), serverPlayer, uuid);
-            } else {
-                if (ServerPlayNetworking.canSend(serverPlayer, UpdateUserInfoPacket.TYPE)) {
-                    ServerPlayNetworking.send(serverPlayer, new UpdateUserInfoPacket(user));
-                }
-            }
-        } else {
+        User user = UserData.Server.getStoredUser(uuid);
+        if (user == null || (user.getRenewalDate() != null && isAfterRenewalTime(user))) {
             UserData.Server.sendUserRequest(serverPlayer.level().getServer(), serverPlayer, uuid);
+        } else if (ServerPlayNetworking.canSend(serverPlayer, UpdateUserInfoPacket.TYPE)) {
+            ServerPlayNetworking.send(serverPlayer, new UpdateUserInfoPacket(user));
         }
     }
 

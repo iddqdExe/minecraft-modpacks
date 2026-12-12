@@ -2,11 +2,11 @@ package com.aetherteam.nitrogen.api.users;
 
 import com.aetherteam.nitrogen.Nitrogen;
 import com.aetherteam.nitrogen.network.packet.clientbound.UpdateUserInfoPacket;
+import com.google.common.base.Ticker;
 import com.google.common.collect.ImmutableMap;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,8 +19,9 @@ import java.time.Duration;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 
-public final class UserData { //TODO VERIFY
+public final class UserData {
     public static class Client {
         private static User CLIENT_USER;
 
@@ -43,6 +44,7 @@ public final class UserData { //TODO VERIFY
 
     public static class Server {
         private static final Map<UUID, User> STORED_USERS = new HashMap<>();
+        private static volatile SupporterDirectory directory;
 
         /**
          * Initializes data to {@link Server#STORED_USERS} from the data stored in the world files.
@@ -52,6 +54,17 @@ public final class UserData { //TODO VERIFY
         public static void initializeFromCache(MinecraftServer server) {
             STORED_USERS.clear();
             STORED_USERS.putAll(getSavedMap(server));
+            directory = new SupporterDirectory(Ticker.systemTicker(), SupporterService::fetch);
+        }
+
+        public static void clearCache(MinecraftServer server) {
+            directory = null;
+            STORED_USERS.clear();
+        }
+
+        public static boolean allowRefresh(UUID uuid) {
+            var current = directory;
+            return current != null && current.allowRefresh(uuid);
         }
 
         /**
@@ -62,127 +75,110 @@ public final class UserData { //TODO VERIFY
          * @param uuid         The {@link UUID} to query with.
          */
         public static void sendUserRequest(MinecraftServer server, ServerPlayer serverPlayer, UUID uuid) {
-            if (Boolean.getBoolean("nitrogen.offline") || net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("aether_ii_gametest")) {
-                return;
-            }
-            HttpClient client = HttpClient.newBuilder()
-                .version(HttpClient.Version.HTTP_1_1)
-                .followRedirects(HttpClient.Redirect.NORMAL)
-                .connectTimeout(Duration.ofSeconds(20))
-                .build();
-            HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create("https://raw.githubusercontent.com/The-Aether-Team/.github/main/supporters/database.json"))
-                .timeout(Duration.ofMinutes(2))
-                .header("Content-Type", "application/json")
-                .build();
-            client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
-                .thenAccept(response -> {
-                    if (response.statusCode() != 200) return;
-                    server.execute(() -> {
-                        if (server.getPlayerList().getPlayer(uuid) != serverPlayer) return;
-                        try {
-                            parseUserData(server, serverPlayer, uuid, response.body());
-                        } catch (RuntimeException error) {
-                            Nitrogen.LOGGER.warn("Invalid supporter data", error);
-                        }
-                    });
-                }).exceptionally(error -> {
-                    Nitrogen.LOGGER.debug("Unable to fetch supporter data", error);
-                    return null;
+            var current = directory;
+            if (current == null || !serverPlayer.getGameProfile().id().equals(uuid)) return;
+            current.lookup(uuid).thenAccept(result -> result.ifPresent(entry -> {
+                if (current != directory) return;
+                server.execute(() -> {
+                    if (current != directory || server.getPlayerList().getPlayer(uuid) != serverPlayer) return;
+                    try {
+                        parseUserData(server, serverPlayer, uuid, entry);
+                    } catch (RuntimeException error) {
+                        Nitrogen.LOGGER.warn("Invalid supporter data", error);
+                    }
                 });
+            }));
         }
 
-        /**
-         * Parse the response from the Patreon database.
-         *
-         * @param server       The {@link MinecraftServer}.
-         * @param serverPlayer The {@link ServerPlayer} to query for.
-         * @param uuid         The {@link UUID} to query with.
-         * @param response     The database response {@link String}.
-         */
-        private static void parseUserData(MinecraftServer server, ServerPlayer serverPlayer, UUID uuid, String response) {
-            JsonElement data = JsonParser.parseString(response); // Format the response to JSON.
-            if (data != null && !data.isJsonNull() && data.isJsonArray()) {
-                JsonArray array = data.getAsJsonArray();
-                Optional<JsonElement> jsonOptional = array.asList().stream().filter((element) -> {
-                    if (element.isJsonObject()) {
-                        JsonObject entry = element.getAsJsonObject();
-                        return entry.get("uuid").getAsString().toLowerCase(Locale.ROOT).equals(uuid.toString().toLowerCase(Locale.ROOT));
-                    }
-                    return false;
-                }).findFirst();
-                if (jsonOptional.isPresent() && jsonOptional.get().isJsonObject()) {
-                    JsonObject json = jsonOptional.get().getAsJsonObject();
+        // JVM создаёт клиент только при первом разрешённом сетевом обращении.
+        private static final class SupporterService {
+            private static final HttpClient CLIENT = HttpClient.newBuilder()
+                    .version(HttpClient.Version.HTTP_1_1)
+                    .followRedirects(HttpClient.Redirect.NORMAL)
+                    .connectTimeout(Duration.ofSeconds(20))
+                    .build();
+            private static final HttpRequest REQUEST = HttpRequest.newBuilder()
+                    .uri(URI.create("https://raw.githubusercontent.com/The-Aether-Team/.github/main/supporters/database.json"))
+                    .timeout(Duration.ofSeconds(30))
+                    .header("Content-Type", "application/json")
+                    .build();
 
-                    // Attempt to parse the current Patreon tier associated with the UUID.
-                    User.Tier currentTier = null;
+            static CompletableFuture<String> fetch() {
+                return CLIENT.sendAsync(REQUEST, HttpResponse.BodyHandlers.ofString()).thenApply(response -> {
+                    if (response.statusCode() != 200) throw new IllegalStateException("Supporter HTTP " + response.statusCode());
+                    return response.body();
+                });
+            }
+        }
+
+        private static void parseUserData(MinecraftServer server, ServerPlayer serverPlayer, UUID uuid, JsonObject json) {
+            // Attempt to parse the current Patreon tier associated with the UUID.
+            User.Tier currentTier = null;
+            try {
+                JsonElement currentTierElement = json.get("currentTier");
+                if (currentTierElement != null && !currentTierElement.isJsonNull()) {
+                    int currentTierId = currentTierElement.getAsInt();
+                    if (currentTierId != -1) {
+                        currentTier = User.Tier.byId(currentTierId);
+                    }
+                }
+            } catch (NumberFormatException e) {
+                Nitrogen.LOGGER.error("Failed to get currentTier: " + e.getMessage());
+            }
+
+            // Attempt to parse the past highest Patreon tier associated with the UUID.
+            User.Tier highestPastTier = null;
+            JsonElement pastTiersElement = json.get("pastTiers");
+            if (pastTiersElement != null && !pastTiersElement.isJsonNull() && pastTiersElement.isJsonArray()) {
+                JsonArray pastTiersArray = pastTiersElement.getAsJsonArray();
+                if (!pastTiersArray.isEmpty()) {
+                    int pastTierLevel = 0;
                     try {
-                        JsonElement currentTierElement = json.get("currentTier");
-                        if (currentTierElement != null && !currentTierElement.isJsonNull()) {
-                            int currentTierId = currentTierElement.getAsInt();
-                            if (currentTierId != -1) {
-                                currentTier = User.Tier.byId(currentTierId);
+                        for (int pastTierId : pastTiersArray.asList().stream().map((JsonElement::getAsInt)).toList()) {
+                            if (pastTierId != -1) {
+                                User.Tier pastTier = User.Tier.byId(pastTierId);
+                                if (pastTier != null) {
+                                    if (pastTier.getLevel() > pastTierLevel) {
+                                        pastTierLevel = pastTier.getLevel();
+                                        highestPastTier = pastTier;
+                                    }
+                                }
                             }
                         }
                     } catch (NumberFormatException e) {
-                        Nitrogen.LOGGER.error("Failed to get currentTier: " + e.getMessage());
+                        Nitrogen.LOGGER.error("Failed to get pastTiers: " + e.getMessage());
                     }
+                }
+            }
 
-                    // Attempt to parse the past highest Patreon tier associated with the UUID.
-                    User.Tier highestPastTier = null;
-                    JsonElement pastTiersElement = json.get("pastTiers");
-                    if (pastTiersElement != null && !pastTiersElement.isJsonNull() && pastTiersElement.isJsonArray()) {
-                        JsonArray pastTiersArray = pastTiersElement.getAsJsonArray();
-                        if (!pastTiersArray.isEmpty()) {
-                            int pastTierLevel = 0;
-                            try {
-                                for (int pastTierId : pastTiersArray.asList().stream().map((JsonElement::getAsInt)).toList()) {
-                                    if (pastTierId != -1) {
-                                        User.Tier pastTier = User.Tier.byId(pastTierId);
-                                        if (pastTier != null) {
-                                            if (pastTier.getLevel() > pastTierLevel) {
-                                                pastTierLevel = pastTier.getLevel();
-                                                highestPastTier = pastTier;
-                                            }
-                                        }
-                                    }
-                                }
-                            } catch (NumberFormatException e) {
-                                Nitrogen.LOGGER.error("Failed to get pastTiers: " + e.getMessage());
+            // Attempt to parse the highest group associated with the UUID.
+            User.Group highestGroup = null;
+            JsonElement groupsElement = json.get("groups");
+            if (groupsElement != null && !groupsElement.isJsonNull() && groupsElement.isJsonArray()) {
+                JsonArray groupsArray = groupsElement.getAsJsonArray();
+                if (!groupsArray.isEmpty()) {
+                    int groupLevel = 0;
+                    try {
+                        for (String groupName : groupsArray.asList().stream().map((JsonElement::getAsString)).toList()) {
+                            User.Group group = User.Group.valueOf(groupName.toUpperCase(Locale.ROOT));
+                            if (group.getLevel() > groupLevel) {
+                                groupLevel = group.getLevel();
+                                highestGroup = group;
                             }
                         }
+                    } catch (NumberFormatException e) {
+                        Nitrogen.LOGGER.error("Failed to get groups: " + e.getMessage());
                     }
+                }
+            }
 
-                    // Attempt to parse the highest group associated with the UUID.
-                    User.Group highestGroup = null;
-                    JsonElement groupsElement = json.get("groups");
-                    if (groupsElement != null && !groupsElement.isJsonNull() && groupsElement.isJsonArray()) {
-                        JsonArray groupsArray = groupsElement.getAsJsonArray();
-                        if (!groupsArray.isEmpty()) {
-                            int groupLevel = 0;
-                            try {
-                                for (String groupName : groupsArray.asList().stream().map((JsonElement::getAsString)).toList()) {
-                                    User.Group group = User.Group.valueOf(groupName.toUpperCase(Locale.ROOT));
-                                    if (group.getLevel() > groupLevel) {
-                                        groupLevel = group.getLevel();
-                                        highestGroup = group;
-                                    }
-                                }
-                            } catch (NumberFormatException e) {
-                                Nitrogen.LOGGER.error("Failed to get groups: " + e.getMessage());
-                            }
-                        }
-                    }
-
-                    // Create a User for the player, store the data to the server, and send it to the client.
-                    if (currentTier != null || highestPastTier != null || highestGroup != null) {
-                        User user = new User(Optional.ofNullable(highestPastTier), Optional.ofNullable(currentTier), ZonedDateTime.now(ZoneId.of("UTC")).plusDays(1).format(User.DATE_FORMAT), Optional.ofNullable(highestGroup));
-                        modifySavedData(server, uuid, user);
-                        STORED_USERS.put(uuid, user);
-                        if (ServerPlayNetworking.canSend(serverPlayer, UpdateUserInfoPacket.TYPE)) {
-                            ServerPlayNetworking.send(serverPlayer, new UpdateUserInfoPacket(user));
-                        }
-                    }
+            // Create a User for the player, store the data to the server, and send it to the client.
+            if (currentTier != null || highestPastTier != null || highestGroup != null) {
+                User user = new User(Optional.ofNullable(highestPastTier), Optional.ofNullable(currentTier), ZonedDateTime.now(ZoneId.of("UTC")).plusDays(1).format(User.DATE_FORMAT), Optional.ofNullable(highestGroup));
+                modifySavedData(server, uuid, user);
+                STORED_USERS.put(uuid, user);
+                if (ServerPlayNetworking.canSend(serverPlayer, UpdateUserInfoPacket.TYPE)) {
+                    ServerPlayNetworking.send(serverPlayer, new UpdateUserInfoPacket(user));
                 }
             }
         }
@@ -192,6 +188,10 @@ public final class UserData { //TODO VERIFY
          */
         public static Map<UUID, User> getStoredUsers() {
             return ImmutableMap.copyOf(STORED_USERS);
+        }
+
+        public static User getStoredUser(UUID uuid) {
+            return STORED_USERS.get(uuid);
         }
     }
 
