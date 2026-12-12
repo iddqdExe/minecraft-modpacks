@@ -13,6 +13,7 @@ import mekanism.port.neo.network.handling.IPayloadContext;
 import mekanism.port.testframework.mixin.TemplateAccess;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -42,6 +43,11 @@ public class PortRegressionTests {
     public void deferredItemIdentity(GameTestHelper test) {
         var formula = new ItemStack(MekanismItems.CRAFTING_FORMULA.value());
         test.assertTrue(formula.is(MekanismItems.CRAFTING_FORMULA), "Потерян DeferredItem");
+        var module = new ItemStack(MekanismItems.MODULE, 1, DataComponentPatch.EMPTY);
+        var registered = MekanismItems.MODULE.getDelegate();
+        test.assertTrue(module.typeHolder() == MekanismItems.MODULE, "Проверка должна использовать стек с DeferredHolder");
+        test.assertTrue(module.is(registered) && module.is(MekanismItems.MODULE), "Не распознан модуль с патчем компонентов");
+        test.assertFalse(module.is(MekanismItems.CRAFTING_FORMULA.getDelegate()), "Ложное совпадение модуля");
         var bin = new ItemStack(MekanismBlocks.BASIC_BIN.value());
         test.assertTrue(bin.is(MekanismBlocks.BASIC_BIN.getItemHolder()), "Потерян предмет блока");
         test.assertFalse(bin.is(MekanismItems.CRAFTING_FORMULA), "Совпали разные предметы");

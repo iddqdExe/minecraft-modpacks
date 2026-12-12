@@ -89,6 +89,7 @@
 | Хук или событие NeoForge | Замена на Fabric | Проверка | Что осталось |
 | --- | --- | --- | --- |
 | `TransactionHelper.openTransactionSafe` | Вложение во внешнюю транзакцию Fabric | `StorageTest`, `TransferBridgeTest` | Совместимость с другими кабелями |
+| `TypedInstance.is(Holder)` | `TypedInstanceMixin` сравнивает значения, если один из связанных holder — `DeferredHolder` | `deferredItemIdentity`, обе стороны и стек модуля с патчем | Обычные holder сравнивает Minecraft |
 | `TagsUpdatedEvent` и пустой химикат | `ChemicalLifecycle`, сервер, теги и отключение | `ChemicalLifecycleTest`, `MekanismDataTest` | Одиночная игра, удалённое подключение и Essential |
 | `BlockCapabilityCache`, bounding | `BlockApiCache`, наблюдатели до потери валидности | `cachedHandlesRespectDisabledSides` | Проверить многоблочные машины |
 | `onLoad`, выгрузка чанка | События загрузки блочных сущностей обеих сторон и выгрузки чанка сервера | `reloadIntermediary`, `inaccessibleNotUnloaded`, `persistentWorld` | Клиентская проверка |
