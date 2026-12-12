@@ -4,8 +4,9 @@
 	"version": "1.0.0",
 	"name": "Серверные проверки Ок The Long Road",
 	"license": "MIT",
-	"provides": ${standIns},
+	"provides": [],
 	"entrypoints": {
+		"main": ["io.github.iddqdexe.sbscore.eyes.CrystallizerFixture"],
 		"fabric-gametest": ["io.github.iddqdexe.sbscore.eyes.EyeTests"]
 	}
 }

@@ -49,6 +49,9 @@ fabricApi {
 }
 
 def eyeMods = providers.gradleProperty('eyesMods').orElse('').get().tokenize(File.pathSeparator)
+eyeMods.each { path ->
+	if (!file(path).isFile()) throw new GradleException("Нет файла тестового мода: $path")
+}
 dependencies {
 	gametestRuntimeOnly files(eyeMods)
 }
@@ -56,9 +59,13 @@ dependencies {
 // Для матрицы неполных сборок можно подставить ID ещё не выпущенных портов.
 processGametestResources {
 	def standIns = providers.gradleProperty('eyesStandIns').orElse('').get().tokenize(',')
+	if (!['aether_ii', 'mekanism'].containsAll(standIns)) {
+		throw new GradleException('Тестовые подстановки допускаются только для aether_ii и mekanism')
+	}
+	def aliases = groovy.json.JsonOutput.toJson(standIns)
 	inputs.property 'standIns', standIns
 	filesMatching('fabric.mod.json') {
-		expand standIns: groovy.json.JsonOutput.toJson(standIns)
+		filter { line -> line.replace('"provides": []', '"provides": ' + aliases) }
 	}
 }
 
