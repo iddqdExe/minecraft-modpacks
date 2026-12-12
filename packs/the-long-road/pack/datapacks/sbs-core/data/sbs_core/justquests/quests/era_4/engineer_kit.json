@@ -1,0 +1,27 @@
+{
+  "title": "Набор инженера: Ключ и Очки",
+  "description": "Незаменимые инструменты Create\n• Гаечный ключ (Wrench): поворачивает механизмы ПКМ и мгновенно снимает их в инвентарь по Shift+ПКМ.\n• Очки инженера (Goggles): показывают скорость вращения (RPM), генерацию и нагрузку (SU) при взгляде на любой механизм.\nНажми и удерживай W на любом блоке Create в инвентаре, чтобы открыть встроенную 3D-анимацию (Ponder)!",
+  "icon": "create:goggles",
+  "sort": 30,
+  "requires": [
+    "sbs_core:era_4/andesite_alloy"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "create:wrench",
+      "count": 1
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "create:goggles",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 8
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Ветряная мельница (мультиблок)",
+  "description": "Много мощности SU без возни с водой\nНужна серьёзная мощность для всей мастерской? Построй Ветряк!\nКАК ПОСТРОИТЬ: поставь Windmill Bearing, приклей к нему конструкцию из Парусов (Windmill Sail) или блоков шерсти (от 8 до 128 блоков) и кликни по подшипнику пустой рукой ПКМ — ветряк начнёт вращаться!",
+  "icon": "create:windmill_bearing",
+  "sort": 50,
+  "requires": [
+    "sbs_core:era_4/water_power"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "create:windmill_bearing",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 11
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:bread",
+      "count": 6
+    }
+  ]
+}

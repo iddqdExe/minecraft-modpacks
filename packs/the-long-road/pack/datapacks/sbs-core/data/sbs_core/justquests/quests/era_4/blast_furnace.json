@@ -1,0 +1,27 @@
+{
+  "title": "Чистое железо 1:1 и Наковальня",
+  "description": "Первые плоды механики\nЖернова мелют сырое железо в Дроблёную руду. Дроблёная руда в ДОМЕННОЙ печи даёт целый Железный слиток — 1:1, без чугуна!\nВ обычной печи и в вентиляторе над лавой дроблёная руда даёт чугун, при промывке — чугунные и железные самородки.\nНаковальня нужна для ремонта и объединения зачарований (рецепт Primity — в JEI).",
+  "icon": "create:crushed_raw_iron",
+  "sort": 100,
+  "requires": [
+    "sbs_core:era_4/fan_mill"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "create:crushed_raw_iron",
+      "count": 8
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "minecraft:anvil",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 10
+    }
+  ]
+}

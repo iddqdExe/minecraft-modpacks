@@ -1,0 +1,37 @@
+{
+  "title": "Медная гидравлика и Трубы",
+  "description": "Подготовка к паровым котлам\nОбтёсанное бревно + Медный слиток (ПКМ) = Медный корпус.\nСделай Жидкостные трубы (Fluid Pipe) из медных пластин и слитков, а также Механическую помпу — они понадобятся для перекачки воды в Паровой котёл и лавы в Незере.",
+  "icon": "create:copper_casing",
+  "sort": 120,
+  "requires": [
+    "sbs_core:era_4/fan_mill"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "create:copper_casing",
+      "count": 4
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "create:fluid_pipe",
+      "count": 8
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "create:mechanical_pump",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 10
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:baked_potato",
+      "count": 6
+    }
+  ]
+}

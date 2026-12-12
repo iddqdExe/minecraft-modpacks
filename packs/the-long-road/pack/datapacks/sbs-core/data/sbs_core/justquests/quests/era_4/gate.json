@@ -1,0 +1,48 @@
+{
+  "title": "ВРАТА ЭПОХИ 5: Настоящее Железо",
+  "description": "Конец чугунного века\nКомандный квест: прими его кнопкой в чате — засчитываются вещи любого из вас.\nЖернова и доменная печь дают железо 1:1 — собери 16 настоящих слитков, 8 андезитовых корпусов и жернова.\nНаграду получит каждый, а книга откроет главу «Эпоха 5 · Латунь и Незер»: горелка сполоха, латунь, прецизионные механизмы, первые алмазы и незерит.\nВрата ничего не запрещают — они отмечают, где вы на долгом пути.",
+  "icon": "minecraft:iron_ingot",
+  "sort": 130,
+  "team": true,
+  "requires": [
+    "sbs_core:era_4/blast_furnace",
+    "sbs_core:era_4/copper_fluids"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "minecraft:iron_ingot",
+      "count": 16
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "create:andesite_casing",
+      "count": 8
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "create:millstone",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 22
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:cooked_beef",
+      "count": 8
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "create:andesite_alloy",
+      "count": 16
+    },
+    {
+      "type": "justquests:command",
+      "command": "function sbs_core:era/open_5"
+    }
+  ]
+}

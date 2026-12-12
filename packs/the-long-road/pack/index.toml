@@ -311,6 +311,58 @@ file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_3/gold_nuggets.js
 hash = "2172691958ffb1613698ac63ca5f6855d21d95bb9a80cd7b203c59f3da82e44b"
 
 [[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_4/andesite_alloy.json"
+hash = "3c5246a2ce81685cfb3106eaaa4ce9cbd6f5de907cc5b549027cf45e2a476b01"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_4/andesite_casing.json"
+hash = "fc0472b78cc2c366cc7249f560e5b7d9118ee71fd75d8510c23e9bcc219de7fb"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_4/belts_vault.json"
+hash = "af39060792b72a3c4b8c993c4bec58c5336b13a02fbc648139b837447832e12c"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_4/blast_furnace.json"
+hash = "4f4401bc0227b38ae8cb328abc8dda0542c7130b887652c8bebc90be9f727394"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_4/copper_fluids.json"
+hash = "a81537371fb24663413bbafab2a5845c6ee4cb4b2ade70f4b17fb9989490190a"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_4/engineer_kit.json"
+hash = "bb9de05121a598db71ba77cc46b6d593e4da7e57aa1961f883ae028e477031af"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_4/fan_mill.json"
+hash = "f86a9c554c43166e63f6ca11f750788b87f0992da5e56c683c775fb42b5362df"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_4/gate.json"
+hash = "800a0acb4082ed2371afdc0703107264e94d4b4beade6400e8b31cd47a1b504d"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_4/mixer.json"
+hash = "01a617edd0b7584a307380f50b31bee63c3c973415a021be11a10617826f16ce"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_4/press.json"
+hash = "85d330a308f644125d56cd243eed060b44caae8fe485eef50c1951f1e646a01a"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_4/saw_drill.json"
+hash = "8eb070a86a6df2a0b3ac1dd448a42143a15c8208839b512c410583285eb9b8aa"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_4/water_power.json"
+hash = "e48d8789d1bb0f4eff2c1c8cfb5dce2364daafc5fe8cda73a8c6314942e2f8d2"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_4/windmill.json"
+hash = "cb6c6841f264906a42fbbf902f28422edabc6528865969a0392658d5ee9b6704"
+
+[[files]]
 file = "datapacks/sbs-core/data/sbs_core/recipe/diamond_from_dust.json"
 hash = "7467b512fe16d779ab56f647fc4203abeca7067202202f1d197273493f4155a6"
 

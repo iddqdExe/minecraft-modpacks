@@ -1,0 +1,32 @@
+{
+  "title": "Конвейеры, Воронки и Хранилища",
+  "description": "Настоящая фабричная логистика\n• Конвейер: поставь два Вала на одной линии и кликни по обоим Механическим ремнём (из 6 сушёной ламинарии).\n• Андезитовая воронка (Funnel): забирает/выкладывает предметы на конвейер из сундуков.\n• Хранилище предметов (Item Vault): мультиблок до 3×3×9 с огромным объёмом.",
+  "icon": "create:belt_connector",
+  "sort": 110,
+  "requires": [
+    "sbs_core:era_4/press"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "create:belt_connector",
+      "count": 4
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "create:andesite_funnel",
+      "count": 2
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "create:item_vault",
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 10
+    }
+  ]
+}

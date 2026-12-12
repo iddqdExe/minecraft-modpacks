@@ -1,0 +1,22 @@
+{
+  "title": "Андезитовый корпус",
+  "description": "Как крафтить корпуса в Create\nКорпуса Create делаются прямо в мире (не в верстаке):\n1) Поставь любое бревно на землю.\n2) Кликни по нему ПКМ топором (получится обтёсанное бревно).\n3) Кликни по обтёсанному бревну ПКМ Андезитовым сплавом → Андезитовый корпус!",
+  "icon": "create:andesite_casing",
+  "sort": 20,
+  "requires": [
+    "sbs_core:era_4/andesite_alloy"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "create:andesite_casing",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 8
+    }
+  ]
+}

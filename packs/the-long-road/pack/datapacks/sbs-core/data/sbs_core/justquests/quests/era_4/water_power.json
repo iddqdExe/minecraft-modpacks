@@ -1,0 +1,32 @@
+{
+  "title": "Первая энергия: Водяные колёса",
+  "description": "Кинетическая энергия (SU и RPM)\nМеханизмам Create нужно вращение! Построй первый генератор на Водяных колёсах:\n• Поставь Водяные колёса (или Большое водяное колесо — оно в 2 раза мощнее!) и пусти поток воды вдоль их лопастей.\n• Передавай вращение Валами (Shaft) и Шестернями (Cogwheel).\n• ХИТРОСТЬ: большая шестерня, вращающая малую, УДВАИВАЕТ скорость (RPM)!",
+  "icon": "create:water_wheel",
+  "sort": 40,
+  "requires": [
+    "sbs_core:era_4/andesite_casing"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "create:water_wheel",
+      "count": 2
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "create:shaft",
+      "count": 8
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "create:cogwheel",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 10
+    }
+  ]
+}

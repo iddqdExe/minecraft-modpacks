@@ -1,0 +1,22 @@
+{
+  "title": "Андезитовый сплав",
+  "description": "Кирпичик всех стартовых механизмов Create\nАндезитовый сплав — главный материал этой эпохи.\nТОЧНЫЙ КРАФТ (2×2 в шахматном порядке): 2 Андезита + 2 самородка — железных или Чугунных (Primity).\nСовет: как только соберёшь Миксер, сможешь делать этот же сплав в 2 раза дешевле!",
+  "icon": "create:andesite_alloy",
+  "sort": 10,
+  "requires": [
+    "sbs_core:era_3/gate"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "create:andesite_alloy",
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 8
+    }
+  ]
+}
