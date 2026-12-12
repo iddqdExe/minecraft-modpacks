@@ -8,7 +8,8 @@
     "entrypoints": {
         "main": ["mekanism.port.tests.Rig"],
         "fabric-gametest": ["mekanism.port.tests.DeepEvaporationTests",
-            "mekanism.port.tests.DeepLineTests"]
+            "mekanism.port.tests.DeepLineTests",
+            "mekanism.port.tests.DeepAlloyTests"]
     },
     "depends": { "mekanism": "*" },
     "breaks": { "mekanismgenerators": "*" }
