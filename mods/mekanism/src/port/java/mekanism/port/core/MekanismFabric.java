@@ -23,6 +23,7 @@ import mekanism.port.neo.registries.datamaps.RegisterDataMapTypesEvent;
 import mekanism.port.neo.server.ServerLifecycleHooks;
 import mekanism.port.neo.server.permission.events.PermissionGatherEvent;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.minecraft.core.registries.BuiltInRegistries;
 
@@ -35,6 +36,8 @@ public final class MekanismFabric implements ModInitializer {
         ServerLifecycleHooks.register();
         FluidStackSlotDisplay.register();
         new Mekanism(container, bus);
+        // Конструкторы модулей ставят свои реестры в общую очередь до её обработки.
+        FabricLoader.getInstance().invokeEntrypoints("mekanism:module", ModInitializer.class, ModInitializer::onInitialize);
         bus.post(new NewRegistryEvent());
         bus.post(new NewDatapackRegistryEvent());
         DeferredRegister.registerPending(bus);

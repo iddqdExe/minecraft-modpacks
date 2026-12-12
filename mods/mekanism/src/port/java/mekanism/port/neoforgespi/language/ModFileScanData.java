@@ -24,10 +24,10 @@ public record ModFileScanData(List<AnnotationData> getAnnotations, List<IModFile
     public record AnnotationData(Type annotationType, ElementType targetType, Type clazz,
                                  String memberName, Map<String, Object> annotationData) {}
 
-    public static ModFileScanData scan(ModContainer mod) {
+    public static ModFileScanData scan(ModContainer mod, String directory) {
         var result = new ArrayList<AnnotationData>();
         for (var root : mod.getRootPaths()) {
-            var dir = root.resolve("mekanism/common");
+            var dir = root.resolve(directory);
             if (!Files.isDirectory(dir)) continue;
             try (var files = Files.walk(dir)) {
                 for (var file : files.filter(p -> p.toString().endsWith(".class")).sorted().toList()) {
