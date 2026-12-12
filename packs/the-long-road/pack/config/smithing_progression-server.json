@@ -373,7 +373,7 @@
       "enabled": true
     },
     "diamond": {
-      "damageReduction": 0.1,
+      "damageReduction": 0.0,
       "enabled": true
     },
     "netherite": {

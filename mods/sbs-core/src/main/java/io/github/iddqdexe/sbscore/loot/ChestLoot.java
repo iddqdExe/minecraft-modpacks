@@ -1,6 +1,7 @@
 package io.github.iddqdexe.sbscore.loot;
 
 import io.github.iddqdexe.sbscore.SbsCore;
+import io.github.iddqdexe.sbscore.eyes.CombatGear;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -109,7 +110,9 @@ public final class ChestLoot {
 	}
 
 	static ItemStack convert(ItemStack stack) {
-		if (stack.isEmpty()) {
+		// Уникальные вещи Stellarity построены на обычных мечах и железной броне.
+		// Вложенные таблицы могут быть частью обычного сундука, поэтому проверяем сам предмет.
+		if (stack.isEmpty() || !CombatGear.stellarId(stack).isEmpty()) {
 			return stack;
 		}
 		Item item = stack.getItem();

@@ -32,11 +32,15 @@ public final class EnderiteGate {
 	public static boolean locked(ItemStack stack, Level world) {
 		if (!ACTIVE || !(world instanceof ServerLevel level) || !ORE.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()))
 				|| !enabled(level)) return false;
+		return level.getServer().getScoreboard().getObjective("sbs_core.era") != null && !dragonDefeated(level);
+	}
+
+	public static boolean dragonDefeated(ServerLevel level) {
 		var board = level.getServer().getScoreboard();
 		var era = board.getObjective("sbs_core.era");
 		if (era == null) return false;
 		var dragon = board.getPlayerScoreInfo(DRAGON, era);
-		return dragon == null || dragon.value() != 1;
+		return dragon != null && dragon.value() == 1;
 	}
 
 	// Отличаем горячий поток Create от промывки и остальных режимов без зависимости от jar.

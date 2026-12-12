@@ -218,6 +218,36 @@ public class SliderGameTests {
 	}
 
 	@GameTest
+	public void stellarEquipment(GameTestHelper h) {
+		if (ACTIVE) try (var team = Team.opened(h)) {
+			var user = player(h);
+			// Простой железный предмет не должен получать бонус Stellarity.
+			user.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
+			user.doTick();
+			h.assertValueEqual(user.getArmorValue(), 6, "Обычное железо");
+			var chest = new ItemStack(Items.IRON_CHESTPLATE);
+			chest.set(net.minecraft.core.component.DataComponents.ITEM_MODEL, Identifier.parse("stellarity:champion_chestplate"));
+			var data = new net.minecraft.nbt.CompoundTag();
+			data.putString("stellarity:item", "champion_chestplate");
+			chest.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+					net.minecraft.world.item.component.CustomData.of(data));
+			user.setItemSlot(EquipmentSlot.CHEST, chest);
+			user.doTick();
+			h.assertValueEqual(user.getAttributeValue(Attributes.ARMOR), 8.75, "Одна часть Champion");
+			user.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
+			user.doTick();
+			h.assertValueEqual(user.getArmorValue(), 0, "После снятия нет бонуса");
+			var hit = user.damageSources().dragonBreath();
+			h.assertValueEqual(io.github.iddqdexe.sbscore.eyes.CombatGear.shieldScale(user, hit), 0.25F, "Щит в обычном мире");
+			h.assertValueEqual(io.github.iddqdexe.sbscore.eyes.CombatGear.shieldScale(user, user.damageSources().fall()),
+					1.0F, "Защита от падения не меняется");
+			h.assertTrue(user.teleportTo(isles(h), 80, 175, 80, Set.of(), 0, 0, true), "Вход в Aether");
+			h.assertValueEqual(io.github.iddqdexe.sbscore.eyes.CombatGear.shieldScale(user, hit), 0.10F, "Щит в Aether");
+		}
+		h.succeed();
+	}
+
+	@GameTest
 	public void sliderParticipants(GameTestHelper h) {
 		if (ACTIVE) try (var team = Team.opened(h)) {
 			var level = isles(h);

@@ -9,6 +9,10 @@ file = "config/baunilla/primity.json5"
 hash = "4705e53fb5f990aa60f4a1570132b997e577ad259ceb8a555d93a0b3a06f3113"
 
 [[files]]
+file = "config/enderitemod.json"
+hash = "f9dba6bbb4dade74e0432efe844b3df14992e0f2a1d119d74a9922ba65e39862"
+
+[[files]]
 file = "config/justquests.json"
 hash = "fb414c55721348fc65bf3658e5947984202e8339664f1a6dcc4d865352cc37ca"
 
@@ -26,7 +30,7 @@ hash = "a28984ca86ea1556be88e8cebcc90134b0385d2fae944f50e7d1c664c8c0a585"
 
 [[files]]
 file = "config/smithing_progression-server.json"
-hash = "59d294ea0c1de06fe86bb73a71bc3271687a87b7de9fd700e923204bb94916a0"
+hash = "fc437255b18f6f166369cd362c14a76ada0932f4c36058d30aa6cb76fdb8bfd5"
 
 [[files]]
 file = "config/sodium-options.json"
@@ -281,6 +285,42 @@ hash = "f42fcbf7827e235a415243c3599705aaf5544b9d5aa5aa20ea3378f39799df10"
 [[files]]
 file = "datapacks/sbs-core/data/oritech/advancement/recipes/misc/steel_ingot.json"
 hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/oritech/augments/augment/armor.json"
+hash = "4ecede2f9a22d3f12f64a308f79277a50e9fcf5c35545d8725a11e2cd957b56f"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/oritech/augments/augment/attackdamage.json"
+hash = "1640e0e98f6a7cee9dc0700561d5b3d3c8161df860432a5c2b9261d0f1027f2c"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/oritech/augments/augment/betterarmor.json"
+hash = "2a0285f6f67306f4d1cc70cff678d01e7c13d4d53e6768825655212d8fcdb95d"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/oritech/augments/augment/hpboost.json"
+hash = "92810f30198e70702fb242de80c1d7bbc965c6def5efabd9690c9e886833609c"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/oritech/augments/augment/hpboostmore.json"
+hash = "8b7d8547c264378bd28d2d7f4a4382d4b8b139eb6f53ecb63cfcc0f80eac8265"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/oritech/augments/augment/hpboostultimate.json"
+hash = "0e9651478a75e62a6ae2ecc9cb649f3a43b78eb52a2f46ea549e097a297d7934"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/oritech/augments/augment/hpboostultra.json"
+hash = "e257239515f69491571dc43390f7dc399e717ed11deac922f035da795c24db57"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/oritech/augments/augment/superattackdamage.json"
+hash = "50d958bfa1981671229d353fead29a052e2696de64c4677b39b1dbd6df94a5c9"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/oritech/augments/augment/ultimatearmor.json"
+hash = "3c20a05877431e71f1e4c38adbcac6017e0eb76819ef4592c34f14b9a07e8030"
 
 [[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/assembler/motor.json"
@@ -1028,7 +1068,7 @@ hash = "5b8fa3c40e1ff6860389bf7ca1639c5de1082739dcdf07aaa366ffe6c1bde223"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_7/gate.json"
-hash = "036363ffa8add607921b1eb6189801cfee196ac851e3ef548ed605cec3799d49"
+hash = "06525c752bd806bf21b76334932b7693735ce8179d8db68e29be9db3d3d1c2c1"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_7/infuser.json"
@@ -1076,7 +1116,7 @@ hash = "01776793debabb9cd085e1d477e78e15662634c9735974eaafde16badc7c4097"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/dragon.json"
-hash = "d7a3b4cc661b91be91d1da0b1ca61700fae452eb2ffb31e6cf85a809dd6888f4"
+hash = "3a7bb9ccea6117d1191de6a0b612fa118de4b98a17cbefcca2e510a2876162a7"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_8/evil_eye.json"
@@ -1140,7 +1180,7 @@ hash = "7300b1a883e08cc938a7fe76def4c4931a4b2f4ba9815ea1c8f38ef549ecab5e"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_9/islands.json"
-hash = "374ca590864abf6192bf6a6cbaa726f64efa7eadfdb9e6999af91b27a6eabd01"
+hash = "10da0932eeaa12e084190c8659150829516d59054f8cb4705f61f71ae3272856"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_9/ore.json"
@@ -1156,7 +1196,7 @@ hash = "ecc5c3919732a5edc54e60cf524ce499d3a1a2aa40a5252037a179baface8ae5"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_9/upgrade.json"
-hash = "704dec00b4ac7caeac25245679d99489b2d8710849fb47a08530f2e0ff806e52"
+hash = "dbe2c8b1af6b9cd609ecd1ca050249f25f9a193fc609bb79d0dea960e286ebc9"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/predicate/era_7/five.json"

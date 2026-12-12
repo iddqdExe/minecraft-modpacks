@@ -15,17 +15,15 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 
-import java.util.List;
 import java.util.Set;
 
+import static io.github.iddqdexe.sbscore.eyes.CombatGear.ARMOR;
 import static net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE;
 import static net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE;
 
 /** Серверные поправки The Long Road. Не меняют компоненты предметов и базовые атрибуты игрока. */
 public final class IslandEquipment {
 	private static final Identifier BONUS = Identifier.parse("sbs_core:holy_isles");
-	private static final List<EquipmentSlot> ARMOR = List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST,
-			EquipmentSlot.LEGS, EquipmentSlot.FEET);
 	private static final Set<String> TOOLS = Set.of("pickaxe", "axe", "shovel", "trowel");
 	private static final Set<String> MELEE = Set.of("shortsword", "hammer", "pike");
 
@@ -33,8 +31,9 @@ public final class IslandEquipment {
 
 	public static void register() {
 		ServerEntityEvents.EQUIPMENT_CHANGE.register((entity, slot, before, after) -> {
-			if (entity instanceof ServerPlayer player && (slot == EquipmentSlot.MAINHAND || ARMOR.contains(slot))
-					&& IslandBalance.isles(player.level())) update(player, player.level());
+			if (entity instanceof ServerPlayer player && (slot == EquipmentSlot.MAINHAND || ARMOR.contains(slot))) {
+				update(player, player.level());
+			}
 		});
 		ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
 			if (entity instanceof ServerPlayer player) update(player, level);
@@ -73,10 +72,11 @@ public final class IslandEquipment {
 	private static final class Protection {
 		double armor, toughness;
 
-		void add(ItemStack stack, EquipmentSlot slot) {
+		void add(ItemStack stack, EquipmentSlot slot, boolean isles) {
 			if (stack.isEmpty()) return;
 			Identifier id = BuiltInRegistries.ITEM.getKey(stack.getItem());
 			if (id.getNamespace().equals("aether_ii")) {
+				if (!isles) return;
 				Tier tier = Tier.from(id);
 				if (tier != null) {
 					armor += tier.armor;
@@ -84,22 +84,42 @@ public final class IslandEquipment {
 				}
 				return;
 			}
-			// Штраф только на собственный вклад чужой вещи, не на эффекты или соседние слоты.
+			boolean echo = id.getNamespace().equals("smithing_progression") && id.getPath().startsWith("echo_");
+			boolean exo = id.getNamespace().equals("oritech") && id.getPath().startsWith("exo_");
+			boolean stellar = CombatGear.origin(stack) == CombatGear.Origin.STELLARITY;
+			if (!isles && !echo && !exo && !stellar) return;
+			// Только собственный вклад вещи. В смешанном комплекте суммируем изменения по слотам.
+			double base = switch (slot) {
+				case CHEST -> 8;
+				case LEGS -> 6;
+				default -> 3;
+			};
 			stack.forEachModifier(slot, (attribute, modifier) -> {
 				if (modifier.operation() != ADD_VALUE || modifier.amount() <= 0) return;
-				if (attribute.equals(Attributes.ARMOR)) armor -= modifier.amount() * 0.25;
-				if (attribute.equals(Attributes.ARMOR_TOUGHNESS)) toughness -= modifier.amount() * 0.50;
+				if (attribute.equals(Attributes.ARMOR)) {
+					double points = modifier.amount();
+					if (echo || exo) points = base + 0.25;
+					if (stellar && !isles) points = base + 0.75;
+					armor += (isles ? points * 0.75 : points) - modifier.amount();
+				}
+				if (attribute.equals(Attributes.ARMOR_TOUGHNESS)) {
+					if (isles) toughness -= modifier.amount() * 0.50;
+					else if (stellar) toughness += 4 - modifier.amount();
+				}
 			});
+			if (exo) toughness += isles ? 1.5 : 3;
 		}
 	}
 
 	private static void update(ServerPlayer player, ServerLevel level) {
 		var protection = new Protection();
 		double damage = 0, speed = 0;
-		if (IslandBalance.isles(level)) {
-			for (var slot : ARMOR) protection.add(player.getItemBySlot(slot), slot);
+		if (EyeRule.enabled(level)) {
+			boolean isles = IslandBalance.isles(level);
+			for (var slot : ARMOR) protection.add(player.getItemBySlot(slot), slot, isles);
+			damage = CombatGear.weaponAdjustment(player.getMainHandItem());
 			Identifier id = BuiltInRegistries.ITEM.getKey(player.getMainHandItem().getItem());
-			Tier tier = Tier.from(id);
+			Tier tier = isles ? Tier.from(id) : null;
 			if (tier != null) {
 				String kind = id.getPath().substring(id.getPath().indexOf('_') + 1);
 				if (TOOLS.contains(kind)) speed = tier.speed;
