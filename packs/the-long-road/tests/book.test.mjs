@@ -11,6 +11,15 @@ const quests = path.join(here, '..', 'pack', 'datapacks', 'sbs-core', 'data', 's
 const quest = (id) => JSON.parse(fs.readFileSync(path.join(quests, `${id}.json`), 'utf8'));
 const text = (id) => quest(id).description;
 
+test('после эпохи 6 книга и титр ведут к работающей индустрии', () => {
+  const title = fs.readFileSync(path.resolve(quests, '../../function/era/open_7.mcfunction'), 'utf8');
+  for (const hint of [text('era_6/gate'), title]) {
+    assert.doesNotMatch(hint, /появятся|портом Mekanism/);
+    assert.match(hint, /×5/);
+    assert.match(hint, /реактор/);
+  }
+});
+
 test('меч не обещает открытие после убийств: в сборке sword_combat_unlock = false', () => {
   assert.doesNotMatch(text('era_1/flint_defense'), /убит/);
 });

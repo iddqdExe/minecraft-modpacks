@@ -227,6 +227,6 @@ test('экстрактор Oritech — 200 шагов на руду (около 
 
 test('флаг эпохи 7 «Индустрия» и обычный подзаголовок эпохи 6', () => {
   const fn = (n) => fs.readFileSync(path.join(data, 'sbs_core', 'function', 'era', `open_${n}.mcfunction`), 'utf8');
-  assert.match(fn(7), /^function sbs_core:era\/set \{n:7,name:"Индустрия",sub:"Главы появятся вместе с портом Mekanism"\}$/m);
+  assert.match(fn(7), /^function sbs_core:era\/set \{n:7,name:"Индустрия",sub:"Линия ×5 и первый реактор"\}$/m);
   assert.match(fn(6), /^function sbs_core:era\/set \{n:6,name:"Энергия",sub:"Новая глава в книге квестов \(J\)"\}$/m);
 });

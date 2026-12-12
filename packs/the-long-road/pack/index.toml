@@ -648,7 +648,7 @@ hash = "11c1bf869392ef6468a4256a6cca08eecf21c5fa69d238ada1efc633a6a17fc4"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/era/open_7.mcfunction"
-hash = "1ab3127aa953cbf13412713edb94184be7c5e78884750228b5087315d06cc483"
+hash = "ffdc1ee47461897208fc05ef8b82d93bf395284c17500bb1d95ac03526a70e8b"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/era/open_8.mcfunction"
@@ -920,7 +920,7 @@ hash = "1e15f9c3d05524b59752411644fc03dcfccb5ff2457ae8cbb7565b365d4bb6c3"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/gate.json"
-hash = "b1ed9b1a5ce56b7cb9dd8691bdc3f58bac405efc3eb131909d428f755372cd4b"
+hash = "0ec85d853ad76a7db22fae8044be8b03c97aa3e915378c64ff693d0b8f228cff"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/jetpack.json"
