@@ -24,6 +24,7 @@ import mekanism.common.registries.MekanismBlocks;
 import mekanism.common.registries.MekanismContainerTypes;
 import mekanism.common.registries.MekanismDataComponents;
 import mekanism.common.registries.MekanismItems;
+import mekanism.common.tile.TileEntityBoundingBlock;
 import mekanism.common.tile.TileEntityChargepad;
 import mekanism.common.tile.TileEntityTeleporter;
 import mekanism.common.util.ItemAccessUtils;
@@ -32,7 +33,10 @@ import mekanism.port.neo.transfer.item.ItemResource;
 import mekanism.port.neo.transfer.transaction.Transaction;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.ExperienceOrb;
@@ -45,6 +49,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import team.reborn.energy.api.EnergyStorage;
 
 import static mekanism.port.machinery.MachineryRig.*;
 
@@ -171,6 +176,8 @@ public class MachineryTests {
         var id = new FrequencyIdentity("pair", SecurityMode.PRIVATE, UUID.randomUUID());
         var source = gate(test, from, id);
         var dest = gate(test, to, id);
+        // Заряженный выход мог бы сразу отправить груз назад без штатной защиты от повторного входа.
+        dest.getEnergyContainer().setEnergy(650, null);
         var item = new ItemEntity(level, from.getX() + 0.5, from.getY() + 1, from.getZ() + 0.5, new ItemStack(Items.EMERALD, 13));
         item.setDeltaMovement(Vec3.ZERO);
         level.addFreshEntity(item);
@@ -194,7 +201,8 @@ public class MachineryTests {
               .thenIdle(8).thenExecute(() -> {
                   test.assertValueEqual(calls.get(), 2, "Нет повторной отправки");
                   test.assertValueEqual(energy.getAmountAsLong(), 1_000L - cost, "Расход источника");
-                  test.assertTrue(dest.getEnergyContainer().isEmpty(), "Расход приёмника");
+                  test.assertValueEqual(dest.getEnergyContainer().getAmountAsLong(), 650L, "Расход приёмника");
+                  test.assertValueEqual(item.blockPosition(), to.above(), "Повторный вход без выхода из рамы");
                   test.assertValueEqual(item.getItem().count(), 13, "Размер груза");
                   var area = new AABB(Vec3.atCenterOf(from), Vec3.atCenterOf(to)).inflate(3);
                   test.assertValueEqual(level.getEntitiesOfClass(ItemEntity.class, area).size(), 1, "Дубль");
@@ -314,7 +322,8 @@ public class MachineryTests {
             var robot = deploy(test, player(test, pad.south(2)), pad, MekanismItems.ROBIT.asStack());
             var energy = robot.getEnergyContainer();
             energy.setEnergy(4_000, null);
-            test.assertValueEqual(energy.getAmountAsLong(), 4_000L, "Повышенная ёмкость из настроек");
+            test.assertValueEqual(energy.getCapacityAsLong(), 4_000L, "Повышенная ёмкость из настроек");
+            test.assertValueEqual(energy.getAmountAsLong(), 4_000L, "Заряд до урона");
             test.assertTrue(robot.hurtServer(world, world.damageSources().generic(), 2F), "Урон Robit");
             test.assertValueEqual(energy.getAmountAsLong(), 2_000L, "Расход за две единицы урона");
             test.assertValueEqual(robot.getHealth(), 1F, "Здоровье после урона");
@@ -388,6 +397,74 @@ public class MachineryTests {
                   test.assertValueEqual(miner.saveWithFullMetadata(registry).getIntOr(SerializationConstants.EXPERIENCE, 0), 0,
                         "Повторный опыт с шёлковым касанием");
                   test.assertTrue(world.getEntitiesOfClass(ExperienceOrb.class, area).isEmpty(), "Опыт снаружи при шёлковом касании");
+              }).thenSucceed();
+    }
+
+    @GameTest(structure = ROOM, maxTicks = 300)
+    public void minerPorts(GameTestHelper test) {
+        var world = test.getLevel();
+        var pos = test.absolutePos(A);
+        var target = pos.east(2).below();
+        var miner = miner(test, pos, UUID.randomUUID());
+        for (var part : BlockPos.betweenClosed(pos.offset(-1, 0, -1), pos.offset(1, 1, 1))) {
+            if (!part.equals(pos)) {
+                test.assertTrue(world.getBlockEntity(part) instanceof TileEntityBoundingBlock bound && bound.getMainTile() == miner,
+                      "Потеряна связь части корпуса " + part);
+            }
+        }
+        var filter = new MinerItemStackFilter();
+        filter.setItemType(ItemResource.of(Items.REDSTONE_ORE));
+        filter.replaceTarget = Items.DIRT;
+        filter.requiresReplacement = true;
+        miner.getFilterManager().trySetFilters(List.of(filter));
+        var registry = world.registryAccess();
+        test.assertValueEqual(miner.getComponent().addUpgrades(registry, registry.getOrThrow(UpgradeIds.XP_CONTAINMENT), 1),
+              1, "Удержание опыта редстоуна");
+        world.setBlockAndUpdate(target, Blocks.REDSTONE_ORE.defaultBlockState());
+
+        var left = miner.getLeftSide();
+        var back = miner.getOppositeDirection();
+        var side = pos.relative(left);
+        var out = pos.above().relative(back);
+        var power = EnergyStorage.SIDED.find(world, side, left);
+        var input = ItemStorage.SIDED.find(world, pos.above(), Direction.UP);
+        var output = ItemStorage.SIDED.find(world, out, back);
+        test.assertTrue(power != null && input != null && output != null, "Не найдены порты корпуса");
+        test.assertTrue(EnergyStorage.SIDED.find(world, side, Direction.UP) == null, "Питание с закрытой стороны");
+        test.assertTrue(ItemStorage.SIDED.find(world, pos.above(), back) == null, "Вход с закрытой стороны");
+        var dirt = ItemVariant.of(Items.DIRT);
+        var dust = ItemVariant.of(Items.REDSTONE);
+        try (var tx = net.fabricmc.fabric.api.transfer.v1.transaction.Transaction.openOuter()) {
+            test.assertValueEqual(power.insert(600, tx), 600L, "Приём энергии через корпус");
+            test.assertValueEqual(input.insert(dirt, 2, tx), 2L, "Пополнение замены");
+            test.assertValueEqual(input.insert(dust, 1, tx), 0L, "Ввод постороннего предмета");
+            tx.commit();
+        }
+        miner.start();
+        test.startSequence().thenWaitUntil(() -> test.assertTrue(world.getBlockState(target).is(Blocks.DIRT), "Замена через порт"))
+              .thenExecute(() -> {
+                  long amount = count(miner.getInventorySlots(), Items.REDSTONE);
+                  test.assertTrue(amount == 4 || amount == 5, "Добыча редстоуна " + amount);
+                  int xp = miner.saveWithFullMetadata(registry).getIntOr(SerializationConstants.EXPERIENCE, 0);
+                  test.assertTrue(xp >= 1 && xp <= 5, "Опыт редстоуна " + xp);
+                  System.out.println("Mekanism machinery redstone=" + amount + ", XP=" + xp + ", FE=" + power.getAmount());
+                  test.assertValueEqual(power.getAmount(), 600L - MekanismConfig.usage.digitalMiner.get(), "Расход через корпус");
+                  try (var tx = net.fabricmc.fabric.api.transfer.v1.transaction.Transaction.openOuter()) {
+                      test.assertValueEqual(output.extract(dust, 64, tx), amount, "Пробное извлечение добычи");
+                  }
+                  test.assertValueEqual(count(miner.getInventorySlots(), Items.REDSTONE), amount, "Откат извлечения");
+                  try (var tx = net.fabricmc.fabric.api.transfer.v1.transaction.Transaction.openOuter()) {
+                      test.assertValueEqual(output.extract(dirt, 64, tx), 0L, "Извлечение запаса замены");
+                      test.assertValueEqual(output.extract(dust, 64, tx), amount, "Выдача добычи");
+                      tx.commit();
+                  }
+                  test.assertValueEqual(count(miner.getInventorySlots(), Items.REDSTONE), 0L, "Дубль добычи");
+                  test.assertValueEqual(count(miner.getInventorySlots(), Items.DIRT), 1L, "Запас после выдачи");
+                  world.removeBlock(pos, false);
+                  test.assertTrue(world.isEmptyBlock(side) && world.isEmptyBlock(out) && world.isEmptyBlock(pos.above()),
+                        "После разборки остались порты");
+                  test.assertTrue(EnergyStorage.SIDED.find(world, side, left) == null && ItemStorage.SIDED.find(world, out, back) == null,
+                        "После разборки остались обработчики");
               }).thenSucceed();
     }
 

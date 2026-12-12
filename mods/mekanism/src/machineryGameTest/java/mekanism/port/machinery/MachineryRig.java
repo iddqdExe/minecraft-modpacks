@@ -84,7 +84,9 @@ public final class MachineryRig implements ModInitializer {
         var level = test.getLevel();
         level.setBlockAndUpdate(pos, MekanismBlocks.DIGITAL_MINER.get().defaultBlockState());
         var tile = (TileEntityDigitalMiner) level.getBlockEntity(pos);
-        tile.applyComponentsFromItemStack(new ItemStack(MekanismBlocks.DIGITAL_MINER));
+        var stack = new ItemStack(MekanismBlocks.DIGITAL_MINER);
+        tile.applyComponentsFromItemStack(stack);
+        tile.getBlockState().getBlock().setPlacedBy(level, pos, tile.getBlockState(), null, stack);
         tile.getSecurity().setOwnerUUID(owner);
         tile.getSecurity().setMode(SecurityMode.PRIVATE);
         tile.setRadiusFromPacket(3);

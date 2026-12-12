@@ -13,6 +13,7 @@ import mekanism.common.lib.frequency.Frequency.FrequencyIdentity;
 import mekanism.common.lib.frequency.FrequencyTypes;
 import mekanism.common.registries.MekanismBlocks;
 import mekanism.common.registries.MekanismItems;
+import mekanism.common.tile.TileEntityBoundingBlock;
 import mekanism.common.tile.TileEntityTeleporter;
 import mekanism.common.tile.machine.TileEntityDigitalMiner;
 import mekanism.port.neo.transfer.item.ItemResource;
@@ -123,6 +124,8 @@ public class MachineryWorld {
         var miner = (TileEntityDigitalMiner) world.getBlockEntity(pos);
         var gate = (TileEntityTeleporter) world.getBlockEntity(target);
         test.assertTrue(miner != null && gate != null, "Обе машины из сохранённого чанка");
+        test.assertTrue(world.getBlockEntity(pos.above()) instanceof TileEntityBoundingBlock top && top.getMainTile() == miner,
+              "Привязка верхнего порта после восстановления");
         test.assertValueEqual(miner.getRadius(), 3, "Радиус");
         test.assertValueEqual(miner.getMinY(), pos.getY() - 1, "Минимум Y");
         test.assertValueEqual(miner.getMaxY(), pos.getY() - 1, "Максимум Y");
