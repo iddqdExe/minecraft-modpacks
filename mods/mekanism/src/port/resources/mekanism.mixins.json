@@ -23,6 +23,7 @@
   ],
   "client": [
     "MekanismBlockParticlesMixin",
+    "MekanismTransmitterIconMixin",
     "MekanismFogMixin",
     "MouseHandlerMixin",
     "TextureAtlasMixin",
