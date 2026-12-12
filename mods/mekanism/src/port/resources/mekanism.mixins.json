@@ -23,6 +23,7 @@
     "QIOTransferMixin",
     "PersonalStorageRemovalMixin",
     "PersonalStorageAccessMixin",
+    "DynamicTankRemovalMixin",
     "BlockEntityMixin"
   ],
   "client": [
