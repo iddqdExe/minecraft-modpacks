@@ -7,7 +7,7 @@ import net.fabricmc.fabric.api.transfer.v1.storage.SlottedStorage;
 import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.fabric.api.transfer.v1.storage.StorageView;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
-import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
+import mekanism.port.neo.transfer.transaction.Transaction;
 import mekanism.port.neo.transfer.ResourceHandler;
 import mekanism.port.neo.transfer.TransferPreconditions;
 import mekanism.port.neo.transfer.resource.Resource;
@@ -53,7 +53,9 @@ final class StorageHandler<R extends Resource, V> implements ResourceHandler<R> 
     @Override
     public R getResource(int index) {
         var view = view(index);
-        return view.isResourceBlank() ? converter.emptyResource() : converter.toResource(view.getResource());
+        // Остаток меньше единицы Mekanism сохраняется на стороне Fabric, но не занимает слот с нулевым количеством.
+        return view.isResourceBlank() || view.getAmount() < converter.scale()
+                ? converter.emptyResource() : converter.toResource(view.getResource());
     }
 
     @Override
@@ -81,7 +83,7 @@ final class StorageHandler<R extends Resource, V> implements ResourceHandler<R> 
     private int whole(int amount, TransactionContext transaction, Operation operation) {
         long scale = converter.scale();
         long done;
-        try (var tx = Transaction.openNested(transaction)) {
+        try (var tx = Transaction.open(transaction)) {
             done = operation.apply((long) amount * scale, tx);
             if (done % scale == 0) {
                 tx.commit();
@@ -92,7 +94,7 @@ final class StorageHandler<R extends Resource, V> implements ResourceHandler<R> 
         if (wholeUnits == 0) {
             return 0;
         }
-        try (var tx = Transaction.openNested(transaction)) {
+        try (var tx = Transaction.open(transaction)) {
             done = operation.apply(wholeUnits * scale, tx);
             if (done == wholeUnits * scale) {
                 tx.commit();

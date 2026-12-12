@@ -6,10 +6,12 @@ import java.util.function.Predicate;
 import mekanism.api.AutomationType;
 import mekanism.api.IContentsListener;
 import mekanism.api.MekanismPreconditions;
+import mekanism.api.SerializationConstants;
 import mekanism.api.functions.ConstantPredicates;
 import mekanism.api.resource.BasicResourceContainer;
 import mekanism.api.transaction.RateLimitTracker;
 import mekanism.port.neo.transfer.TransferPreconditions;
+import net.minecraft.world.level.storage.ValueInput;
 import org.jetbrains.annotations.Range;
 import org.jspecify.annotations.Nullable;
 
@@ -189,6 +191,16 @@ public class BasicChemicalTank extends BasicResourceContainer<ChemicalResource> 
           @Nullable RateLimitTracker extractionRateLimiter, @Nullable ChemicalAttributeValidator attributeValidator, @Nullable IContentsListener listener) {
         super(capacity, canExtract, canInsert, validator, insertionRateLimiter, extractionRateLimiter, listener);
         this.attributeValidator = attributeValidator;
+    }
+
+    @Override
+    public void deserialize(ValueInput input) {
+        var stack = stackHelper().readOrEmpty(input, SerializationConstants.STORED);
+        // Проверяем до изменения бака. У наследников вместимость может зависеть от ещё не загруженного мультиблока.
+        if (getClass() == BasicChemicalTank.class && stack.amount() > capacityAsLong(ChemicalResource.EMPTY)) {
+            throw new IllegalArgumentException("Saved chemical amount exceeds fixed tank capacity");
+        }
+        setContents(stack, null);
     }
 
     @Override
