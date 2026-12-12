@@ -18,6 +18,7 @@
     "BatchConfigurationMixin",
     "MachinePushReactionMixin",
     "BoundingResistanceMixin",
+    "RobitDamageMixin",
     "BucketSoundMixin",
     "BlockEntityMixin"
   ],
