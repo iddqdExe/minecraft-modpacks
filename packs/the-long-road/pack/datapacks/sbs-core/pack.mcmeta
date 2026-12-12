@@ -26,6 +26,20 @@
           "condition": "fabric:all_mods_loaded",
           "values": ["sbs_core", "aether_ii", "endrem", "mekanism"]
         }
+      },
+      {
+        "directory": "enderite_advancements",
+        "condition": {
+          "condition": "fabric:all_mods_loaded",
+          "values": ["enderitemod"]
+        }
+      },
+      {
+        "directory": "enderite_stellarity",
+        "condition": {
+          "condition": "fabric:all_mods_loaded",
+          "values": ["enderitemod", "stellarity"]
+        }
       }
     ]
   }

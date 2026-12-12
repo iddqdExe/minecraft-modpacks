@@ -1195,6 +1195,18 @@ file = "datapacks/sbs-core/data/sbs_core/tags/item/overworld_gold_ores.json"
 hash = "f9371e9a069ea306fe2ddfcc327311c3cc03b91ed87cf0e635d4811b2547e33e"
 
 [[files]]
+file = "datapacks/sbs-core/enderite_advancements/data/enderitemod/advancement/enderite_scrap.json"
+hash = "8aa4197688c11eea5fd45267722504f82c7acd0790f977b46d16c9ef5f92b5ec"
+
+[[files]]
+file = "datapacks/sbs-core/enderite_advancements/data/enderitemod/advancement/obtain_enderite_ingot.json"
+hash = "3dee42112819613ef79e5e85c991d0565825b5069c7933f69843bc13b873920b"
+
+[[files]]
+file = "datapacks/sbs-core/enderite_stellarity/data/enderitemod/advancement/explore_all_end_biomes.json"
+hash = "b99361a83699ec921ca32fd3d0e5b9bfa222443a116ebca4f6af265b4aac84ee"
+
+[[files]]
 file = "datapacks/sbs-core/era7_machinery/data/mekanism/recipe/metallurgic_infuser.json"
 hash = "8d83536f691b129b8aa2adaaf76ed6d485069de2fb59d637ff841abd4765506b"
 
@@ -1304,7 +1316,7 @@ hash = "af73bfdbddd392cbfcf94acfc3638cdeb8cc8f69f70341727b8e174504a838d3"
 
 [[files]]
 file = "datapacks/sbs-core/pack.mcmeta"
-hash = "3179b84aecd42a6b111443fbc81879a60a67444c8c3fb1de1874b41e5a9a675d"
+hash = "765784773e0bce2ecc4a6236138ccdd35c8827353b242d229a2732c2d735dbbb"
 
 [[files]]
 file = "datapacks/shared-lives/data/minecraft/tags/function/load.json"

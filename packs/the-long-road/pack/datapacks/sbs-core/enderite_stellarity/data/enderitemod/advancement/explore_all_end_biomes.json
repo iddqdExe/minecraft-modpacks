@@ -1,0 +1,69 @@
+{
+  "parent": "minecraft:end/enter_end_gateway",
+  "display": {
+    "icon": { "id": "enderitemod:enderite_boots" },
+    "title": { "translate": "advancements.enderitemod.explore_all_end_biomes.title" },
+    "description": { "translate": "advancements.enderitemod.explore_all_end_biomes.description" },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "endmidlands": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": { "minecraft:location": { "biomes": "minecraft:end_midlands" } }
+        }
+      }
+    },
+    "endhighlands": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": { "minecraft:location": { "biomes": "minecraft:end_highlands" } }
+        }
+      }
+    },
+    "endbarrens": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": { "minecraft:location": { "biomes": "minecraft:end_barrens" } }
+        }
+      }
+    },
+    "smallendislands": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": { "minecraft:location": { "biomes": "#stellarity:hallow" } }
+        }
+      }
+    },
+    "theend": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": { "minecraft:location": { "biomes": "minecraft:the_end" } }
+        }
+      }
+    }
+  },
+  "requirements": [
+    ["endmidlands"],
+    ["endhighlands"],
+    ["endbarrens"],
+    ["smallendislands"],
+    ["theend"]
+  ],
+  "rewards": { "experience": 500 }
+}
