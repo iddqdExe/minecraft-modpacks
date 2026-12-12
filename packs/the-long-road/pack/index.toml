@@ -1339,6 +1339,11 @@ hash = "ff675667f4c6924a9eaebc42dc2df5306dc5e8b005e931d9d8b73cebad67d5eb"
 metafile = true
 
 [[files]]
+file = "mods/architectury-api.pw.toml"
+hash = "1a23a853305b3f85d9441b3825fe616a92a4b198b059550ff9c6655f48127cc8"
+metafile = true
+
+[[files]]
 file = "mods/assorted-chests.pw.toml"
 hash = "d4a9ebbd969a41140a6ede9848a1b0128de37246cd0e71f82e2e8686cbeec576"
 metafile = true
@@ -1401,6 +1406,11 @@ metafile = true
 [[files]]
 file = "mods/dynamic-fps.pw.toml"
 hash = "4b17d4ef5dd3aece981665024cfeac12b88f869ca104ee276397543ef35b102b"
+metafile = true
+
+[[files]]
+file = "mods/enderite-mod.pw.toml"
+hash = "091303db3cf6a9b16dbe3a8809a45840f2b613e5756533f66eaa903cf34453b0"
 metafile = true
 
 [[files]]
