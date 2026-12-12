@@ -1,8 +1,8 @@
 # Mekanism Generators · Fabric 26.3
 
 Модуль `mekanismgenerators` собирается в отдельный `mekanism-generators-<версия>.jar`.
-Для запуска ему требуется `mekanism-fabric` той же версии из этой ветки с точкой входа
-`mekanism:module`. Зависимости Fabric перечислены в [метаданных](src/port/resources/fabric.mod.json).
+Для запуска ему требуется `mekanism-fabric` той же версии `10.8.0-alpha.fabric.2` с точкой входа
+`mekanism:module`. Версия до знака `+` отличает эту пару от ядра 3e и отдельного шага 4. Зависимости Fabric перечислены в [метаданных](src/port/resources/fabric.mod.json).
 Версия порта экспериментальная. Модуль не включён в сборку The Long Road.
 
 ## Исходники и границы порта

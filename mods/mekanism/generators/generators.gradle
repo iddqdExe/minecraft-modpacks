@@ -110,6 +110,10 @@ def verifyModule = tasks.register('verifyGeneratorsJar') {
     }
 }
 tasks.named('check') { dependsOn verifyModule }
+tasks.named('test') {
+    inputs.file(moduleArtifact)
+    systemProperty 'mekanism.generators.jar', moduleArtifact.get().asFile.absolutePath
+}
 
 // Испытания модуля загружают его отдельным jar, как при установке рядом с ядром.
 if (providers.gradleProperty('upstreamGameTest').isPresent() || providers.gradleProperty('generatorsGameTest').isPresent()) {
