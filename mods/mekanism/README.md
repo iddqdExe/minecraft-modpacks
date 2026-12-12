@@ -2,8 +2,9 @@
 
 Порт ядра для эпохи 7 The Long Road на ветке `port/mekanism`. В сборку не добавлен.
 Сейчас компилируются исходные API и ядро, включая [металлургический наполнитель](original/src/main/java/mekanism/common/tile/machine/TileEntityMetallurgicInfuser.java).
-На 12.12.2026 пройдены точки 3a–3d. Исходная машина прошла 20 серверных GameTest,
-включая питание через кабель Powah, и 16 приёмочных JUnit. Клиент и Vulkan не проверены.
+На 12.12.2026 владелец подтвердил 3a–3d. Проверки 3e идут в `port/mekanism-3e`.
+Исходная машина прошла 20 серверных GameTest, включая питание через кабель Powah.
+Клиент, сетевое соединение и Vulkan не проверены.
 
 ## Происхождение
 
@@ -28,7 +29,7 @@
   При запуске серверного GameTest созданы девять файлов в `config/Mekanism/*.toml`, в том числе
   `machine-storage.toml` и `machine-usage.toml`.
 
-## Временные исключения 3b, сохраняющиеся на 3d
+## Временные исключения из компиляции
 
 Компилируются 372 из 374 файлов API и 1 476 из 1 752 файлов main. Ядро и API оригинала содержат
 ссылки на клиентские типы в общих классах, включая описания категорий рецептов.
@@ -37,6 +38,7 @@
 точек входа и миксинов проверяются отдельно от общих. Прямые обращения к OpenGL запрещены во всём jar.
 
 1. В API вне компиляции `mekanism/api/integration/emi/**` (адаптер EMI и описание пакета).
+   Изменена сигнатура API доступа, временно убран метод `IMekanismAccess.emiHelper()`.
    Для JEI используется только API 31.25.0.136 при компиляции.
 2. Из общего ядра исключён `mekanism/common/registries/MekanismDatapackRegistries.java`.
    Это регистрация ключей генератора данных. Вместо запуска генератора используются готовые данные авторов.
@@ -46,8 +48,26 @@
    прочие экраны и кнопки книги рецептов. Рабочий набор оставляет оригинальный `GuiMetallurgicInfuser`.
    Расширенные категории книги (27 значений) требуют отдельного переноса, вкладка отключена через Mekanism. Для состояния кнопок используется `RecipeBookType.FURNACE`.
    Эффекты тумана, молнии, модели модулей и дополнительные взаимодействия экипировки пока подключены частично.
-4. Генератор и тесты авторов импортированы. Подключение `original/src/test` и `original/src/gameTest`
-   отложено до 3e. Generators, Tools, Additions и отдельные исходники внешних интеграций вне объёма этого импорта.
+4. Генератор данных не запускается. Generators, Tools, Additions и отдельные исходники внешних
+   интеграций вне объёма импорта ядра.
+
+## Тесты авторов на 3e
+
+- [Настройка Gradle](upstream-tests.gradle) использует 36 исходников из `original/src/test/java`.
+  Из 77 JUnit выполняются 70. Все три свойства jqwik 1.10.2 запускаются в отдельной JVM
+  по 100 000 примеров, без второго загрузчика классов Knot.
+- Из 30 исходников `original/src/gameTest/java` получены все 71 сценарий. Регистрацию
+  `MekanismTests` заменяет точка входа Fabric. [Адаптер](tools/prepare-upstream-games.mjs)
+  создаёт копии в `build/generated/upstreamGames`. Сохраняются тела проверок, таймауты,
+  структуры и группы. [Собственный testframework](src/upstreamGameTest/java/mekanism/port/testframework)
+  использует ванильный GameTest и Fabric. Для порядка тиков блоки шаблона ставятся по Y, X, Z
+  независимо от NBT. Библиотека NeoForge testframework в сборку не входит.
+- [Исключения с именами методов и причинами](tools/upstream-test-exclusions.tsv).
+  Семь JUnit в `TagMatchesTest` требуют `BabyType` из Additions. В `validateSideConfigs`
+  временно пропущена только ветка `GeneratorsBlocks`. Реестр блоков ядра проверяется полностью.
+  Тесты с отсутствующими ID намеренно вызывают сообщения о `mekanism:invalid`.
+- Два дополнительных GameTest порта отдельно проверяют сравнение `DeferredHolder` с предметом
+  и порядок размещения шаблонов. Они не входят в 71 сценарий авторов.
 
 ## Подписки без источника событий
 
@@ -64,6 +84,30 @@
 - `core.client.ViewportEvent$ComputeFogColor` — цвет тумана, клиентский обработчик.
 - `core.client.ViewportEvent$RenderFog` — плотность тумана, клиентский обработчик.
 
+## Хуки и события NeoForge
+
+| Хук или событие NeoForge | Замена на Fabric | Проверка | Что осталось |
+| --- | --- | --- | --- |
+| `TransactionHelper.openTransactionSafe` | Вложение во внешнюю транзакцию Fabric | `StorageTest`, `TransferBridgeTest` | Совместимость с другими кабелями |
+| `TagsUpdatedEvent` и пустой химикат | `ChemicalLifecycle`, сервер, теги и отключение | `ChemicalLifecycleTest`, `MekanismDataTest` | Одиночная игра, удалённое подключение и Essential |
+| `BlockCapabilityCache`, bounding | `BlockApiCache`, наблюдатели до потери валидности | `cachedHandlesRespectDisabledSides` | Проверить многоблочные машины |
+| `onLoad`, выгрузка чанка | События загрузки блочных сущностей обеих сторон и выгрузки чанка сервера | `reloadIntermediary`, `inaccessibleNotUnloaded`, `persistentWorld` | Клиентская проверка |
+| `IEventBus`, отмена и приоритет | Фазы Fabric, проверка подписчиков | `EventBusTest`, `EventCoverageTest` | Девять обработчиков из списка выше |
+| Синхронизация рецептов | `RecipeMapMixin`, конфигурационный пакет, Fabric Recipe API | `MekanismDataTest` до и после `/reload` | Проверить реальный обмен и новые сериализаторы при смене датапака |
+| `DataMapsUpdatedEvent` | Серверный `DataMaps` | `DataMapLoaderTest`, `MekanismDataTest` | Синхронизация до клиентского стенда |
+| Модификаторы биомов | Пока отсутствует | Проверяется только наличие ресурсов | Первым пунктом шага 4 подключить `BiomeModifications` |
+
+### Оставшиеся ограничения шагов 4–6
+
+- Генерация руд не работает. Шесть файлов `data/mekanism/neoforge/biome_modifier/*.json`
+  (осмий, олово, свинец, уран, флюорит, соль) на Fabric не действуют.
+- Data maps пока загружаются только на сервере. До клиентского стенда требуется синхронизация.
+- Без замены остаются `BlockBounding.getExplosionResistance`, `BlockMekanism.getPistonPushReaction`
+  (Create сможет двигать машины), `BlockMekanism.rotate(state, level, pos, rot)`,
+  `BlockBase.getBlockPathType`, `EntityRobit.onDamageTaken`, `IStateFluidLoggable.getPickupSound`.
+- Временно общие с печью настройки книги рецептов. Состояние кнопок и категории нужно разделить
+  перед включением вкладок.
+
 ## Повторение проверок
 
 В каталоге `mods/mekanism` с JDK 25 в `JAVA_HOME` и Node.js 22.
@@ -77,18 +121,22 @@ node tools/verify-upstream.mjs
 .\gradlew.bat compileMekanismApi validateAccessWidener portTest
 .\gradlew.bat compileJava verifyMekanismData processResources
 .\gradlew.bat runGameTest -PcheckWorldData
-.\gradlew.bat test jar verifyInfuserJar
+.\gradlew.bat test upstreamTest jar verifyInfuserJar
+.\gradlew.bat runGameTest -PupstreamGameTest
 .\gradlew.bat runGameTest
 .\gradlew.bat runGameTest -Pcheckpoint=save
 .\gradlew.bat runGameTest -Pcheckpoint=resume
 ```
 
-`portTest` отдельно проверяет шимы. Приёмка — 16 JUnit в `test` и 20 серверных GameTest.
-Для проверки всех 1 968 рецептов и 2 063 достижений выделен отдельный серверный тест в
-`build/gametest/data`. Сценарии машины используют `build/gametest/server`, Powah и Cloth Config
-с проверкой контрольных сумм. Задача проверяет XML каждого запуска. Для пары save/resume
-нужно сохранить рабочий каталог между двумя JVM. Проверка использует `checkpoints/infuser.nbt`
-и не покрывает повторное открытие всего сохранения мира. Полный `build` включает обычный серверный
-GameTest. На 3d также прошли 18 отдельных JUnit для шимов, проверка class tweaker и сверка 7 319
-ресурсов в jar. Реальное сетевое соединение клиента, перезагрузка через `/reload`, клиентская
-синхронизация data maps и работа остальных машин требуют отдельной проверки.
+`test` проверяет 16 приёмочных и 4 новых сценария, `portTest` — 18 прежних и 3 новых.
+Полный `build` включает оба набора, `upstreamTest`, обычные 20 GameTest и сверку 7 319
+ресурсов в jar. Все серверные прогоны изолированы под `build/gametest`.
+
+- `data` проверяет 1 968 рецептов, отсутствие неполных рецептов, 2 063 достижения, data map,
+  holder химиката и индекс синхронизации крафта и переплавки до и после `/reload`.
+- `upstream` запускает 71 тест авторов и 2 регрессии порта. Gradle сверяет имена сценариев в XML.
+- `server` использует Powah и Cloth Config с проверкой хешей. В двух запусках save/resume
+  к обычным тестам добавляется 21-й. Нужно сохранить рабочий каталог и HEAD между JVM.
+  Помимо `checkpoints/infuser.nbt` проверяется повторное открытие мира. В `world-position.txt`
+  записаны только ревизия и координаты. Вторая JVM загружает машину из чанка,
+  проверяет состояние на 100-м тике и завершает операцию. Результаты лежат в `reports/*.xml`.
