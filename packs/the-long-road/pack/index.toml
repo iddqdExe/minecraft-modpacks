@@ -319,6 +319,30 @@ file = "datapacks/sbs-core/data/powah/recipe/energizing/uraninite_from_ore_poor.
 hash = "d0f4ccb7ad4d84a7c625e86bd6d5e8a858359da03251dcfea6cf06b9675e67c7"
 
 [[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/bosses/guardian_eye.json"
+hash = "8cb4822c6876f91d3b80e3ce5d96ad1e09683ae01c216ca3f706e0411184cf95"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/bosses/magical_eye.json"
+hash = "751a1079c4c500d02badb481a0257ed1a5104b0cb1f35c14d03d8d3e6bf2d9bc"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/bosses/wither_eye.json"
+hash = "5fb45af476d5b19f40c56398b2266002587536c98b230ce81595e72c54a2f7aa"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/function/bosses/guardian_eye.mcfunction"
+hash = "3d9235702917cf4136d449b2e32e17d18b5a819d2c0699dbfd024aaf92974755"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/function/bosses/magical_eye.mcfunction"
+hash = "1f99e574ddaf7e1855dc39c9503f063fd505c2b129f573f920385f2a636f1cf7"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/function/bosses/wither_eye.mcfunction"
+hash = "a8f6b636557ffdb448dff1d9e3a8fc92e3c65d95058304c5c5b215cee26f741b"
+
+[[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/era/open_1.mcfunction"
 hash = "0f151b95883b20d7db9678c97350255fb487437796122e40e78d3cb322cb2a53"
 
