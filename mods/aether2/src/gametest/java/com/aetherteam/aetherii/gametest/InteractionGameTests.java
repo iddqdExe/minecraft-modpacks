@@ -13,6 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Items;
@@ -138,23 +139,55 @@ public class InteractionGameTests {
 
     @GameTest
     public void sliderSpawn(GameTestHelper h) {
+        var local = h.absolutePos(new BlockPos(2, 1, 2));
+        // Координаты структур GameTest случайны. Отдельная площадка гарантирует обе отрицательные оси.
+        var negative = new BlockPos(-1032, local.getY(), -1032);
+        int cx = negative.getX() >> 4;
+        int cz = negative.getZ() >> 4;
         var level = h.getLevel();
-        var player = h.makeMockServerPlayerInLevel();
-        var pos = h.absolutePos(new BlockPos(2, 1, 2));
+        boolean forced = level.setChunkForced(cx, cz, true);
+        level.getChunkAt(negative);
+        h.runAfterDelay(5, () -> {
+            try {
+                for (var mode : new GameType[]{GameType.SURVIVAL, GameType.CREATIVE}) {
+                    var player = TestPlayers.inMode(h, mode);
+                    sliderUse(h, player, local);
+                    sliderUse(h, player, negative);
+                }
+                h.succeed();
+            } finally {
+                if (forced) level.setChunkForced(cx, cz, false);
+            }
+        });
+    }
+
+    private static void sliderUse(GameTestHelper h, ServerPlayer player, BlockPos pos) {
+        var level = h.getLevel();
         var hand = InteractionHand.MAIN_HAND;
         player.setItemInHand(hand, SLIDER_SPAWN_EGG.getDefaultInstance().copyWithCount(2));
         var hit = new BlockHitResult(Vec3.atLowerCornerOf(pos).add(0.8, 1, 0.2), Direction.UP, pos, false);
+        var previous = level.getBlockState(pos);
+        var area = new AABB(pos).inflate(4);
+        player.setPos(Vec3.atCenterOf(pos.north(3)));
+        var before = level.getEntitiesOfClass(Slider.class, area, Slider::isAlive);
+        h.assertTrue(before.isEmpty(), "Занятая площадка " + pos + " " + before);
         level.setBlockAndUpdate(pos, Blocks.SPAWNER.defaultBlockState());
         SLIDER_SPAWN_EGG.useOn(new UseOnContext(player, hand, hit));
-        h.assertTrue(player.getItemInHand(hand).getCount() == 1 && level.getEntitiesOfClass(Slider.class,
-                new AABB(pos).inflate(4)).isEmpty(), "Яйцо в спавнере");
+        var data = level.getBlockEntity(pos).saveWithoutMetadata(level.registryAccess());
+        var entity = data.getCompound("SpawnData").orElseThrow().getCompound("entity").orElseThrow();
+        h.assertTrue(entity.getString("id").orElseThrow().equals("aether_ii:slider"), "Тип в спавнере " + data);
+        var immediate = level.getEntitiesOfClass(Slider.class, area, Slider::isAlive);
+        h.assertTrue(player.getItemInHand(hand).getCount() == 1 && immediate.isEmpty(),
+                "Яйцо в спавнере " + pos + ", " + player.gameMode() + ", осталось "
+                        + player.getItemInHand(hand) + ", появились " + immediate);
         level.setBlockAndUpdate(pos, Blocks.STONE.defaultBlockState());
         SLIDER_SPAWN_EGG.useOn(new UseOnContext(player, hand, hit));
-        var sliders = level.getEntitiesOfClass(Slider.class, new AABB(pos).inflate(4));
-        h.assertTrue(player.getItemInHand(hand).isEmpty() && sliders.size() == 1, "Расход яйца");
+        var sliders = level.getEntitiesOfClass(Slider.class, area, Slider::isAlive);
+        h.assertTrue(player.getItemInHand(hand).isEmpty() && sliders.size() == 1,
+                pos + ", осталось " + player.getItemInHand(hand) + ", появилось " + sliders.size());
         var slider = sliders.getFirst();
-        h.assertTrue(slider.getBlockX() == pos.getX() + 1 && slider.getBlockZ() == pos.getZ(), "Центр " + slider.position());
+        h.assertTrue(slider.getX() == pos.getX() + 1 && slider.getZ() == pos.getZ(), "Центр " + slider.position());
         slider.discard();
-        h.succeed();
+        level.setBlockAndUpdate(pos, previous);
     }
 }
