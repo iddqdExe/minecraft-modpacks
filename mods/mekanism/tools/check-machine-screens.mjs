@@ -53,8 +53,9 @@ if (process.argv[2]) {
         assert.equal(gui, expected.get(id), block);
         assert(!runs[phase].has(block), 'Повтор ' + block);
         runs[phase].set(block, {id, gui, state});
-        const [file] = images.filter(name => name.endsWith('_' + phase + '_' + block + '.png'));
-        assert(file, 'Нет снимка ' + block);
+        const frames = images.filter(name => name.endsWith('_' + phase + '_' + block + '.png'));
+        assert.equal(frames.length, 1, 'Нужен один снимок ' + phase + ' ' + block);
+        const [file] = frames;
         const png = readFileSync(directory + file);
         assert.equal(png.readUInt32BE(), 0x89504e47);
         assert.equal(png.readUInt32BE(16), 1060);
@@ -63,5 +64,13 @@ if (process.argv[2]) {
     }
     assert.deepEqual(runs.before, runs.after);
     assert.deepEqual(new Set([...runs.after.values()].map(row => row.id)), new Set(types));
+    for (const block of ['basic_smelting_factory', 'advanced_infusing_factory', 'elite_purifying_factory', 'ultimate_injecting_factory']) {
+        assert.equal(runs.after.get(block)?.id, 'FACTORY', block);
+        assert.equal(runs.after.get(block).state, 'true', block);
+    }
+    for (const block of ['personal_chest', 'personal_barrel']) {
+        assert.equal(runs.after.get(block)?.id, 'PERSONAL_STORAGE_BLOCK', block);
+    }
+    assert.equal(runs.after.get('resistive_heater')?.state, '731');
     console.log('До и после /reload — ' + types.length + ' меню, вариантов ' + runs.after.size);
 }
