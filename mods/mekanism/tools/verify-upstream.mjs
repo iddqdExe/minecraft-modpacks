@@ -81,6 +81,15 @@ function verifyPort() {
   for (const source of [...expected.keys()].sort()) {
     const originalHash = expected.get(source);
     if (reference) assert.equal(sha(readFileSync(join(reference, source))), originalHash, source);
+    // В дереве Git авторов два одинаковых {} с именами, отличающимися только регистром.
+    // На Windows им соответствует один файл. Идентификаторы Minecraft требуют нижнего регистра.
+    const normalized = source === 'src/main/resources/assets/mekanism/lang/ry_UA.json' ? source.toLowerCase() : source;
+    if (normalized !== source) {
+      assert.equal(originalHash, expected.get(normalized), source);
+      assert.equal(sha(readFileSync(join('original', normalized))), originalHash, normalized);
+      lines.push(['lang/alias', 'mekanism:ry_ua', '-', originalHash, source, '-'].join('\t'));
+      continue;
+    }
     const file = readFileSync(join('original', source));
     if (source.endsWith('.java')) {
       // Правки Java видны в git diff поверх импорта, в манифесте остаётся хеш эталона.
