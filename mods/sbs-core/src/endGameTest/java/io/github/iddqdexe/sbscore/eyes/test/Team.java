@@ -1,22 +1,34 @@
 package io.github.iddqdexe.sbscore.eyes.test;
 
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.scores.Objective;
+import net.minecraft.world.scores.PlayerScoreEntry;
 import net.minecraft.world.scores.ScoreHolder;
 import net.minecraft.world.scores.Scoreboard;
-import net.minecraft.world.scores.criteria.ObjectiveCriteria;
+
+import java.util.List;
 
 /** Изолированный контракт tlr-trials. Каждый сценарий выполняется синхронно за один тик. */
 final class Team implements AutoCloseable {
 	private final Scoreboard board;
 	private final Objective objective;
+	private final List<PlayerScoreEntry> initial;
 
 	Team(GameTestHelper h) {
 		board = h.getLevel().getServer().getScoreboard();
-		objective = board.addObjective("tlr_eyes", ObjectiveCriteria.DUMMY, Component.literal("tlr_eyes"),
-				ObjectiveCriteria.RenderType.INTEGER, false, null);
-		set("enabled", 1);
+		objective = board.getObjective("tlr_eyes");
+		h.assertTrue(objective != null, "Функция загрузки SBS Core не создала tlr_eyes");
+		h.assertValueEqual(score("enabled"), EyesGameTests.ACTIVE ? 1 : 0, "Режим командных Ок");
+		initial = List.copyOf(board.listPlayerScores(objective));
+		clearRewards();
+	}
+
+	private void clearRewards() {
+		for (var entry : List.copyOf(board.listPlayerScores(objective))) {
+			if (!entry.owner().equals("#enabled")) {
+				board.resetSinglePlayerScore(ScoreHolder.forNameOnly(entry.owner()), objective);
+			}
+		}
 	}
 
 	static Team opened(GameTestHelper h) {
@@ -36,6 +48,9 @@ final class Team implements AutoCloseable {
 
 	@Override
 	public void close() {
-		board.removeObjective(objective);
+		clearRewards();
+		for (var entry : initial) {
+			board.getOrCreatePlayerScore(ScoreHolder.forNameOnly(entry.owner()), objective).set(entry.value());
+		}
 	}
 }
