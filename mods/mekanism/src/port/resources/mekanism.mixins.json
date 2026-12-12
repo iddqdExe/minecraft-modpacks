@@ -3,6 +3,9 @@
   "package": "mekanism.port.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "IncomingDamageMixin",
+    "EntityTickMixin",
+    "InvulnerabilityMixin",
     "MekanismEnchantmentsMixin",
     "MekanismGlideMixin",
     "MekanismItemEntityMixin",

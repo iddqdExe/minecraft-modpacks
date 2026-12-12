@@ -81,9 +81,6 @@
 `EventCoverageTest` сверяет этот список с подписками и публикациями в байткоде ядра и шимов.
 Для каждого события указан путь относительно `mekanism.port`. Обработчики ядра ожидают подключения на шаге 6.
 
-- `neo.event.tick.EntityTickEvent$Post` — радиация сущностей в `PlayerExposure`.
-- `neo.event.entity.EntityInvulnerabilityCheckEvent` — неуязвимость игрока.
-- `neo.event.entity.living.LivingIncomingDamageEvent` — входящий урон.
 - `neo.event.entity.living.LivingFallEvent` — падение.
 - `neo.event.entity.living.LivingEvent$LivingJumpEvent` — прыжок.
 - `neo.event.entity.player.PlayerEvent$BreakSpeed` — скорость добычи.

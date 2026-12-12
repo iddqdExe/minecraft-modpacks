@@ -28,4 +28,13 @@ public final class LivingIncomingDamageEvent implements ICancellableEvent {
         for (var modifier : armor) amount = modifier.apply(container, amount);
         return amount;
     }
+
+    public float afterArmor(float remaining) {
+        if (armor.isEmpty()) return remaining;
+        float damage = container.getNewDamage();
+        float reduction = damage - remaining;
+        float adjusted = applyArmorReduction(reduction);
+        // Сохраняем точный результат ванили, если модуль не поглотил урон.
+        return adjusted == reduction ? remaining : Math.max(0, damage - adjusted);
+    }
 }
