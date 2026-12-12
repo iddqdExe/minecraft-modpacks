@@ -1,0 +1,41 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism",
+        "aether_ii",
+        "endrem",
+        "mr_true_ending",
+        "sbs_core",
+        "justquests",
+        "smithing_progression",
+        "stellarity",
+        "enderitemod"
+      ]
+    }
+  ],
+  "criteria": {
+    "collect": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "enderitemod:enderite_pickaxe",
+              "enderitemod:enderite_axe",
+              "enderitemod:enderite_shovel",
+              "enderitemod:enderite_hoe",
+              "enderitemod:enderite_sword",
+              "enderitemod:enderite_spear",
+              "enderitemod:enderite_helmet",
+              "enderitemod:enderite_chestplate",
+              "enderitemod:enderite_leggings",
+              "enderitemod:enderite_boots"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

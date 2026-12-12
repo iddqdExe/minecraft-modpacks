@@ -1,0 +1,37 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism",
+        "aether_ii",
+        "endrem",
+        "mr_true_ending",
+        "sbs_core",
+        "justquests",
+        "smithing_progression",
+        "stellarity",
+        "enderitemod"
+      ]
+    }
+  ],
+  "criteria": {
+    "visit": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "type": "minecraft:location_check",
+          "predicate": {
+            "dimension": "minecraft:the_end",
+            "structures": [
+              "stellarity:campsite",
+              "stellarity:village",
+              "stellarity:fishing_hut",
+              "stellarity:desert_ruin"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

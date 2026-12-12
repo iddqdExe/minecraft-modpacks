@@ -1,0 +1,40 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism",
+        "aether_ii",
+        "endrem",
+        "mr_true_ending",
+        "sbs_core",
+        "justquests",
+        "smithing_progression",
+        "stellarity",
+        "enderitemod"
+      ]
+    }
+  ],
+  "title": "По ту сторону врат",
+  "description": "Первая высадка\nПримите командное задание кнопкой в чате. Для зачёта хватит одного разведчика. Второй может взять на себя припасы и снаряжение.\nПосле победы над драконом бросьте жемчуг Эндера в проход между блоками бедрока. На внешнем острове запишите координаты обратных врат и поставьте рядом заметную метку.\nСверху присмотрите большой остров с толстым слоем эндерняка. В глубине будете искать эндерит.",
+  "icon": "minecraft:ender_pearl",
+  "sort": 10,
+  "category": "team",
+  "team": true,
+  "requires": [
+    "sbs_core:era_8/gate"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:gain_advancement",
+      "advancement": "sbs_core:era_9/islands",
+      "label": "Добраться до внешних островов Края"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 30
+    }
+  ]
+}
