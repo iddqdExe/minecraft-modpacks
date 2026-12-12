@@ -27,7 +27,7 @@ import net.minecraft.world.phys.Vec3;
 import mekanism.port.neo.transfer.fluid.FluidResource;
 import org.jspecify.annotations.Nullable;
 
-public class RenderDynamicTank extends MultiblockTileEntityRenderer<TankMultiblockData, TileEntityDynamicTank, DynamicTankRenderState> {
+public class RenderDynamicTank<T extends TileEntityDynamicTank> extends MultiblockTileEntityRenderer<TankMultiblockData, T, DynamicTankRenderState> {
 
     @Override
     public DynamicTankRenderState createRenderState() {
@@ -35,7 +35,7 @@ public class RenderDynamicTank extends MultiblockTileEntityRenderer<TankMultiblo
     }
 
     @Override
-    public void extractRenderState(TileEntityDynamicTank tank, TankMultiblockData multiblock, DynamicTankRenderState state, float partialTick, Vec3 cameraPosition,
+    public void extractRenderState(T tank, TankMultiblockData multiblock, DynamicTankRenderState state, float partialTick, Vec3 cameraPosition,
           ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         float scale = multiblock.prevScale;
         switch (multiblock.mergedTank.getCurrentType()) {
@@ -76,7 +76,7 @@ public class RenderDynamicTank extends MultiblockTileEntityRenderer<TankMultiblo
     }
 
     @Override
-    protected boolean shouldRender(TileEntityDynamicTank tile, TankMultiblockData multiblock, Vec3 camera) {
+    protected boolean shouldRender(T tile, TankMultiblockData multiblock, Vec3 camera) {
         return super.shouldRender(tile, multiblock, camera) && !multiblock.isEmpty();
     }
 

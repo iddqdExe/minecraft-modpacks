@@ -19,14 +19,14 @@ import net.minecraft.util.ARGB;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import mekanism.port.neo.client.CustomBlockOutlineRenderer;
-import mekanism.port.neo.client.submit.RenderPhaseKey;
-import mekanism.port.neo.client.submit.RenderPhaseKeys;
+import mekanism.port.core.client.OutlineFrame;
+import net.fabricmc.fabric.api.client.rendering.v1.SubmitRenderPhase;
+import net.fabricmc.fabric.api.client.rendering.v1.SubmitRenderPhases;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-class ConfiguratorOverlayHandler implements CustomBlockOutlineRenderer, SubmitNodeCollector.CustomGeometryRenderer {
+class ConfiguratorOverlayHandler implements OutlineFrame.Renderer, SubmitNodeCollector.CustomGeometryRenderer {
 
     private final BlockPos pos;
     private final TextureAtlasSprite sprite;
@@ -76,8 +76,8 @@ class ConfiguratorOverlayHandler implements CustomBlockOutlineRenderer, SubmitNo
             poseStack.scale(0.5F, 0.5F, 0.5F);
             poseStack.translate(0.5, 0.5, 0.5);
         }
-        RenderPhaseKey<SubmitNode> phase = state.isTranslucent() ? RenderPhaseKeys.AFTER_TERRAIN : RenderPhaseKeys.SHAPE_OUTLINES;
-        nodeCollector.submitSpecial(phase, new CustomFeatureRenderer.Submit(poseStack.last().copy(), RenderTypes.eyes(sprite.atlasLocation()), this));
+        SubmitRenderPhase<SubmitNode> phase = state.isTranslucent() ? SubmitRenderPhases.AFTER_TERRAIN : SubmitRenderPhases.SHAPE_OUTLINES;
+        nodeCollector.submitCustom(phase, new CustomFeatureRenderer.Submit(poseStack.last().copy(), RenderTypes.eyes(sprite.atlasLocation()), this));
         poseStack.popPose();
         return !isDiversion;
     }

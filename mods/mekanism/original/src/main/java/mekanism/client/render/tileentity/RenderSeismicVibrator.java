@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
-import mekanism.client.model.MekanismModelCache;
+import mekanism.port.core.client.WorldRenderers;
 import mekanism.client.render.outline.IWireFrameRenderer;
 import mekanism.client.render.outline.Outlines;
 import mekanism.client.render.outline.Outlines.Line;
@@ -48,7 +48,7 @@ public class RenderSeismicVibrator extends MekanismTileEntityRenderer<TileEntity
     public void submit(VibratorRenderState state, PoseStack poseStack, SubmitNodeCollector nodeCollector, CameraRenderState camera) {
         poseStack.pushPose();
         poseStack.translate(0, 0.625 * state.piston, 0);
-        submitBreakableBlockModel(nodeCollector, poseStack, Sheets.cutoutBlockItemSheet(), MekanismModelCache.INSTANCE.VIBRATOR_SHAFT, state);
+        submitBreakableBlockModel(nodeCollector, poseStack, Sheets.cutoutBlockItemSheet(), WorldRenderers.VIBRATOR_SHAFT, state);
         poseStack.popPose();
     }
 
@@ -57,7 +57,7 @@ public class RenderSeismicVibrator extends MekanismTileEntityRenderer<TileEntity
         if (!(tile instanceof TileEntitySeismicVibrator vibrator)) {
             return Collections.emptyList();
         } else if (lines == null) {
-            lines = Outlines.extract(MekanismModelCache.INSTANCE.VIBRATOR_SHAFT.getBakedModel());
+            lines = Outlines.extract(WorldRenderers.VIBRATOR_SHAFT.getBakedModel());
         }
         float piston = Math.max(0, (float) Math.sin((vibrator.clientPiston + (vibrator.getActive() ? levelRenderState.worldPartialTicks : 0)) / 5F));
         poseStack.translate(0, piston * 0.625, 0);

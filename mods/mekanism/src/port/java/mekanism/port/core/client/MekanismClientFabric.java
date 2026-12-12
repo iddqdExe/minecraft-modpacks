@@ -33,6 +33,7 @@ public final class MekanismClientFabric implements ClientModInitializer {
     public void onInitializeClient() {
         ClientPayloadHandlers.registerAll();
         MachineModels.register();
+        WorldRenderers.register();
         ClientConfigurationNetworking.registerGlobalReceiver(RecipeSerializersPayload.TYPE, (payload, context) -> {
             // Даже для ещё не использованных сериализаторов клиент уже знает свои кодеки.
             if (ClientConfigurationNetworking.canSend(RecipeSerializersPayload.TYPE)) {

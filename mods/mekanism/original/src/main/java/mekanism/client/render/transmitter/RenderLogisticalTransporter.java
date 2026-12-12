@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Set;
 import mekanism.api.text.EnumColor;
-import mekanism.client.model.MekanismModelCache;
+import mekanism.port.core.client.WorldRenderers;
 import mekanism.client.render.transmitter.TransmitterRenderState.TransporterRenderState;
 import mekanism.client.render.transmitter.TransmitterRenderState.TransporterRenderState.TransporterStackRenderState;
 import mekanism.common.content.network.transmitter.LogisticalTransporterBase;
@@ -29,7 +29,7 @@ import mekanism.port.neo.transfer.item.ItemResource;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
 
-public class RenderLogisticalTransporter extends RenderTransmitterBase<TileEntityLogisticalTransporterBase, TransporterRenderState> {
+public class RenderLogisticalTransporter<T extends TileEntityLogisticalTransporterBase> extends RenderTransmitterBase<T, TransporterRenderState> {
 
     private final ItemModelResolver itemModelResolver;
 
@@ -43,7 +43,7 @@ public class RenderLogisticalTransporter extends RenderTransmitterBase<TileEntit
     }
 
     @Override
-    public void extractRenderState(TileEntityLogisticalTransporterBase transporter, TransporterRenderState state, float partialTick, Vec3 cameraPosition,
+    public void extractRenderState(T transporter, TransporterRenderState state, float partialTick, Vec3 cameraPosition,
           ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         super.extractRenderState(transporter, state, partialTick, cameraPosition, breakProgress);
         LogisticalTransporterBase transmitter = transporter.getTransmitter();
@@ -82,7 +82,7 @@ public class RenderLogisticalTransporter extends RenderTransmitterBase<TileEntit
                 if (stackRenderState.color() != null) {
                     poseStack.pushPose();
                     poseStack.translate(-0.5F, -0.25F, -0.5F);
-                    nodeCollector.submitBlockModel(poseStack, Sheets.cutoutBlockItemSheet(), MekanismModelCache.INSTANCE.TRANSPORTER_BOX.getBakedModel(),
+                    nodeCollector.submitBlockModel(poseStack, Sheets.cutoutBlockItemSheet(), WorldRenderers.TRANSPORTER_BOX.getBakedModel(),
                           new int[]{stackRenderState.color().getPackedColor()}, state.lightCoords, OverlayTexture.NO_OVERLAY, EntityRenderState.NO_OUTLINE);
                     poseStack.popPose();
                 }

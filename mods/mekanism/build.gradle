@@ -418,3 +418,6 @@ tasks.named('runGameTest') {
         logger.lifecycle("Mekanism GameTest — ${count} пройдено (${xml})")
     }
 }
+
+// Отдельный стенд рендера мира, без изменения обычного клиента.
+if (providers.gradleProperty("renderGameTest").isPresent()) apply from: "tools/render-test.gradle"

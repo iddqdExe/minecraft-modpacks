@@ -28,7 +28,7 @@ import net.minecraft.world.phys.Vec3;
 import mekanism.port.neo.transfer.fluid.FluidResource;
 import org.jspecify.annotations.Nullable;
 
-public class RenderThermoelectricBoiler extends MultiblockTileEntityRenderer<BoilerMultiblockData, TileEntityBoilerCasing, BoilerRenderState> {
+public class RenderThermoelectricBoiler<T extends TileEntityBoilerCasing> extends MultiblockTileEntityRenderer<BoilerMultiblockData, T, BoilerRenderState> {
 
     @Override
     public BoilerRenderState createRenderState() {
@@ -36,7 +36,7 @@ public class RenderThermoelectricBoiler extends MultiblockTileEntityRenderer<Boi
     }
 
     @Override
-    public void extractRenderState(TileEntityBoilerCasing boiler, BoilerMultiblockData multiblock, BoilerRenderState state, float partialTick, Vec3 cameraPosition,
+    public void extractRenderState(T boiler, BoilerMultiblockData multiblock, BoilerRenderState state, float partialTick, Vec3 cameraPosition,
           ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         FluidResource water = multiblock.waterTank.resource();
         ChemicalResource steam = multiblock.steamTank.resource();
@@ -90,7 +90,7 @@ public class RenderThermoelectricBoiler extends MultiblockTileEntityRenderer<Boi
     }
 
     @Override
-    protected boolean shouldRender(TileEntityBoilerCasing tile, BoilerMultiblockData multiblock, Vec3 camera) {
+    protected boolean shouldRender(T tile, BoilerMultiblockData multiblock, Vec3 camera) {
         if (super.shouldRender(tile, multiblock, camera) && multiblock.upperRenderLocation != null) {
             return !multiblock.waterTank.isEmpty() || !multiblock.steamTank.isEmpty();
         }

@@ -2,7 +2,7 @@ package mekanism.client.render.tileentity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import mekanism.client.model.MekanismModelCache;
+import mekanism.port.core.client.WorldRenderers;
 import mekanism.client.render.tileentity.RenderIndustrialAlarm.AlarmRenderState;
 import mekanism.common.tile.TileEntityIndustrialAlarm;
 import net.minecraft.client.renderer.Sheets;
@@ -66,7 +66,7 @@ public class RenderIndustrialAlarm extends MekanismTileEntityRenderer<TileEntity
             }
         }
         poseStack.rotateDegrees(Axis.YP, state.rotation);
-        nodeCollector.submitBlockModel(poseStack, Sheets.translucentBlockItemSheet(), MekanismModelCache.INSTANCE.ALARM_BULB.getBakedModel(),
+        nodeCollector.submitBlockModel(poseStack, Sheets.translucentBlockItemSheet(), WorldRenderers.ALARM_BULB.getBakedModel(),
               new int[]{state.tint}, state.lightCoords, OverlayTexture.NO_OVERLAY, EntityRenderState.NO_OUTLINE);
         poseStack.popPose();
     }

@@ -1,18 +1,18 @@
 package mekanism.port.core.client;
 
-import mekanism.client.render.MekanismRenderer;
-import mekanism.client.render.lib.effect.BoltRenderer;
+import mekanism.client.render.RenderTickHandler;
 import mekanism.common.lib.effect.BoltEffect;
 
-/** Очередь молний вынесена из RenderTickHandler до переноса его прохода рендера. */
+/** Вход из обработчика пакета в очередь рендера мира. */
 public final class Lightning {
     private Lightning() {}
 
-    private static BoltRenderer bolts = new BoltRenderer();
-
     public static void renderBolt(Object renderer, BoltEffect bolt, long gameTime) {
-        bolts.update(renderer, bolt, gameTime, MekanismRenderer.getPartialTick());
+        RenderTickHandler.renderBolt(renderer, bolt, gameTime);
     }
 
-    static void reset() { bolts = new BoltRenderer(); }
+    static void reset() {
+        RenderTickHandler.clearQueued();
+        mekanism.client.render.tileentity.RenderSPS.clearBoltRenderers();
+    }
 }

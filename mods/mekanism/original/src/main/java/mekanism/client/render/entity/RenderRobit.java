@@ -3,9 +3,10 @@ package mekanism.client.render.entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import java.util.Collections;
-import mekanism.client.RobitSpriteUploader;
-import mekanism.client.model.robit.RobitSkinManager;
-import mekanism.client.model.robit.RobitSkinManager.BakeResult;
+import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import mekanism.port.core.client.RobitModels;
+import mekanism.port.core.client.RobitModels.BakeResult;
 import mekanism.client.render.entity.RenderRobit.RobitRenderState;
 import mekanism.common.entity.EntityRobit;
 import net.minecraft.client.model.EntityModel;
@@ -51,7 +52,7 @@ public class RenderRobit extends MobRenderer<EntityRobit, RobitRenderState, Enti
     @Override
     public void extractRenderState(EntityRobit robit, RobitRenderState state, float partialTick) {
         super.extractRenderState(robit, state, partialTick);
-        state.model = RobitSkinManager.get().getBaked(robit.getSkin(), robit.getModelTexture());
+        state.model = RobitModels.getBaked(robit.getSkin(), robit.getModelTexture());
     }
 
     @Override
@@ -86,20 +87,20 @@ public class RenderRobit extends MobRenderer<EntityRobit, RobitRenderState, Enti
     }
 
     public static void submitRobitSkin(BakeResult baked, PoseStack poseStack, SubmitNodeCollector nodeCollector, int overlay, int lightCoords, int outlineColor, boolean hasFoil) {
-        nodeCollector.submitBlockModel(poseStack, baked.renderType(), baked.model(), BlockModelRenderState.EMPTY_TINTS, lightCoords, overlay, outlineColor);
+        nodeCollector.submitBlockModel(poseStack, Sheets.cutoutBlockItemSheet(), baked.model(), BlockModelRenderState.EMPTY_TINTS, lightCoords, overlay, outlineColor);
         if (hasFoil) {
-            nodeCollector.submitBlockModel(poseStack, baked.glintRenderType(), baked.model(), BlockModelRenderState.EMPTY_TINTS, lightCoords,
+            nodeCollector.submitBlockModel(poseStack, Sheets.cutoutBlockItemGlintSheet(), baked.model(), BlockModelRenderState.EMPTY_TINTS, lightCoords,
                   OverlayTexture.NO_OVERLAY, EntityRenderState.NO_OUTLINE);
         }
     }
 
     @Override
     public Identifier getTextureLocation(RobitRenderState state) {
-        return RobitSpriteUploader.ATLAS_LOCATION;
+        return TextureAtlas.LOCATION_BLOCKS;
     }
 
     public static class RobitRenderState extends LivingEntityRenderState {
 
-        public BakeResult model = RobitSkinManager.get().getMissing();
+        public BakeResult model;
     }
 }
