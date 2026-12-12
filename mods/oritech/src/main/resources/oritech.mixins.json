@@ -3,8 +3,11 @@
   "package": "rearth.oritech.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "EntityFluidMixin",
     "EntitySpawnAtLocationMixin",
+    "ItemEntityFluidMixin",
     "LivingEntityDropsMixin",
+    "LivingEntityFluidMixin",
     "LivingEntityInvoker"
   ],
   "client": [

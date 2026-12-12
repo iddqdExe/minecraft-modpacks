@@ -11,6 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
@@ -92,6 +93,12 @@ public class FluidType {
     /** Связывает жидкость (источник и течение) с её типом. */
     public static void bind(Fluid fluid, FluidType type) {
         BY_FLUID.put(fluid, type);
+    }
+
+    /** Тип жидкости Oritech для физики сущностей; null для ванильных и чужих жидкостей — их двигает игра. */
+    @Nullable
+    public static FluidType forEntityPhysics(FluidState state) {
+        return state.getType() instanceof BaseFlowingFluid flowing ? flowing.getFluidType() : null;
     }
 
     /** Тип жидкости; для чужих жидкостей — по атрибутам Fabric. */
@@ -218,8 +225,10 @@ public class FluidType {
         return false;
     }
 
-    /** Своё движение выброшенного предмета в жидкости. Вызывается миксином порта. */
+    /** Своё движение выброшенного предмета в жидкости; по умолчанию как у NeoForge — плавает, как в воде. Вызывается миксином порта. */
     public void setItemMovement(ItemEntity entity) {
+        var movement = entity.getDeltaMovement();
+        entity.setDeltaMovement(movement.x * 0.99F, movement.y + (movement.y < 0.06F ? 5.0E-4F : 0.0F), movement.z * 0.99F);
     }
 
     @Override
