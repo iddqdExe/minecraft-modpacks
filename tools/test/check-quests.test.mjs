@@ -1,0 +1,98 @@
+// Тесты проверки книги квестов JustQuests датапака sbs-core. Запуск: node --test 'tools/test/*.test.mjs'
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { checkQuests } from '../check-quests.mjs';
+
+const xp = (amount) => ({ type: 'justquests:xp', amount });
+const have = (item, count = 1) => ({ type: 'justquests:have_item', item, count });
+const open = (n) => ({ type: 'justquests:command', command: `function sbs_core:era/open_${n}` });
+
+// Чистая книга: глава 0 (квест и врата), глава 1 (квест после врат 0 и врата 1). Бюджет: 25 и 30 очков.
+function cleanBook() {
+  return {
+    'era_0/flint': { title: 'Кремень', objectives: [have('minecraft:flint', 6)], rewards: [xp(10)] },
+    'era_0/gate': { title: 'Врата', team: true, requires: ['sbs_core:era_0/flint'],
+      objectives: [have('smithing_progression:flint_axe')], rewards: [xp(15), open(1)] },
+    'era_1/kiln': { title: 'Кильн', requires: ['sbs_core:era_0/gate'],
+      objectives: [have('minecraft:campfire')], rewards: [xp(10), { type: 'justquests:give_item', item: 'minecraft:bread', count: 4 }] },
+    'era_1/gate': { title: 'Врата', team: true, requires: ['sbs_core:era_1/kiln'],
+      objectives: [have('minecraft:furnace')], rewards: [xp(20), open(2)] },
+  };
+}
+
+function writeBook(quests) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'check-quests-'));
+  for (const [id, q] of Object.entries(quests)) {
+    const f = path.join(dir, 'data', 'sbs_core', 'justquests', 'quests', `${id}.json`);
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    fs.writeFileSync(f, JSON.stringify(q));
+  }
+  return dir;
+}
+
+const run = (quests, removed = []) => checkQuests(writeBook(quests), { removed });
+const has = (errors, text) => assert.ok(errors.some((e) => e.includes(text)), `нет ошибки «${text}» в ${JSON.stringify(errors)}`);
+
+test('чистая книга — без ошибок', () => {
+  assert.deepEqual(run(cleanBook()), []);
+});
+
+test('квест без целей', () => {
+  const b = cleanBook(); b['era_0/flint'].objectives = [];
+  has(run(b), 'no objectives');
+});
+
+test('requires на несуществующий квест', () => {
+  const b = cleanBook(); b['era_1/kiln'].requires = ['sbs_core:era_0/nothing'];
+  has(run(b), 'unknown quest sbs_core:era_0/nothing');
+});
+
+test('глава без врат', () => {
+  const b = cleanBook(); delete b['era_1/gate'].team;
+  has(run(b), 'era_1: 0 gates');
+});
+
+test('глава с двумя вратами', () => {
+  const b = cleanBook(); b['era_0/flint'].team = true;
+  has(run(b), 'era_0: 2 gates');
+});
+
+test('врата без функции следующей эпохи', () => {
+  const b = cleanBook(); b['era_0/gate'].rewards = [xp(15), open(2)];
+  has(run(b), 'function sbs_core:era/open_1');
+});
+
+test('квест главы 1 не связан с вратами 0', () => {
+  const b = cleanBook(); delete b['era_1/kiln'].requires;
+  has(run(b), 'does not require sbs_core:era_0/gate');
+});
+
+test('бюджет опыта главы вне ±10 %', () => {
+  const b = cleanBook(); b['era_0/gate'].rewards = [xp(50), open(1)];
+  has(run(b), 'era_0: xp 60');
+});
+
+test('награда железом', () => {
+  const b = cleanBook(); b['era_1/kiln'].rewards = [xp(10), { type: 'justquests:give_item', item: 'minecraft:iron_ingot', count: 1 }];
+  has(run(b), 'forbidden reward minecraft:iron_ingot');
+});
+
+test('чугун в награде разрешён', () => {
+  const b = cleanBook(); b['era_1/kiln'].rewards = [xp(10), { type: 'justquests:give_item', item: 'primity:cast_iron_ingot', count: 2 }];
+  assert.deepEqual(run(b), []);
+});
+
+test('цель с убранным предметом', () => {
+  const b = cleanBook(); b['era_0/flint'].objectives = [have('primity:flint_axe')];
+  has(run(b, ['primity:flint_axe']), 'removed item primity:flint_axe');
+});
+
+test('хардлоки и чужие моды в тексте', () => {
+  for (const word of ['хардлок', 'Chapters', 'SimpleKiln']) {
+    const b = cleanBook(); b['era_0/flint'].description = `Тут ${word} что-то`;
+    has(run(b), 'forbidden text');
+  }
+});
