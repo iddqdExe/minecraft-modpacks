@@ -33,14 +33,16 @@ public final class ClientParticleEffects {
             if (mode == OritechClientConfig.VisualEffects.NONE) return;
             if (mode == OritechClientConfig.VisualEffects.REDUCED) {
                 // Count zero means one particle with explicit velocity, not an empty batch.
-                if (packet.getCount() == 0) {
+                if (packet.count() == 0) {
                     if (!OritechClientConfig.spawnParticle(client.level.getRandom())) return;
                 } else {
-                    int count = OritechClientConfig.particleCount(packet.getCount(), client.level.getRandom());
+                    int count = OritechClientConfig.particleCount(packet.count(), client.level.getRandom());
                     if (count == 0) return;
-                    packet = new ClientboundLevelParticlesPacket(packet.getParticle(), packet.isOverrideLimiter(),
-                            packet.alwaysShow(), packet.getX(), packet.getY(), packet.getZ(), packet.getXDist(),
-                            packet.getYDist(), packet.getZDist(), packet.getMaxSpeed(), count);
+                    // Порт: в 26.3 пакет — record с раздельной скоростью по осям и типом разброса; копируем все поля.
+                    packet = new ClientboundLevelParticlesPacket(packet.particle(), packet.overrideLimiter(),
+                            packet.alwaysShow(), packet.x(), packet.y(), packet.z(), packet.xDist(),
+                            packet.yDist(), packet.zDist(), packet.xMaxSpeed(), packet.yMaxSpeed(), packet.zMaxSpeed(),
+                            count, packet.randomizationType());
                 }
             }
             client.getConnection().handleParticleEvent(packet);

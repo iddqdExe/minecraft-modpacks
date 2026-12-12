@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import rearth.oritech.block.entity.accelerator.ParticleAcceleratorBlockEntity;
@@ -32,10 +31,9 @@ public class ParticleAcceleratorRenderer implements BlockEntityRenderer<Particle
         return new ParticleRenderState();
     }
 
-    @Override
-    public AABB getRenderBoundingBox(ParticleAcceleratorBlockEntity blockEntity) {
-        return AABB.INFINITE;
-    }
+    // Порт: getRenderBoundingBox (AABB.INFINITE) был расширением NeoForge для отсечения по пирамиде видимости.
+    // В ванили 26.3 такого отсечения у рендереров блок-сущностей нет (только по видимости секции и дальности),
+    // поэтому переопределение убрано: рендерер ничего не теряет.
 
     @Override
     public void extractRenderState(ParticleAcceleratorBlockEntity entity, ParticleRenderState state, float partialTicks, Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {

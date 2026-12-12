@@ -19,11 +19,9 @@ public class RenderHelpers {
 
     public static void ExtractStateModels(List<BlockStateModelPart> list, BlockStateModel modelSet, Level level, BlockPos blockEntity, BlockState innerState) {
         list.clear();
-        if (level instanceof BlockAndTintGetter blockAndTintGetter) {
-            modelSet.collectParts(blockAndTintGetter, blockEntity, innerState, level.getRandom(), list);
-        } else {
-            modelSet.collectParts(level.getRandom(), list);
-        }
+        // Порт: варианта collectParts с уровнем (расширение NeoForge) в 26.3 нет — части модели без учёта соседей
+        // (для блоков с CTM — несвязанные текстуры)
+        modelSet.collectParts(level.getRandom(), list);
     }
 
     /**

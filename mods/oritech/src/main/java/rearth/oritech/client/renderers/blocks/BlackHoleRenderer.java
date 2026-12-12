@@ -15,7 +15,6 @@ import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
 import org.jspecify.annotations.Nullable;
@@ -107,7 +106,8 @@ public class BlackHoleRenderer implements BlockEntityRenderer<BlackHoleBlockEnti
 
             poseStack.mulPose(pulledBlock.matrix());
 
-            pulledBlock.state().submitMultiLayer(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+            // Порт: submitMultiLayer (расширение NeoForge) → ванильный BlockModelRenderState.submit.
+            pulledBlock.state().submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
 
             poseStack.popPose();
         }
@@ -117,6 +117,7 @@ public class BlackHoleRenderer implements BlockEntityRenderer<BlackHoleBlockEnti
         var rotationX = Math.sin(timeDelta * 0.02) * 5;
 
         // inner / middle parts
+        // Порт: Sheets.cutoutBlockSheet() в 26.3 нет; ваниль рисует блочные модели через Sheets.cutoutBlockItemSheet().
         poseStack.pushPose();
         poseStack.translate(0.5f, 0.5f, 0.5f);
         poseStack.rotate(Axis.YP.rotationDegrees(rotationY));
@@ -124,8 +125,8 @@ public class BlackHoleRenderer implements BlockEntityRenderer<BlackHoleBlockEnti
         poseStack.scale(state.growthScale, state.growthScale, state.growthScale);
         poseStack.translate(-0.5f, -0.5f, -0.5f);
 
-        collector.submitBlockModel(poseStack, Sheets.cutoutBlockSheet(), state.innerParts, new int[0], RenderHelpers.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
-        collector.submitBlockModel(poseStack, Sheets.cutoutBlockSheet(), state.middleParts, new int[0], RenderHelpers.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
+        collector.submitBlockModel(poseStack, Sheets.cutoutBlockItemSheet(), state.innerParts, new int[0], RenderHelpers.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
+        collector.submitBlockModel(poseStack, Sheets.cutoutBlockItemSheet(), state.middleParts, new int[0], RenderHelpers.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
 
         poseStack.popPose();
 
@@ -139,7 +140,7 @@ public class BlackHoleRenderer implements BlockEntityRenderer<BlackHoleBlockEnti
         poseStack.scale(state.growthScale, state.growthScale, state.growthScale);
         poseStack.translate(-0.5f, -0.5f, -0.5f);
 
-        collector.submitBlockModel(poseStack, Sheets.cutoutBlockSheet(), state.outerParts, new int[0], RenderHelpers.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
+        collector.submitBlockModel(poseStack, Sheets.cutoutBlockItemSheet(), state.outerParts, new int[0], RenderHelpers.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
 
         poseStack.popPose();
     }
@@ -176,8 +177,6 @@ public class BlackHoleRenderer implements BlockEntityRenderer<BlackHoleBlockEnti
     public record PulledBlockRenderState(Matrix4f matrix, BlockModelRenderState state) {
     }
 
-    @Override
-    public AABB getRenderBoundingBox(BlackHoleBlockEntity blockEntity) {
-        return AABB.INFINITE;
-    }
+    // Порт: getRenderBoundingBox (AABB.INFINITE) — расширение NeoForge; в 26.3 ваниль не отсекает блок-сущности
+    // по frustum, а shouldRenderOffScreen() = true уже рисует её вне видимых секций. Переопределение убрано.
 }

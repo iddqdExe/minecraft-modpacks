@@ -1,18 +1,19 @@
 package rearth.oritech.client.init;
 
-import net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent;
+import net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegistry;
 import rearth.oritech.client.ui.render.BlockPreviewPipRenderer;
-import rearth.oritech.client.ui.render.BlockPreviewRenderState;
 import rearth.oritech.client.ui.render.LargeItemPipRenderer;
-import rearth.oritech.client.ui.render.LargeItemRenderState;
 
 public final class ClientGuiRenderers {
 
     private ClientGuiRenderers() {
     }
 
-    public static void registerPipRenderers(RegisterPictureInPictureRenderersEvent event) {
-        event.register(BlockPreviewRenderState.class, BlockPreviewPipRenderer::new);
-        event.register(LargeItemRenderState.class, LargeItemPipRenderer::new);
+    // Порт: NeoForge RegisterPictureInPictureRenderersEvent -> Fabric PictureInPictureRendererRegistry.
+    // Класс состояния Fabric берёт из getRenderStateClass() рендерера. Регистрировать нужно до создания GuiRenderer,
+    // то есть из клиентской инициализации мода (OritechClient), иначе Fabric бросит IllegalStateException.
+    public static void register() {
+        PictureInPictureRendererRegistry.register(context -> new BlockPreviewPipRenderer());
+        PictureInPictureRendererRegistry.register(context -> new LargeItemPipRenderer());
     }
 }

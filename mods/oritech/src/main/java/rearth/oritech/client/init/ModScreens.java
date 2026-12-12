@@ -2,7 +2,7 @@ package rearth.oritech.client.init;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.minecraft.client.gui.screens.MenuScreens;
 import rearth.oritech.port.neo.common.extensions.IMenuTypeExtension;
 import rearth.oritech.port.neo.registries.DeferredRegister;
 import rearth.oritech.Oritech;
@@ -57,47 +57,49 @@ public class ModScreens {
     public static final Supplier<MenuType<CentrifugeScreenHandler>> CENTRIFUGE_SCREEN = MENUS.register("centrifuge_screen", () -> IMenuTypeExtension.create(CentrifugeScreenHandler::new));
     public static final Supplier<MenuType<InventoryProxyScreenHandler>> INVENTORY_PROXY_SCREEN = MENUS.register("inventory_proxy_screen", () -> IMenuTypeExtension.create(InventoryProxyScreenHandler::new));
 
-    public static void registerScreens(RegisterMenuScreensEvent event) {
+    // Порт: NeoForge RegisterMenuScreensEvent -> ванильный MenuScreens.register (открыт для модов через Fabric API).
+    // Вызывать один раз из клиентской инициализации (OritechClient), после регистрации MENUS.
+    public static void register() {
 
         // explicit types are needed here somehow because otherwise the gradle build fails. No idea why.
-        event.<OritechScreenHandler, OritechMachineScreen<OritechScreenHandler>>register(TREE_CUTTER_SCREEN.get(), OritechMachineScreen::new);
-        event.register(TANK_SCREEN.get(), TankScreen::new);
-        event.<OritechScreenHandler, OritechMachineScreen<OritechScreenHandler>>register(ATOMIC_FORGE_SCREEN.get(), OritechMachineScreen::new);
-        event.register(CATALYST_SCREEN.get(), CatalystScreen::new);
-        event.register(STABILIZED_ENCHANTER_SCREEN.get(), StabilizedEnchanterScreen::new);
-        event.register(ACCELERATOR_SCREEN.get(), AcceleratorScreen::new);
-        event.<OritechScreenHandler, OritechMachineScreen<OritechScreenHandler>>register(EQUIPMENT_CHARGER_SCREEN.get(), OritechMachineScreen::new);
-        event.<OritechScreenHandler, OritechMachineScreen<OritechScreenHandler>>register(FUEL_PORT_SCREEN.get(), OritechMachineScreen::new);
-        event.<OritechScreenHandler, OritechMachineScreen<OritechScreenHandler>>register(AUGMENTER_INV_SCREEN.get(), OritechMachineScreen::new);
-        event.register(REFINERY_SCREEN.get(), RefineryScreen::new);
-        event.register(TAINTED_REFINERY_SCREEN.get(), TaintedRefineryScreen::new);
+        MenuScreens.<OritechScreenHandler, OritechMachineScreen<OritechScreenHandler>>register(TREE_CUTTER_SCREEN.get(), OritechMachineScreen::new);
+        MenuScreens.register(TANK_SCREEN.get(), TankScreen::new);
+        MenuScreens.<OritechScreenHandler, OritechMachineScreen<OritechScreenHandler>>register(ATOMIC_FORGE_SCREEN.get(), OritechMachineScreen::new);
+        MenuScreens.register(CATALYST_SCREEN.get(), CatalystScreen::new);
+        MenuScreens.register(STABILIZED_ENCHANTER_SCREEN.get(), StabilizedEnchanterScreen::new);
+        MenuScreens.register(ACCELERATOR_SCREEN.get(), AcceleratorScreen::new);
+        MenuScreens.<OritechScreenHandler, OritechMachineScreen<OritechScreenHandler>>register(EQUIPMENT_CHARGER_SCREEN.get(), OritechMachineScreen::new);
+        MenuScreens.<OritechScreenHandler, OritechMachineScreen<OritechScreenHandler>>register(FUEL_PORT_SCREEN.get(), OritechMachineScreen::new);
+        MenuScreens.<OritechScreenHandler, OritechMachineScreen<OritechScreenHandler>>register(AUGMENTER_INV_SCREEN.get(), OritechMachineScreen::new);
+        MenuScreens.register(REFINERY_SCREEN.get(), RefineryScreen::new);
+        MenuScreens.register(TAINTED_REFINERY_SCREEN.get(), TaintedRefineryScreen::new);
 
-        event.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(PULVERIZER_SCREEN.get(), UpgradableOritechScreen::new);
-        event.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(FRAGMENT_FORGE_SCREEN.get(), UpgradableOritechScreen::new);
-        event.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(ASSEMBLER_SCREEN.get(), UpgradableOritechScreen::new);
-        event.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(FOUNDRY_SCREEN.get(), UpgradableOritechScreen::new);
-        event.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(INDUSTRIAL_CHILLER_SCREEN.get(), UpgradableOritechScreen::new);
-        event.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(POWERED_FURNACE_SCREEN.get(), UpgradableOritechScreen::new);
-        event.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(BIO_GENERATOR_SCREEN.get(), UpgradableOritechScreen::new);
-        event.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(LAVA_GENERATOR_SCREEN.get(), UpgradableOritechScreen::new);
-        event.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(FUEL_GENERATOR_SCREEN.get(), UpgradableOritechScreen::new);
-        event.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(BASIC_GENERATOR_SCREEN.get(), UpgradableOritechScreen::new);
-        event.register(STORAGE_SCREEN.get(), LimitedEnergyStorageScreen::new);
-        event.register(ENERGY_TRANSMISSION_POLE_SCREEN.get(), EnergyTransmissionPoleScreen::new);
-        event.register(SCHRODINGERS_SAFE_SCREEN.get(), SchrodingersSafeScreen::new);
-        event.register(DESTROYER_SCREEN.get(), DestroyerScreen::new);
-        event.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(PLACER_SCREEN.get(), UpgradableOritechScreen::new);
-        event.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(FERTILIZER_SCREEN.get(), UpgradableOritechScreen::new);
-        event.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(LASER_SCREEN.get(), UpgradableOritechScreen::new);
-        event.register(CENTRIFUGE_SCREEN.get(), CentrifugeScreen::new);
-        event.register(ADDON_SPLICER_SCREEN.get(), AddonSplicerScreen::new);
+        MenuScreens.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(PULVERIZER_SCREEN.get(), UpgradableOritechScreen::new);
+        MenuScreens.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(FRAGMENT_FORGE_SCREEN.get(), UpgradableOritechScreen::new);
+        MenuScreens.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(ASSEMBLER_SCREEN.get(), UpgradableOritechScreen::new);
+        MenuScreens.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(FOUNDRY_SCREEN.get(), UpgradableOritechScreen::new);
+        MenuScreens.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(INDUSTRIAL_CHILLER_SCREEN.get(), UpgradableOritechScreen::new);
+        MenuScreens.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(POWERED_FURNACE_SCREEN.get(), UpgradableOritechScreen::new);
+        MenuScreens.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(BIO_GENERATOR_SCREEN.get(), UpgradableOritechScreen::new);
+        MenuScreens.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(LAVA_GENERATOR_SCREEN.get(), UpgradableOritechScreen::new);
+        MenuScreens.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(FUEL_GENERATOR_SCREEN.get(), UpgradableOritechScreen::new);
+        MenuScreens.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(BASIC_GENERATOR_SCREEN.get(), UpgradableOritechScreen::new);
+        MenuScreens.register(STORAGE_SCREEN.get(), LimitedEnergyStorageScreen::new);
+        MenuScreens.register(ENERGY_TRANSMISSION_POLE_SCREEN.get(), EnergyTransmissionPoleScreen::new);
+        MenuScreens.register(SCHRODINGERS_SAFE_SCREEN.get(), SchrodingersSafeScreen::new);
+        MenuScreens.register(DESTROYER_SCREEN.get(), DestroyerScreen::new);
+        MenuScreens.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(PLACER_SCREEN.get(), UpgradableOritechScreen::new);
+        MenuScreens.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(FERTILIZER_SCREEN.get(), UpgradableOritechScreen::new);
+        MenuScreens.<UpgradableOritechScreenHandler, UpgradableOritechScreen<UpgradableOritechScreenHandler>>register(LASER_SCREEN.get(), UpgradableOritechScreen::new);
+        MenuScreens.register(CENTRIFUGE_SCREEN.get(), CentrifugeScreen::new);
+        MenuScreens.register(ADDON_SPLICER_SCREEN.get(), AddonSplicerScreen::new);
 
-        event.register(INVENTORY_PROXY_SCREEN.get(), InventoryProxyScreen::new);
-        event.register(REACTOR_SCREEN.get(), ReactorScreen::new);
-        event.register(MODIFIER_SCREEN.get(), CyberneticAugmentationCenterScreen::new);
-        event.register(ITEM_FILTER_SCREEN.get(), ItemFilterScreen::new);
-        event.register(DRONE_SCREEN.get(), DroneScreen::new);
-        event.register(REDSTONE_ADDON_SCREEN.get(), RedstoneAddonScreen::new);
-        event.register(STEAM_ENGINE_SCREEN.get(), SteamEngineScreen::new);
+        MenuScreens.register(INVENTORY_PROXY_SCREEN.get(), InventoryProxyScreen::new);
+        MenuScreens.register(REACTOR_SCREEN.get(), ReactorScreen::new);
+        MenuScreens.register(MODIFIER_SCREEN.get(), CyberneticAugmentationCenterScreen::new);
+        MenuScreens.register(ITEM_FILTER_SCREEN.get(), ItemFilterScreen::new);
+        MenuScreens.register(DRONE_SCREEN.get(), DroneScreen::new);
+        MenuScreens.register(REDSTONE_ADDON_SCREEN.get(), RedstoneAddonScreen::new);
+        MenuScreens.register(STEAM_ENGINE_SCREEN.get(), SteamEngineScreen::new);
     }
 }

@@ -3,7 +3,6 @@ package rearth.oritech.client.renderers.blocks;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -14,8 +13,8 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import rearth.oritech.block.entity.arcane.SpawnerControllerBlockEntity;
@@ -37,7 +36,8 @@ public class SpawnerControllerRenderer implements BlockEntityRenderer<SpawnerCon
 
         state.renderedEntity = entity.renderedEntity instanceof LivingEntity le ? le : null;
         state.hasCage = entity.hasCage;
-        state.lightCoords = entity.getLevel() != null ? LevelRenderer.getLightCoords(entity.getLevel(), entity.getBlockPos()) : 15728880;
+        // Порт: LevelRenderer.getLightCoords в 26.3 переехал в LightCoordsUtil.
+        state.lightCoords = entity.getLevel() != null ? LightCoordsUtil.getLightCoords(entity.getLevel(), entity.getBlockPos()) : 15728880;
 
         if (state.renderedEntity != null && state.hasCage) {
             var progress = Math.min(1f, entity.collectedSouls / (float) entity.maxSouls);
@@ -66,9 +66,10 @@ public class SpawnerControllerRenderer implements BlockEntityRenderer<SpawnerCon
                 matrices.translate(0.0F, -1.501F, 0.0F);
                 matrices.scale(0.9f, 0.9f, 0.9f);
                 var model = livingEntityRenderer.getModel();
+                // Порт: в 26.3 нет перегрузки entityTranslucentEmissive(Identifier, boolean outline);
+                // единственная оставшаяся рисует и контур свечения (влияет только на эффект свечения сущности).
                 var renderLayer = RenderTypes.entityTranslucentEmissive(
-                        Identifier.withDefaultNamespace("textures/entity/beacon/beacon_beam.png"),
-                        false);
+                        Identifier.withDefaultNamespace("textures/entity/beacon/beacon_beam.png"));
 
                 // submit the custom geometry with the matrices transformed specifically for the entity model preview
                 collector.submitCustomGeometry(matrices, renderLayer, (pose, consumer) -> {
@@ -82,10 +83,8 @@ public class SpawnerControllerRenderer implements BlockEntityRenderer<SpawnerCon
         }
     }
 
-    @Override
-    public AABB getRenderBoundingBox(SpawnerControllerBlockEntity blockEntity) {
-        return AABB.ofSize(Vec3.atCenterOf(blockEntity.getBlockPos()), 6, 8, 6);
-    }
+    // Порт: getRenderBoundingBox (рамка 6×8×6) был расширением NeoForge для отсечения по пирамиде видимости;
+    // в ванили 26.3 такого отсечения у рендереров блок-сущностей нет, переопределение убрано.
 
     public static class SpawnerRenderState extends BlockEntityRenderState {
         public @Nullable LivingEntity renderedEntity;

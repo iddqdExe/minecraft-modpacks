@@ -1,7 +1,9 @@
 package rearth.oritech.client.ui;
 
+import rearth.oritech.port.mc.GuiGraphicsHelper;
 
-import net.minecraft.locale.Language;import com.mojang.blaze3d.pipeline.RenderPipeline;
+import net.minecraft.locale.Language;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -580,11 +582,12 @@ public class CyberneticAugmentationCenterScreen extends OritechWidgetScreen<Cybe
             if (dependencyLines.isEmpty()) return;
 
             var pose = new Matrix3x2f(graphics.pose());
-            var scissor = graphics.peekScissorStack();
+            // Порт: расширения NeoForge GuiGraphics (submit*RenderState, peekScissorStack) заменены на GuiGraphicsHelper
+            var scissor = GuiGraphicsHelper.peekScissor(graphics);
             var widgetBounds = new ScreenRectangle(x, y, width, height).transformMaxBounds(pose);
             var clippedBounds = scissor == null ? widgetBounds : scissor.intersection(widgetBounds);
 
-            graphics.submitGuiElementRenderState(new DependencyLinesRenderState(
+            GuiGraphicsHelper.submitGuiElement(graphics, new DependencyLinesRenderState(
                     List.copyOf(dependencyLines), pose, LINE_COLOR, scissor, clippedBounds));
         }
     }

@@ -1,8 +1,14 @@
 package rearth.oritech.client.renderers;
 
-import com.mojang.blaze3d.pipeline.DepthStencilState;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.platform.CompareOp;
+import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+import com.mojang.renderpearl.api.pipeline.CompareOp;
+import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
@@ -12,11 +18,6 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.context.ContextKey;
-import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent;
-import net.neoforged.neoforge.client.event.FrameGraphSetupEvent;
-import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
-import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 import rearth.oritech.Oritech;
 import rearth.oritech.client.renderers.util.RenderHelpers;
 
@@ -33,15 +34,20 @@ public class OreFinderRenderer {
     public static long receivedAt;
 
     // render data context key
-    public static final ContextKey<OreRenderData> ORE_DATA = new ContextKey<>(Oritech.id("ore_finder"));
+    // Порт: ContextKey + setRenderData NeoForge → RenderStateDataKey Fabric (данные в LevelRenderState).
+    public static final RenderStateDataKey<OreRenderData> ORE_DATA = RenderStateDataKey.create(() -> Oritech.id("ore_finder").toString());
 
     // teal outline color (with alpha, directs geometry to outline buffer)
     private static final int OUTLINE_COLOR = 0xFF8AF2DF;
     // Preserve the normal block shader, but only draw model fragments hidden
     // behind existing world geometry. Based on Just Dire Things' 26.1 ore X-ray.
-    private static final RenderPipeline ORE_XRAY_PIPELINE = RenderPipelines.SOLID_BLOCK.toBuilder()
+    // Порт: в 26.3 у RenderPipeline нет toBuilder(); SOLID_BLOCK = builder(BLOCK_SNIPPET) + location + ColorTargetState.DEFAULT,
+    // собираем так же. Глубина в 26.3 обратная (reversed-Z: очистка 0, DEFAULT = GREATER_THAN_OR_EQUAL),
+    // поэтому «фрагмент за геометрией» теперь LESS_THAN вместо GREATER_THAN из 26.1.
+    private static final RenderPipeline ORE_XRAY_PIPELINE = RenderPipeline.builder(RenderPipelines.BLOCK_SNIPPET)
             .withLocation(Oritech.id("pipeline/ore_xray"))
-            .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN, false))
+            .withColorTargetState(ColorTargetState.DEFAULT)
+            .withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN, false))
             .build();
     private static final RenderType ORE_XRAY = RenderType.create(
             "oritech_ore_finder_fill",
@@ -55,27 +61,33 @@ public class OreFinderRenderer {
 
     public record OreRenderData(List<BlockPos> blocks) {}
 
-    public static void registerPipelines(RegisterRenderPipelinesEvent event) {
-        event.registerPipeline(ORE_XRAY_PIPELINE);
-    }
-
-    public static void onFrameGraphSetup(FrameGraphSetupEvent event) {
-        if (hasActiveHighlights()) {
-            event.enableOutlineProcessing();
-        }
+    // Порт: подписки NeoForge (RegisterRenderPipelinesEvent, FrameGraphSetupEvent, ExtractLevelRenderStateEvent,
+    // SubmitCustomGeometryEvent) → регистрация пайплайна в RenderPipelines + события Fabric END_EXTRACTION/COLLECT_SUBMITS.
+    public static void register() {
+        // Порт: аналог RegisterRenderPipelinesEvent — RenderPipelines.registerOptional: пайплайн компилируется
+        // заранее при (пере)загрузке шейдеров, ошибка компиляции только пишется в лог (без вылета).
+        // Без регистрации он всё равно скомпилировался бы при первом использовании.
+        RenderPipelines.registerOptional(ORE_XRAY_PIPELINE);
+        // Порт: FrameGraphSetupEvent.enableOutlineProcessing не нужен — в 26.3 LevelRenderer сам включает
+        // пост-обработку контуров, если в кадре есть хоть одна отправка с outline-цветом
+        // (PreparedFrame.hasAnyOutline() && shouldShowEntityOutlines, второе истинно при наличии игрока).
+        LevelExtractionEvents.END_EXTRACTION.register(OreFinderRenderer::onExtractRenderState);
+        LevelRenderEvents.COLLECT_SUBMITS.register(OreFinderRenderer::onSubmitGeometry);
     }
 
     // extract highlighted positions and camera offset
-    public static void onExtractRenderState(ExtractLevelRenderStateEvent event) {
+    private static void onExtractRenderState(LevelExtractionContext context) {
+        // Порт: обнуляем каждый кадр, чтобы подсветка гасла вовремя и после смены мира.
+        context.levelState().setData(ORE_DATA, null);
         if (!hasActiveHighlights()) return;
 
         var data = new OreRenderData(new ArrayList<>(renderedBlocks));
-        event.getRenderState().setRenderData(ORE_DATA, data);
+        context.levelState().setData(ORE_DATA, data);
     }
 
     // submit highlighted block models to renderer with see-through glow
-    public static void onSubmitGeometry(SubmitCustomGeometryEvent event) {
-        var data = event.getLevelRenderState().getRenderData(ORE_DATA);
+    private static void onSubmitGeometry(LevelRenderContext context) {
+        var data = context.levelState().getData(ORE_DATA);
         if (data == null) return;
 
         var level = Minecraft.getInstance().level;
@@ -83,9 +95,9 @@ public class OreFinderRenderer {
 
         var modelSet = Minecraft.getInstance().getModelManager().getBlockStateModelSet();
         var random = level.getRandom();
-        var poseStack = event.getPoseStack();
-        var collector = event.getSubmitNodeCollector();
-        var camPos = event.getLevelRenderState().cameraRenderState.pos;
+        var poseStack = context.poseStack();
+        var collector = context.submitNodeCollector();
+        var camPos = context.levelState().cameraRenderState.pos;
 
         for (var pos : data.blocks()) {
             var state = level.getBlockState(pos);

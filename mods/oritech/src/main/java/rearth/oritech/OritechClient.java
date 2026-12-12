@@ -5,33 +5,28 @@ import earth.terrarium.athena.api.client.models.FactoryManager;
 import rearth.oritech.client.renderers.models.ColoredConnectedBlockModel;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.HumanoidModel;
-import net.minecraft.data.advancements.AdvancementProvider;
-import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
+import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.event.client.player.ClientPreAttackCallback;
 import net.fabricmc.loader.api.FabricLoader;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.client.event.*;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
-import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.special.SpecialModelRenderers;
+import rearth.oritech.init.compat.jei.OritechJeiRecipeSync;
 import rearth.oritech.port.neo.client.network.ClientPacketDistributor;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
+import rearth.oritech.port.neo.client.network.ClientPayloadHandlers;
+import rearth.oritech.port.neo.registries.datamaps.DataMapSyncPayload;
+import rearth.oritech.port.neo.registries.datamaps.DataMaps;
+import net.neoforged.fml.config.ModConfig;
 import org.jspecify.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 import rearth.oritech.block.entity.augmenter.PlayerAugments;
 import rearth.oritech.client.cablesurfer.ActiveCableRenderer;
 import rearth.oritech.client.cablesurfer.ClientZiplineHandler;
@@ -44,12 +39,6 @@ import rearth.oritech.client.renderers.PortableTankItemRenderer;
 import rearth.oritech.client.renderers.ResonatorRenderer;
 import rearth.oritech.client.ui.AugmentSelectionScreen;
 import rearth.oritech.client.ui.render.PreviewBlockRenderTypes;
-import rearth.oritech.datagen.*;
-import rearth.oritech.datagen.builders.OritechAugmentDataGenerator;
-import rearth.oritech.datagen.tags.BlockTagGenerator;
-import rearth.oritech.datagen.tags.EntityTagGenerator;
-import rearth.oritech.datagen.tags.FluidTagGenerator;
-import rearth.oritech.datagen.tags.ItemTagGenerator;
 import rearth.oritech.init.ToolsContent;
 import rearth.oritech.item.tools.EndericRailgunItem;
 import rearth.oritech.item.tools.harvesting.PromethiumPickaxeItem;
@@ -58,121 +47,71 @@ import rearth.oritech.item.tools.util.ClientTickableItem;
 import java.util.List;
 import java.util.Set;
 
-@Mod(value = Oritech.MOD_ID, dist = Dist.CLIENT)
-public final class OritechClient {
+/** Порт: клиентская точка входа Fabric вместо @Mod(dist = CLIENT) NeoForge. */
+public final class OritechClient implements ClientModInitializer {
 
-    public static final KeyMapping.Category ORITECH_KEYS_CATEGORY = new KeyMapping.Category(Oritech.id("keys"));
-    public static final KeyMapping AUGMENT_SELECTOR = new KeyMapping("key.oritech.augment_screen", GLFW.GLFW_KEY_G, ORITECH_KEYS_CATEGORY);
+    // Порт: KeyMapping.Category.register — категория попадает в список настроек управления
+    public static final KeyMapping.Category ORITECH_KEYS_CATEGORY = KeyMapping.Category.register(Oritech.id("keys"));
+    public static final KeyMapping AUGMENT_SELECTOR = new KeyMapping("key.oritech.augment_screen", InputConstants.KEY_G, ORITECH_KEYS_CATEGORY);
 
     public static AugmentSelectionScreen activeScreen = null;
 
     public static boolean laserActive = false;
 
-    public OritechClient(IEventBus modEventBus, ModContainer container) {
+    @Override
+    public void onInitializeClient() {
         Oritech.LOGGER.info("Oritech client initialization");
 
-        FactoryManager.register(Oritech.id("colored_ctm"), json -> () -> new ColoredConnectedBlockModel(json));
+        FactoryManager.register(Oritech.id("colored_ctm"), ColoredConnectedBlockModel.TYPE);
 
-        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+        // Порт: экрана настроек NeoForge (ConfigurationScreen) на Fabric нет — настройки правятся в файле конфига
+        ConfigRegistry.INSTANCE.register(Oritech.MOD_ID, ModConfig.Type.CLIENT, OritechClientConfig.CLIENT_SPEC);
 
-        container.registerConfig(ModConfig.Type.CLIENT, OritechClientConfig.CLIENT_SPEC);
+        KeyMappingHelper.registerKeyMapping(AUGMENT_SELECTOR);
 
-        var neoEventBus = NeoForge.EVENT_BUS;
-
-        neoEventBus.addListener(this::onPreClientTick);
-        neoEventBus.addListener(this::onPostClientTick);
-        neoEventBus.addListener(this::onMouseClicked);
-        neoEventBus.addListener(this::onBlockOutlinesRendered);
-        neoEventBus.addListener(this::onPlayerLoggingIn);
-
-        // zipline cable rendering uses the split-phase extraction/submission render flow
-        neoEventBus.addListener(ActiveCableRenderer::onExtractRenderState);
-        neoEventBus.addListener(ActiveCableRenderer::onSubmitGeometry);
-
-        // ore-scanner highlight uses the same split-phase world-render flow
-        neoEventBus.addListener(ResonatorRenderer::onAfterLevel);
-        neoEventBus.addListener(MachineOutlineRenderer::onExtractBlockOutline);
-        neoEventBus.addListener(ResonatorRenderer::onExtractRenderState);
-        neoEventBus.addListener(ResonatorRenderer::onLogout);
-        neoEventBus.addListener(OreFinderRenderer::onFrameGraphSetup);
-        neoEventBus.addListener(OreFinderRenderer::onExtractRenderState);
-        neoEventBus.addListener(OreFinderRenderer::onSubmitGeometry);
-
-        modEventBus.addListener(this::registerBindings);
-        modEventBus.addListener(this::registerClientExtensions);
-        modEventBus.addListener(this::registerSpecialModelRenderers);
-        modEventBus.addListener(this::gatherData);
-        modEventBus.addListener(ModScreens::registerScreens);
-        modEventBus.addListener(ModRenderers::registerRenderers);
-        modEventBus.addListener(ClientGuiRenderers::registerPipRenderers);
-        modEventBus.addListener(FluidModelContent::registerFluidModels);
-        modEventBus.addListener(OreFinderRenderer::registerPipelines);
-        modEventBus.addListener(ResonatorRenderer::registerPipelines);
-        modEventBus.addListener(PreviewBlockRenderTypes::registerPipelines);
-    }
-
-    // client datagen
-    public void gatherData(GatherDataEvent.Client event) {
-        event.createProvider(ModelGenerator::new);
-        event.createProvider(GeoItemModelGenerator::new);
-        event.createProvider(BlockTagGenerator::new);
-        event.createProvider(ItemTagGenerator::new);
-        event.createProvider(FluidTagGenerator::new);
-        event.createProvider(EntityTagGenerator::new);
-        event.createProvider(OritechDataMapProvider::new);
-
-        var generator = event.getGenerator();
-        var packOutput = generator.getPackOutput();
-        var lookupProvider = event.getLookupProvider();
-
-        // Register Recipe Generator
-        generator.addProvider(true, new RecipeGenerator.Runner(packOutput, lookupProvider));
-
-        generator.addProvider(true, new OritechAugmentDataGenerator(packOutput, lookupProvider));
-
-        event.createProvider((output, provider) ->
-                new AdvancementProvider(output, provider, List.of(new AdvancementGenerator())));
-
-        // no idea why this is on the client, but oh well
-        event.createProvider((output, lookup) -> new LootTableProvider(
-                output,
-                Set.of(),
-                List.of(
-                        new LootTableProvider.SubProviderEntry(BlockLootGenerator::new, LootContextParamSets.BLOCK)
-                ),
-                lookup
-        ));
-    }
-
-    private void registerBindings(RegisterKeyMappingsEvent event) {
-        event.registerCategory(ORITECH_KEYS_CATEGORY);
-        event.register(AUGMENT_SELECTOR);
-    }
-
-    private void registerClientExtensions(RegisterClientExtensionsEvent event) {
-        event.registerItem(new IClientItemExtensions() {
-            @Override
-            public HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand, ItemStack stack) {
-                return hand == InteractionHand.MAIN_HAND ? HumanoidModel.ArmPose.CROSSBOW_HOLD : null;
+        // сеть: обработчики пакетов сервер → клиент и карты данных
+        ClientPayloadHandlers.registerAll();
+        ClientPlayNetworking.registerGlobalReceiver(DataMapSyncPayload.TYPE, (payload, context) -> {
+            // на своём встроенном сервере значения уже общие — повторно не применяем
+            if (!context.client().hasSingleplayerServer()) {
+                DataMaps.applySync(payload);
             }
-        }, ToolsContent.ENDERIC_RAILGUN);
+        });
+        OritechJeiRecipeSync.register();
+
+        ClientTickEvents.START_CLIENT_TICK.register(this::onPreClientTick);
+        ClientTickEvents.END_CLIENT_TICK.register(this::onPostClientTick);
+        ClientPreAttackCallback.EVENT.register(this::onPreAttack);
+        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> onPlayerLoggingIn(client));
+
+        // регистрации клиента (в NeoForge — события шины мода)
+        ModScreens.register();
+        ModRenderers.register();
+        ClientGuiRenderers.register();
+        FluidModelContent.register();
+        // Порт: в NeoForge — RegisterSpecialModelRendererEvent
+        SpecialModelRenderers.ID_MAPPER.put(PortableTankItemRenderer.ID, PortableTankItemRenderer.Unbaked.MAP_CODEC);
+
+        // мировой рендер: тросы, сканер руды, резонатор, контуры машин и блоков
+        ActiveCableRenderer.register();
+        ResonatorRenderer.register();
+        OreFinderRenderer.register();
+        MachineOutlineRenderer.register();
+        BlockOutlineRenderer.register();
+        PreviewBlockRenderTypes.register();
+
+        // Порт: датаген NeoForge (GatherDataEvent) не переносится — сгенерированные ресурсы лежат в src/generated
     }
 
-    private void onPlayerLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
-        if (!OritechClientConfig.showOracleIndexWarning.get() || FabricLoader.getInstance().isModLoaded("oracle_index")) return;
+    private void onPlayerLoggingIn(Minecraft client) {
+        if (client.player == null || !OritechClientConfig.showOracleIndexWarning.get() || FabricLoader.getInstance().isModLoaded("oracle_index")) return;
 
-        event.getPlayer().sendSystemMessage(Component.translatable("message.oritech.oracle_index_missing"));
+        client.player.sendSystemMessage(Component.translatable("message.oritech.oracle_index_missing"));
         OritechClientConfig.showOracleIndexWarning.set(false);
         OritechClientConfig.CLIENT_SPEC.save();
     }
 
-    // wires the portable tank item renderer into the 26.1 special-model item pipeline
-    private void registerSpecialModelRenderers(RegisterSpecialModelRendererEvent event) {
-        event.register(PortableTankItemRenderer.ID, PortableTankItemRenderer.Unbaked.MAP_CODEC);
-    }
-
-    private void onPreClientTick(ClientTickEvent.Pre event) {
-        var client = Minecraft.getInstance();
+    private void onPreClientTick(Minecraft client) {
         var player = client.player;
         if (client.player == null || client.level == null) return;
 
@@ -185,6 +124,7 @@ public final class OritechClient {
         }
 
         // laser player use event
+        if (laserActive && !client.options.keyAttack.isDown()) laserActive = false; // Порт: ЛКМ отпущена
         if (player.getMainHandItem().getItem() instanceof EndericRailgunItem && laserActive) {
             ClientPacketDistributor.sendToServer(new EndericRailgunItem.LaserPlayerUsePacket());
         } else {
@@ -194,8 +134,8 @@ public final class OritechClient {
         // used for augment UI
         if (AUGMENT_SELECTOR.consumeClick() && activeScreen == null) {
             activeScreen = new AugmentSelectionScreen();
-            client.setScreen(activeScreen);
-        } else if (activeScreen != null && !InputConstants.isKeyDown(client.getWindow(), AUGMENT_SELECTOR.getKey().getValue())) {
+            client.gui.setScreen(activeScreen);
+        } else if (activeScreen != null && !InputConstants.isKeyDown(KeyMappingHelper.getBoundKeyOf(AUGMENT_SELECTOR).getValue())) {
             activeScreen.onClose();
         }
 
@@ -231,24 +171,16 @@ public final class OritechClient {
         }
     }
 
-    private void onPostClientTick(ClientTickEvent.Post event) {
+    private void onPostClientTick(Minecraft client) {
         ClientZiplineHandler.onClientTick();
         ZiplineFxHandler.tick();
     }
 
-    private void onMouseClicked(InputEvent.MouseButton.Pre event) {
-
-        var client = Minecraft.getInstance();
-
-        if (client.player != null && client.player.getMainHandItem().getItem() instanceof EndericRailgunItem && event.getButton() == 0 && client.screen == null) {
-            var wasDown = event.getAction() == 1;
-            laserActive = wasDown; // activate laser on mouse down
-            event.setCanceled(wasDown);
-        }
-    }
-
-    private void onBlockOutlinesRendered(ExtractBlockOutlineRenderStateEvent event) {
-        MachineOutlineRenderer.onExtractBlockOutline(event);
-        BlockOutlineRenderer.onOutlineExtract(event);
+    // Порт: в NeoForge — InputEvent.MouseButton.Pre (нажатие ЛКМ включало лазер и отменяло атаку).
+    // В Fabric: атака с рейлганом в руке отменяется, а лазер горит, пока зажата клавиша атаки.
+    private boolean onPreAttack(Minecraft client, LocalPlayer player, int clickCount) {
+        if (client.gui.screen() != null || !(player.getMainHandItem().getItem() instanceof EndericRailgunItem)) return false;
+        laserActive = true;
+        return true;
     }
 }

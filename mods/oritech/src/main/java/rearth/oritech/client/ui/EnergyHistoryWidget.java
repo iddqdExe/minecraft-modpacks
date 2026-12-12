@@ -1,6 +1,8 @@
 package rearth.oritech.client.ui;
 
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import rearth.oritech.port.mc.GuiGraphicsHelper;
+
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -132,12 +134,14 @@ final class EnergyHistoryWidget extends UIComponent {
         // Bounds use the captured pose, matching the coordinate space of the current scissor.
         var pose = new Matrix3x2f(graphics.pose());
         var bounds = new ScreenRectangle(x, y, width, height).transformMaxBounds(pose);
-        var scissor = graphics.peekScissorStack();
+        // Порт: расширения NeoForge GuiGraphics (submit*RenderState, peekScissorStack) заменены на GuiGraphicsHelper
+        var scissor = GuiGraphicsHelper.peekScissor(graphics);
 
         // Match the star-map renderer: keep the soft edge one physical pixel wide at every GUI scale.
-        var guiScale = Minecraft.getInstance().gameRenderer.getGameRenderState().windowRenderState.guiScale;
+        // Порт: в 26.3 getGameRenderState() переименован в gameRenderState()
+        var guiScale = Minecraft.getInstance().gameRenderer.gameRenderState().windowRenderState.guiScale;
         float edgeWidth = 1f / Math.max(1, guiScale);
-        graphics.submitGuiElementRenderState(new LinesState(segments, pose, edgeWidth, scissor,
+        GuiGraphicsHelper.submitGuiElement(graphics, new LinesState(segments, pose, edgeWidth, scissor,
                 scissor == null ? bounds : bounds.intersection(scissor)));
 
         int axisY = y + height - 12;

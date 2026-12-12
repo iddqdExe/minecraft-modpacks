@@ -1,5 +1,6 @@
 package rearth.oritech.client.ui;
 
+import net.fabricmc.fabric.api.item.v1.EnchantingContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -63,7 +64,9 @@ public class StabilizedEnchanterScreen extends OritechMachineScreen<StabilizedEn
         }
 
         var registry = menu.stabilized_enchanter.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
-        var canBeEnchanted = registry.stream().map(registry::wrapAsHolder).anyMatch(stack::supportsEnchantment);
+        // Порт: NeoForge ItemStack#supportsEnchantment -> Fabric canBeEnchantedWith(..., ACCEPTABLE), как в StabilizedEnchanterBlockEntity
+        var canBeEnchanted = registry.stream().map(registry::wrapAsHolder)
+                .anyMatch(enchantment -> stack.canBeEnchantedWith(enchantment, EnchantingContext.ACCEPTABLE));
         chooseButton.setActive(canBeEnchanted);
         chooseButton.setLabel(description);
 
@@ -93,7 +96,9 @@ public class StabilizedEnchanterScreen extends OritechMachineScreen<StabilizedEn
         closeSelectionOverlay();
 
         var registry = menu.stabilized_enchanter.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
-        var all = registry.stream().map(registry::wrapAsHolder).filter(currentItem::supportsEnchantment).toList();
+        // Порт: NeoForge ItemStack#supportsEnchantment -> Fabric canBeEnchantedWith(..., ACCEPTABLE)
+        var all = registry.stream().map(registry::wrapAsHolder)
+                .filter(enchantment -> currentItem.canBeEnchantedWith(enchantment, EnchantingContext.ACCEPTABLE)).toList();
         if (all.isEmpty()) return;
 
         selectionOverlay = new OverlayWidget(imageWidth, imageHeight);

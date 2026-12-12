@@ -1,5 +1,7 @@
 package rearth.oritech.api.screen.widgets;
 
+import rearth.oritech.port.mc.GuiGraphicsHelper;
+
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.Vec3i;
 import net.minecraft.world.level.block.RenderShape;
@@ -98,8 +100,9 @@ public class BlockWidget extends UIComponent {
                 cx - renderPadding, cy - renderPadding, cx + cw + renderPadding, cy + ch + renderPadding,
                 scale,
                 graphics.pose(),
-                graphics.peekScissorStack()
+                GuiGraphicsHelper.peekScissor(graphics)
         );
-        graphics.submitPictureInPictureRenderState(renderState);
+        // Порт: расширения NeoForge GuiGraphics (submit*RenderState, peekScissorStack) заменены на GuiGraphicsHelper
+        GuiGraphicsHelper.submitPictureInPicture(graphics, renderState);
     }
 }

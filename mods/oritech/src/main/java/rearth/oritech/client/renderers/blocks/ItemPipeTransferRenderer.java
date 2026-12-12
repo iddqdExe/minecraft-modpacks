@@ -12,7 +12,6 @@ import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.ItemDisplayContext;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import rearth.oritech.block.entity.pipes.ItemPipeInterfaceEntity;
@@ -36,10 +35,9 @@ public class ItemPipeTransferRenderer implements BlockEntityRenderer<ItemPipeInt
         return true;
     }
 
-    @Override
-    public AABB getRenderBoundingBox(ItemPipeInterfaceEntity blockEntity) {
-        return AABB.INFINITE;
-    }
+    // Порт: getRenderBoundingBox (AABB.INFINITE) был расширением NeoForge для отсечения по пирамиде видимости.
+    // В ванили 26.3 такого отсечения у рендереров блок-сущностей нет (только по видимости секции и дальности),
+    // поэтому переопределение убрано: рендерер ничего не теряет.
 
     @Override
     public ItemPipeRenderState createRenderState() {

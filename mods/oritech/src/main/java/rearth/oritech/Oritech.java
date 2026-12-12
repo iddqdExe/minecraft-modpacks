@@ -21,6 +21,7 @@ import rearth.oritech.port.neo.registries.DeferredRegister;
 import rearth.oritech.port.neo.registries.datamaps.DataMaps;
 import rearth.oritech.port.neo.registries.datamaps.RegisterDataMapTypesEvent;
 import rearth.oritech.init.world.BiomeModifierContent;
+import rearth.oritech.init.compat.jei.OritechJeiRecipeServerSync;
 import rearth.oritech.util.MachineControllerLifecycle;
 import rearth.oritech.port.neo.network.registration.PayloadRegistrar;
 import org.slf4j.Logger;
@@ -113,6 +114,7 @@ public final class Oritech implements ModInitializer {
         ToolsContent.registerItemCapabilities(capabilities);
         ToolsContent.modifyDefaultComponents();
         CompostableContent.register();
+        OritechJeiRecipeServerSync.register();
 
         // register networking
         addNetworkHandlers();

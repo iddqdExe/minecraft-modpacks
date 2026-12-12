@@ -1,6 +1,8 @@
 package rearth.oritech.util;
 
-import net.minecraft.client.Minecraft;
+import net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRendering;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
+import net.minecraft.world.level.material.FlowingFluid;
 import rearth.oritech.port.neo.fluids.FluidStack;
 
 public final class ColorHelper {
@@ -24,11 +26,12 @@ public final class ColorHelper {
      * @return the fluid's ARGB tint color, or {@link #WHITE} if the fluid has no tint source.
      */
     public static int getFluidTint(FluidStack stack) {
-        var tintSource = Minecraft.getInstance().getModelManager()
-                .getFluidStateModelSet()
-                .get(stack.getFluid().defaultFluidState())
-                .fluidTintSource();
-        return tintSource != null ? tintSource.colorAsStack(stack) : WHITE;
+        // Порт: FluidTintSource#colorAsStack NeoForge → FluidVariantRendering.getColor Fabric. Он берёт оттенок
+        // из той же модели жидкости (BlockTintSource#color вне мира), а для воды вне мира даёт цвет по умолчанию.
+        // FluidVariant принимает только источник, поэтому текущую жидкость сводим к её источнику.
+        var fluid = stack.getFluid();
+        if (fluid instanceof FlowingFluid flowing) fluid = flowing.getSource();
+        return FluidVariantRendering.getColor(FluidVariant.of(fluid, stack.getComponentsPatch()));
     }
 
     public static final int WHITE = 0xFFFFFFFF;

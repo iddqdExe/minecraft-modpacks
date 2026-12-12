@@ -10,9 +10,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.phys.AABB;
 import org.jspecify.annotations.Nullable;
-import rearth.oritech.block.entity.interaction.DronePortEntity;
 import rearth.oritech.client.renderers.models.MachineModel;
 import rearth.oritech.util.ColorableMachine;
 
@@ -65,14 +63,8 @@ public class MachineRenderer<T extends BlockEntity & GeoAnimatable, R extends Bl
         super.tryRotateByBlockstate(renderPassInfo, poseStack);
     }
 
-    @Override
-    public AABB getRenderBoundingBox(T blockEntity) {
-
-        if (blockEntity instanceof DronePortEntity)
-            return AABB.INFINITE;
-
-        return super.getRenderBoundingBox(blockEntity);
-    }
+    // Порт: getRenderBoundingBox (AABB.INFINITE для порта дронов) убран — в ванили 26.3 нет отсечения
+    // блок-сущностей по рамке, см. ModelBoundedGeoBlockRenderer.
 }
 
 

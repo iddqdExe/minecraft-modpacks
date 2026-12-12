@@ -18,7 +18,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2f;
@@ -40,9 +39,8 @@ public class EndericLaserRenderer<R extends BlockEntityRenderState & GeoRenderSt
 
     public static final DataTicket<Vector2f> LASER_ANGLES = DataTicket.create("laser_angles", Vector2f.class);
 
-    public AABB getRenderBoundingBox(EndericLaserBlockEntity blockEntity) {
-        return AABB.INFINITE;
-    }
+    // Порт: getRenderBoundingBox (AABB.INFINITE) убран — в ванили 26.3 нет отсечения блок-сущностей по рамке;
+    // луч и так рисуется вне экрана благодаря shouldRenderOffScreen().
 
     private Vec3 getOffsetByDrillId(long id, EndericLaserBlockEntity laserEntity) {
         return drillOffsets.computeIfAbsent(id, s -> {

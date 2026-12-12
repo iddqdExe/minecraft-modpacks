@@ -14,7 +14,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.jspecify.annotations.Nullable;
@@ -231,10 +230,9 @@ public class EnergyTransmissionPoleCableRenderer implements BlockEntityRenderer<
         return true;
     }
 
-    @Override
-    public AABB getRenderBoundingBox(EnergyTransmissionPoleEntity blockEntity) {
-        return AABB.INFINITE;
-    }
+    // Порт: getRenderBoundingBox (AABB.INFINITE) был расширением NeoForge для отсечения по пирамиде видимости.
+    // В ванили 26.3 такого отсечения у рендереров блок-сущностей нет (только по видимости секции и дальности),
+    // поэтому переопределение убрано: рендерер ничего не теряет.
 
     public static class CableRenderState extends BlockEntityRenderState {
         public final List<CableData> cables = new ArrayList<>();

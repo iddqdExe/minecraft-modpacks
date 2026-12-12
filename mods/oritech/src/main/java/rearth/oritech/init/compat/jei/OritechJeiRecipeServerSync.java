@@ -1,25 +1,23 @@
 package rearth.oritech.init.compat.jei;
 
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.OnDatapackSyncEvent;
-import rearth.oritech.Oritech;
+import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import rearth.oritech.init.recipes.RecipeContent;
 
 import java.util.List;
 
 /**
- * Opts the recipe types displayed by JEI into NeoForge's server-to-client recipe sync.
+ * Рецепты Oritech, которые показывает JEI, отправляются клиенту.
+ * Порт: в NeoForge — OnDatapackSyncEvent.sendRecipes по типам; в Fabric синхронизация идёт
+ * по сериализаторам (RecipeSynchronization), у каждого типа Oritech свой сериализатор.
  */
-@EventBusSubscriber(modid = Oritech.MOD_ID)
 public final class OritechJeiRecipeServerSync {
 
     private OritechJeiRecipeServerSync() {
     }
 
-    @SubscribeEvent
-    public static void onDatapackSync(OnDatapackSyncEvent event) {
-        event.sendRecipes(List.of(
+    /** Вызывать из инициализатора мода после регистрации рецептов. */
+    public static void register() {
+        for (var type : List.of(
                 RecipeContent.PULVERIZER.get(),
                 RecipeContent.FRAGMENT_FORGE.get(),
                 RecipeContent.ASSEMBLER.get(),
@@ -37,6 +35,8 @@ public final class OritechJeiRecipeServerSync {
                 RecipeContent.INDUSTRIAL_CHILLER.get(),
                 RecipeContent.REACTOR.get(),
                 RecipeContent.LASER.get()
-        ));
+        )) {
+            RecipeSynchronization.synchronizeRecipeSerializer(RecipeContent.GetSerializerByType(type));
+        }
     }
 }

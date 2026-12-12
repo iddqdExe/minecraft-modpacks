@@ -30,6 +30,12 @@
 		],
 		"client": [
 			"rearth.oritech.OritechClient"
+		],
+		"jei_mod_plugin": [
+			"rearth.oritech.init.compat.jei.OritechJeiPlugin"
+		],
+		"jade": [
+			"rearth.oritech.init.compat.jade.OritechJadePlugin"
 		]
 	},
 	"mixins": [
@@ -47,6 +53,7 @@
 		"forgeconfigapiport": "*"
 	},
 	"suggests": {
-		"jei": "*"
+		"jei": "*",
+		"jade": "*"
 	}
 }

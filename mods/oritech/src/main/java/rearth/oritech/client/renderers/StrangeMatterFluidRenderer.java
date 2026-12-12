@@ -1,5 +1,6 @@
 package rearth.oritech.client.renderers;
 
+import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.FluidRenderer;
@@ -7,12 +8,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
-import net.neoforged.neoforge.client.fluid.CustomFluidRenderer;
-import net.neoforged.neoforge.client.model.pipeline.VertexConsumerWrapper;
 import rearth.oritech.client.init.OritechClientConfig;
+import rearth.oritech.port.mc.VertexConsumerWrapper;
 
 /** Glowing interference bands on the actual fluid surface, including slopes and waterfalls. */
-public final class StrangeMatterFluidRenderer implements CustomFluidRenderer {
+// Порт: CustomFluidRenderer NeoForge → FluidRenderHandler Fabric (регистрация — FluidModelContent.register()).
+public final class StrangeMatterFluidRenderer implements FluidRenderHandler {
 
     public static final StrangeMatterFluidRenderer INSTANCE = new StrangeMatterFluidRenderer();
 
@@ -20,14 +21,21 @@ public final class StrangeMatterFluidRenderer implements CustomFluidRenderer {
     }
 
     @Override
-    public boolean renderFluid(FluidRenderer fluidRenderer, FluidState fluidState, BlockAndTintGetter level,
-                               BlockPos pos, FluidRenderer.Output output, BlockState blockState) {
-        if (!OritechClientConfig.renderFullEffects()) return false;
+    public void renderFluid(FluidRenderer fluidRenderer, BlockPos pos, BlockAndTintGetter level,
+                            FluidRenderer.Output output, BlockState blockState, FluidState fluidState) {
+        // Порт: в NeoForge возврат false отдавал отрисовку ванили; в Fabric ванильную отрисовку
+        // вызывает реализация по умолчанию FluidRenderHandler.renderFluid.
+        if (!OritechClientConfig.renderFullEffects()) {
+            FluidRenderHandler.super.renderFluid(fluidRenderer, pos, level, output, blockState, fluidState);
+            return;
+        }
         var model = Minecraft.getInstance().getModelManager().getFluidStateModelSet().get(fluidState);
         var sprite = model.stillMaterial().sprite();
         // Tint and mirror the existing animated texture on one mesh. Extra horizontal quads cannot
         // follow vanilla's averaged corner heights and cut through flowing surfaces.
-        fluidRenderer.tesselate(level, pos, layer -> new VertexConsumerWrapper(output.getBuilder(layer)) {
+        // Порт: fluidRenderer.tesselate(...) напрямую снова попал бы в этот обработчик (миксин Fabric),
+        // поэтому ванильную сетку строим через реализацию по умолчанию с обёрнутым выводом.
+        FluidRenderHandler.super.renderFluid(fluidRenderer, pos, level, layer -> new VertexConsumerWrapper(output.getBuilder(layer)) {
             @Override
             public void addVertex(float x, float y, float z, int color, float u, float v,
                                   int overlay, int light, float normalX, float normalY, float normalZ) {
@@ -45,6 +53,5 @@ public final class StrangeMatterFluidRenderer implements CustomFluidRenderer {
                     normalX, normalY, normalZ);
             }
         }, blockState, fluidState);
-        return true;
     }
 }

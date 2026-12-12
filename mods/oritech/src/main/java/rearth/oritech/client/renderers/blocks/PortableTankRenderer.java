@@ -2,14 +2,16 @@ package rearth.oritech.client.renderers.blocks;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.material.Fluids;
@@ -25,6 +27,12 @@ import rearth.oritech.util.ColorHelper;
 import java.util.List;
 
 public class PortableTankRenderer implements BlockEntityRenderer<PortableTankEntity, PortableTankRenderer.TankRenderState> {
+
+    // Порт: Sheets.translucentBlockSheet() в 26.3 нет; берём полупрозрачный тип сущностей на атласе блоков
+    // (формат вершин с цветом, UV, оверлеем, светом и нормалью — как пишет drawQuad), без отсечения граней.
+    private static RenderType fluidRenderType() {
+        return RenderTypes.entityTranslucent(TextureAtlas.LOCATION_BLOCKS);
+    }
 
     public PortableTankRenderer(BlockEntityRendererProvider.Context context) {
     }
@@ -71,7 +79,7 @@ public class PortableTankRenderer implements BlockEntityRenderer<PortableTankEnt
         poseStack.scale(0.745f, 0.745f * fill, 0.745f);
 
         // snapshot the transformed pose and defer the actual vertex emission to the submit pipeline
-        collector.submitCustomGeometry(poseStack, Sheets.translucentBlockSheet(), (pose, consumer) -> {
+        collector.submitCustomGeometry(poseStack, fluidRenderType(), (pose, consumer) -> {
             for (var direction : Direction.values()) {
                 if (direction.equals(Direction.DOWN)) continue; // skip bottom, as it's never visible
                 drawQuad(direction, consumer, pose.pose(), pose, sprite, color, light, overlay, fill);
@@ -173,7 +181,8 @@ public class PortableTankRenderer implements BlockEntityRenderer<PortableTankEnt
         for (var cube : cubes) {
             poseStack.pushPose();
 
-            if (cube.rotation() != null) poseStack.mulPose(cube.rotation());
+            // Порт: PoseStack.mulPose(Quaternionf) в 26.3 переименован в rotate(Quaternionfc).
+            if (cube.rotation() != null) poseStack.rotate(cube.rotation());
 
             poseStack.translate(cube.min().x + 0.01f, cube.min().y + 0.01f, cube.min().z + 0.01f);
             poseStack.scale(cube.size().x - 0.02f, cube.size().y * cube.fill() - 0.03f, cube.size().z - 0.02f);
@@ -181,7 +190,7 @@ public class PortableTankRenderer implements BlockEntityRenderer<PortableTankEnt
             var sprite = cube.sprite();
             var color = cube.color();
 
-            collector.submitCustomGeometry(poseStack, Sheets.translucentBlockSheet(), (pose, consumer) -> {
+            collector.submitCustomGeometry(poseStack, fluidRenderType(), (pose, consumer) -> {
                 for (Direction direction : Direction.values()) {
                     if (direction.equals(Direction.DOWN)) continue; // skip bottom, as it's never visible
                     drawQuad(direction, consumer, pose.pose(), pose, sprite, color, light, overlay, cube.fill());

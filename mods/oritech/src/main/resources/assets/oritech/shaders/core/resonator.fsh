@@ -1,4 +1,5 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
 uniform sampler2D DepthSampler;
 layout(std140) uniform ScanData {
     mat4 InverseView;
@@ -7,9 +8,9 @@ layout(std140) uniform ScanData {
     vec4 ScanColor; // RGB color, W horizontal distance to the guidance endpoint.
     vec4 TargetDirection; // XYZ normalized direction toward the actual resource.
 };
-in vec2 texCoord;
-flat in mat4 inverseViewProjection;
-out vec4 fragColor;
+layout(location = 0) in vec2 texCoord;
+layout(location = 1) flat in mat4 inverseViewProjection;
+layout(location = 0) out vec4 fragColor;
 
 const float CELL_SIZE = 0.125;
 
@@ -34,8 +35,14 @@ float scanBands(float edge, float width) {
 
 void main() {
     float depth = texture(DepthSampler, texCoord).r;
-    if (depth >= 0.999999) discard;
-    vec4 reconstructed = inverseViewProjection * vec4(texCoord * 2.0 - 1.0, depth * 2.0 - 1.0, 1.0);
+    // 26.3: reversed-Z (depth buffer cleared to 0, near plane = 1), so the sky is depth 0.
+    if (depth <= 0.000001) discard;
+#ifdef RENDERPEARL_DEPTH_IS_ZERO_TO_ONE
+    float ndcDepth = depth;
+#else
+    float ndcDepth = depth * 2.0 - 1.0;
+#endif
+    vec4 reconstructed = inverseViewProjection * vec4(texCoord * 2.0 - 1.0, ndcDepth, 1.0);
     vec3 offset = reconstructed.xyz / reconstructed.w - OriginAge.xyz;
     // Snap to a world-axis grid anchored at the scan origin, never to the camera.
     vec3 cell = floor(offset / CELL_SIZE);

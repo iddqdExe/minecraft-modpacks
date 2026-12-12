@@ -3,14 +3,16 @@ package rearth.oritech.client.cablesurfer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
-import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.event.ExtractLevelRenderStateEvent;
-import net.neoforged.neoforge.client.event.SubmitCustomGeometryEvent;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -21,13 +23,24 @@ import rearth.oritech.client.renderers.util.RenderHelpers;
 public class ActiveCableRenderer {
 
     // similar to geckolibs data tickets
-    public static final ContextKey<CableRenderData> CABLE_DATA = new ContextKey<>(Oritech.id("zipline_cable"));
+    // Порт: ContextKey + setRenderData NeoForge → RenderStateDataKey Fabric (данные в LevelRenderState).
+    public static final RenderStateDataKey<CableRenderData> CABLE_DATA = RenderStateDataKey.create(() -> Oritech.id("zipline_cable").toString());
 
     // everything is in world space
     public record CableRenderData(Vec3 start, Vec3 end, Vec3 parallelStart, Vec3 parallelEnd, Vec3 cameraPos) {}
 
+    // Порт: вместо подписки на ExtractLevelRenderStateEvent/SubmitCustomGeometryEvent NeoForge —
+    // события Fabric END_EXTRACTION (конец извлечения) и COLLECT_SUBMITS (конец submitFeatures).
+    public static void register() {
+        LevelExtractionEvents.END_EXTRACTION.register(ActiveCableRenderer::onExtractRenderState);
+        LevelRenderEvents.COLLECT_SUBMITS.register(ActiveCableRenderer::onSubmitGeometry);
+    }
+
     // Extraction phase: capture the current zipline state into the level render state.
-    public static void onExtractRenderState(ExtractLevelRenderStateEvent event) {
+    private static void onExtractRenderState(LevelExtractionContext context) {
+        // Порт: состояние явно обнуляем каждый кадр, чтобы трос не «залипал» после спуска.
+        context.levelState().setData(CABLE_DATA, null);
+
         var player = Minecraft.getInstance().player;
         if (player == null || !ClientZiplineHandler.isZiplining(player)) return;
 
@@ -35,22 +48,22 @@ public class ActiveCableRenderer {
         var end = ClientZiplineHandler.getEndPos();
         if (start == null || end == null) return;
 
-        var camPos = event.getCamera().position();
+        var camPos = context.camera().position();
         var data = new CableRenderData(start, end, ClientZiplineHandler.getParallelStart(), ClientZiplineHandler.getParallelEnd(), camPos);
 
-        event.getRenderState().setRenderData(CABLE_DATA, data);
+        context.levelState().setData(CABLE_DATA, data);
     }
 
     // actual rendering submission
-    public static void onSubmitGeometry(SubmitCustomGeometryEvent event) {
-        var data = event.getLevelRenderState().getRenderData(CABLE_DATA);
+    private static void onSubmitGeometry(LevelRenderContext context) {
+        var data = context.levelState().getData(CABLE_DATA);
         if (data == null) return;
 
         var camPos = data.cameraPos();
         var start = data.start().subtract(camPos);
         var end = data.end().subtract(camPos);
 
-        event.getSubmitNodeCollector().submitCustomGeometry(event.getPoseStack(), RenderTypes.entitySolid(EnergyTransmissionPoleCableRenderer.CABLE_TEXTURE), (pose, buffer) -> {
+        context.submitNodeCollector().submitCustomGeometry(context.poseStack(), RenderTypes.entitySolid(EnergyTransmissionPoleCableRenderer.CABLE_TEXTURE), (pose, buffer) -> {
 
             var poseStack = new PoseStack();
             poseStack.last().pose().set(pose.pose());

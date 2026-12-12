@@ -173,7 +173,8 @@ public class OritechScreenHandler extends AbstractContainerMenu implements Machi
                     @Override
                     public boolean mayPlace(ItemStack stack) {
                         if (armorIndex >= ARMOR_EQUIPMENT_SLOTS.length) return super.mayPlace(stack); // offhand slot
-                        return stack.canEquip(ARMOR_EQUIPMENT_SLOTS[armorIndex], playerInventory.player);
+                        // Порт: NeoForge ItemStack#canEquip -> ванильная проверка ArmorSlot (LivingEntity#isEquippableInSlot)
+                        return playerInventory.player.isEquippableInSlot(stack, ARMOR_EQUIPMENT_SLOTS[armorIndex]);
                     }
 
                     @Override

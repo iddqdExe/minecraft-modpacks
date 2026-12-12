@@ -78,7 +78,8 @@ public class ItemFilterScreenHandler extends AbstractContainerMenu {
         var newData = new ItemFilterBlockEntity.FilterData(data.useNbt(), data.useWhitelist(), data.useComponents(), newItems);
         blockEntity.setFilterSettings(newData);
         if (Objects.requireNonNull(blockEntity.getLevel()).isClientSide()) {
-            if (Minecraft.getInstance().screen instanceof ItemFilterScreen filterScreen) {
+            // Порт: в 26.3 текущий экран хранится в Gui: Minecraft.gui.screen() вместо поля Minecraft.screen
+            if (Minecraft.getInstance().gui.screen() instanceof ItemFilterScreen filterScreen) {
                 filterScreen.updateItemFilters();
             }
         }

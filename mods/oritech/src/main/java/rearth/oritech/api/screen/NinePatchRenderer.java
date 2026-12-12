@@ -1,6 +1,8 @@
 package rearth.oritech.api.screen;
 
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import rearth.oritech.port.mc.GuiGraphicsHelper;
+
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -47,9 +49,10 @@ public record NinePatchRenderer(Identifier texture, int texWidth, int texHeight,
                         cornerWidth, cornerHeight, centerW, centerH)
         };
         AbstractTexture resolvedTexture = Minecraft.getInstance().getTextureManager().getTexture(texture);
-        graphics.submitGuiElementRenderState(new NinePatchRenderState(
+        // Порт: расширения NeoForge GuiGraphics (submit*RenderState, peekScissorStack) заменены на GuiGraphicsHelper
+        GuiGraphicsHelper.submitGuiElement(graphics, new NinePatchRenderState(
                 TextureSetup.singleTexture(resolvedTexture.getTextureView(), resolvedTexture.getSampler()),
-                new Matrix3x2f(graphics.pose()), patches, graphics.peekScissorStack()));
+                new Matrix3x2f(graphics.pose()), patches, GuiGraphicsHelper.peekScissor(graphics)));
     }
 
     private Patch patch(int x, int y, int width, int height, int u, int v, int sourceWidth, int sourceHeight) {

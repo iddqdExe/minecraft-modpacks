@@ -1,42 +1,34 @@
 package rearth.oritech.init.compat.jei;
 
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEvent;
+import net.fabricmc.fabric.api.recipe.v1.sync.SynchronizedRecipes;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeMap;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
-import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
-import rearth.oritech.Oritech;
 import rearth.oritech.init.recipes.OritechRecipe;
 
 import java.util.Collection;
+import java.util.List;
 
 /**
- * Requests Oritech's server-side recipes and keeps the latest client-side copy for JEI.
- * Minecraft 26.1 no longer exposes the full recipe manager through the client level.
+ * Хранит последнюю присланную сервером копию рецептов Oritech для JEI: с 26.1 клиент не видит
+ * менеджер рецептов целиком. Порт: RecipesReceivedEvent NeoForge → ClientRecipeSynchronizedEvent Fabric.
  */
-@EventBusSubscriber(modid = Oritech.MOD_ID, value = Dist.CLIENT)
 public final class OritechJeiRecipeSync {
 
-    private static volatile RecipeMap clientRecipes = RecipeMap.EMPTY;
+    private static volatile SynchronizedRecipes clientRecipes = null;
 
     private OritechJeiRecipeSync() {
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
-    public static void onRecipesReceived(RecipesReceivedEvent event) {
-        clientRecipes = event.getRecipeMap();
-    }
-
-    @SubscribeEvent
-    public static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
-        clientRecipes = RecipeMap.EMPTY;
+    /** Вызывать из клиентского инициализатора мода. */
+    public static void register() {
+        ClientRecipeSynchronizedEvent.EVENT.register((client, recipes) -> clientRecipes = recipes);
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> clientRecipes = null);
     }
 
     static Collection<RecipeHolder<OritechRecipe>> getRecipes(RecipeType<OritechRecipe> recipeType) {
-        return clientRecipes.byType(recipeType);
+        var recipes = clientRecipes;
+        return recipes == null ? List.of() : recipes.getAllOfType(recipeType);
     }
 }

@@ -1,5 +1,7 @@
 package rearth.oritech.api.screen.widgets;
 
+import rearth.oritech.port.mc.GuiGraphicsHelper;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -72,7 +74,8 @@ public class ItemWidget extends UIComponent {
         if (targetSize != 16 && targetSize > 0) {
             int itemX = cx + (cw - targetSize) / 2;
             int itemY = cy + (ch - targetSize) / 2;
-            graphics.submitPictureInPictureRenderState(new LargeItemRenderState(
+            // Порт: расширения NeoForge GuiGraphics (submit*RenderState, peekScissorStack) заменены на GuiGraphicsHelper
+            GuiGraphicsHelper.submitPictureInPicture(graphics, new LargeItemRenderState(
                     stack.copy(),
                     itemX,
                     itemY,
@@ -80,7 +83,7 @@ public class ItemWidget extends UIComponent {
                     itemY + targetSize,
                     targetSize,
                     graphics.pose(),
-                    graphics.peekScissorStack()
+                    GuiGraphicsHelper.peekScissor(graphics)
             ));
 
             float scale = targetSize / 16f;

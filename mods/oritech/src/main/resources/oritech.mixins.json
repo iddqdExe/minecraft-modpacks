@@ -9,6 +9,7 @@
   ],
   "client": [
     "client.AvatarRenderStateMixin",
+    "client.AvatarRendererArmPoseMixin",
     "client.AvatarRendererMixin",
     "client.HumanoidModelMixin",
     "client.MultiPlayerGameModeMixin"

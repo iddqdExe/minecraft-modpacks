@@ -1,15 +1,21 @@
 package rearth.oritech.client.renderers;
 
 import com.mojang.math.Axis;
+import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.ShapeRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.BlockOutlineRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -19,8 +25,8 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent;
 import org.joml.Quaternionf;
+import rearth.oritech.Oritech;
 import rearth.oritech.block.base.block.MultiblockMachine;
 import rearth.oritech.block.blocks.augmenter.AugmentResearchStationBlock;
 import rearth.oritech.block.blocks.storage.LargeStorageBlock;
@@ -36,6 +42,7 @@ import rearth.oritech.util.MultiblockMachineController;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 
 public class BlockOutlineRenderer {
 
@@ -47,10 +54,27 @@ public class BlockOutlineRenderer {
         }
     }
 
-    public static void onOutlineExtract(ExtractBlockOutlineRenderStateEvent event) {
+    // Порт: NeoForge хранил колбэк в BlockOutlineRenderState (addCustomRenderer); в Fabric набор рамок
+    // извлекаем в LevelRenderState и рисуем в BEFORE_BLOCK_OUTLINE.
+    private static final RenderStateDataKey<List<OutlineData>> OUTLINES = RenderStateDataKey.create(() -> Oritech.id("block_outline_previews").toString());
+
+    // Порт: ExtractBlockOutlineRenderStateEvent NeoForge → AFTER_BLOCK_OUTLINE_EXTRACTION + BEFORE_BLOCK_OUTLINE Fabric.
+    // Выход из мира не нужен: между кадрами состояние не хранится.
+    public static void register() {
+        LevelExtractionEvents.AFTER_BLOCK_OUTLINE_EXTRACTION.register(BlockOutlineRenderer::onOutlineExtract);
+        LevelRenderEvents.BEFORE_BLOCK_OUTLINE.register(BlockOutlineRenderer::onBeforeBlockOutline);
+    }
+
+    private static void onOutlineExtract(LevelExtractionContext context, HitResult result) {
+        context.levelState().setData(OUTLINES, null);
+
+        // Порт: событие NeoForge срабатывало только когда ваниль строит рамку (блок не воздух, внутри границы мира);
+        // в Fabric признак тот же — заполненный blockOutlineRenderState.
+        if (context.levelState().blockOutlineRenderState == null) return;
+        if (!(result instanceof BlockHitResult hitResult)) return;
+
         var player = Minecraft.getInstance().player;
-        var level = event.getLevel();
-        var hitResult = event.getHitResult();
+        var level = context.level();
 
         if (player == null || hitResult.getType() != HitResult.Type.BLOCK) return;
 
@@ -68,33 +92,46 @@ public class BlockOutlineRenderer {
 
         if (targetOutlines.isEmpty()) return;
 
-        event.addCustomRenderer(((renderState, buffer, poseStack, translucentPass, levelRenderState) -> {
-            var consumer = buffer.getBuffer(RenderTypes.lines());
-            var cameraPos = levelRenderState.cameraRenderState.pos;
+        context.levelState().setData(OUTLINES, List.copyOf(targetOutlines));
+    }
 
-            for (var data : targetOutlines) {
-                poseStack.pushPose();
+    private static boolean onBeforeBlockOutline(LevelRenderContext context, BlockOutlineRenderState renderState) {
+        var targetOutlines = context.levelState().getData(OUTLINES);
+        if (targetOutlines == null) return true;
 
-                poseStack.translate(
-                        data.pos().getX() - cameraPos.x,
-                        data.pos().getY() - cameraPos.y,
-                        data.pos().getZ() - cameraPos.z
-                );
+        var poseStack = context.poseStack();
+        var collector = context.submitNodeCollector();
+        var cameraPos = context.levelState().cameraRenderState.pos;
+        // Порт: RenderTypes.lines() в 26.3 без смешивания (в 26.1 был с TRANSLUCENT), поэтому для 70% альфы
+        // берём полупрозрачные линии так же, как ваниль 26.3 для обычной рамки блока.
+        var renderType = context.gameRenderer().useImprovedTransparency()
+                ? RenderTypes.linesTranslucentNoDepthWrite()
+                : RenderTypes.linesTranslucent();
 
-                if (data.offset() != null)
-                    poseStack.translate(data.offset().x, data.offset().y, data.offset().z);
+        for (var data : targetOutlines) {
+            poseStack.pushPose();
 
-                if (data.rotation() != null)
-                    poseStack.mulPose(data.rotation());
+            poseStack.translate(
+                    data.pos().getX() - cameraPos.x,
+                    data.pos().getY() - cameraPos.y,
+                    data.pos().getZ() - cameraPos.z
+            );
 
-                ShapeRenderer.renderShape(poseStack, consumer, data.shape, 0, 0, 0, ColorHelper.argb(1f, 1f, 1f, 0.7f), 2f);
+            if (data.offset() != null)
+                poseStack.translate(data.offset().x, data.offset().y, data.offset().z);
 
-                poseStack.popPose();
-            }
+            // Порт: PoseStack.mulPose(Quaternionf) в 26.3 убран — поворот кватернионом теперь rotate(Quaternionfc).
+            if (data.rotation() != null)
+                poseStack.rotate(data.rotation());
 
-            return false; // this means vanilla outlines still render
-        }));
+            // Порт: ShapeRenderer.renderShape удалён → submitShapeOutline. Колбэк NeoForge вызывался в обоих проходах
+            // (рамка рисовалась дважды поверх себя); здесь одна отправка в фазу рамок.
+            collector.submitShapeOutline(poseStack, data.shape(), renderType, ColorHelper.argb(1f, 1f, 1f, 0.7f), 2f, false);
 
+            poseStack.popPose();
+        }
+
+        return true; // this means vanilla outlines still render
     }
 
     private static void addBlockPreviewOutlines(ClientLevel level, LocalPlayer player, ItemStack itemStack, BlockPos blockPos, BlockHitResult hitResult, HashSet<OutlineData> targetOutlines) {
@@ -112,7 +149,8 @@ public class BlockOutlineRenderer {
         if (itemStack.getItem().equals(ItemContent.SCHRODINGERS_SAFE.get()))
             machinePos = blockPos;
 
-        var placementState = block.getStateForPlacement(new BlockPlaceContext(player, player.swingingArm, itemStack, hitResult));
+        // Порт: поле LivingEntity.swingingArm в 26.3 закрыто; предмет берётся из основной руки, её и передаём.
+        var placementState = block.getStateForPlacement(new BlockPlaceContext(player, InteractionHand.MAIN_HAND, itemStack, hitResult));
         if (placementState == null) return;
         var entity = entityProvider.newBlockEntity(machinePos, placementState);
 

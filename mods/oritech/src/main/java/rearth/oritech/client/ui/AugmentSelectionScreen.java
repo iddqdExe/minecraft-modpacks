@@ -1,6 +1,8 @@
 package rearth.oritech.client.ui;
 
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+import rearth.oritech.port.mc.GuiGraphicsHelper;
+
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
@@ -273,8 +275,9 @@ public class AugmentSelectionScreen extends Screen {
 
         var pose = new Matrix3x2f(graphics.pose());
         var bounds = new ScreenRectangle(0, 0, width, height).transformMaxBounds(pose);
-        graphics.submitGuiElementRenderState(new RadialMenuRenderState(
-                geometry, pose, graphics.peekScissorStack(), bounds));
+        // Порт: расширения NeoForge GuiGraphics (submit*RenderState, peekScissorStack) заменены на GuiGraphicsHelper
+        GuiGraphicsHelper.submitGuiElement(graphics, new RadialMenuRenderState(
+                geometry, pose, GuiGraphicsHelper.peekScissor(graphics), bounds));
     }
 
     private static int squaredDistance(int x1, int y1, int x2, int y2) {

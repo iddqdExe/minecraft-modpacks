@@ -19,7 +19,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import rearth.oritech.block.base.block.FrameInteractionBlock;
@@ -50,10 +49,9 @@ public class MachineGantryRenderer implements BlockEntityRenderer<FrameInteracti
         return true;
     }
 
-    @Override
-    public AABB getRenderBoundingBox(FrameInteractionBlockEntity blockEntity) {
-        return AABB.INFINITE;
-    }
+    // Порт: getRenderBoundingBox (AABB.INFINITE) был расширением NeoForge для отсечения по пирамиде видимости.
+    // В ванили 26.3 такого отсечения у рендереров блок-сущностей нет (только по видимости секции и дальности),
+    // поэтому переопределение убрано: рендерер ничего не теряет.
 
     @Override
     public GantryRenderState createRenderState() {

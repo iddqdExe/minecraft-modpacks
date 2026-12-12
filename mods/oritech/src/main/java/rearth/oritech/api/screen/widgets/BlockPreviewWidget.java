@@ -1,5 +1,7 @@
 package rearth.oritech.api.screen.widgets;
 
+import rearth.oritech.port.mc.GuiGraphicsHelper;
+
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.Vec3i;
@@ -232,7 +234,8 @@ public class BlockPreviewWidget extends UIComponent {
         }
         appendRenderEntries(entries);
 
-        graphics.submitPictureInPictureRenderState(new BlockPreviewRenderState(
+        // Порт: расширения NeoForge GuiGraphics (submit*RenderState, peekScissorStack) заменены на GuiGraphicsHelper
+        GuiGraphicsHelper.submitPictureInPicture(graphics, new BlockPreviewRenderState(
                 List.copyOf(entries),
                 lastRenderedRotationX,
                 lastRenderedRotation,
@@ -241,7 +244,7 @@ public class BlockPreviewWidget extends UIComponent {
                 cx, cy, cx + width, cy + height,
                 lastScale,
                 graphics.pose(),
-                graphics.peekScissorStack()
+                GuiGraphicsHelper.peekScissor(graphics)
         ).withEffects(getEffects(delta)));
     }
 

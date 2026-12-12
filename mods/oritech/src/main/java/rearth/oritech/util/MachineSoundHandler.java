@@ -56,7 +56,8 @@ public class MachineSoundHandler<A extends GeoAnimatable> implements AnimationCo
 
             if (position != null) {
 
-                var distance = Math.sqrt(Minecraft.getInstance().gameRenderer.getMainCamera().position().distanceToSqr(position));
+                // Порт: GameRenderer.getMainCamera() в 26.3 переименован в mainCamera().
+                var distance = Math.sqrt(Minecraft.getInstance().gameRenderer.mainCamera().position().distanceToSqr(position));
                 var volumeFalloff = Math.min(1f, 1f / (distance / 4f));
                 if (distance > 35) return;
 
