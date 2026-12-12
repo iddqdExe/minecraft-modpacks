@@ -3,7 +3,7 @@ package com.aetherteam.aetherii.blockentity;
 import com.aetherteam.aetherii.block.utility.MusicBlock;
 import com.aetherteam.aetherii.item.components.AetherIIDataComponents;
 import com.aetherteam.aetherii.item.components.EngravedDisc;
-import com.aetherteam.aetherii.mixin.mixins.client.accessor.JukeboxSongPlayerAccessor;
+import com.aetherteam.aetherii.mixin.mixins.common.accessor.JukeboxSongPlayerAccessor;
 import com.aetherteam.aetherii.network.packet.clientbound.MusicBlockPlayPacket;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;

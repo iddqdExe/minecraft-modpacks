@@ -1,4 +1,4 @@
-package com.aetherteam.aetherii.mixin.mixins.client.accessor;
+package com.aetherteam.aetherii.mixin.mixins.common.accessor;
 
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.JukeboxSong;

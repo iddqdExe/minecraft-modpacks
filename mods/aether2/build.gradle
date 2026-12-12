@@ -62,6 +62,14 @@ allprojects {
         exclude '.cache/**'
     }
     jar {
+        // Ресурсы Aether II и Nitrogen читаются из локального оригинала, включая готовые данные.
+        eachFile { entry ->
+            String path = entry.path
+            boolean menuAsset = modId == 'cumulus_menus' && path.startsWith('assets/cumulus_menus/')
+            if (path.startsWith('data/') || path.endsWith('.jar') || (path.startsWith('assets/') && !menuAsset)) {
+                throw new GradleException("Недопустимый ресурс в $modId — $path")
+            }
+        }
         from('LICENSE.txt') { rename { "LICENSE-${modId}.txt" } }
         from(rootProject.file('GPL-3.0.txt'))
         manifest.attributes('Implementation-Version': project.version, 'Implementation-Vendor': 'The Aether Team / Glitch / iddqdExe')
@@ -84,6 +92,15 @@ test {
         def reference = file(providers.systemProperty('aether.original').get())
         inputs.file(reference)
         systemProperty 'aether.original', reference.absolutePath
+    }
+}
+
+tasks.withType(JavaExec).configureEach {
+    if (providers.systemProperty('aether.original').isPresent()) {
+        systemProperty 'aether.original', file(providers.systemProperty('aether.original').get()).absolutePath
+    }
+    if (providers.systemProperty('nitrogen.offline').isPresent()) {
+        systemProperty 'nitrogen.offline', providers.systemProperty('nitrogen.offline').get()
     }
 }
 
