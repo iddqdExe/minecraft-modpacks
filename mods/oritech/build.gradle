@@ -125,14 +125,14 @@ processResources {
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
-// GameTest: серверные тесты данных и машин (src/gametest), как у порта Powah.
+// GameTest: серверные тесты данных и машин, клиентские — мир со скриншотами и игра по сети (src/gametest), как у порта Powah.
 // eula = true — согласие владельца с EULA Minecraft для тестового сервера, дано в чате 12.12.2026.
 fabricApi {
 	configureTests {
 		createSourceSet = true
 		modId = "oritech_gametest"
 		enableGameTests = true
-		enableClientGameTests = false
+		enableClientGameTests = true
 		eula = true
 	}
 }

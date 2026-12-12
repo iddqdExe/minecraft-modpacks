@@ -5,7 +5,6 @@ import earth.terrarium.athena.api.client.models.FactoryManager;
 import rearth.oritech.client.renderers.models.ColoredConnectedBlockModel;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -14,10 +13,8 @@ import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.event.client.player.ClientPreAttackCallback;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.special.SpecialModelRenderers;
 import rearth.oritech.init.compat.jei.OritechJeiRecipeSync;
@@ -82,7 +79,8 @@ public final class OritechClient implements ClientModInitializer {
         ClientTickEvents.START_CLIENT_TICK.register(this::onPreClientTick);
         ClientTickEvents.END_CLIENT_TICK.register(this::onPostClientTick);
         ClientPreAttackCallback.EVENT.register(this::onPreAttack);
-        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> onPlayerLoggingIn(client));
+        // Порт: предупреждение «Oracle Index не установлен» не показываем — Oracle Index под Fabric 26.3 нет,
+        // кнопка справки на экранах машин тоже скрыта
 
         // регистрации клиента (в NeoForge — события шины мода)
         ModScreens.register();
@@ -101,14 +99,6 @@ public final class OritechClient implements ClientModInitializer {
         PreviewBlockRenderTypes.register();
 
         // Порт: датаген NeoForge (GatherDataEvent) не переносится — сгенерированные ресурсы лежат в src/generated
-    }
-
-    private void onPlayerLoggingIn(Minecraft client) {
-        if (client.player == null || !OritechClientConfig.showOracleIndexWarning.get() || FabricLoader.getInstance().isModLoaded("oracle_index")) return;
-
-        client.player.sendSystemMessage(Component.translatable("message.oritech.oracle_index_missing"));
-        OritechClientConfig.showOracleIndexWarning.set(false);
-        OritechClientConfig.CLIENT_SPEC.save();
     }
 
     private void onPreClientTick(Minecraft client) {

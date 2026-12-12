@@ -10,6 +10,10 @@
 		"fabric-gametest": [
 			"rearth.oritech.gametest.OritechDataGameTests",
 			"rearth.oritech.gametest.OritechMachineGameTests"
+		],
+		"fabric-client-gametest": [
+			"rearth.oritech.gametest.OritechClientGameTests",
+			"rearth.oritech.gametest.OritechMultiplayerClientGameTest"
 		]
 	},
 	"depends": {
