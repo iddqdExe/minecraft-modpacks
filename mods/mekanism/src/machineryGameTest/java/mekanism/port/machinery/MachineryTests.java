@@ -22,6 +22,7 @@ import mekanism.common.network.to_server.PacketGuiInteract.GuiInteraction;
 import mekanism.common.network.to_server.PacketPortableTeleporterTeleport;
 import mekanism.common.registries.MekanismBlocks;
 import mekanism.common.registries.MekanismContainerTypes;
+import mekanism.common.registries.MekanismDataComponents;
 import mekanism.common.registries.MekanismItems;
 import mekanism.common.tile.TileEntityChargepad;
 import mekanism.common.tile.TileEntityTeleporter;
@@ -241,6 +242,24 @@ public class MachineryTests {
         packet.handle(context(owner));
         test.assertValueEqual(owner.blockPosition(), start, "Связь потеряна");
         test.assertValueEqual(energy.getAmountAsLong(), 1_000L - cost, "Заряд после потери связи");
+
+        var shared = new FrequencyIdentity("shared", SecurityMode.TRUSTED, owner.getUUID());
+        dest.setFrequency(FrequencyTypes.TELEPORTER, shared, owner.getUUID());
+        var security = dest.getSecurity().getFrequency();
+        var trusted = new PacketPortableTeleporterTeleport(hand, shared);
+        security.addTrusted(visitor.getUUID(), visitor.getPlainTextName());
+        visitor.getMainHandItem().set(MekanismDataComponents.OWNER.get(), owner.getUUID());
+        trusted.handle(context(visitor));
+        test.assertValueEqual(visitor.blockPosition(), start, "Чужой предмет при доступной частоте");
+        visitor.getMainHandItem().set(MekanismDataComponents.OWNER.get(), visitor.getUUID());
+        trusted.handle(context(visitor));
+        test.assertValueEqual(visitor.blockPosition(), dest.getTeleporterTargetPos(), "Доступ по списку доверия");
+        security.removeTrusted(0);
+        visitor.setPos(Vec3.atCenterOf(start));
+        trusted.handle(context(visitor));
+        test.assertValueEqual(visitor.blockPosition(), start, "Доступ после отзыва доверия");
+        test.assertValueEqual(Capabilities.ENERGY.getCapability(ItemAccessUtils.playerHandAccess(visitor, hand)).getAmountAsLong(),
+              1_000L - cost, "Списана стоимость только одной доставки");
         test.succeed();
     }
 
@@ -328,20 +347,44 @@ public class MachineryTests {
                   test.assertValueEqual(count(miner.getInventorySlots(), Items.DIAMOND), 1L, "Один алмаз");
                   test.assertTrue(world.getEntitiesOfClass(ExperienceOrb.class, area).isEmpty(), "Опыт вне механизма");
                   int xp = miner.saveWithFullMetadata(registry).getIntOr(SerializationConstants.EXPERIENCE, 0);
+                  System.out.println("Mekanism machinery diamond XP=" + xp);
                   test.assertTrue(xp >= 3 && xp <= 7, "Опыт алмазной руды вне диапазона 3–7, получено " + xp);
                   miner.popExperience(user);
                   miner.popExperience(user);
                   var orbs = world.getEntitiesOfClass(ExperienceOrb.class, area);
-                  test.assertValueEqual(orbs.stream().mapToInt(ExperienceOrb::getValue).sum(), xp, "Выдано один раз");
-                  for (var orb : orbs) orb.discard();
-                  miner.reset();
-                  miner.toggleSilkTouch();
-                  world.setBlockAndUpdate(target, Blocks.DIAMOND_ORE.defaultBlockState());
-                  miner.start();
-              }).thenWaitUntil(() -> test.assertTrue(world.isEmptyBlock(target), "Добыча с шёлковым касанием"))
+                  // Сферы одинакового номинала могут объединяться. Забираем все порции через игрока.
+                  for (var orb : orbs) {
+                      for (int i = 0; i < 7 && orb.isAlive(); i++) {
+                          user.takeXpDelay = 0;
+                          orb.playerTouch(user);
+                      }
+                      test.assertTrue(orb.isRemoved(), "Не весь опыт подобран");
+                  }
+                  test.assertValueEqual(user.totalExperience, xp, "Выдано один раз");
+              }).thenSucceed();
+    }
+
+    @GameTest(structure = ROOM, maxTicks = 300)
+    public void minerSilkTouch(GameTestHelper test) {
+        var world = test.getLevel();
+        var pos = test.absolutePos(A);
+        var target = pos.east(2).below();
+        var miner = miner(test, pos, UUID.randomUUID());
+        var filter = new MinerItemStackFilter();
+        filter.setItemType(ItemResource.of(Items.DIAMOND_ORE));
+        miner.getFilterManager().trySetFilters(List.of(filter));
+        var registry = world.registryAccess();
+        var upgrade = registry.getOrThrow(UpgradeIds.XP_CONTAINMENT);
+        test.assertValueEqual(miner.getComponent().addUpgrades(registry, upgrade, 1), 1, "Установка удержания опыта");
+        miner.toggleSilkTouch();
+        world.setBlockAndUpdate(target, Blocks.DIAMOND_ORE.defaultBlockState());
+        miner.energyContainer().setEnergy(3_200, null);
+        miner.start();
+        var area = new AABB(pos).inflate(5);
+        test.startSequence().thenWaitUntil(() -> test.assertTrue(world.isEmptyBlock(target), "Добыча с шёлковым касанием"))
               .thenExecute(() -> {
                   test.assertValueEqual(count(miner.getInventorySlots(), Items.DIAMOND_ORE), 1L, "Один блок руды");
-                  test.assertValueEqual(count(miner.getInventorySlots(), Items.DIAMOND), 1L, "Нет второго алмаза");
+                  test.assertValueEqual(count(miner.getInventorySlots(), Items.DIAMOND), 0L, "Нет отдельного алмаза");
                   test.assertValueEqual(miner.saveWithFullMetadata(registry).getIntOr(SerializationConstants.EXPERIENCE, 0), 0,
                         "Повторный опыт с шёлковым касанием");
                   test.assertTrue(world.getEntitiesOfClass(ExperienceOrb.class, area).isEmpty(), "Опыт снаружи при шёлковом касании");

@@ -296,7 +296,7 @@ def report = "reports/${checkpoint ?: 'results'}.xml"
 def machinery = providers.gradleProperty('machineryGameTest').orNull
 def machineryWorld = machinery in ['save', 'resume']
 def machineryIds = machineryWorld ? ['machinery_world_persistent_machines'] : [
-    'filtered_mining', 'miner_cargo', 'miner_experience', 'robit_cycle', 'robit_damage',
+    'filtered_mining', 'miner_cargo', 'miner_experience', 'miner_silk_touch', 'robit_cycle', 'robit_damage',
     'framed_teleport', 'portable_access', 'cross_dimension', 'server_commands'
 ].collect { "machinery_tests_${it}" }
 def machineryCount = machineryIds.size()
