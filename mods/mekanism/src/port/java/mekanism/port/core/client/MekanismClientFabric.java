@@ -35,6 +35,7 @@ public final class MekanismClientFabric implements ClientModInitializer {
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             Lightning.reset();
             MekanismClient.onLeaveServer();
+            mekanism.port.ChemicalLifecycle.disconnect();
         });
         ClientRecipeSynchronizedEvent.EVENT.register((client, recipes) -> MekanismRecipeType.clearCache());
     }
