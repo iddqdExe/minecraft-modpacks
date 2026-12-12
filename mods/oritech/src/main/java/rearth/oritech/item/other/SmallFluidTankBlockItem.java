@@ -8,9 +8,9 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
+import rearth.oritech.port.neo.fluids.FluidStack;
+import rearth.oritech.port.neo.fluids.FluidType;
+import rearth.oritech.port.neo.fluids.SimpleFluidContent;
 import rearth.oritech.api.transfer.fluid.FluidProvider;
 import rearth.oritech.config.OritechConfig;
 import rearth.oritech.init.ComponentContent;
@@ -28,7 +28,7 @@ public class SmallFluidTankBlockItem extends BlockItem implements FluidProvider.
     public void appendHoverText(ItemStack itemStack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag tooltipFlag) {
         super.appendHoverText(itemStack, context, display, builder, tooltipFlag);
 
-        var data = itemStack.getOrDefault(ComponentContent.STORED_FLUID, SimpleFluidContent.EMPTY);
+        var data = itemStack.getOrDefault(ComponentContent.STORED_FLUID.get(), SimpleFluidContent.EMPTY);
 
         if (data.isEmpty()) {
             builder.accept(Component.translatable("tooltip.oritech.fluid_empty"));
@@ -43,7 +43,7 @@ public class SmallFluidTankBlockItem extends BlockItem implements FluidProvider.
 
     @Override
     public Component getName(ItemStack stack) {
-        var content = stack.getOrDefault(ComponentContent.STORED_FLUID, SimpleFluidContent.EMPTY);
+        var content = stack.getOrDefault(ComponentContent.STORED_FLUID.get(), SimpleFluidContent.EMPTY);
         if (content.isEmpty()) {
             return super.getName(stack);
         } else {
@@ -53,13 +53,13 @@ public class SmallFluidTankBlockItem extends BlockItem implements FluidProvider.
 
     @Override
     public boolean isBarVisible(ItemStack stack) {
-        var contentEmpty = stack.getOrDefault(ComponentContent.STORED_FLUID, SimpleFluidContent.EMPTY).isEmpty();
+        var contentEmpty = stack.getOrDefault(ComponentContent.STORED_FLUID.get(), SimpleFluidContent.EMPTY).isEmpty();
         return !contentEmpty;
     }
 
     @Override
     public int getBarColor(ItemStack stack) {
-        var content = stack.getOrDefault(ComponentContent.STORED_FLUID, SimpleFluidContent.EMPTY);
+        var content = stack.getOrDefault(ComponentContent.STORED_FLUID.get(), SimpleFluidContent.EMPTY);
         if (content.isEmpty())
             return 0x07bdff;
 
@@ -75,7 +75,7 @@ public class SmallFluidTankBlockItem extends BlockItem implements FluidProvider.
     public int getBarWidth(ItemStack stack) {
 
         var capacity = OritechConfig.portableTankCapacityBuckets.get() * FluidType.BUCKET_VOLUME;
-        var fillAmount = stack.getOrDefault(ComponentContent.STORED_FLUID, SimpleFluidContent.EMPTY).getAmount();
+        var fillAmount = stack.getOrDefault(ComponentContent.STORED_FLUID.get(), SimpleFluidContent.EMPTY).getAmount();
 
         return Math.round((fillAmount * 100f / capacity) * MAX_BAR_WIDTH) / 100;
     }

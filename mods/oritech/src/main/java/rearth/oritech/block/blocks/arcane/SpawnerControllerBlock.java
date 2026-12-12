@@ -81,10 +81,6 @@ public class SpawnerControllerBlock extends HorizontalDirectionalBlock implement
         return ((SpawnerControllerBlockEntity) level.getBlockEntity(pos)).getComparatorOutput();
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return null;
-    }
 
     @Override
     public RenderShape getRenderShape(BlockState state) {

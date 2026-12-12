@@ -1,6 +1,7 @@
 package rearth.oritech.item.tools.armor;
 
-import com.geckolib.animatable.GeoItem;
+
+import net.fabricmc.fabric.api.item.v1.EnchantingContext;import com.geckolib.animatable.GeoItem;
 import com.geckolib.animatable.client.GeoRenderProvider;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
@@ -29,7 +30,6 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
-import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import org.jspecify.annotations.NonNull;
 import rearth.oritech.Oritech;
 import rearth.oritech.client.renderers.ExosuitArmorRenderer;
@@ -54,8 +54,8 @@ public class ExoArmorItem extends Item implements GeoItem, ArmorEventHandler {
     }
 
     @Override
-    public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
-        return (!enchantment.is(Enchantments.UNBREAKING) || this instanceof BaseJetpackItem) && super.supportsEnchantment(stack, enchantment);
+    public boolean canBeEnchantedWith(ItemStack stack, Holder<Enchantment> enchantment, EnchantingContext context) {
+        return (!enchantment.is(Enchantments.UNBREAKING) || this instanceof BaseJetpackItem) && super.canBeEnchantedWith(stack, enchantment, context);
     }
 
     @Override
@@ -118,8 +118,8 @@ public class ExoArmorItem extends Item implements GeoItem, ArmorEventHandler {
         builder.accept(Component.translatable("tooltip.oritech." + BuiltInRegistries.ITEM.getKey(itemStack.getItem()).getPath()).withStyle(ChatFormatting.GRAY));
     }
 
-    public static boolean CancelFallDamage(DamageSource source, DamageContainer container, LivingEntity entity) {
-        if (source.is(DamageTypes.FALL) && entity.getItemBySlot(EquipmentSlot.FEET).is(ToolsContent.EXO_BOOTS)) {
+    public static boolean CancelFallDamage(DamageSource source, LivingEntity entity) {
+        if (source.is(DamageTypes.FALL) && entity.getItemBySlot(EquipmentSlot.FEET).is(ToolsContent.EXO_BOOTS.get())) {
             entity.level().playSound(null, entity.blockPosition(), SoundContent.SHORT_SERVO.value(), SoundSource.PLAYERS, 0.2f, 1.0f);
             return true;
         }

@@ -1,5 +1,8 @@
 package rearth.oritech.block.entity.interaction;
 
+
+import rearth.oritech.port.mc.BlockPosHelper;import rearth.oritech.port.neo.common.extensions.IMenuProviderExtension;
+
 import com.geckolib.animatable.GeoBlockEntity;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
@@ -28,10 +31,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.energy.EnergyHandler;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.api.networking.NetworkedBlockEntity;
 import rearth.oritech.api.networking.SyncField;
@@ -50,7 +53,7 @@ import rearth.oritech.util.*;
 
 import java.util.*;
 
-public class TreeCutterBlockEntity extends NetworkedBlockEntity implements
+public class TreeCutterBlockEntity extends NetworkedBlockEntity implements IMenuProviderExtension,
         BlockEntityTicker<NetworkedBlockEntity>, GeoBlockEntity, EnergyProvider, ColorableMachine, ItemProvider, MenuProvider, ScreenProvider {
 
     private static final int LOG_COST = 100;
@@ -213,7 +216,7 @@ public class TreeCutterBlockEntity extends NetworkedBlockEntity implements
 
     private static List<BlockPos> getNeighbors(BlockPos input) {
         List<BlockPos> neighbors = new ArrayList<>();
-        for (BlockPos pos : BlockPos.withinManhattan(input, 1, 1, 1)) {
+        for (BlockPos pos : BlockPosHelper.withinManhattan(input, 1, 1, 1)) {
             // Without toImmutable, all of the elements in the collected list end up being the same BlockPos
             neighbors.add(pos.immutable());
         }

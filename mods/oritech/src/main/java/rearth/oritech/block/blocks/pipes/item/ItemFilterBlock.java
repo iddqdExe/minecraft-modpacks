@@ -1,5 +1,7 @@
 package rearth.oritech.block.blocks.pipes.item;
 
+
+import rearth.oritech.port.neo.common.extensions.IPlayerExtension;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,7 +30,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.fml.ModList;
+import net.fabricmc.loader.api.FabricLoader;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.block.entity.pipes.ItemFilterBlockEntity;
 import rearth.oritech.util.Geometry;
@@ -78,7 +80,7 @@ public class ItemFilterBlock extends Block implements PaintableBlock, EntityBloc
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 
         if (!level.isClientSide()) {
-            player.openMenu((MenuProvider) level.getBlockEntity(pos), pos);
+            IPlayerExtension.openMenu(player, (MenuProvider) level.getBlockEntity(pos), pos);
         }
 
         return InteractionResult.SUCCESS;
@@ -98,7 +100,7 @@ public class ItemFilterBlock extends Block implements PaintableBlock, EntityBloc
     public void addToTooltip(Item.TooltipContext tooltipContext, Consumer<Component> consumer, TooltipFlag tooltipFlag, DataComponentGetter dataComponentGetter) {
         consumer.accept(Component.translatable("tooltip.oritech.item_filter").withStyle(ChatFormatting.GRAY));
 
-        if (ModList.get().isLoaded("ftbfiltersystem")) {
+        if (FabricLoader.getInstance().isModLoaded("ftbfiltersystem")) {
             consumer.accept(Component.translatable("tooltip.oritech.item_filter_ftb").withStyle(ChatFormatting.GRAY));
         }
 

@@ -1,6 +1,7 @@
 package rearth.oritech.block.fluid;
 
-import net.minecraft.core.BlockPos;
+
+import rearth.oritech.init.AttachmentContent;import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -21,7 +22,6 @@ import java.util.ArrayList;
 // teleports the player on contact and applies any random potion effect for x seconds
 public class StrangeMatterFluidBlock extends LiquidBlock {
 
-    private static final String NEXT_CONTACT = "oritech:strange_matter_next_contact";
 
     public StrangeMatterFluidBlock(FlowingFluid fluid, Properties properties) {
         super(fluid, properties);
@@ -36,9 +36,9 @@ public class StrangeMatterFluidBlock extends LiquidBlock {
 
         // A player can touch several fluid blocks per tick. Share the cooldown across all of them.
         var now = serverLevel.getServer().overworld().getGameTime();
-        var data = player.getPersistentData();
-        if (now < data.getLongOr(NEXT_CONTACT, 0)) return;
-        data.putLong(NEXT_CONTACT, now + 20);
+        // Порт: getPersistentData NeoForge → вложение Fabric (только в памяти: откат 20 тиков сохранять незачем)
+        if (now < player.getAttachedOrElse(AttachmentContent.STRANGE_MATTER_NEXT_CONTACT, 0L)) return;
+        player.setAttached(AttachmentContent.STRANGE_MATTER_NEXT_CONTACT, now + 20);
 
         teleportNearby(serverLevel, player);
         var random = player.getRandom();

@@ -13,9 +13,9 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.PushReaction;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import rearth.oritech.port.neo.registries.DeferredBlock;
+import rearth.oritech.port.neo.registries.DeferredItem;
+import rearth.oritech.port.neo.registries.DeferredRegister;
 import oshi.util.tuples.Pair;
 import rearth.oritech.Oritech;
 import rearth.oritech.block.blocks.accelerator.*;
@@ -181,20 +181,20 @@ public class BlockContent {
     @NoAutoDrop
     @DispenserPlace
     @NoBlockItem
-    public static final DeferredBlock<Block> PORTABLE_ENERGY_STORAGE = BLOCKS.registerBlock("portable_energy_storage", PortableEnergyStorageBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion().pushReaction(PushReaction.DESTROY));
+    public static final DeferredBlock<Block> PORTABLE_ENERGY_STORAGE = BLOCKS.registerBlock("portable_energy_storage", PortableEnergyStorageBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion().pushReaction(PushReaction.POPPED));
     public static final DeferredBlock<Block> LARGE_STORAGE = BLOCKS.registerBlock("large_storage", LargeStorageBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion());
     @DispenserPlace
-    public static final DeferredBlock<Block> CREATIVE_STORAGE = BLOCKS.registerBlock("creative_storage", CreativeStorageBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion().pushReaction(PushReaction.BLOCK).destroyTime(-1.0F));
+    public static final DeferredBlock<Block> CREATIVE_STORAGE = BLOCKS.registerBlock("creative_storage", CreativeStorageBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion().pushReaction(PushReaction.IMMOVEABLE).destroyTime(-1.0F));
 
     @NoAutoDrop
     @DispenserPlace
     @NoBlockItem
-    public static final DeferredBlock<Block> PORTABLE_TANK = BLOCKS.registerBlock("portable_tank", PaintableFluidTankBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion().pushReaction(PushReaction.DESTROY).lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 15 : 0));
+    public static final DeferredBlock<Block> PORTABLE_TANK = BLOCKS.registerBlock("portable_tank", PaintableFluidTankBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion().pushReaction(PushReaction.POPPED).lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 15 : 0));
 
     @NoAutoDrop
     @DispenserPlace
     @NoBlockItem
-    public static final DeferredBlock<Block> CREATIVE_TANK = BLOCKS.registerBlock("creative_tank", CreativeFluidTank::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion().pushReaction(PushReaction.BLOCK).lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 15 : 0).destroyTime(-1.0F));
+    public static final DeferredBlock<Block> CREATIVE_TANK = BLOCKS.registerBlock("creative_tank", CreativeFluidTank::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion().pushReaction(PushReaction.IMMOVEABLE).lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 15 : 0).destroyTime(-1.0F));
 
     @UseGeoBlockItem(scale = 0.7f)
     public static final DeferredBlock<Block> CYBERNETIC_AUGMENTATION_CENTER = BLOCKS.registerBlock("cybernetic_augmentation_center", CyberneticAugmentationCenterBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion());

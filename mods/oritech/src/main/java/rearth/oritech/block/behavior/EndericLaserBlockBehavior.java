@@ -8,8 +8,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.capabilities.Capabilities;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import rearth.oritech.api.transfer.energy.DynamicEnergyStorage;
 import rearth.oritech.api.transfer.energy.EnergyProvider;
 import rearth.oritech.block.blocks.interaction.EndericLaserBlock;
@@ -34,7 +34,7 @@ public class EndericLaserBlockBehavior {
             return false;
 
         // has an energy storage, try to transfer power to it
-        var storageCandidate = level.getCapability(Capabilities.Energy.BLOCK, blockPos, blockState, blockEntity, null);
+        var storageCandidate = Capabilities.Energy.BLOCK.getCapability(level, blockPos, blockState, blockEntity, null);
         // if the storage is not exposed (e.g. catalyst / deep drill / atomic forge), get it directly
         if (storageCandidate == null && blockEntity instanceof EnergyProvider provider)
             storageCandidate = provider.getEnergyLookup(null);
@@ -69,7 +69,7 @@ public class EndericLaserBlockBehavior {
         transferPowerBehavior = new EndericLaserBlockBehavior() {
             @Override
             public boolean fireAtBlock(Level level, EndericLaserBlockEntity laserEntity, Block block, BlockPos blockPos, BlockState blockState, BlockEntity blockEntity) {
-                var storageCandidate = level.getCapability(Capabilities.Energy.BLOCK, blockPos, blockState, blockEntity, null);
+                var storageCandidate = Capabilities.Energy.BLOCK.getCapability(level, blockPos, blockState, blockEntity, null);
 
                 if (storageCandidate == null && blockEntity instanceof EnergyProvider energyProvider)
                     storageCandidate = energyProvider.getEnergyLookup(null);

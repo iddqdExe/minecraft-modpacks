@@ -1,17 +1,21 @@
 package rearth.oritech.block.entity.generators;
 
-import net.minecraft.core.BlockPos;
+
+
+
+
+
+import rearth.oritech.port.mc.FuelHelper;import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;import net.minecraft.world.item.component.CookingFuel;import net.minecraft.core.component.DataComponents;import net.minecraft.server.level.ServerLevel;import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
-import net.minecraft.util.Tuple;
+import rearth.oritech.port.mc.Tuple;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import rearth.oritech.block.base.entity.UpgradableGeneratorBlockEntity;
 import rearth.oritech.client.init.ModScreens;
 import rearth.oritech.config.OritechConfig;
@@ -45,10 +49,10 @@ public class BasicGeneratorEntity extends UpgradableGeneratorBlockEntity {
         var firstItem = this.getInputView().getFirst();
         if (firstItem.isEmpty() || firstItem.getItem() instanceof BucketItem) return false;
 
-        var data = firstItem.typeHolder().getData(NeoForgeDataMaps.FURNACE_FUELS);
-        if (data == null || data.burnTime() <= 0) return false;
-
-        var fuelTime = data.burnTime();
+        // Порт: карта данных furnace_fuels NeoForge → компонент COOKING_FUEL 26.3, как в печи
+        if (!(level instanceof ServerLevel serverLevel)) return false;
+        var fuelTime = FuelHelper.burnDuration(serverLevel, this, firstItem);
+        if (fuelTime <= 0) return false;
 
         var removed = inventory.getInputContainer().extract(0, ItemResource.of(firstItem), 1, transaction);
         if (removed != 1) return false;

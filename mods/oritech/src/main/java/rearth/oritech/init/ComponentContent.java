@@ -6,8 +6,8 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.util.ExtraCodecs;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import rearth.oritech.port.neo.fluids.SimpleFluidContent;
+import rearth.oritech.port.neo.registries.DeferredRegister;
 import rearth.oritech.Oritech;
 import rearth.oritech.block.entity.addons.ShrunkAddonData;
 

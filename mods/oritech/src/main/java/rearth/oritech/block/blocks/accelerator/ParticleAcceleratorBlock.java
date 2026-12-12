@@ -1,5 +1,7 @@
 package rearth.oritech.block.blocks.accelerator;
 
+
+import rearth.oritech.port.neo.common.extensions.IPlayerExtension;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -53,10 +55,6 @@ public class ParticleAcceleratorBlock extends HorizontalDirectionalBlock impleme
         return RenderShape.MODEL;
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return null;
-    }
 
     @Nullable
     @Override
@@ -68,7 +66,7 @@ public class ParticleAcceleratorBlock extends HorizontalDirectionalBlock impleme
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof ParticleAcceleratorBlockEntity accelerator) {
-            player.openMenu(accelerator, pos);
+            IPlayerExtension.openMenu(player, accelerator, pos);
         }
 
         return InteractionResult.SUCCESS;

@@ -1,6 +1,11 @@
 package rearth.oritech.init.world.features.oil;
 
-import com.mojang.serialization.Codec;
+
+
+
+
+
+import rearth.oritech.port.mc.BlockPosHelper;import net.minecraft.world.level.chunk.ChunkGenerator;import net.minecraft.world.level.WorldGenLevel;import net.minecraft.util.RandomSource;import com.mojang.serialization.MapCodec;import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -9,21 +14,38 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.synth.ImprovedNoise;
+import rearth.oritech.port.mc.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.synth.PerlinNoise;
 import rearth.oritech.config.OritechConfig;
 
-public class OilSpringFeature extends Feature<OilSpringFeatureConfig> {
+// Порт: в 26.3 фича — сама запись с кодеком (configured_feature слиты с feature); логика размещения прежняя.
+public final class OilSpringFeature implements Feature {
+    public static final MapCodec<OilSpringFeature> CODEC = OilSpringFeatureConfig.CODEC.xmap(OilSpringFeature::new, OilSpringFeature::config);
+
+    private final OilSpringFeatureConfig config;
     private static final int MIN_SURFACE_PATCHES = 3;
     private static final int MAX_SURFACE_PATCHES = 5;
     private static final int MIN_PATCH_DISTANCE = 2;
     private static final int MAX_PATCH_DISTANCE = 4;
 
-    public OilSpringFeature(Codec<OilSpringFeatureConfig> configCodec) {
-        super(configCodec);
+    public OilSpringFeature(OilSpringFeatureConfig config) {
+        this.config = config;
+    }
+
+    public OilSpringFeatureConfig config() {
+        return config;
     }
 
     @Override
+    public MapCodec<OilSpringFeature> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+        return place(new FeaturePlaceContext<>(level, chunkGenerator, random, origin, config));
+    }
+
     public boolean place(FeaturePlaceContext<OilSpringFeatureConfig> context) {
 
         var level = context.level();
@@ -32,7 +54,7 @@ public class OilSpringFeature extends Feature<OilSpringFeatureConfig> {
         if (level.isClientSide()) return false;
 
 
-        var testPos = new BlockPos(origin);
+        var testPos = BlockPosHelper.of(origin);
         for (int y = 0; y < level.getHeight(); y++) {
             testPos = testPos.above();
 
@@ -62,7 +84,7 @@ public class OilSpringFeature extends Feature<OilSpringFeatureConfig> {
         var bottomEnd = surfacePos.below(depth);
         var center = bottomEnd.offset(random.nextIntBetweenInclusive(-2, 2), random.nextIntBetweenInclusive(-3, 3), random.nextIntBetweenInclusive(0, height / 2));
 
-        var perlinSampler = new ImprovedNoise(random);
+        var perlinSampler = new PerlinNoise(random);
 
         // iterate through a cube, calculate distance from center to get a good circle
         for (int x = 0; x < depth + 2; x++) {
@@ -70,7 +92,7 @@ public class OilSpringFeature extends Feature<OilSpringFeatureConfig> {
                 for (int z = 0; z < depth + 2; z++) {
                     var point = new BlockPos(x - height, y - height, z - height).offset(bottomEnd);
                     var distance = Math.sqrt(point.distSqr(center));
-                    var noiseOffset = perlinSampler.noise(x, y, z);
+                    var noiseOffset = perlinSampler.get(x, y, z);
                     if (distance <= height + noiseOffset - 2) {
                         level.setBlock(point, state, 0x10);
                     } else if (distance <= height + noiseOffset) {

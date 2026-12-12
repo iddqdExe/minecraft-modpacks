@@ -1,5 +1,7 @@
 package rearth.oritech.block.blocks.arcane;
 
+
+import rearth.oritech.port.neo.common.extensions.IPlayerExtension;
 import rearth.oritech.util.CollisionShapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -61,10 +63,6 @@ public class StabilizedEnchanterBlock extends HorizontalDirectionalBlock impleme
         return Objects.requireNonNull(super.getStateForPlacement(ctx)).setValue(BlockStateProperties.HORIZONTAL_FACING, ctx.getHorizontalDirection().getOpposite());
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return null;
-    }
 
     @Override
     public RenderShape getRenderShape(BlockState state) {
@@ -75,7 +73,7 @@ public class StabilizedEnchanterBlock extends HorizontalDirectionalBlock impleme
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 
         if (!level.isClientSide()) {
-            player.openMenu((MenuProvider) level.getBlockEntity(pos), pos);
+            IPlayerExtension.openMenu(player, (MenuProvider) level.getBlockEntity(pos), pos);
         }
 
         return InteractionResult.SUCCESS;

@@ -1,6 +1,7 @@
 package rearth.oritech.item.tools.harvesting;
 
-import net.minecraft.ChatFormatting;
+
+import net.minecraft.world.InteractionHand;import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.LivingEntity;
@@ -11,7 +12,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
+import rearth.oritech.port.neo.transfer.access.ItemAccess;
 import org.jetbrains.annotations.NotNull;
 import rearth.oritech.config.OritechStartupConfig;
 import rearth.oritech.item.tools.util.OritechEnergyItem;
@@ -28,24 +29,16 @@ public class DrillItem extends Item implements OritechEnergyItem {
 
     // this overrides the neoforge specific extensions
     @Override
-    public boolean shouldCauseReequipAnimation(@NotNull ItemStack oldStack, @NotNull ItemStack newStack, boolean slotChanged) {
+    public boolean allowComponentsUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
         return false;
     }
 
     @Override
-    public boolean shouldCauseBlockBreakReset(@NotNull ItemStack oldStack, @NotNull ItemStack newStack) {
-        return false;
+    public boolean allowContinuingBlockBreaking(Player player, ItemStack oldStack, ItemStack newStack) {
+        return true;
     }
 
-    @Override
-    public boolean isCombineRepairable(ItemStack stack) {
-        return false;
-    }
 
-    @Override
-    public boolean isDamageable(ItemStack stack) {
-        return false;
-    }
 
     private long getEnergyUsageMultiplier() {
         return OritechStartupConfig.basicDrill.energyUsage.get();

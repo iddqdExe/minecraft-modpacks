@@ -14,16 +14,16 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
-import net.neoforged.neoforge.transfer.StacksResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.capabilities.Capabilities;
+import rearth.oritech.port.neo.network.handling.IPayloadContext;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.ResourceHandlerUtil;
+import rearth.oritech.port.neo.transfer.StacksResourceHandler;
+import rearth.oritech.port.neo.transfer.access.ItemAccess;
+import rearth.oritech.port.neo.transfer.fluid.FluidResource;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.item.ResourceHandlerSlot;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import org.jetbrains.annotations.NotNull;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.networking.NetworkedBlockEntity;
@@ -315,7 +315,7 @@ public class OritechScreenHandler extends AbstractContainerMenu implements Machi
         // Resolve a fluid handler for the player's cursor stack. Single-item access (oneByOne)
         // matches the previous behavior of acting on one stack at a time.
         var cursorAccess = ItemAccess.forPlayerCursor(player, player.containerMenu).oneByOne();
-        var itemFluidStorage = cursorAccess.getCapability(Capabilities.Fluid.ITEM);
+        var itemFluidStorage = Capabilities.Fluid.ITEM.getCapability(cursorAccess);
         if (itemFluidStorage == null) return;
 
         var tankStorage = handler.fluidStorages.get(packet.tankIndex());

@@ -5,9 +5,9 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.common.util.ValueIOSerializable;
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import rearth.oritech.port.neo.common.util.ValueIOSerializable;
+import rearth.oritech.port.neo.transfer.transaction.SnapshotJournal;
+import rearth.oritech.port.neo.transfer.transaction.TransactionContext;
 
 public class ProgressStorage implements ValueIOSerializable {
 

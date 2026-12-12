@@ -12,17 +12,16 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Tuple;
+import rearth.oritech.port.mc.Tuple;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.network.connection.ConnectionType;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import rearth.oritech.port.neo.fluids.FluidStack;
+import rearth.oritech.port.neo.network.handling.IPayloadContext;
+import rearth.oritech.port.neo.network.registration.PayloadRegistrar;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2i;
@@ -137,7 +136,7 @@ public class NetworkManager {
         var level = context.player().level();
         var registryAccess = context.player().registryAccess();
 
-        var receivedBuf = new RegistryFriendlyByteBuf(Unpooled.wrappedBuffer(message.message), registryAccess, ConnectionType.NEOFORGE);
+        var receivedBuf = new RegistryFriendlyByteBuf(Unpooled.wrappedBuffer(message.message), registryAccess);
         var receiverEntity = level.getBlockEntity(message.pos);
         var receiverType = registryAccess.lookupOrThrow(Registries.BLOCK_ENTITY_TYPE).get(message.targetEntityType);
         if (receiverEntity != null && receiverType.isPresent() && receiverType.get().value().equals(receiverEntity.getType())) {

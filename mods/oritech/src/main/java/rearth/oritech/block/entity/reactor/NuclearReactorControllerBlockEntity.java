@@ -1,11 +1,15 @@
 package rearth.oritech.block.entity.reactor;
 
+
+
+import rearth.oritech.port.neo.common.extensions.IMenuProviderExtension;
+import net.minecraft.world.phys.Vec3;
 import io.netty.buffer.Unpooled;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.PacketDistributor;
+import rearth.oritech.port.neo.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -16,7 +20,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Tuple;
+import rearth.oritech.port.mc.Tuple;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -27,10 +31,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.capabilities.Capabilities;
+import rearth.oritech.port.neo.network.handling.IPayloadContext;
+import rearth.oritech.port.neo.transfer.energy.EnergyHandler;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2i;
 import rearth.oritech.Oritech;
@@ -48,7 +52,7 @@ import rearth.oritech.client.init.ParticleContent;
 
 import java.util.*;
 
-public class NuclearReactorControllerBlockEntity extends NetworkedBlockEntity implements EnergyProvider, MenuProvider {
+public class NuclearReactorControllerBlockEntity extends NetworkedBlockEntity implements IMenuProviderExtension, EnergyProvider, MenuProvider {
 
     public static final int MAX_SIZE = OritechConfig.maxSize.get();
     public static final int RF_PER_PULSE = OritechConfig.rfPerPulse.get();
@@ -353,7 +357,7 @@ public class NuclearReactorControllerBlockEntity extends NetworkedBlockEntity im
 
     private void playMeltdownAnimation(BlockPos port) {
         if (level instanceof ServerLevel sl) {
-            var c = port.getCenter().add(0, 0.3, 0);
+            var c = Vec3.atCenterOf(port).add(0, 0.3, 0);
             ParticleContent.sendParticles(sl, ParticleTypes.LAVA, c.x, c.y, c.z, 5, 1, 1, 1, 0);
         }
     }
@@ -676,7 +680,7 @@ public class NuclearReactorControllerBlockEntity extends NetworkedBlockEntity im
         Collections.shuffle(randomOrderedList);
 
         for (var candidateData : randomOrderedList) {
-            var candidate = level.getCapability(Capabilities.Energy.BLOCK, candidateData.getA(), candidateData.getB());
+            var candidate = Capabilities.Energy.BLOCK.getCapability(level, candidateData.getA(), candidateData.getB());
             if (candidate == null) continue;
             var moved = 0;
             try (var transaction = Transaction.openRoot()) {

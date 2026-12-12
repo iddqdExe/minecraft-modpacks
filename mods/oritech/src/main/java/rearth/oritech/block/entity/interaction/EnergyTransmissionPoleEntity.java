@@ -1,5 +1,9 @@
 package rearth.oritech.block.entity.interaction;
 
+
+
+import rearth.oritech.port.neo.common.extensions.IMenuProviderExtension;
+import net.minecraft.world.phys.Vec3;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.netty.buffer.ByteBuf;
@@ -27,15 +31,15 @@ import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.StacksResourceHandler;
-import net.neoforged.neoforge.transfer.energy.DelegatingEnergyHandler;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import rearth.oritech.port.neo.capabilities.BlockCapabilityCache;
+import rearth.oritech.port.neo.capabilities.Capabilities;
+import rearth.oritech.port.neo.transfer.StacksResourceHandler;
+import rearth.oritech.port.neo.transfer.energy.DelegatingEnergyHandler;
+import rearth.oritech.port.neo.transfer.energy.EnergyHandler;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.transaction.SnapshotJournal;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.Oritech;
@@ -61,7 +65,7 @@ import rearth.oritech.util.ScreenProvider;
 
 import java.util.*;
 
-public class EnergyTransmissionPoleEntity extends NetworkedBlockEntity implements MultiblockMachineController, MenuProvider,
+public class EnergyTransmissionPoleEntity extends NetworkedBlockEntity implements IMenuProviderExtension, MultiblockMachineController, MenuProvider,
         ScreenProvider, EnergyProvider {
 
     // stores data per dimension
@@ -114,7 +118,7 @@ public class EnergyTransmissionPoleEntity extends NetworkedBlockEntity implement
             var moved = stats.insertedLastTickTotal() + stats.extractedLastTickTotal();
 
             if (moved > 10) {
-                var at = worldPosition.getCenter().add(serverLevel.getRandom().nextFloat() * 0.4, serverLevel.getRandom().nextFloat() * 0.4, serverLevel.getRandom().nextFloat() * 0.4);
+                var at = Vec3.atCenterOf(worldPosition).add(serverLevel.getRandom().nextFloat() * 0.4, serverLevel.getRandom().nextFloat() * 0.4, serverLevel.getRandom().nextFloat() * 0.4);
                 ParticleContent.sendParticles(serverLevel, ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 2, serverLevel.getRandom().nextFloat(), serverLevel.getRandom().nextFloat(), serverLevel.getRandom().nextFloat(), 0.15f);
             }
         }

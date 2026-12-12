@@ -1,5 +1,8 @@
 package rearth.oritech.block.entity.interaction;
 
+
+import rearth.oritech.port.mc.BlockPosHelper;import rearth.oritech.port.neo.common.extensions.IMenuProviderExtension;
+
 import com.geckolib.animatable.GeoBlockEntity;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
@@ -20,7 +23,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Tuple;
+import rearth.oritech.port.mc.Tuple;
 import net.minecraft.util.Unit;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.EntitySelector;
@@ -46,13 +49,13 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.StacksResourceHandler;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.capabilities.Capabilities;
+import rearth.oritech.port.neo.fluids.FluidStack;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.StacksResourceHandler;
+import rearth.oritech.port.neo.transfer.energy.EnergyHandler;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.Oritech;
 import rearth.oritech.util.PermissionHelpers;
@@ -89,7 +92,7 @@ import java.util.stream.Collectors;
 import static rearth.oritech.block.base.block.MultiblockMachine.ASSEMBLED;
 
 
-public class EndericLaserBlockEntity extends NetworkedBlockEntity implements
+public class EndericLaserBlockEntity extends NetworkedBlockEntity implements IMenuProviderExtension,
         GeoBlockEntity, EnergyProvider, ScreenProvider, MenuProvider, MultiblockMachineController, MachineAddonController,
         ItemProvider, RedstoneAddonBlockEntity.RedstoneControllable, ColorableMachine {
 
@@ -165,7 +168,7 @@ public class EndericLaserBlockEntity extends NetworkedBlockEntity implements
 
     public EndericLaserBlockEntity(BlockPos pos, BlockState state) {
         super(BlockEntitiesContent.ENDERIC_LASER.get(), pos, state);
-        laserHead = getLaserHeadPosition().getCenter();
+        laserHead = Vec3.atCenterOf(getLaserHeadPosition());
     }
 
     @Override
@@ -344,7 +347,7 @@ public class EndericLaserBlockEntity extends NetworkedBlockEntity implements
             return;
         }
 
-        var maxSize = (int) from.distanceTo(nextBlock.getCenter()) - 1;
+        var maxSize = (int) from.distanceTo(Vec3.atCenterOf(nextBlock)) - 1;
         var scanDist = Math.min(areaSize, maxSize);
         if (scanDist > 1)
             pendingArea = findNextAreaBlockTarget(nextBlock, scanDist);
@@ -378,7 +381,7 @@ public class EndericLaserBlockEntity extends NetworkedBlockEntity implements
     }
 
     private boolean validTarget(LivingEntity entity) {
-        return entity.isAlive() && canSee(entity) && huntedTarget(entity) && entity.position().closerThan(getLaserHeadPosition().getCenter(), hunterRange());
+        return entity.isAlive() && canSee(entity) && huntedTarget(entity) && entity.position().closerThan(Vec3.atCenterOf(getLaserHeadPosition()), hunterRange());
     }
 
     private boolean huntedTarget(LivingEntity entity) {
@@ -830,7 +833,7 @@ public class EndericLaserBlockEntity extends NetworkedBlockEntity implements
         if (hunterAddons > 0 && currentLivingTarget != null) {
             return currentLivingTarget.getEyePosition().subtract(0.5f, 0, 0.5f);
         } else {
-            return getCurrentTarget().getCenter();
+            return Vec3.atCenterOf(getCurrentTarget());
         }
     }
 
@@ -872,7 +875,7 @@ public class EndericLaserBlockEntity extends NetworkedBlockEntity implements
     }
 
     public boolean isTargetingEnergyContainer() {
-        var storageCandidate = level.getCapability(Capabilities.Energy.BLOCK, currentTarget, null);
+        var storageCandidate = Capabilities.Energy.BLOCK.getCapability(level, currentTarget, null);
         var block = level.getBlockState(currentTarget).getBlock();
         return storageCandidate != null || isTargetingAtomicForge(block) || isTargetingDeepdrill(block) || isTargetingCatalyst(block) || isTargetingSchrodingersSafe(block);
     }
@@ -1020,7 +1023,7 @@ public class EndericLaserBlockEntity extends NetworkedBlockEntity implements
         var state = getBlockState();
         var facing = state.getValue(BlockStateProperties.FACING);
         var offset = new Vec3i(-1, 0, 0);
-        return new BlockPos(Geometry.offsetToWorldPosition(facing, offset, worldPosition));
+        return BlockPosHelper.of(Geometry.offsetToWorldPosition(facing, offset, worldPosition));
     }
 
     @Override

@@ -94,7 +94,7 @@ public class SchrodingersSafeItem extends Item implements GeoItem {
         var targetBlockPos = context.getClickedPos();
         var targetBlockState = context.getLevel().getBlockState(targetBlockPos);
 
-        var sourceData = BuiltInRegistries.BLOCK.wrapAsHolder(targetBlockState.getBlock()).getData(DataMapContent.SCHRODINGERS_SAFE_SOURCE);
+        var sourceData = DataMapContent.SCHRODINGERS_SAFE_SOURCE.get(BuiltInRegistries.BLOCK.wrapAsHolder(targetBlockState.getBlock()));
         var targetMultiplier = sourceData != null ? sourceData.quality() : -1f;
 
         for (var offset : SchrodingersSafeBlockEntity.getCoreOffsets()) {
@@ -135,11 +135,11 @@ public class SchrodingersSafeItem extends Item implements GeoItem {
     public static List<MutableComponent> getSourceBlocks() {
         var dataMap = DataMapContent.SCHRODINGERS_SAFE_SOURCE;
         return BuiltInRegistries.BLOCK.listElements()
-                .filter(holder -> holder.getData(dataMap) != null)
-                .sorted(Comparator.comparingDouble(holder -> holder.getData(dataMap).quality()))
+                .filter(holder -> dataMap.get(holder) != null)
+                .sorted(Comparator.comparingDouble(holder -> dataMap.get(holder).quality()))
                 .map(holder -> holder.value().getName()
                         .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC)
-                        .append(Component.literal(" (x" + holder.getData(dataMap).quality() + ")").withStyle(ChatFormatting.DARK_GRAY)))
+                        .append(Component.literal(" (x" + dataMap.get(holder).quality() + ")").withStyle(ChatFormatting.DARK_GRAY)))
                 .toList();
     }
 }

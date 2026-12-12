@@ -8,7 +8,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import rearth.oritech.port.neo.client.network.ClientPacketDistributor;
 import rearth.oritech.api.screen.OritechSurface;
 import rearth.oritech.api.screen.widgets.*;
 import rearth.oritech.block.entity.arcane.StabilizedEnchanterBlockEntity;

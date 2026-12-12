@@ -1,7 +1,7 @@
 package rearth.oritech.config;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
-import net.neoforged.neoforge.fluids.FluidType;
+import rearth.oritech.port.neo.fluids.FluidType;
 
 public class OritechStartupConfig {
     // Client config

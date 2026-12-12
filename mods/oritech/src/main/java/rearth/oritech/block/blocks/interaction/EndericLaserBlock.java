@@ -1,5 +1,7 @@
 package rearth.oritech.block.blocks.interaction;
 
+
+import rearth.oritech.port.neo.common.extensions.IPlayerExtension;
 import rearth.oritech.util.CollisionShapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -142,7 +144,7 @@ public class EndericLaserBlock extends Block implements EntityBlock, TooltipProv
             }
 
             endericLaser.initAddons();
-            player.openMenu(endericLaser, pos);
+            IPlayerExtension.openMenu(player, endericLaser, pos);
 
         }
 

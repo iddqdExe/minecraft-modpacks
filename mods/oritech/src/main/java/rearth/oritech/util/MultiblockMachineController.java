@@ -18,8 +18,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.transfer.StacksResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.StacksResourceHandler;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
 import rearth.oritech.api.transfer.energy.DynamicEnergyStorage;
 import rearth.oritech.block.base.block.MultiblockMachine;
 import rearth.oritech.block.blocks.processing.MachineCoreBlock;
@@ -302,12 +302,12 @@ public interface MultiblockMachineController extends MachineControllerLifecycle 
         for (var corePos : corePositions) {
             if (level.getBlockEntity(corePos) instanceof MachineCoreEntity core)
                 core.resetCaches();
-            level.invalidateCapabilities(corePos);
+            // Порт: invalidateCapabilities не нужен — поиск API Fabric спрашивает поставщика при каждом обращении
             level.updateNeighborsAt(corePos, level.getBlockState(corePos).getBlock());
         }
 
         var controllerPos = getPosForMultiblock();
-        level.invalidateCapabilities(controllerPos);
+        // Порт: invalidateCapabilities не нужен — поиск API Fabric спрашивает поставщика при каждом обращении
         level.updateNeighborsAt(controllerPos, level.getBlockState(controllerPos).getBlock());
     }
 

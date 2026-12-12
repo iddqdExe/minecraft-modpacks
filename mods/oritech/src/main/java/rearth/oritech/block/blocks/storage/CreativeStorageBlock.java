@@ -1,5 +1,7 @@
 package rearth.oritech.block.blocks.storage;
 
+
+import rearth.oritech.port.neo.common.extensions.IPlayerExtension;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentGetter;
@@ -63,7 +65,7 @@ public class CreativeStorageBlock extends Block implements EntityBlock, TooltipP
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 
         if (!level.isClientSide()) {
-            player.openMenu((MenuProvider) level.getBlockEntity(pos), pos);
+            IPlayerExtension.openMenu(player, (MenuProvider) level.getBlockEntity(pos), pos);
         }
 
         return InteractionResult.SUCCESS;

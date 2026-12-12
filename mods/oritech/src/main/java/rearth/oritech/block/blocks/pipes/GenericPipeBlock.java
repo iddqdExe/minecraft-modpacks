@@ -1,6 +1,7 @@
 package rearth.oritech.block.blocks.pipes;
 
-import net.minecraft.core.BlockPos;
+
+import rearth.oritech.port.mc.LevelHelper;import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -232,8 +233,7 @@ public abstract class GenericPipeBlock extends AbstractPipeBlock implements Wren
                 }
             }
         }
-        previousStates.forEach((neighborPos, previousState) -> level.markAndNotifyBlock(neighborPos, level.getChunkAt(neighborPos),
-                previousState, level.getBlockState(neighborPos), Block.UPDATE_ALL, Block.UPDATE_LIMIT));
+        previousStates.forEach((neighborPos, previousState) -> LevelHelper.markAndNotifyBlock(level, neighborPos, previousState, level.getBlockState(neighborPos), Block.UPDATE_ALL, Block.UPDATE_LIMIT));
     }
 
     @Override
@@ -247,7 +247,7 @@ public abstract class GenericPipeBlock extends AbstractPipeBlock implements Wren
     @Override
     protected InteractionResult useItemOn(ItemStack itemStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
 
-        if (!level.isClientSide() && itemStack.is(TagContent.WRENCHES) && !itemStack.is(ItemContent.WRENCH)) {
+        if (!level.isClientSide() && itemStack.is(TagContent.WRENCHES) && !itemStack.is(ItemContent.WRENCH.get())) {
             this.onWrenchUse(state, level, pos, player, hand);
             return InteractionResult.SUCCESS;
         }

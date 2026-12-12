@@ -2,8 +2,8 @@ package rearth.oritech.init.datamap;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
-import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
+import rearth.oritech.port.neo.registries.datamaps.DataMapType;
+import rearth.oritech.port.neo.registries.datamaps.RegisterDataMapTypesEvent;
 import rearth.oritech.Oritech;
 
 public class DataMapContent {

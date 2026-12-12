@@ -16,9 +16,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
+import rearth.oritech.port.neo.capabilities.Capabilities;
+import rearth.oritech.port.neo.fluids.FluidType;
+import rearth.oritech.port.neo.transfer.access.ItemAccess;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.api.transfer.fluid.FluidContainerInteraction;
 import rearth.oritech.block.entity.storage.PortableTankEntity;
@@ -49,7 +49,7 @@ public class CreativeFluidTank extends SmallFluidTank implements TooltipProvider
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!stack.isEmpty() && level.getBlockEntity(pos) instanceof PortableTankEntity blockEntity) {
             var itemAccess = ItemAccess.forPlayerInteraction(player, hand).oneByOne();
-            var candidate = itemAccess.getCapability(Capabilities.Fluid.ITEM);
+            var candidate = Capabilities.Fluid.ITEM.getCapability(itemAccess);
 
             if (candidate != null) {
                 var resource = candidate.getResource(0);

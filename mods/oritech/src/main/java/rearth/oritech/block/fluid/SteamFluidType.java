@@ -4,7 +4,7 @@ import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidType;
+import rearth.oritech.port.neo.fluids.FluidType;
 
 /** Steam carries entities and items upward. */
 public class SteamFluidType extends FluidType {

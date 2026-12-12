@@ -21,7 +21,7 @@ public final class BlockPreviewEntities {
 
     public static @Nullable BlockEntity create(BlockPos pos, BlockState state, Level level) {
 
-        var entity = state.is(BlockContent.BIG_SOLAR_PANEL) ? new SolarPreview(pos, state)
+        var entity = state.is(BlockContent.BIG_SOLAR_PANEL.get()) ? new SolarPreview(pos, state)
                 : state.getBlock() instanceof EntityBlock block ? block.newBlockEntity(pos, state) : null;
         if (entity != null) entity.setLevel(level);
         return entity;

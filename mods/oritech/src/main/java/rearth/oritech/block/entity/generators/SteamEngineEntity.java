@@ -1,6 +1,7 @@
 package rearth.oritech.block.entity.generators;
 
-import net.minecraft.core.BlockPos;
+
+import rearth.oritech.port.mc.BlockPosHelper;import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.particles.ParticleTypes;
@@ -8,7 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
-import net.minecraft.util.Tuple;
+import rearth.oritech.port.mc.Tuple;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
@@ -16,9 +17,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.fluid.FluidResource;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.api.networking.NetworkedBlockEntity;
 import rearth.oritech.api.networking.SyncField;
@@ -170,7 +171,7 @@ public class SteamEngineEntity extends MultiblockGeneratorBlockEntity implements
         for (int direction = -1; direction <= 1; direction++) {
             if (direction == 0) continue;
             for (int i = 1; i <= MAX_CHAIN_SIZE; i++) {
-                var checkPos = new BlockPos(Geometry.offsetToWorldPosition(getFacing(), new Vec3i(i * direction, 0, 0), worldPosition));
+                var checkPos = BlockPosHelper.of(Geometry.offsetToWorldPosition(getFacing(), new Vec3i(i * direction, 0, 0), worldPosition));
 
                 var coreCandidate = level.getBlockEntity(checkPos, BlockEntitiesContent.MACHINE_CORE.get());
                 if (coreCandidate.isPresent() && coreCandidate.get().getCachedController() != null)

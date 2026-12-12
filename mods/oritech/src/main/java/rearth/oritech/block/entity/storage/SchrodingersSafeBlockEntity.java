@@ -1,5 +1,9 @@
 package rearth.oritech.block.entity.storage;
 
+
+
+import rearth.oritech.port.neo.common.extensions.IMenuProviderExtension;
+import net.minecraft.world.phys.Vec3;
 import com.geckolib.animatable.GeoBlockEntity;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
@@ -29,13 +33,13 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.StacksResourceHandler;
-import net.neoforged.neoforge.transfer.energy.DelegatingEnergyHandler;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import rearth.oritech.port.neo.capabilities.Capabilities;
+import rearth.oritech.port.neo.transfer.StacksResourceHandler;
+import rearth.oritech.port.neo.transfer.energy.DelegatingEnergyHandler;
+import rearth.oritech.port.neo.transfer.energy.EnergyHandler;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.api.networking.NetworkedBlockEntity;
 import rearth.oritech.api.networking.SyncField;
@@ -57,7 +61,7 @@ import rearth.oritech.util.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SchrodingersSafeBlockEntity extends NetworkedBlockEntity implements ScreenProvider, MenuProvider, ColorableMachine,
+public class SchrodingersSafeBlockEntity extends NetworkedBlockEntity implements IMenuProviderExtension, ScreenProvider, MenuProvider, ColorableMachine,
         GeoBlockEntity, MultiblockMachineController, EnergyProvider {
 
     public static final RawAnimation SETUP = RawAnimation.begin().thenPlay("setup").thenPlay("idle");
@@ -145,7 +149,7 @@ public class SchrodingersSafeBlockEntity extends NetworkedBlockEntity implements
         if (energyStorage.capacity < energyStorage.maxInsert * 0.9999) {
             // growing, spawn particles
             if (level instanceof ServerLevel sl) {
-                var c = worldPosition.getCenter();
+                var c = Vec3.atCenterOf(worldPosition);
                 ParticleContent.sendParticles(sl, ParticleTypes.TRIAL_SPAWNER_DETECTED_PLAYER, c.x, c.y, c.z, 2, 2, 2, 2, 0);
             }
         }
@@ -167,7 +171,7 @@ public class SchrodingersSafeBlockEntity extends NetworkedBlockEntity implements
         // todo caching?
         for (var outputPos : positions) {
             var worldPos = worldPosition.offset(outputPos);
-            var candidate = level.getCapability(Capabilities.Energy.BLOCK, worldPos, null);
+            var candidate = Capabilities.Energy.BLOCK.getCapability(level, worldPos, null);
             if (candidate != null) {
                 try (var transaction = Transaction.openRoot()) {
                     var inserted = candidate.insert(Ints.saturatedCast(Math.min(energyStorage.energy, energyStorage.maxExtract)), transaction);  // no idea if this math.min is really needed
@@ -360,7 +364,7 @@ public class SchrodingersSafeBlockEntity extends NetworkedBlockEntity implements
 
         level.setBlockAndUpdate(worldPosition, capturedBlock);
 
-        var spawnAt = this.worldPosition.getCenter().add(0, 1, 0);
+        var spawnAt = Vec3.atCenterOf(this.worldPosition).add(0, 1, 0);
         level.addFreshEntity(new ItemEntity(level, spawnAt.x, spawnAt.y, spawnAt.z, new ItemStack(ItemContent.SCHRODINGERS_SAFE.get())));
 
     }

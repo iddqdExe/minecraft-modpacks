@@ -1,7 +1,7 @@
 package rearth.oritech.util;
 
 import net.minecraft.client.Minecraft;
-import net.neoforged.neoforge.fluids.FluidStack;
+import rearth.oritech.port.neo.fluids.FluidStack;
 
 public final class ColorHelper {
 

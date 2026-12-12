@@ -1,5 +1,10 @@
 package rearth.oritech.block.entity.arcane;
 
+
+
+
+import net.fabricmc.fabric.api.item.v1.EnchantingContext;import rearth.oritech.port.neo.common.extensions.IMenuProviderExtension;
+import net.minecraft.world.phys.Vec3;
 import com.geckolib.animatable.GeoBlockEntity;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
@@ -28,11 +33,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.StacksResourceHandler;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import rearth.oritech.port.neo.network.handling.IPayloadContext;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.StacksResourceHandler;
+import rearth.oritech.port.neo.transfer.energy.EnergyHandler;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.Oritech;
@@ -57,8 +62,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class StabilizedEnchanterBlockEntity extends NetworkedBlockEntity
-        implements ItemProvider, EnergyProvider, GeoBlockEntity, ScreenProvider, MenuProvider {
+public class StabilizedEnchanterBlockEntity extends NetworkedBlockEntity implements IMenuProviderExtension, ItemProvider, EnergyProvider, GeoBlockEntity, ScreenProvider, MenuProvider {
 
     public static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
     public static final RawAnimation UNPOWERED = RawAnimation.begin().thenPlayAndHold("unpowered");
@@ -111,12 +115,12 @@ public class StabilizedEnchanterBlockEntity extends NetworkedBlockEntity
                 || !inventory.getResource(1).isEmpty()
                 || selectedEnchantment.equals(NONE_SELECTED)
                 || !getSelectedEnchantment().isBound()
-                || !content.supportsEnchantment(getSelectedEnchantment())) {
+                || !content.canBeEnchantedWith(getSelectedEnchantment(), EnchantingContext.ACCEPTABLE)) {
             progress = 0;
             return;
         }
 
-        var existingLevel = content.getTagEnchantments().getLevel(getSelectedEnchantment());
+        var existingLevel = content.getEnchantments().getLevel(getSelectedEnchantment());
         var maxLevel = getSelectedEnchantment().value().getMaxLevel();
 
         if (existingLevel >= maxLevel) return;
@@ -129,7 +133,7 @@ public class StabilizedEnchanterBlockEntity extends NetworkedBlockEntity
             progress++;
             activeAnimation = "working";
 
-            var center = pos.getCenter();
+            var center = Vec3.atCenterOf(pos);
             var r = serverLevel.getRandom();
             var offset = center.add(r.nextFloat() * 8f - 4f, r.nextFloat() * 8f - 4f, r.nextFloat() * 8f - 4f);
             ParticleContent.WeedKiller(serverLevel, center, offset);
@@ -138,7 +142,7 @@ public class StabilizedEnchanterBlockEntity extends NetworkedBlockEntity
                 progress = 0;
                 finishEnchanting();
                 if (serverLevel instanceof ServerLevel sl) {
-                    var target = pos.getCenter();
+                    var target = Vec3.atCenterOf(pos);
                     ParticleContent.sendParticles(sl, ParticleTypes.ENCHANTED_HIT, target.x, target.y, target.z, maxProgress + 10, 0.6, 0.6, 0.6, 0);
                 }
                 activeAnimation = "idle";
@@ -177,7 +181,7 @@ public class StabilizedEnchanterBlockEntity extends NetworkedBlockEntity
 
     private void finishEnchanting() {
         var content = inventory.getStacks().getFirst();
-        var existingLevel = content.getTagEnchantments().getLevel(getSelectedEnchantment());
+        var existingLevel = content.getEnchantments().getLevel(getSelectedEnchantment());
         content.enchant(getSelectedEnchantment(), existingLevel + 1);
 
         inventory.getStacks().set(0, ItemStack.EMPTY);
@@ -202,7 +206,7 @@ public class StabilizedEnchanterBlockEntity extends NetworkedBlockEntity
         statistics = new StabilizedEnchanterStatistics(requiredCatalysts, cachedCatalysts.size());
 
         for (var catalyst : cachedCatalysts) {
-            ParticleContent.CatalystConnection(level, catalyst.getBlockPos().getCenter(), worldPosition.above().getCenter());
+            ParticleContent.CatalystConnection(level, Vec3.atCenterOf(catalyst.getBlockPos()), Vec3.atCenterOf(worldPosition.above()));
         }
 
         if (cachedCatalysts.size() < requiredCatalysts) return false;

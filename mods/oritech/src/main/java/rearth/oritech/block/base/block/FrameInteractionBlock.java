@@ -1,5 +1,7 @@
 package rearth.oritech.block.base.block;
 
+
+import rearth.oritech.port.neo.common.extensions.IPlayerExtension;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -72,10 +74,6 @@ public abstract class FrameInteractionBlock extends HorizontalDirectionalBlock i
         return Objects.requireNonNull(super.getStateForPlacement(ctx)).setValue(BlockStateProperties.HORIZONTAL_FACING, ctx.getHorizontalDirection().getOpposite());
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return null;
-    }
 
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
@@ -94,7 +92,7 @@ public abstract class FrameInteractionBlock extends HorizontalDirectionalBlock i
                 if (entity instanceof MachineAddonController addonController)
                     addonController.initAddons();
 
-                player.openMenu((MenuProvider) level.getBlockEntity(pos), pos);
+                IPlayerExtension.openMenu(player, (MenuProvider) level.getBlockEntity(pos), pos);
             } else {
                 player.sendSystemMessage(Component.translatable("message.oritech.machine_frame.missing_frame"));
             }

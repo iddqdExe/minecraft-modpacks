@@ -1,5 +1,8 @@
 package rearth.oritech.item.tools;
 
+
+
+import net.minecraft.world.entity.EntityTypes;import net.minecraft.world.phys.Vec3;
 import com.geckolib.animatable.GeoItem;
 import com.geckolib.animatable.SingletonGeoAnimatable;
 import com.geckolib.animatable.client.GeoRenderProvider;
@@ -23,7 +26,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraft.util.Tuple;
+import rearth.oritech.port.mc.Tuple;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -45,10 +48,10 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.capabilities.Capabilities;
+import rearth.oritech.port.neo.network.handling.IPayloadContext;
+import rearth.oritech.port.neo.transfer.access.ItemAccess;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
@@ -280,7 +283,7 @@ public class EndericRailgunItem extends Item implements OritechEnergyItem, GeoIt
             blockEntity = (BlockEntity) coreBlock.getCachedController();
         }
         if (blockEntity != null) {
-            var storageCandidate = level.getCapability(Capabilities.Energy.BLOCK, blockPos, blockState, blockEntity, null);
+            var storageCandidate = Capabilities.Energy.BLOCK.getCapability(level, blockPos, blockState, blockEntity, null);
             if (storageCandidate == null && blockEntity instanceof EnergyProvider energyProvider) {
                 storageCandidate = energyProvider.getEnergyLookup(null);
             }
@@ -340,7 +343,7 @@ public class EndericRailgunItem extends Item implements OritechEnergyItem, GeoIt
         for (var stack : dropped) {
             if (stack.isEmpty()) continue;
             if (!player.getInventory().add(stack))
-                level.addFreshEntity(new ItemEntity(level, targetPos.getCenter().x, targetPos.getCenter().y, targetPos.getCenter().z, stack));
+                level.addFreshEntity(new ItemEntity(level, Vec3.atCenterOf(targetPos).x, Vec3.atCenterOf(targetPos).y, Vec3.atCenterOf(targetPos).z, stack));
         }
 
         try {
@@ -356,7 +359,7 @@ public class EndericRailgunItem extends Item implements OritechEnergyItem, GeoIt
     private static void processEntityTarget(Player player, LivingEntity target, int damage, ItemStack tool, Level level) {
 
         // make creepers charged
-        if (target.getType().equals(EntityType.CREEPER) && !target.getEntityData().get(Creeper.DATA_IS_POWERED)) {
+        if (target.getType().equals(EntityTypes.CREEPER) && !target.getEntityData().get(Creeper.DATA_IS_POWERED)) {
             target.getEntityData().set(Creeper.DATA_IS_POWERED, true);
             return;
         }
@@ -383,13 +386,13 @@ public class EndericRailgunItem extends Item implements OritechEnergyItem, GeoIt
 
     // this overrides the neoforge specific extensions
     @Override
-    public boolean shouldCauseReequipAnimation(@NotNull ItemStack oldStack, @NotNull ItemStack newStack, boolean slotChanged) {
+    public boolean allowComponentsUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
         return false;
     }
 
     @Override
-    public boolean shouldCauseBlockBreakReset(@NotNull ItemStack oldStack, @NotNull ItemStack newStack) {
-        return false;
+    public boolean allowContinuingBlockBreaking(Player player, ItemStack oldStack, ItemStack newStack) {
+        return true;
     }
 
     @Override

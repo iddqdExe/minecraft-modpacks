@@ -1,5 +1,7 @@
 package rearth.oritech.block.entity.arcane;
 
+
+import rearth.oritech.port.neo.common.extensions.IMenuProviderExtension;
 import com.geckolib.animatable.GeoBlockEntity;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
@@ -30,13 +32,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.StacksResourceHandler;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import rearth.oritech.port.neo.network.PacketDistributor;
+import rearth.oritech.port.neo.network.handling.IPayloadContext;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.StacksResourceHandler;
+import rearth.oritech.port.neo.transfer.energy.EnergyHandler;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.transfer.energy.DynamicEnergyStorage;
@@ -56,8 +58,7 @@ import rearth.oritech.util.ScreenProvider;
 
 import java.util.List;
 
-public class ArcaneCatalystBlockEntity extends BaseSoulCollectionEntity
-        implements ItemProvider, EnergyProvider, ScreenProvider, ComparatorOutputProvider, GeoBlockEntity, BlockEntityTicker<ArcaneCatalystBlockEntity>, MenuProvider {
+public class ArcaneCatalystBlockEntity extends BaseSoulCollectionEntity implements IMenuProviderExtension, ItemProvider, EnergyProvider, ScreenProvider, ComparatorOutputProvider, GeoBlockEntity, BlockEntityTicker<ArcaneCatalystBlockEntity>, MenuProvider {
 
     public static final RawAnimation IDLE = RawAnimation.begin().thenLoop("idle");
     public static final RawAnimation STABILIZED = RawAnimation.begin().thenLoop("stabilized");
@@ -113,7 +114,7 @@ public class ArcaneCatalystBlockEntity extends BaseSoulCollectionEntity
             unstableTicks++;
 
             if (level instanceof ServerLevel sl) {
-                var c = pos.getCenter();
+                var c = Vec3.atCenterOf(pos);
                 ParticleContent.sendParticles(sl, ParticleTypes.LAVA, c.x, c.y, c.z, unstableTicks / 4, 1, 1, 1, 0);
             }
 
@@ -132,14 +133,14 @@ public class ArcaneCatalystBlockEntity extends BaseSoulCollectionEntity
             progress++;
 
             if (level instanceof ServerLevel sl) {
-                var c = pos.getCenter().add(0, 0.3, 0);
+                var c = Vec3.atCenterOf(pos).add(0, 0.3, 0);
                 ParticleContent.sendParticles(sl, ParticleTypes.HAPPY_VILLAGER, c.x, c.y, c.z, isHyperEnchanting ? 15 : 3, 1.2, 1.2, 1.2, 0);
             }
 
             if (progress >= maxProgress) {
                 enchantInput();
                 if (level instanceof ServerLevel sl) {
-                    var c = pos.getCenter();
+                    var c = Vec3.atCenterOf(pos);
                     ParticleContent.sendParticles(sl, ParticleTypes.ENCHANTED_HIT, c.x, c.y, c.z, maxProgress + 10, 0.6, 0.6, 0.6, 0);
                 }
 
@@ -194,7 +195,7 @@ public class ArcaneCatalystBlockEntity extends BaseSoulCollectionEntity
 
     public void doExplosion() {
 
-        var center = worldPosition.getCenter();
+        var center = Vec3.atCenterOf(worldPosition);
         var strength = Math.sqrt(collectedSouls - baseSoulCapacity);
 
         level.explode(null, center.x, center.y, center.z, (int) strength, true, Level.ExplosionInteraction.BLOCK);
@@ -224,7 +225,7 @@ public class ArcaneCatalystBlockEntity extends BaseSoulCollectionEntity
         var enchantment = enchantmentData.keySet().stream().findFirst().orElseThrow();
 
         var inputStack = inventory.getStacks().get(1);
-        var toolLevel = inputStack.getTagEnchantments().getLevel(enchantment);
+        var toolLevel = inputStack.getEnchantments().getLevel(enchantment);
         inputStack.enchant(enchantment, toolLevel + 1);
 
         collectedSouls -= getEnchantmentCost(enchantment.value(), toolLevel + 1, isHyperEnchanting);
@@ -264,7 +265,7 @@ public class ArcaneCatalystBlockEntity extends BaseSoulCollectionEntity
             if (bookLevel != maxLevel) return 0;
 
             var inputStack = inventory.getItem(1);
-            var toolLevel = inputStack.getTagEnchantments().getLevel(enchantment);
+            var toolLevel = inputStack.getEnchantments().getLevel(enchantment);
             var isHyper = toolLevel >= maxLevel;
 
             return getEnchantmentCost(enchantment.value(), toolLevel + 1, isHyper);
@@ -291,7 +292,7 @@ public class ArcaneCatalystBlockEntity extends BaseSoulCollectionEntity
 
             // yes this does not check if the item can be enchanted with this enchantment. This is intentional, allowing you to skip the normal limitations
             var inputStack = inventory.getItem(1);
-            var toolLevel = inputStack.getTagEnchantments().getLevel(enchantment);
+            var toolLevel = inputStack.getEnchantments().getLevel(enchantment);
             this.isHyperEnchanting = toolLevel >= maxLevel;
 
             return level == maxLevel && hasEnoughSouls(enchantment.value(), toolLevel + 1);
@@ -302,12 +303,12 @@ public class ArcaneCatalystBlockEntity extends BaseSoulCollectionEntity
 
     @Override
     public void onSoulIncoming(Vec3 source) {
-        var distance = (float) source.distanceTo(worldPosition.getCenter());
+        var distance = (float) source.distanceTo(Vec3.atCenterOf(worldPosition));
         collectedSouls++;
         networkDirty = true;
         this.setChanged();
 
-        var soulPath = worldPosition.getCenter().subtract(source);
+        var soulPath = Vec3.atCenterOf(worldPosition).subtract(source);
         ParticleContent.WanderingSoul(level, source.add(0, 0.7f, 0), soulPath, (int) getSoulTravelDuration(distance));
     }
 

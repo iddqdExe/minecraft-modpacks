@@ -13,11 +13,11 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.fluids.FluidType;
+import rearth.oritech.port.neo.network.handling.IPayloadContext;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.fluid.FluidResource;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.networking.SyncField;
@@ -154,8 +154,8 @@ public class CentrifugeBlockEntity extends MultiblockMachineEntity implements Fl
                 core.resetCaches();
             }
 
-            level.invalidateCapabilities(worldPosition);
-            level.invalidateCapabilities(worldPosition.above());
+            // Порт: invalidateCapabilities не нужен — поиск API Fabric спрашивает поставщика при каждом обращении
+            // Порт: invalidateCapabilities не нужен — поиск API Fabric спрашивает поставщика при каждом обращении
 
             // trigger block update to allow pipes to connect/disconnect
             level.updateNeighborsAt(worldPosition, getBlockState().getBlock());

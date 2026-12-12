@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.util.FakePlayer;
+import net.fabricmc.fabric.api.entity.FakePlayer;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.networking.AdditionalNetworkingProvider;
 import rearth.oritech.api.networking.SyncType;
@@ -161,7 +161,7 @@ public class PlacerBlockEntity extends ItemEnergyFrameInteractionBlockEntity imp
 
     private Player getPlacerPlayerEntity() {
         if (placerPlayerEntity == null && level instanceof ServerLevel serverLevel) {
-            placerPlayerEntity = new FakePlayer(serverLevel, new GameProfile(UUID.randomUUID(), "oritech_placer"));
+            placerPlayerEntity = FakePlayer.get(serverLevel, new GameProfile(UUID.randomUUID(), "oritech_placer"));
         }
 
         return placerPlayerEntity;

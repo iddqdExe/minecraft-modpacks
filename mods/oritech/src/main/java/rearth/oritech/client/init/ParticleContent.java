@@ -9,8 +9,8 @@ import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import rearth.oritech.port.neo.network.PacketDistributor;
+import rearth.oritech.port.neo.network.handling.IPayloadContext;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.networking.NetworkManager;
 

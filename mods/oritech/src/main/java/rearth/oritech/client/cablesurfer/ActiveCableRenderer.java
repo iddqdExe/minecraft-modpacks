@@ -101,8 +101,8 @@ public class ActiveCableRenderer {
         var yRot = (float) (-Math.atan2(-delta.x, delta.z));
         var xRot = (float) (-Math.atan2(delta.y, xzLen));
 
-        poseStack.mulPose(Axis.YP.rotation(yRot));
-        poseStack.mulPose(Axis.XP.rotation(xRot + (float) (Math.PI / 2)));
+        poseStack.rotate(Axis.YP.rotation(yRot));
+        poseStack.rotate(Axis.XP.rotation(xRot + (float) (Math.PI / 2)));
 
         float length = (float) delta.length() * 1.02f; // Slight overlap
         float r = thickness;

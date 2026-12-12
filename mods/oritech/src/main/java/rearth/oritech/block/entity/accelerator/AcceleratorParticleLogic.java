@@ -3,7 +3,7 @@ package rearth.oritech.block.entity.accelerator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Tuple;
+import rearth.oritech.port.mc.Tuple;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
@@ -61,7 +61,7 @@ public class AcceleratorParticleLogic {
                 return;
             }
 
-            var path = particle.nextGate.getCenter().subtract(particle.position);
+            var path = Vec3.atCenterOf(particle.nextGate).subtract(particle.position);
             var pathLength = path.length();
             var moveDist = Math.min(pathLength, availableDistance);
             availableDistance -= moveDist;
@@ -155,10 +155,10 @@ public class AcceleratorParticleLogic {
         Vec3 collisionPoint;
         if (!even) {
             // get middle position
-            collisionPoint = foundCollisions.get(foundCollisions.size() / 2).getCenter();
+            collisionPoint = Vec3.atCenterOf(foundCollisions.get(foundCollisions.size() / 2));
         } else {
-            var a = foundCollisions.get(foundCollisions.size() / 2 - 1).getCenter();
-            var b = foundCollisions.get(foundCollisions.size() / 2).getCenter();
+            var a = Vec3.atCenterOf(foundCollisions.get(foundCollisions.size() / 2 - 1));
+            var b = Vec3.atCenterOf(foundCollisions.get(foundCollisions.size() / 2));
             collisionPoint = a.add(b).multiply(0.5f, 0.5f, 0.5f);
         }
 
@@ -217,7 +217,7 @@ public class AcceleratorParticleLogic {
                 var usedMomentum = entity.handleParticleEntityCollision(checkPos, particle, remainingMomentum, mob);
                 remainingMomentum -= usedMomentum;
 
-                if (remainingMomentum <= 0.1f) return checkPos.getCenter();
+                if (remainingMomentum <= 0.1f) return Vec3.atCenterOf(checkPos);
             }
 
             var block = level.getBlockState(checkPos);
@@ -232,7 +232,7 @@ public class AcceleratorParticleLogic {
                     entity.activeItemParticle = ItemStack.EMPTY;
                 }
 
-                if (result.get().consumeParticle() || remainingMomentum <= 0.1f) return checkPos.getCenter();
+                if (result.get().consumeParticle() || remainingMomentum <= 0.1f) return Vec3.atCenterOf(checkPos);
             }
 
         }
@@ -335,7 +335,7 @@ public class AcceleratorParticleLogic {
 
         if (cachedGates.containsKey(key)) {
             var result = cachedGates.get(key);
-            var dist = (int) result.getCenter().distanceTo(from.getCenter());
+            var dist = (int) Vec3.atCenterOf(result).distanceTo(Vec3.atCenterOf(from));
             if (dist <= maxDist) return result;
         }
 

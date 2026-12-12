@@ -7,10 +7,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.capabilities.Capabilities;
+import rearth.oritech.port.neo.transfer.access.ItemAccess;
+import rearth.oritech.port.neo.transfer.energy.EnergyHandler;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import rearth.oritech.api.transfer.energy.EnergyProvider;
 
 public interface OritechEnergyItem extends EnergyProvider.Item {
@@ -54,7 +54,7 @@ public interface OritechEnergyItem extends EnergyProvider.Item {
     }
 
     default EnergyHandler getEnergyStorage(ItemStack stack, ItemAccess itemAccess) {
-        return stack.getCapability(Capabilities.Energy.ITEM, itemAccess);
+        return Capabilities.Energy.ITEM.getCapability(stack, itemAccess);
     }
 
     private static ItemAccess getItemAccess(ItemStack stack, Player player) {

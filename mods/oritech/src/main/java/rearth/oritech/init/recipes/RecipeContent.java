@@ -5,8 +5,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import rearth.oritech.port.neo.registries.DeferredHolder;
+import rearth.oritech.port.neo.registries.DeferredRegister;
 import rearth.oritech.Oritech;
 
 import java.util.function.Supplier;

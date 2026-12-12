@@ -1,5 +1,7 @@
 package rearth.oritech.block.blocks.interaction;
 
+
+import rearth.oritech.port.neo.common.extensions.IPlayerExtension;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -90,7 +92,7 @@ public class EnergyTransmissionPoleBlock extends Block implements PaintableBlock
                 return InteractionResult.SUCCESS;
             }
 
-            player.openMenu((MenuProvider) level.getBlockEntity(pos), pos);
+            IPlayerExtension.openMenu(player, (MenuProvider) level.getBlockEntity(pos), pos);
 
         }
 

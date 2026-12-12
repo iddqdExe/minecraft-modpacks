@@ -1,6 +1,7 @@
 package rearth.oritech.block.entity.arcane;
 
-import net.minecraft.core.BlockPos;
+
+import net.minecraft.world.entity.EntitySpawnRequest;import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -19,8 +20,8 @@ import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import rearth.oritech.port.neo.network.PacketDistributor;
+import rearth.oritech.port.neo.network.handling.IPayloadContext;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.Oritech;
 import rearth.oritech.client.init.ParticleContent;
@@ -100,21 +101,21 @@ public class SpawnerControllerBlockEntity extends BaseSoulCollectionEntity imple
     private void spawnMob() {
         // try and find a valid position within 10 attempts
 
-        var spawned = EntityType.loadEntityRecursive(mobNbt, level, EntitySpawnReason.SPAWNER, (entity) -> {
+        var spawned = EntityType.loadEntityRecursive(mobNbt, level, new EntitySpawnRequest(EntitySpawnReason.SPAWNER, false), (entity) -> {
             var spawnRange = 4;
             var requiredHeight = Math.round(entity.getBbHeight() + 0.5f);
             var targetPosition = findSpawnPosition(spawnRange, requiredHeight);
 
             if (targetPosition == null) return null;
 
-            var center = targetPosition.getCenter();
+            var center = Vec3.atCenterOf(targetPosition);
             entity.teleportTo(center.x, center.y, center.z);
             entity.setUUID(UUID.randomUUID());
 
             clearMobEquipment(entity);
 
             if (level instanceof ServerLevel sl) {
-                var c = targetPosition.getCenter();
+                var c = Vec3.atCenterOf(targetPosition);
                 ParticleContent.sendParticles(sl, ParticleTypes.HAPPY_VILLAGER, c.x, c.y, c.z, maxSouls, 1.2, 1.2, 1.2, 0);
             }
 
@@ -174,7 +175,7 @@ public class SpawnerControllerBlockEntity extends BaseSoulCollectionEntity imple
 
     public void loadRendererFromUpdate() {
 
-        var spawned = EntityType.loadEntityRecursive(mobNbt, level, EntitySpawnReason.SPAWNER, (entity) -> entity);
+        var spawned = EntityType.loadEntityRecursive(mobNbt, level, new EntitySpawnRequest(EntitySpawnReason.SPAWNER, false), (entity) -> entity);
         if (spawned == null) return;
 
         if (renderedEntity == null || spawned.getType() != renderedEntity.getType()) {
@@ -217,10 +218,10 @@ public class SpawnerControllerBlockEntity extends BaseSoulCollectionEntity imple
 
     @Override
     public void onSoulIncoming(Vec3 source) {
-        var distance = (float) source.distanceTo(worldPosition.getCenter());
+        var distance = (float) source.distanceTo(Vec3.atCenterOf(worldPosition));
         collectedSouls++;
 
-        var soulPath = worldPosition.getCenter().subtract(source);
+        var soulPath = Vec3.atCenterOf(worldPosition).subtract(source);
         ParticleContent.WanderingSoul(level, source.add(0, 0.7f, 0), soulPath, (int) getSoulTravelDuration(distance));
         updateComparator();
         this.setChanged();
@@ -270,7 +271,7 @@ public class SpawnerControllerBlockEntity extends BaseSoulCollectionEntity imple
 
     private void reloadCage(@Nullable Player player) {
 
-        var spawned = EntityType.loadEntityRecursive(mobNbt, level, EntitySpawnReason.SPAWNER, (entity) -> entity);
+        var spawned = EntityType.loadEntityRecursive(mobNbt, level, new EntitySpawnRequest(EntitySpawnReason.SPAWNER, false), (entity) -> entity);
         if (spawned == null) return;
 
         var cageSize = new Vec3i(Math.round(spawned.getBbWidth() * 2 + 0.5f), Math.round(spawned.getBbHeight() + 0.5f), Math.round(spawned.getBbWidth() * 2 + 0.5f));

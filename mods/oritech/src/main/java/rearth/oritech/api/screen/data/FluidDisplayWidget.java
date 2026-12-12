@@ -7,12 +7,12 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import rearth.oritech.port.neo.capabilities.Capabilities;
+import rearth.oritech.port.neo.client.network.ClientPacketDistributor;
+import rearth.oritech.port.neo.fluids.FluidStack;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.access.ItemAccess;
+import rearth.oritech.port.neo.transfer.fluid.FluidResource;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.Oritech;
 import rearth.oritech.client.renderers.util.RenderHelpers;
@@ -60,7 +60,7 @@ public class FluidDisplayWidget extends AbstractDataDisplayWidget {
         if (blockPos != null && (button == 0 || button == 1)) {
             var carried = Minecraft.getInstance().player.containerMenu.getCarried();
             if (!carried.isEmpty()) {
-                var itemFluidStorage = carried.getCapability(Capabilities.Fluid.ITEM, ItemAccess.forStack(carried));
+                var itemFluidStorage = Capabilities.Fluid.ITEM.getCapability(carried, ItemAccess.forStack(carried));
                 if (itemFluidStorage != null) {
                     boolean extract = (button == 1);
                     if (canShowTransferBurst(itemFluidStorage, extract)) {
@@ -90,7 +90,7 @@ public class FluidDisplayWidget extends AbstractDataDisplayWidget {
 
         var carried = Minecraft.getInstance().player.containerMenu.getCarried();
         if (isMouseOver(mouseX, mouseY) && !carried.isEmpty()) {
-            var itemFluidStorage = carried.getCapability(Capabilities.Fluid.ITEM, ItemAccess.forStack(carried));
+            var itemFluidStorage = Capabilities.Fluid.ITEM.getCapability(carried, ItemAccess.forStack(carried));
             if (itemFluidStorage != null) {
                 var color = ColorHelper.argb(1f, 0.75f, 0.75f, 0.25f);
                 graphics.fill(cx - 1, cy - 1, cx + cw + 1, cy + ch + 1, color);

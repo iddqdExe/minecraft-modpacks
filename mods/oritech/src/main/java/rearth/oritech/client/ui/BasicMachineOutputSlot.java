@@ -1,9 +1,9 @@
 package rearth.oritech.client.ui;
 
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.StacksResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
+import rearth.oritech.port.neo.transfer.StacksResourceHandler;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.item.ResourceHandlerSlot;
 
 public class BasicMachineOutputSlot extends ResourceHandlerSlot {
 

@@ -1,6 +1,8 @@
 package rearth.oritech.block.entity.processing;
 
-import com.mojang.serialization.Codec;
+
+
+import net.minecraft.world.item.crafting.RecipeHolder;import rearth.oritech.port.mc.BlockPosHelper;import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -9,7 +11,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Tuple;
+import rearth.oritech.port.mc.Tuple;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -23,12 +25,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.fluids.FluidStack;
+import rearth.oritech.port.neo.fluids.FluidType;
+import rearth.oritech.port.neo.network.handling.IPayloadContext;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.fluid.FluidResource;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.networking.NetworkedBlockEntity;
@@ -241,8 +243,11 @@ public class TaintedRefineryBlockEntity extends MultiblockMachineEntity implemen
         if (!currentRecipe.isEmpty() && currentRecipe.recipeType() == type && currentRecipe.matches(recipeInput, level))
             return currentRecipe;
 
-        return serverLevel.getServer().getRecipeManager().recipeMap()
-                .getRecipesFor(type, recipeInput, level)
+        // Порт: в 26.3 у RecipeManager нет recipeMap(); перебираем рецепты нужного типа сами
+        return serverLevel.getServer().getRecipeManager().getRecipes().stream()
+                .filter(candidate -> candidate.value().getType() == type)
+                .map(candidate -> (RecipeHolder<OritechRecipe>) candidate)
+                .filter(candidate -> candidate.value().matches(recipeInput, level))
                 .max(Comparator.comparingInt(candidate -> candidate.value().itemInputs().size()))
                 .map(candidate -> candidate.value())
                 .orElse(OritechRecipe.EMPTY.get());
@@ -291,7 +296,7 @@ public class TaintedRefineryBlockEntity extends MultiblockMachineEntity implemen
             }
 
             level.setBlockAndUpdate(checkPos, BlockContent.COMPLEX_PLATING.get().defaultBlockState());
-            level.invalidateCapabilities(checkPos);
+            // Порт: invalidateCapabilities не нужен — поиск API Fabric спрашивает поставщика при каждом обращении
 
         }
 
@@ -324,7 +329,7 @@ public class TaintedRefineryBlockEntity extends MultiblockMachineEntity implemen
         var differentArcaneTypes = new HashSet<Block>();
         var arcanePositions = new ArrayList<BlockPos>();
 
-        for (var pos : BlockPos.withinManhattan(worldPosition, range, range, range)) {
+        for (var pos : BlockPosHelper.withinManhattan(worldPosition, range, range, range)) {
             if (pos.equals(worldPosition)) continue;
 
             var elemState = level.getBlockState(pos);
@@ -418,7 +423,7 @@ public class TaintedRefineryBlockEntity extends MultiblockMachineEntity implemen
 
         if (!spawnFromCandidates.isEmpty()) {
             var spawnFrom = spawnFromCandidates.get(level.getRandom().nextInt(spawnFromCandidates.size()));
-            ParticleContent.CatalystConnection(level, spawnFrom.getCenter(), emitPosition);
+            ParticleContent.CatalystConnection(level, Vec3.atCenterOf(spawnFrom), emitPosition);
         }
     }
 
@@ -524,7 +529,7 @@ public class TaintedRefineryBlockEntity extends MultiblockMachineEntity implemen
         }
 
         if (!eventSource.equals(worldPosition)) {
-            var spawnAt = this.worldPosition.getCenter().add(0, 1, 0);
+            var spawnAt = Vec3.atCenterOf(this.worldPosition).add(0, 1, 0);
             level.addFreshEntity(new ItemEntity(level, spawnAt.x, spawnAt.y, spawnAt.z, new ItemStack(BlockContent.REFINERY)));
             level.removeBlock(worldPosition, false);
         }

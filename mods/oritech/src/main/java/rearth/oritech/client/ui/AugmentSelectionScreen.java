@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import rearth.oritech.port.neo.client.network.ClientPacketDistributor;
 import org.joml.Matrix3x2f;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.Oritech;

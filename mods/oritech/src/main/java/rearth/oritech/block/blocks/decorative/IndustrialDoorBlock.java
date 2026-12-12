@@ -135,10 +135,6 @@ public class IndustrialDoorBlock extends HorizontalDirectionalBlock implements E
         return super.playerWillDestroy(level, pos, state, player);
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return null;
-    }
 
     @Nullable
     @Override

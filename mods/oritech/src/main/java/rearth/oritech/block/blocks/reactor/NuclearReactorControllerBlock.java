@@ -1,5 +1,7 @@
 package rearth.oritech.block.blocks.reactor;
 
+import rearth.oritech.port.neo.common.extensions.IPlayerExtension;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -72,7 +74,7 @@ public class NuclearReactorControllerBlock extends BaseReactorBlock implements E
             }
 
             if (nuclearReactorController.active) {
-                player.openMenu(nuclearReactorController);
+                IPlayerExtension.openMenu(player, nuclearReactorController);
             }
         }
 

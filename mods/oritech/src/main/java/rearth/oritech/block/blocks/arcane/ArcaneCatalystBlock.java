@@ -1,5 +1,8 @@
 package rearth.oritech.block.blocks.arcane;
 
+
+
+import rearth.oritech.port.mc.BlockPosHelper;import rearth.oritech.port.neo.common.extensions.IPlayerExtension;
 import rearth.oritech.util.CollisionShapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -79,10 +82,6 @@ public class ArcaneCatalystBlock extends HorizontalDirectionalBlock implements E
         return Objects.requireNonNull(super.getStateForPlacement(ctx)).setValue(BlockStateProperties.HORIZONTAL_FACING, ctx.getHorizontalDirection().getOpposite());
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return null;
-    }
 
     @Override
     public RenderShape getRenderShape(BlockState state) {
@@ -93,7 +92,7 @@ public class ArcaneCatalystBlock extends HorizontalDirectionalBlock implements E
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 
         if (!level.isClientSide()) {
-            player.openMenu((MenuProvider) level.getBlockEntity(pos), pos);
+            IPlayerExtension.openMenu(player, (MenuProvider) level.getBlockEntity(pos), pos);
         }
 
         return InteractionResult.SUCCESS;
@@ -148,7 +147,7 @@ public class ArcaneCatalystBlock extends HorizontalDirectionalBlock implements E
         }
 
         // find nearby refinery, trigger it first
-        for (var checkPos : BlockPos.withinManhattan(pos, 6, 5, 6)) {
+        for (var checkPos : BlockPosHelper.withinManhattan(pos, 6, 5, 6)) {
             var checkState = level.getBlockState(checkPos);
             if (checkState.getBlock().equals(BlockContent.REFINERY.get())) {
                 var checkEntity = level.getBlockEntity(checkPos, BlockEntitiesContent.REFINERY.get());

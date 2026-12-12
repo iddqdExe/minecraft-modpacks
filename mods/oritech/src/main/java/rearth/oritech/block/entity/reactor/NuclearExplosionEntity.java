@@ -1,6 +1,7 @@
 package rearth.oritech.block.entity.reactor;
 
-import com.mojang.authlib.GameProfile;
+
+import rearth.oritech.port.mc.BlockPosHelper;import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.server.level.ServerLevel;
@@ -19,9 +20,8 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
+import net.fabricmc.fabric.api.entity.FakePlayer;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import rearth.oritech.block.blocks.reactor.NuclearExplosionBlock;
 import rearth.oritech.init.BlockEntitiesContent;
 import rearth.oritech.init.SoundContent;
@@ -97,9 +97,7 @@ public class NuclearExplosionEntity extends BlockEntity implements BlockEntityTi
             var percentageDist = distSq / (maxDist * maxDist) * 8;
             var percentageVaried = percentageDist * (level.getRandom().nextFloat() * 0.6 - 0.3 + 1);
 
-            var event = new BreakBlockEvent(level, target, targetBlock, getManhattanModulePlayerEntity());
-            NeoForge.EVENT_BUS.post(event);
-            if (event.isCanceled()) return;
+            if (!PlayerBlockBreakEvents.BEFORE.invoker().beforeBlockBreak(level, getManhattanModulePlayerEntity(), target, targetBlock, level.getBlockEntity(target))) return;
 
             var replaced = false;
             var replacementState = Blocks.AIR.defaultBlockState();
@@ -195,7 +193,7 @@ public class NuclearExplosionEntity extends BlockEntity implements BlockEntityTi
         var usedPower = 0;
         var hardBusters = radius;
 
-        for (var target : BlockPos.withinManhattan(pos, radius + 3, radius + 3, radius + 3)) {
+        for (var target : BlockPosHelper.withinManhattan(pos, radius + 3, radius + 3, radius + 3)) {
             if (removedBlocks.contains(target)) continue;
             var distSq = target.distSqr(pos);
 
@@ -227,9 +225,7 @@ public class NuclearExplosionEntity extends BlockEntity implements BlockEntityTi
             usedPower += targetHardness;
 
 
-            var event = new BreakBlockEvent(level, target, targetState, getManhattanModulePlayerEntity());
-            NeoForge.EVENT_BUS.post(event);
-            if (event.isCanceled()) return 1000;
+            if (!PlayerBlockBreakEvents.BEFORE.invoker().beforeBlockBreak(level, getManhattanModulePlayerEntity(), target, targetState, level.getBlockEntity(target))) return 1000;
 
             targetBlock.destroy(level, pos, targetState);
             level.setBlock(target, Blocks.AIR.defaultBlockState(), Block.UPDATE_SUPPRESS_DROPS | Block.UPDATE_CLIENTS, 0);
@@ -239,11 +235,11 @@ public class NuclearExplosionEntity extends BlockEntity implements BlockEntityTi
             // damages all entities in radius based on distance
             var entityCandidates = level.getEntitiesOfClass(
                     LivingEntity.class,
-                    new AABB(pos.subtract(new Vec3i(radius, radius, radius)).getCenter(), pos.offset(new Vec3i(radius, radius, radius)).getCenter()),
+                    new AABB(Vec3.atCenterOf(pos.subtract(new Vec3i(radius, radius, radius))), Vec3.atCenterOf(pos.offset(new Vec3i(radius, radius, radius)))),
                     EntitySelector.LIVING_ENTITY_STILL_ALIVE.and(EntitySelector.NO_CREATIVE_OR_SPECTATOR));
 
             entityCandidates.forEach(entity -> {
-                var entityDist = entity.distanceToSqr(pos.getCenter());
+                var entityDist = entity.distanceToSqr(Vec3.atCenterOf(pos));
                 var distPercentage = entityDist / radiusSq;
                 var damage = radiusSq / distPercentage; // closer entities take much more damage
                 entity.hurt(level.damageSources().source(DamageTypes.EXPLOSION), (float) damage);
@@ -286,7 +282,7 @@ public class NuclearExplosionEntity extends BlockEntity implements BlockEntityTi
 
     private Player getManhattanModulePlayerEntity() {
         if (manhattan_modulePlayerEntity == null && level instanceof ServerLevel serverLevel) {
-            manhattan_modulePlayerEntity = new FakePlayer(serverLevel, new GameProfile(UUID.randomUUID(), "oritech_manhattan_module"));
+            manhattan_modulePlayerEntity = FakePlayer.get(serverLevel, new GameProfile(UUID.randomUUID(), "oritech_manhattan_module"));
         }
 
         return manhattan_modulePlayerEntity;

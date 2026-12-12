@@ -1,5 +1,7 @@
 package rearth.oritech.block.blocks.interaction;
 
+
+import rearth.oritech.port.neo.common.extensions.IPlayerExtension;
 import rearth.oritech.util.CollisionShapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -100,7 +102,7 @@ public class DronePortBlock extends Block implements EntityBlock, TooltipProvide
             }
 
             dronePort.initAddons();
-            player.openMenu((MenuProvider) level.getBlockEntity(pos), pos);
+            IPlayerExtension.openMenu(player, (MenuProvider) level.getBlockEntity(pos), pos);
 
         }
 

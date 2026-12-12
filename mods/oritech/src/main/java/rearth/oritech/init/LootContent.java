@@ -3,7 +3,7 @@ package rearth.oritech.init;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import rearth.oritech.port.neo.registries.DeferredRegister;
 import rearth.oritech.Oritech;
 import rearth.oritech.util.NbtBlockLootFunction;
 

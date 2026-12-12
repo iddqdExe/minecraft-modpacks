@@ -8,7 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
+import rearth.oritech.port.neo.network.PacketDistributor;
 import rearth.oritech.client.init.ParticleContent;
 import rearth.oritech.config.OritechConfig;
 import rearth.oritech.init.ComponentContent;
@@ -43,7 +43,7 @@ public final class ResonatorSearch {
             return;
         }
         // Cached guidance only needs coordinates; it never loads or checks the target chunk.
-        var target = result.pos().getCenter();
+        var target = Vec3.atCenterOf(result.pos());
         var origin = player.position();
         var direction = target.subtract(origin);
         PacketDistributor.sendToPlayer(player, new ParticleContent.Payload(

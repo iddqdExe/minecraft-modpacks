@@ -205,10 +205,6 @@ public class MachineAddonBlock extends FaceAttachedHorizontalDirectionalBlock im
         }
     }
 
-    @Override
-    protected MapCodec<? extends FaceAttachedHorizontalDirectionalBlock> codec() {
-        return null;
-    }
 
     @Override
     public RenderShape getRenderShape(BlockState state) {

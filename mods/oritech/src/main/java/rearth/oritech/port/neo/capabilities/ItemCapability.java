@@ -32,6 +32,13 @@ public final class ItemCapability<T, C> {
         return binding.find(stack, (ItemAccess) context);
     }
 
+    /** Capability предмета, который лежит в месте доступа. */
+    @Nullable
+    @SuppressWarnings("unchecked")
+    public T getCapability(ItemAccess access) {
+        return access.getCapability((ItemCapability<T, ItemAccess>) this);
+    }
+
     @SuppressWarnings("unchecked")
     public void registerForItems(ICapabilityProvider<ItemStack, C, T> provider, ItemLike... items) {
         binding.register((ICapabilityProvider<ItemStack, ItemAccess, T>) (Object) provider, items);

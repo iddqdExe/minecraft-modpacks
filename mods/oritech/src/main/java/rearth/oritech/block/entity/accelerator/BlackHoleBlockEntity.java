@@ -1,6 +1,7 @@
 package rearth.oritech.block.entity.accelerator;
 
-import net.minecraft.core.BlockPos;
+
+import rearth.oritech.port.mc.BlockPosHelper;import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -61,7 +62,7 @@ public class BlackHoleBlockEntity extends NetworkedBlockEntity {
 
         int pullRange = OritechConfig.pullRange.get();
 
-        for (var candidate : BlockPos.withinManhattan(pos, pullRange, pullRange, pullRange)) {
+        for (var candidate : BlockPosHelper.withinManhattan(pos, pullRange, pullRange, pullRange)) {
             var candidateState = serverLevel.getBlockState(candidate);
             if (candidate.equals(pos) || candidateState.isAir() || candidateState.is(TagContent.BLACK_HOLE_BLACKLIST) || !candidateState.getFluidState().isEmpty() || candidateState.getBlock().equals(Blocks.MOVING_PISTON) || candidateState.getBlock().equals(BlockContent.BLACK_HOLE.get()))
                 continue;
@@ -103,18 +104,18 @@ public class BlackHoleBlockEntity extends NetworkedBlockEntity {
         for (int i = 0; i < 5; i++) {
             var shootDir = pulledDir.offsetRandom(level.getRandom(), 0.5f);
 
-            var cacheKey = getRayEnd(worldPosition.getCenter(), shootDir.normalize());
+            var cacheKey = getRayEnd(Vec3.atCenterOf(worldPosition), shootDir.normalize());
             var cachedHit = tryGetCachedCollector(cacheKey);
             if (cachedHit != null) {
                 // re-use existing result
-                ParticleContent.BlackHoleEmission(level, worldPosition.getCenter(), cachedHit.getBlockPos().getCenter());
+                ParticleContent.BlackHoleEmission(level, Vec3.atCenterOf(worldPosition), Vec3.atCenterOf(cachedHit.getBlockPos()));
                 cachedHit.onParticleCollided();
                 tachyonCollected = true;
             } else {
                 // find target along exit line, and add it to cache
-                var impactPos = basicRaycast(worldPosition.getCenter().add(pulledDir.scale(1.2)), shootDir, 12, level);
+                var impactPos = basicRaycast(Vec3.atCenterOf(worldPosition).add(pulledDir.scale(1.2)), shootDir, 12, level);
                 if (impactPos != null) {
-                    ParticleContent.BlackHoleEmission(level, worldPosition.getCenter(), impactPos.getCenter());
+                    ParticleContent.BlackHoleEmission(level, Vec3.atCenterOf(worldPosition), Vec3.atCenterOf(impactPos));
 
                     var candidate = level.getBlockEntity(impactPos);
                     if (candidate instanceof TachyonAbsorberBlockEntity collectorEntity) {
@@ -128,7 +129,7 @@ public class BlackHoleBlockEntity extends NetworkedBlockEntity {
 
                 } else {
                     // only cast one particle if no block has been found (for performance sake to avoid all those searches)
-                    ParticleContent.BlackHoleEmission(level, worldPosition.getCenter(), worldPosition.getCenter().add(shootDir.scale(15)));
+                    ParticleContent.BlackHoleEmission(level, Vec3.atCenterOf(worldPosition), Vec3.atCenterOf(worldPosition).add(shootDir.scale(15)));
                     break;
                 }
             }

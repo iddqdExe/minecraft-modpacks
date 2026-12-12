@@ -1,6 +1,8 @@
 package rearth.oritech.port.neo.transfer.item;
 
-import com.mojang.serialization.Codec;
+
+
+import net.minecraft.core.HolderSet;import net.minecraft.tags.TagKey;import com.mojang.serialization.Codec;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 import net.minecraft.core.Holder;
@@ -88,6 +90,18 @@ public final class ItemResource implements DataComponentHolderResource<Item> {
 
     public boolean is(ItemLike item) {
         return inner.is(item.asItem());
+    }
+
+    public boolean is(TagKey<Item> tag) {
+        return inner.is(tag);
+    }
+
+    public boolean is(Holder<Item> holder) {
+        return inner.is(holder);
+    }
+
+    public boolean is(HolderSet<Item> holders) {
+        return inner.is(holders);
     }
 
     public boolean test(Predicate<ItemStack> predicate) {

@@ -4,22 +4,25 @@ import com.mojang.logging.LogUtils;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
+import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerBlockEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.damagesource.DamageSource;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
-import net.neoforged.neoforge.event.server.ServerStartedEvent;
-import net.neoforged.neoforge.event.server.ServerStoppedEvent;
-import net.neoforged.neoforge.event.tick.LevelTickEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import rearth.oritech.port.neo.capabilities.RegisterCapabilitiesEvent;
+import rearth.oritech.port.neo.registries.DeferredRegister;
+import rearth.oritech.port.neo.registries.datamaps.DataMaps;
+import rearth.oritech.port.neo.registries.datamaps.RegisterDataMapTypesEvent;
+import rearth.oritech.init.world.BiomeModifierContent;
+import rearth.oritech.util.MachineControllerLifecycle;
+import rearth.oritech.port.neo.network.registration.PayloadRegistrar;
 import org.slf4j.Logger;
 import rearth.oritech.api.networking.NetworkManager;
 import rearth.oritech.block.behavior.AcceleratorBlockImpactBehavior;
@@ -51,8 +54,8 @@ import rearth.oritech.util.LaserMachinePlayer;
 import rearth.oritech.util.ServerZiplineHandler;
 import rearth.oritech.util.ResonatorSearch;
 
-@Mod(Oritech.MOD_ID)
-public final class Oritech {
+/** Порт: точка входа Fabric вместо @Mod NeoForge; события NeoForge заменены событиями Fabric API. */
+public final class Oritech implements ModInitializer {
 
     public static final String MOD_ID = "oritech";
     public static final Logger LOGGER = LogUtils.getLogger();
@@ -61,131 +64,124 @@ public final class Oritech {
         return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 
-    public Oritech(IEventBus modEventBus, ModContainer modContainer) {
+    @Override
+    public void onInitialize() {
 
         LOGGER.info("Hello from Oritech!");
 
-        // runtime events
-        var neoEventBus = NeoForge.EVENT_BUS;
-        neoEventBus.addListener(this::onServerStarted);
-        neoEventBus.addListener(this::onServerTickPost);
-        neoEventBus.addListener(this::onServerStopped);
-        neoEventBus.addListener(this::onLevelTickPos);
-        neoEventBus.addListener(this::onPlayerTickPost);
-        neoEventBus.addListener(this::onPlayerMinedEvent);
-        neoEventBus.addListener(this::onPlayerDamaged);
-        neoEventBus.addListener(this::onEquipmentChanged);
-        neoEventBus.addListener(LaserMachinePlayer::collectDrops);
-        neoEventBus.addListener(LaserMachinePlayer::suppressExperienceDrops);
-
-        // registration events
-        modEventBus.addListener(this::commonSetup);
-        modEventBus.addListener(AugmentContent::registerDataPackRegistries);
-        modEventBus.addListener(DataMapContent::registerDataMapTypes);
-        modEventBus.addListener(BlockEntitiesContent::registerBlockEntityCapabilities);
-        modEventBus.addListener(ToolsContent::registerItemCapabilities);
-        modEventBus.addListener(ToolsContent::modifyDefaultComponents);
-
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
-        modContainer.registerConfig(ModConfig.Type.COMMON, OritechConfig.COMMON_SPEC);
-        modContainer.registerConfig(ModConfig.Type.STARTUP, OritechStartupConfig.STARTUP_SPEC);
+        ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.COMMON, OritechConfig.COMMON_SPEC);
+        ConfigRegistry.INSTANCE.register(MOD_ID, ModConfig.Type.STARTUP, OritechStartupConfig.STARTUP_SPEC);
 
         // codecs for reflective builders
         NetworkManager.loadDefaultCodecs();
 
-        // registrations
-        ItemContent.ITEMS.register(modEventBus);
-        BlockContent.BLOCKS.register(modEventBus);
-        BlockContent.BLOCK_ITEMS.register(modEventBus);
-        BlockEntitiesContent.BLOCK_ENTITY_TYPES.register(modEventBus);
-        ToolsContent.EQUIPMENT.register(modEventBus);
+        // registrations (порядок реестров выставляет DeferredRegister.registerPending, как NeoForge)
+        ItemContent.ITEMS.register();
+        BlockContent.BLOCKS.register();
+        BlockContent.BLOCK_ITEMS.register();
+        BlockEntitiesContent.BLOCK_ENTITY_TYPES.register();
+        ToolsContent.EQUIPMENT.register();
 
-        ItemGroups.TABS.register(modEventBus);
-        SoundContent.SOUND_EVENTS.register(modEventBus);
-        LootContent.LOOT_FUNCTIONS.register(modEventBus);
-        EntitiesContent.ENTITY_TYPES.register(modEventBus);
-        ComponentContent.COMPONENTS.register(modEventBus);
-        FeatureContent.FEATURES.register(modEventBus);
-        ModScreens.MENUS.register(modEventBus);
-        AttachmentContent.ATTACHMENT_TYPES.register(modEventBus);
-        RecipeContent.RECIPE_SERIALIZERS.register(modEventBus);
-        RecipeContent.RECIPE_TYPES.register(modEventBus);
+        ItemGroups.TABS.register();
+        SoundContent.SOUND_EVENTS.register();
+        LootContent.LOOT_FUNCTIONS.register();
+        EntitiesContent.ENTITY_TYPES.register();
+        ComponentContent.COMPONENTS.register();
+        FeatureContent.FEATURES.register();
+        ModScreens.MENUS.register();
+        RecipeContent.RECIPE_SERIALIZERS.register();
+        RecipeContent.RECIPE_TYPES.register();
 
-        FluidContent.FLUID_TYPES.register(modEventBus);
-        FluidContent.FLUIDS.register(modEventBus);
-        FluidContent.FLUID_BLOCKS.register(modEventBus);
-        FluidContent.BUCKET_ITEMS.register(modEventBus);
-
-        // register networking
-        modEventBus.addListener(this::addNetworkHandlers);
+        FluidContent.FLUID_TYPES.register();
+        FluidContent.FLUIDS.register();
+        FluidContent.FLUID_BLOCKS.register();
+        FluidContent.BUCKET_ITEMS.register();
 
         // post processing / extra registrations
         BlockContent.AddBlockItems();
 
+        DeferredRegister.registerPending();
+        AttachmentContent.init();
+        AugmentContent.registerDataPackRegistries();
+        DataMapContent.registerDataMapTypes(new RegisterDataMapTypesEvent());
+        DataMaps.init(id("data_maps"));
+        BiomeModifierContent.register();
+
+        var capabilities = new RegisterCapabilitiesEvent();
+        BlockEntitiesContent.registerBlockEntityCapabilities(capabilities);
+        ToolsContent.registerItemCapabilities(capabilities);
+        ToolsContent.modifyDefaultComponents();
+        CompostableContent.register();
+
+        // register networking
+        addNetworkHandlers();
+
+        // runtime events
+        ServerLifecycleEvents.SERVER_STARTED.register(this::onServerStarted);
+        ServerLifecycleEvents.SERVER_STOPPED.register(this::onServerStopped);
+        ServerTickEvents.END_SERVER_TICK.register(this::onServerTickPost);
+        ServerTickEvents.END_LEVEL_TICK.register(this::onLevelTickPost);
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register(this::allowDamage);
+        PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) -> {
+            onPlayerMined(level, player, pos, state);
+            return true;
+        });
+        ServerEntityEvents.EQUIPMENT_CHANGE.register((entity, slot, from, to) -> ArmorEventHandler.processEvent(entity, slot, from, to));
+        ServerBlockEntityEvents.BLOCK_ENTITY_LOAD.register((blockEntity, level) -> {
+            if (blockEntity instanceof MachineControllerLifecycle lifecycle) lifecycle.onLoad();
+        });
+
+        commonSetup();
+
         LOGGER.info("All events registered to the event busses");
     }
 
-    private void commonSetup(FMLCommonSetupEvent event) {
-        // Some common setup code
-        LOGGER.info("HELLO FROM COMMON SETUP");
-
-        event.enqueueWork(() -> {
-
-            EndericLaserBlockBehavior.registerDefaults();
-            EndericLaserEntityBehavior.registerDefaults();
-            MachineAddonSplicerBehavior.registerDefaults();
-            AcceleratorBlockImpactBehavior.registerDefaults();
-            BlockContent.registerDispenserBehaviors();
-        });
-
-
+    private void commonSetup() {
+        EndericLaserBlockBehavior.registerDefaults();
+        EndericLaserEntityBehavior.registerDefaults();
+        MachineAddonSplicerBehavior.registerDefaults();
+        AcceleratorBlockImpactBehavior.registerDefaults();
+        BlockContent.registerDispenserBehaviors();
     }
 
-    private void onServerTickPost(ServerTickEvent.Post event) {
+    private void onServerTickPost(MinecraftServer server) {
         AcceleratorParticleLogic.onTickEnd();
         ResonatorSearch.tick();
     }
 
-    private void onLevelTickPos(LevelTickEvent.Post event) {
-        if (!(event.getLevel() instanceof ServerLevel serverLevel)) return;
+    // NeoForge: LevelTickEvent.Post и PlayerTickEvent.Post. В Fabric нет события тика игрока —
+    // после тика уровня обходим его игроков (тот же тик, порядок внутри тика чуть другой).
+    private void onLevelTickPost(ServerLevel serverLevel) {
         ElectricMaceItem.processLightningEvents(serverLevel);
         PromethiumAxeItem.onTick(serverLevel);
-    }
-
-    private void onPlayerTickPost(PlayerTickEvent.Post event) {
-        if (event.getEntity() instanceof ServerPlayer serverPlayer) {
+        for (var serverPlayer : serverLevel.players()) {
             ServerZiplineHandler.onPlayerTick(serverPlayer);
             PlayerAugments.serverTickAugments(serverPlayer);
         }
     }
 
-    private void onPlayerDamaged(LivingIncomingDamageEvent event) {
-        if (ExoArmorItem.CancelFallDamage(event.getSource(), event.getContainer(), event.getEntity()))
-            event.setCanceled(true);
+    private boolean allowDamage(LivingEntity entity, DamageSource source, float amount) {
+        return !ExoArmorItem.CancelFallDamage(source, entity);
     }
 
-    private void onPlayerMinedEvent(BreakBlockEvent event) {
-        if (event.getPlayer() instanceof ServerPlayer serverPlayer && event.getLevel() instanceof ServerLevel serverLevel) {
-            PromethiumPickaxeItem.preMine(serverLevel, event.getPos(), event.getState(), serverPlayer);
+    private void onPlayerMined(net.minecraft.world.level.Level level, net.minecraft.world.entity.player.Player player, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
+        if (player instanceof ServerPlayer serverPlayer && level instanceof ServerLevel serverLevel) {
+            PromethiumPickaxeItem.preMine(serverLevel, pos, state, serverPlayer);
         }
     }
 
-    private void onEquipmentChanged(LivingEquipmentChangeEvent event) {
-        ArmorEventHandler.processEvent(event.getEntity(), event.getSlot(), event.getFrom(), event.getTo());
-    }
-
-    private void onServerStopped(ServerStoppedEvent event) {
+    private void onServerStopped(MinecraftServer server) {
         ResonatorSearch.clear();
     }
 
-    private void onServerStarted(ServerStartedEvent event) {
+    private void onServerStarted(MinecraftServer server) {
         // load pipe data to memory
-        event.getServer().getAllLevels().forEach(this::loadLevelPipeData);
+        server.getAllLevels().forEach(this::loadLevelPipeData);
     }
 
-
-    private void addNetworkHandlers(RegisterPayloadHandlersEvent event) {
-        final PayloadRegistrar registrar = event.registrar("1");
+    private void addNetworkHandlers() {
+        final PayloadRegistrar registrar = new PayloadRegistrar("1");
         NetworkManager.initClientBound(registrar);
         NetworkManager.initServerBound(registrar);
     }

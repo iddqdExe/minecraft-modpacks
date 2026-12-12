@@ -1,8 +1,8 @@
 package rearth.oritech.util;
 
-import net.minecraft.ChatFormatting;
+
+import net.minecraft.locale.Language;import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -84,7 +84,7 @@ public class TooltipHelper {
                     consumer.accept(Component.translatable("tooltip.oritech.needs_laser_power").withStyle(ChatFormatting.BOLD));
 
                 var id = BuiltInRegistries.BLOCK.getKey(block);
-                if (I18n.exists("tooltip.oritech." + id.getPath() + ".extra")) {
+                if (Language.getInstance().has("tooltip.oritech." + id.getPath() + ".extra")) {
                     consumer.accept(Component.translatable("tooltip.oritech." + id.getPath() + ".extra").withStyle(ChatFormatting.GRAY));
                 }
             }

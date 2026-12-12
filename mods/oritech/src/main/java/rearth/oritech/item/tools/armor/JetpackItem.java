@@ -21,9 +21,9 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import rearth.oritech.port.neo.fluids.FluidStack;
+import rearth.oritech.port.neo.fluids.SimpleFluidContent;
+import rearth.oritech.port.neo.network.handling.IPayloadContext;
 import org.jspecify.annotations.NonNull;
 import rearth.oritech.Oritech;
 import rearth.oritech.client.renderers.ExosuitArmorRenderer;
@@ -160,10 +160,10 @@ public class JetpackItem extends Item implements GeoItem, BaseJetpackItem {
         // to prevent dedicated servers from kicking the player for flying
         serverPlayer.connection.aboveGroundTickCount = 0;
 
-        stack.set(ComponentContent.ENERGY, (int) packet.energyStored);
+        stack.set(ComponentContent.ENERGY.get(), (int) packet.energyStored);
         if (packet.fluidAmount > 0) {
             var fluidHolder = BuiltInRegistries.FLUID.get(Identifier.parse(packet.fluidType));
-            fluidHolder.ifPresent(fluidReference -> stack.set(ComponentContent.STORED_FLUID, SimpleFluidContent.copyOf(new FluidStack(fluidReference, (int) packet.fluidAmount))));
+            fluidHolder.ifPresent(fluidReference -> stack.set(ComponentContent.STORED_FLUID.get(), SimpleFluidContent.copyOf(new FluidStack(fluidReference, (int) packet.fluidAmount))));
         }
     }
 

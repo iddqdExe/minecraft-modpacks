@@ -60,8 +60,8 @@ public class BeamRenderer {
         float yRot = (float) (-Mth.atan2(-delta.x, delta.z));
         float xRot = (float) (-Mth.atan2(delta.y, xzDist));
 
-        poseStack.mulPose(Axis.YP.rotation(yRot));
-        poseStack.mulPose(Axis.XP.rotation(xRot + (float) (Math.PI / 2)));
+        poseStack.rotate(Axis.YP.rotation(yRot));
+        poseStack.rotate(Axis.XP.rotation(xRot + (float) (Math.PI / 2)));
 
         // Beam dimensions
         float length = (float) delta.length();

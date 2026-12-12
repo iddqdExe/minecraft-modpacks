@@ -1,5 +1,7 @@
 package rearth.oritech.block.blocks.addons;
 
+
+import rearth.oritech.port.neo.common.extensions.IPlayerExtension;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
@@ -26,7 +28,7 @@ public class InventoryProxyAddonBlock extends PaintableMachineAddonBlock {
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 
         if (!level.isClientSide()) {
-            player.openMenu((MenuProvider) level.getBlockEntity(pos), pos);
+            IPlayerExtension.openMenu(player, (MenuProvider) level.getBlockEntity(pos), pos);
         }
 
         return InteractionResult.SUCCESS;

@@ -11,7 +11,7 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.Capabilities;
+import rearth.oritech.port.neo.capabilities.Capabilities;
 import org.apache.commons.lang3.function.TriFunction;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.block.blocks.pipes.ExtractablePipeConnectionBlock;
@@ -29,7 +29,7 @@ public class ItemPipeConnectionBlock extends ExtractablePipeConnectionBlock {
 
     @Override
     public TriFunction<Level, BlockPos, Direction, Boolean> apiValidationFunction() {
-        return ((level, pos, direction) -> level.getCapability(Capabilities.Item.BLOCK, pos, direction) != null);
+        return ((level, pos, direction) -> Capabilities.Item.BLOCK.getCapability(level, pos, direction) != null);
     }
 
     @Nullable

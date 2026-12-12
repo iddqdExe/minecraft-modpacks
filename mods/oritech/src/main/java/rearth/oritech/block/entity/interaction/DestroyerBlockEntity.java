@@ -1,6 +1,8 @@
 package rearth.oritech.block.entity.interaction;
 
-import com.mojang.authlib.GameProfile;
+
+
+import net.minecraft.world.level.block.BonemealSource;import rearth.oritech.port.mc.LevelHelper;import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.component.DataComponents;
@@ -11,7 +13,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Tuple;
+import rearth.oritech.port.mc.Tuple;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
@@ -28,10 +30,10 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.fabricmc.fabric.api.entity.FakePlayer;
+import rearth.oritech.port.neo.network.handling.IPayloadContext;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.networking.SyncField;
@@ -160,7 +162,7 @@ public class DestroyerBlockEntity extends MultiblockFrameInteractionEntity {
         if (!hasCropFilterAddon) return true;
 
         var targetBlock = targetState.getBlock();
-        var crop = targetBlock.builtInRegistryHolder().getData(DataMapContent.DESTROYER_CROP_HEIGHT);
+        var crop = DataMapContent.DESTROYER_CROP_HEIGHT.get(targetBlock.builtInRegistryHolder());
         if (crop == null) return !isImmatureCrop(targetState, level, targetPosition);
 
         var requiredState = crop.state();
@@ -174,7 +176,7 @@ public class DestroyerBlockEntity extends MultiblockFrameInteractionEntity {
 
     private Player getDestroyerPlayerEntity() {
         if (destroyerPlayerEntity == null && level instanceof ServerLevel serverLevel) {
-            destroyerPlayerEntity = new FakePlayer(serverLevel, new GameProfile(UUID.randomUUID(), "oritech_destroyer"));
+            destroyerPlayerEntity = FakePlayer.get(serverLevel, new GameProfile(UUID.randomUUID(), "oritech_destroyer"));
         }
 
         return destroyerPlayerEntity;
@@ -186,7 +188,7 @@ public class DestroyerBlockEntity extends MultiblockFrameInteractionEntity {
 
     public static boolean isImmatureCrop(BlockState targetState, LevelReader reader, BlockPos targetPos) {
         var targetBlock = targetState.getBlock();
-        return (targetBlock instanceof BonemealableBlock cropBlock && cropBlock.isValidBonemealTarget(reader, targetPos, targetState))
+        return (targetBlock instanceof BonemealableBlock cropBlock && cropBlock.isValidBonemealTarget(reader, targetPos, targetState, BonemealSource.INTERACTION))
                 // some crops arent bonemealable but still growing
                 || (targetBlock instanceof NetherWartBlock && targetState.getValue(NetherWartBlock.AGE) < NetherWartBlock.MAX_AGE)
                 || (targetBlock instanceof TorchflowerCropBlock && targetState.getValue(TorchflowerCropBlock.AGE) < TorchflowerCropBlock.MAX_AGE);
@@ -243,7 +245,7 @@ public class DestroyerBlockEntity extends MultiblockFrameInteractionEntity {
 
         var bottom = targetPosition;
         if (harvestWholeCrop && range == 1 && hasCropFilterAddon
-                && targetBlock.builtInRegistryHolder().getData(DataMapContent.DESTROYER_CROP_HEIGHT) != null) {
+                && DataMapContent.DESTROYER_CROP_HEIGHT.get(targetBlock.builtInRegistryHolder()) != null) {
             while (level.getBlockState(bottom.below()).is(targetBlock)) {
                 bottom = bottom.below();
             }
@@ -302,7 +304,7 @@ public class DestroyerBlockEntity extends MultiblockFrameInteractionEntity {
             }
         }
         previousStates.forEach((pos, state) -> {
-            level.markAndNotifyBlock(pos, level.getChunkAt(pos), state, level.getBlockState(pos), Block.UPDATE_ALL, Block.UPDATE_LIMIT);
+            LevelHelper.markAndNotifyBlock(level, pos, state, level.getBlockState(pos), Block.UPDATE_ALL, Block.UPDATE_LIMIT);
             level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(state));
             level.playSound(null, pos, state.getSoundType().getBreakSound(), SoundSource.BLOCKS, 1f, 1f);
             level.gameEvent(GameEvent.BLOCK_DESTROY, pos, GameEvent.Context.of(state));

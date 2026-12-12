@@ -1,5 +1,7 @@
 package rearth.oritech.block.blocks.storage;
 
+
+import rearth.oritech.port.neo.common.extensions.IPlayerExtension;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentGetter;
@@ -119,7 +121,7 @@ public class PortableEnergyStorageBlock extends Block implements PaintableBlock,
 
             machineEntity.initAddons();
 
-            player.openMenu((MenuProvider) level.getBlockEntity(pos), pos);
+            IPlayerExtension.openMenu(player, (MenuProvider) level.getBlockEntity(pos), pos);
 
         }
 
@@ -140,7 +142,7 @@ public class PortableEnergyStorageBlock extends Block implements PaintableBlock,
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         return getStackWithData(level, pos);
     }
 
@@ -162,7 +164,7 @@ public class PortableEnergyStorageBlock extends Block implements PaintableBlock,
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack itemStack) {
         super.setPlacedBy(level, pos, state, placer, itemStack);
 
-        var storedEnergyInStack = itemStack.getOrDefault(ComponentContent.ENERGY, 0);
+        var storedEnergyInStack = itemStack.getOrDefault(ComponentContent.ENERGY.get(), 0);
 
         if (storedEnergyInStack > 0) {
             var storageEntity = (ExpandableEnergyStorageBlockEntity) level.getBlockEntity(pos);

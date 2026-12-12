@@ -29,7 +29,7 @@ public class AddonBlockEntity extends BlockEntity implements MachineAddonProvide
         if (controllerOffset.equals(newOffset)) return;
 
         if (level instanceof ServerLevel serverLevel)
-            serverLevel.invalidateCapabilities(pos);
+            // Порт: invalidateCapabilities не нужен — поиск API Fabric спрашивает поставщика при каждом обращении
 
         controllerOffset = newOffset;
         setChanged();

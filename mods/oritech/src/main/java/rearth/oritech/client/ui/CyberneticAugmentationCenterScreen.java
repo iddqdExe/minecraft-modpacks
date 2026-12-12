@@ -1,6 +1,7 @@
 package rearth.oritech.client.ui;
 
-import com.mojang.blaze3d.pipeline.RenderPipeline;
+
+import net.minecraft.locale.Language;import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -9,7 +10,6 @@ import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -18,8 +18,8 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import rearth.oritech.port.neo.client.network.ClientPacketDistributor;
+import rearth.oritech.port.neo.common.crafting.SizedIngredient;
 import org.joml.Matrix3x2f;
 import org.jspecify.annotations.Nullable;
 import rearth.oritech.Oritech;
@@ -256,7 +256,7 @@ public class CyberneticAugmentationCenterScreen extends OritechWidgetScreen<Cybe
         tooltip.add(Component.translatable(augmentKey(augmentId) + ".desc").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
         for (int i = 1; i < 8; i++) {
             var key = augmentKey(augmentId) + ".desc." + i;
-            if (I18n.exists(key)) {
+            if (Language.getInstance().has(key)) {
                 tooltip.add(Component.translatable(key).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
             }
         }
@@ -362,7 +362,7 @@ public class CyberneticAugmentationCenterScreen extends OritechWidgetScreen<Cybe
                 Component.translatable(augmentKey(id) + ".desc").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC), LabelWidget.Alignment.LEFT);
         for (int i = 1; i < 8; i++) {
             var key = augmentKey(id) + ".desc." + i;
-            if (I18n.exists(key)) {
+            if (Language.getInstance().has(key)) {
                 cursorY = addWrappedLabel(dialogChildren, panelX + 12, cursorY, contentWidth,
                         Component.translatable(key).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC), LabelWidget.Alignment.LEFT);
             }

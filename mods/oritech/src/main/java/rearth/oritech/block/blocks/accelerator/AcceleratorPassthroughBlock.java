@@ -53,8 +53,4 @@ public class AcceleratorPassthroughBlock extends HorizontalDirectionalBlock {
         return RenderShape.MODEL;
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return null;
-    }
 }

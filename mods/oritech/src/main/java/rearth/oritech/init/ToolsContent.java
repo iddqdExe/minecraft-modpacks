@@ -20,14 +20,14 @@ import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.fluid.ItemAccessFluidHandler;
+import rearth.oritech.port.neo.capabilities.Capabilities;
+import rearth.oritech.port.neo.capabilities.RegisterCapabilitiesEvent;
+import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
+import rearth.oritech.port.neo.registries.DeferredItem;
+import rearth.oritech.port.neo.registries.DeferredRegister;
+import rearth.oritech.port.neo.transfer.energy.ItemAccessEnergyHandler;
+import rearth.oritech.port.neo.transfer.fluid.FluidResource;
+import rearth.oritech.port.neo.transfer.fluid.ItemAccessFluidHandler;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.transfer.energy.EnergyProvider;
 import rearth.oritech.api.transfer.fluid.FluidProvider;
@@ -198,13 +198,14 @@ public class ToolsContent {
                             .component(DataComponents.UNBREAKABLE, Unit.INSTANCE))
     );
 
-    public static void modifyDefaultComponents(ModifyDefaultComponentsEvent event) {
+    public static void modifyDefaultComponents() {
         // AxeItem applies its own attack attributes in the constructor, replacing any range attributes
         // passed in through Item.Properties. Patch the final default components after construction instead.
-        event.modify(PROMETHIUM_AXE.get(), (components, context, item) -> components.set(
+        // Порт: DefaultItemComponentEvents Fabric вместо ModifyDefaultComponentsEvent.
+        DefaultItemComponentEvents.MODIFY.register(context -> context.modify(PROMETHIUM_AXE.get(), components -> components.set(
                 DataComponents.ATTRIBUTE_MODIFIERS,
                 PromethiumPickaxeItem.getToolAttributesWithRange(PROMETHIUM_MATERIAL, 12f, -2.1f, 2, "axe")
-        ));
+        )));
     }
 
     public static void registerItemCapabilities(RegisterCapabilitiesEvent event) {

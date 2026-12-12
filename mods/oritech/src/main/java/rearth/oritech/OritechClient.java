@@ -19,7 +19,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.ModList;
+import net.fabricmc.loader.api.FabricLoader;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.client.event.*;
@@ -27,7 +27,7 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import rearth.oritech.port.neo.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import org.jspecify.annotations.Nullable;
@@ -159,7 +159,7 @@ public final class OritechClient {
     }
 
     private void onPlayerLoggingIn(ClientPlayerNetworkEvent.LoggingIn event) {
-        if (!OritechClientConfig.showOracleIndexWarning.get() || ModList.get().isLoaded("oracle_index")) return;
+        if (!OritechClientConfig.showOracleIndexWarning.get() || FabricLoader.getInstance().isModLoaded("oracle_index")) return;
 
         event.getPlayer().sendSystemMessage(Component.translatable("message.oritech.oracle_index_missing"));
         OritechClientConfig.showOracleIndexWarning.set(false);

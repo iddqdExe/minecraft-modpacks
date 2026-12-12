@@ -1,6 +1,7 @@
 package rearth.oritech.block.behavior;
 
-import net.minecraft.world.damagesource.DamageTypes;
+
+import net.minecraft.world.entity.EntityTypes;import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -8,9 +9,9 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.capabilities.Capabilities;
+import rearth.oritech.port.neo.transfer.access.ItemAccess;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import rearth.oritech.block.blocks.interaction.EndericLaserBlock;
 import rearth.oritech.block.entity.interaction.EndericLaserBlockEntity;
 
@@ -49,7 +50,7 @@ public class EndericLaserEntityBehavior {
 
                 if (stack.isEmpty()) return false;
 
-                var candidate = stack.getCapability(Capabilities.Energy.ITEM, ItemAccess.forStack(stack));
+                var candidate = Capabilities.Energy.ITEM.getCapability(stack, ItemAccess.forStack(stack));
                 if (candidate != null) {
                     int amount;
                     try (var transaction = Transaction.openRoot()) {
@@ -62,7 +63,7 @@ public class EndericLaserEntityBehavior {
                 return false;
             }
         };
-        EndericLaserBlock.registerEntityBehavior(EntityType.PLAYER, transferPowerBehavior);
+        EndericLaserBlock.registerEntityBehavior(EntityTypes.PLAYER, transferPowerBehavior);
 
         chargeEntityBehavior = new EndericLaserEntityBehavior() {
             @Override
@@ -73,6 +74,6 @@ public class EndericLaserEntityBehavior {
                 return super.fireAtEntity(level, laserEntity, entity);
             }
         };
-        EndericLaserBlock.registerEntityBehavior(EntityType.CREEPER, chargeEntityBehavior);
+        EndericLaserBlock.registerEntityBehavior(EntityTypes.CREEPER, chargeEntityBehavior);
     }
 }

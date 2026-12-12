@@ -2,7 +2,7 @@ package rearth.oritech.init.recipes;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeInput;
-import net.neoforged.neoforge.fluids.FluidStack;
+import rearth.oritech.port.neo.fluids.FluidStack;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;

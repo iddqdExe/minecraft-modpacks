@@ -3,8 +3,8 @@ package rearth.oritech.client.init;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import rearth.oritech.port.neo.common.extensions.IMenuTypeExtension;
+import rearth.oritech.port.neo.registries.DeferredRegister;
 import rearth.oritech.Oritech;
 import rearth.oritech.client.ui.*;
 

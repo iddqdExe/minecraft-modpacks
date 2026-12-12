@@ -1,5 +1,8 @@
 package rearth.oritech.item.tools;
 
+
+
+import rearth.oritech.port.mc.BlockPosHelper;import net.minecraft.world.phys.Vec3;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -52,7 +55,7 @@ public class WeedKiller extends Item {
                 for (int y = -1; y <= 1; y++) {
                     for (int z = -spreadRange; z <= spreadRange; z++) {
 
-                        var target = new BlockPos(candidate.offset(x, y, z));
+                        var target = BlockPosHelper.of(candidate.offset(x, y, z));
 
                         if (visited.contains(target)) continue;
                         var distance = target.distManhattan(startPos);
@@ -61,7 +64,7 @@ public class WeedKiller extends Item {
                             open.add(target);
                             level.setBlockAndUpdate(target, Blocks.AIR.defaultBlockState());
 
-                            ParticleContent.WeedKiller(level, candidate.getCenter(), target.getCenter());
+                            ParticleContent.WeedKiller(level, Vec3.atCenterOf(candidate), Vec3.atCenterOf(target));
 
                             try {
                                 Thread.sleep(50);

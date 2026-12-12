@@ -56,7 +56,7 @@ public class SpawnerControllerRenderer implements BlockEntityRenderer<SpawnerCon
 
             matrices.pushPose();
             matrices.translate(0, -Math.round(state.renderedEntity.getBbHeight() + 0.4f), 0);
-            matrices.mulPose(Axis.YP.rotationDegrees(45));
+            matrices.rotate(Axis.YP.rotationDegrees(45));
 
             var dispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
             var renderer = dispatcher.getRenderer(state.renderedEntity);
@@ -84,7 +84,7 @@ public class SpawnerControllerRenderer implements BlockEntityRenderer<SpawnerCon
 
     @Override
     public AABB getRenderBoundingBox(SpawnerControllerBlockEntity blockEntity) {
-        return AABB.ofSize(blockEntity.getBlockPos().getCenter(), 6, 8, 6);
+        return AABB.ofSize(Vec3.atCenterOf(blockEntity.getBlockPos()), 6, 8, 6);
     }
 
     public static class SpawnerRenderState extends BlockEntityRenderState {

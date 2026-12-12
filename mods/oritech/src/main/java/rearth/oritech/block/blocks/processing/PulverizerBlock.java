@@ -1,5 +1,7 @@
 package rearth.oritech.block.blocks.processing;
 
+
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -27,7 +29,7 @@ public class PulverizerBlock extends UpgradableMachineBlock implements EntityBlo
     public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
 
         if (!level.isClientSide() && entity instanceof LivingEntity livingEntity) {
-            var targetPos = pos.getCenter().add(0, 0.5f, 0);
+            var targetPos = Vec3.atCenterOf(pos).add(0, 0.5f, 0);
             var entityDist = entity.distanceToSqr(targetPos);
             if (entityDist > 0.7) return;
             var isWorking = level.getBlockEntity(pos, BlockEntitiesContent.PULVERIZER.get()).get().progress.get() > 0;

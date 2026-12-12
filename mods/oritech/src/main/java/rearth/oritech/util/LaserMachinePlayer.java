@@ -2,11 +2,16 @@ package rearth.oritech.util;
 
 import com.mojang.authlib.GameProfile;
 import net.minecraft.server.level.ServerLevel;
-import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
-import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.fabricmc.fabric.api.entity.FakePlayer;
+import java.util.ArrayList;
+import java.util.IdentityHashMap;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import rearth.oritech.api.transfer.item.SimpleInventoryStorage;
 
 public final class LaserMachinePlayer extends FakePlayer {
@@ -18,27 +23,32 @@ public final class LaserMachinePlayer extends FakePlayer {
         this.targetInventory = targetInventory;
     }
 
-    public static void collectDrops(LivingDropsEvent event) {
-        if (!(event.getSource().getEntity() instanceof LaserMachinePlayer player)) return;
+    // Порт: в Fabric нет LivingDropsEvent/LivingExperienceDropEvent. Миксины LivingEntityDropsMixin и
+    // EntitySpawnAtLocationMixin собирают добычу жертвы лазера сюда, а опыт не выпадает.
+    private static final Map<Entity, List<ItemStack>> CAPTURED = new IdentityHashMap<>();
 
-        try (var transaction = Transaction.openRoot()) {
-            long inserted = 0;
-
-            for (var drop : event.getDrops()) {
-                var stack = drop.getItem();
-                inserted += player.targetInventory.insert(ItemResource.of(stack), stack.getCount(), transaction);
-            }
-
-            if (inserted > 0) transaction.commit();
-        }
-
-        // Match block-harvesting behavior: anything that does not fit is discarded.
-        event.getDrops().clear();
+    public static void startCapture(LivingEntity victim) {
+        CAPTURED.put(victim, new ArrayList<>());
     }
 
-    public static void suppressExperienceDrops(LivingExperienceDropEvent event) {
-        if (event.getAttackingPlayer() instanceof LaserMachinePlayer) {
-            event.setDroppedExperience(0);
+    /** true — предмет забран в захват и в мир не выпадает. */
+    public static boolean capture(Entity source, ItemStack stack) {
+        var captured = CAPTURED.get(source);
+        if (captured == null) return false;
+        captured.add(stack.copy());
+        return true;
+    }
+
+    public static void finishCapture(LivingEntity victim, LaserMachinePlayer player) {
+        var drops = CAPTURED.remove(victim);
+        if (drops == null) return;
+        try (var transaction = Transaction.openRoot()) {
+            long inserted = 0;
+            for (var stack : drops) {
+                inserted += player.targetInventory.insert(ItemResource.of(stack), stack.getCount(), transaction);
+            }
+            if (inserted > 0) transaction.commit();
         }
+        // Match block-harvesting behavior: anything that does not fit is discarded.
     }
 }

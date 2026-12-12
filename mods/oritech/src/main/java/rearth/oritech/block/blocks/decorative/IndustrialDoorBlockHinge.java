@@ -84,8 +84,4 @@ public class IndustrialDoorBlockHinge extends HorizontalDirectionalBlock {
         return RenderShape.INVISIBLE;
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return null;
-    }
 }

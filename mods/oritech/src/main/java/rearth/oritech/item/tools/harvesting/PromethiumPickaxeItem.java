@@ -1,6 +1,7 @@
 package rearth.oritech.item.tools.harvesting;
 
-import com.geckolib.animatable.GeoItem;
+
+import net.fabricmc.fabric.api.item.v1.EnchantingContext;import com.geckolib.animatable.GeoItem;
 import com.geckolib.animatable.SingletonGeoAnimatable;
 import com.geckolib.animatable.client.GeoRenderProvider;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -69,8 +70,8 @@ public class PromethiumPickaxeItem extends Item implements GeoItem {
     }
 
     @Override
-    public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
-        return !enchantment.is(Enchantments.UNBREAKING) && super.supportsEnchantment(stack, enchantment);
+    public boolean canBeEnchantedWith(ItemStack stack, Holder<Enchantment> enchantment, EnchantingContext context) {
+        return !enchantment.is(Enchantments.UNBREAKING) && super.canBeEnchantedWith(stack, enchantment, context);
     }
 
     @Override
@@ -114,7 +115,7 @@ public class PromethiumPickaxeItem extends Item implements GeoItem {
 
     public static List<BlockPos> getOffsetBlocks(LevelAccessor level, Player player, BlockPos pos) {
         var handStack = player.getMainHandItem();
-        if (!handStack.is(ToolsContent.PROMETHIUM_PICKAXE)) return List.of();
+        if (!handStack.is(ToolsContent.PROMETHIUM_PICKAXE.get())) return List.of();
 
         if (isAreaEnabled(handStack) && !player.isShiftKeyDown()) {
             var breakBlocks = new ArrayList<BlockPos>();
@@ -158,7 +159,7 @@ public class PromethiumPickaxeItem extends Item implements GeoItem {
         if (PermissionHelpers.CHECKING_OFFSET_BREAK_PERMISSION.get()) return;
 
         var handStack = player.getMainHandItem();
-        if (!handStack.is(ToolsContent.PROMETHIUM_PICKAXE)) return;
+        if (!handStack.is(ToolsContent.PROMETHIUM_PICKAXE.get())) return;
 
         // break additional blocks in preMine (Block.onBreak) instead of postMine (Block.onBroken)
         // so that the block still exists when determining which face of the block the player was looking at
@@ -181,7 +182,7 @@ public class PromethiumPickaxeItem extends Item implements GeoItem {
             // do silk touch
             var registry = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
             var registryEntry = registry.getOrThrow(Enchantments.SILK_TOUCH);
-            var hasExistingSilkTouch = handStack.getTagEnchantments().getLevel(registryEntry) > 0;
+            var hasExistingSilkTouch = handStack.getEnchantments().getLevel(registryEntry) > 0;
 
             if (!hasExistingSilkTouch) {
                 handStack.enchant(registryEntry, 1);

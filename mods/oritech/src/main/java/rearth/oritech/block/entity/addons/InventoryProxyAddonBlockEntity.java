@@ -1,5 +1,7 @@
 package rearth.oritech.block.entity.addons;
 
+
+import rearth.oritech.port.neo.common.extensions.IMenuProviderExtension;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -12,11 +14,11 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import rearth.oritech.port.neo.network.handling.IPayloadContext;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.item.ItemStacksResourceHandler;
+import rearth.oritech.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.transfer.item.DelegatingInventoryStorage;
@@ -28,7 +30,7 @@ import rearth.oritech.util.MachineAddonController;
 
 import java.util.Objects;
 
-public class InventoryProxyAddonBlockEntity extends AddonBlockEntity implements ItemProvider, MenuProvider {
+public class InventoryProxyAddonBlockEntity extends AddonBlockEntity implements IMenuProviderExtension, ItemProvider, MenuProvider {
 
     private MachineAddonController cachedController;
     private int targetSlot = 0;

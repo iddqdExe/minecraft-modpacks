@@ -7,7 +7,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import rearth.oritech.port.neo.client.network.ClientPacketDistributor;
 import rearth.oritech.api.screen.UIComponent;
 import rearth.oritech.api.screen.widgets.ItemSlotWidget;
 import rearth.oritech.api.screen.widgets.LabelWidget;

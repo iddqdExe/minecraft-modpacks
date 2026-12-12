@@ -1,5 +1,7 @@
 package rearth.oritech.block.entity.storage;
 
+
+import rearth.oritech.port.neo.common.extensions.IMenuProviderExtension;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -16,15 +18,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.StacksResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.capabilities.BlockCapabilityCache;
+import rearth.oritech.port.neo.capabilities.Capabilities;
+import rearth.oritech.port.neo.fluids.FluidStack;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.StacksResourceHandler;
+import rearth.oritech.port.neo.transfer.access.ItemAccess;
+import rearth.oritech.port.neo.transfer.fluid.FluidResource;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.networking.NetworkedBlockEntity;
@@ -46,7 +48,7 @@ import rearth.oritech.util.ScreenProvider;
 
 import java.util.List;
 
-public class PortableTankEntity extends NetworkedBlockEntity implements FluidProvider, ItemProvider, ComparatorOutputProvider,
+public class PortableTankEntity extends NetworkedBlockEntity implements IMenuProviderExtension, FluidProvider, ItemProvider, ComparatorOutputProvider,
         ScreenProvider, MenuProvider {
 
     private int lastComparatorOutput = 0;
@@ -156,7 +158,7 @@ public class PortableTankEntity extends NetworkedBlockEntity implements FluidPro
         var inStack = inResource.toStack();
         if (inStack.getCount() > 1) return;
 
-        var candidate = inStack.getCapability(Capabilities.Fluid.ITEM, ItemAccess.forHandlerIndexStrict(inputStorage, 0));
+        var candidate = Capabilities.Fluid.ITEM.getCapability(inStack, ItemAccess.forHandlerIndexStrict(inputStorage, 0));
         if (candidate == null) return;
 
         var resource = fluidStorage.getResource(0);
@@ -189,7 +191,7 @@ public class PortableTankEntity extends NetworkedBlockEntity implements FluidPro
         var inStack = inResource.toStack();
         if (inStack.getCount() > 1) return;
 
-        var candidate = inStack.getCapability(Capabilities.Fluid.ITEM, ItemAccess.forHandlerIndexStrict(inputStorage, 1));
+        var candidate = Capabilities.Fluid.ITEM.getCapability(inStack, ItemAccess.forHandlerIndexStrict(inputStorage, 1));
         if (candidate == null) return;
 
         var resource = candidate.getResource(0);

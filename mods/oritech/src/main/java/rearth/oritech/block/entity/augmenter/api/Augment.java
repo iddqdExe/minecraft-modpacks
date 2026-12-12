@@ -22,29 +22,29 @@ public abstract class Augment {
     }
 
     public boolean isInstalled(Player player) {
-        var data = player.getData(AttachmentContent.ACTIVE_AUGMENTS);
+        var data = player.getAttachedOrCreate(AttachmentContent.ACTIVE_AUGMENTS);
         var state = data.getOrDefault(id, AugmentState.NOT_INSTALLED);
         return !state.equals(AugmentState.NOT_INSTALLED);
     }
 
     public void installToPlayer(Player player) {
-        var data = new HashMap<>(player.getData(AttachmentContent.ACTIVE_AUGMENTS));
+        var data = new HashMap<>(player.getAttachedOrCreate(AttachmentContent.ACTIVE_AUGMENTS));
         data.put(id, AugmentState.ENABLED);
-        player.setData(AttachmentContent.ACTIVE_AUGMENTS, data);
+        player.setAttached(AttachmentContent.ACTIVE_AUGMENTS, data);
 
         activate(player);
     }
 
     public void removeFromPlayer(Player player) {
-        var data = new HashMap<>(player.getData(AttachmentContent.ACTIVE_AUGMENTS));
+        var data = new HashMap<>(player.getAttachedOrCreate(AttachmentContent.ACTIVE_AUGMENTS));
         data.put(id, AugmentState.NOT_INSTALLED);
-        player.setData(AttachmentContent.ACTIVE_AUGMENTS, data);
+        player.setAttached(AttachmentContent.ACTIVE_AUGMENTS, data);
 
         deactivate(player);
     }
 
     public boolean isEnabled(Player player) {
-        var data = player.getData(AttachmentContent.ACTIVE_AUGMENTS);
+        var data = player.getAttachedOrCreate(AttachmentContent.ACTIVE_AUGMENTS);
         return isEnabled(data);
     }
 
@@ -54,7 +54,7 @@ public abstract class Augment {
     }
 
     public void toggle(Player player) {
-        var data = new HashMap<>(player.getData(AttachmentContent.ACTIVE_AUGMENTS));
+        var data = new HashMap<>(player.getAttachedOrCreate(AttachmentContent.ACTIVE_AUGMENTS));
         var state = data.getOrDefault(id, AugmentState.NOT_INSTALLED);
         if (state.equals(AugmentState.ENABLED)) {
             state = AugmentState.DISABLED;
@@ -64,7 +64,7 @@ public abstract class Augment {
             activate(player);
         }
         data.put(id, state);
-        player.setData(AttachmentContent.ACTIVE_AUGMENTS, data);
+        player.setAttached(AttachmentContent.ACTIVE_AUGMENTS, data);
     }
 
     // this is called once when the augment is installed / enabled

@@ -5,7 +5,7 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Tuple;
+import rearth.oritech.port.mc.Tuple;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import rearth.oritech.api.networking.SyncField;
 import rearth.oritech.api.networking.SyncType;
 import rearth.oritech.block.base.entity.MultiblockMachineEntity;
@@ -121,7 +121,7 @@ public class FragmentForgeBlockEntity extends MultiblockMachineEntity {
                     result.add(item);
                 } else {
                     var newCount = item.count() * 2;
-                    var newItem = new ItemStackTemplate(item.item(), newCount);
+                    var newItem = item.withCount(newCount);
                     result.add(newItem);
                 }
             }

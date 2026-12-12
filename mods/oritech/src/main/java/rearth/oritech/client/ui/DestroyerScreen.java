@@ -2,7 +2,7 @@ package rearth.oritech.client.ui;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import rearth.oritech.port.neo.client.network.ClientPacketDistributor;
 import rearth.oritech.api.screen.data.DisplayDataSource;
 import rearth.oritech.api.screen.data.EnergyDisplayWidget;
 import rearth.oritech.api.screen.widgets.ToggleWidget;

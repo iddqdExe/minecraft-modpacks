@@ -1,5 +1,7 @@
 package rearth.oritech.block.entity.reactor;
 
+
+import net.minecraft.world.phys.Vec3;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,10 +20,10 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import rearth.oritech.port.neo.network.PacketDistributor;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.api.networking.NetworkManager;
 import rearth.oritech.api.networking.SyncField;
@@ -104,7 +106,7 @@ public class ReactorCoolantAbsorberPortEntity extends BlockEntity implements Men
 
             if (level.getGameTime() % 5 == 0)
                 if (level instanceof ServerLevel sl) {
-                    var c = worldPosition.getCenter().add(0, 0.5, 0);
+                    var c = Vec3.atCenterOf(worldPosition).add(0, 0.5, 0);
                     ParticleContent.sendParticles(sl, ParticleTypes.SNOWFLAKE, c.x, c.y, c.z, 1, 1.2, 1.2, 1.2, 0);
                 }
         }
@@ -113,7 +115,7 @@ public class ReactorCoolantAbsorberPortEntity extends BlockEntity implements Men
 
     private void onFuelConsumed() {
         if (level instanceof ServerLevel sl) {
-            var c = worldPosition.getCenter().add(0, 0.5, 0);
+            var c = Vec3.atCenterOf(worldPosition).add(0, 0.5, 0);
             ParticleContent.sendParticles(sl, ParticleTypes.SNOWFLAKE, c.x, c.y, c.z, 15, 1.2, 1.2, 1.2, 0);
         }
     }

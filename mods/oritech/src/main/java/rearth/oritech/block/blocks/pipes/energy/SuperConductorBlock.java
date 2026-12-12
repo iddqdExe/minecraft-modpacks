@@ -16,7 +16,7 @@ import net.minecraft.world.level.saveddata.SavedDataType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.Capabilities;
+import rearth.oritech.port.neo.capabilities.Capabilities;
 import org.apache.commons.lang3.function.TriFunction;
 import rearth.oritech.block.blocks.pipes.GenericPipeBlock;
 import rearth.oritech.block.entity.pipes.GenericPipeInterfaceEntity;
@@ -36,7 +36,7 @@ public class SuperConductorBlock extends GenericPipeBlock {
 
     @Override
     public TriFunction<Level, BlockPos, Direction, Boolean> apiValidationFunction() {
-        return ((level, pos, direction) -> level.getCapability(Capabilities.Energy.BLOCK, pos, direction) != null);
+        return ((level, pos, direction) -> Capabilities.Energy.BLOCK.getCapability(level, pos, direction) != null);
     }
 
     @Override

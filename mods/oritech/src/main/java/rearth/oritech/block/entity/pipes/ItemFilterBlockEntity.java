@@ -1,6 +1,7 @@
 package rearth.oritech.block.entity.pipes;
 
-import dev.ftb.mods.ftbfiltersystem.api.FTBFilterSystemAPI;
+
+import rearth.oritech.port.neo.common.extensions.IMenuProviderExtension;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -19,13 +20,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import rearth.oritech.port.neo.capabilities.BlockCapabilityCache;
+import rearth.oritech.port.neo.capabilities.Capabilities;
+import rearth.oritech.port.neo.network.handling.IPayloadContext;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.networking.NetworkedBlockEntity;
@@ -41,7 +41,7 @@ import java.util.Map;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 
-public class ItemFilterBlockEntity extends NetworkedBlockEntity implements ItemProvider, MenuProvider {
+public class ItemFilterBlockEntity extends NetworkedBlockEntity implements IMenuProviderExtension, ItemProvider, MenuProvider {
 
     public final DelegatingFilterInventory inventory = new DelegatingFilterInventory(this::getBackingStorage, null);
     private BlockCapabilityCache<ResourceHandler<ItemResource>, Direction> lookupCache;
@@ -208,16 +208,7 @@ public class ItemFilterBlockEntity extends NetworkedBlockEntity implements ItemP
 
             for (var filterItem : filterSettings.items.values()) {
 
-                if (ModList.get().isLoaded("ftbfiltersystem")) {
-                    var filterApi = FTBFilterSystemAPI.api();
-                    if (filterApi.isFilterItem(filterItem)) {
-                        if (filterApi.doesFilterMatch(filterItem, stack, getLevel().registryAccess())) {
-                            matchesFilterItems = true;
-                            break;
-                        }
-                        continue;
-                    }
-                }
+                // Порт: совместимость с FTB Filter System убрана — сборки под Fabric 26.3 у него нет.
 
                 var matchesType = stack.getItem().equals(filterItem.getItem());
                 if (!matchesType) continue;

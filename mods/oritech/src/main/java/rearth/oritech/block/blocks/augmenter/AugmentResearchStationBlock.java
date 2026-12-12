@@ -57,10 +57,6 @@ public class AugmentResearchStationBlock extends DirectionalBlock implements Ent
         return RenderShape.MODEL;
     }
 
-    @Override
-    protected MapCodec<? extends DirectionalBlock> codec() {
-        return null;
-    }
 
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {

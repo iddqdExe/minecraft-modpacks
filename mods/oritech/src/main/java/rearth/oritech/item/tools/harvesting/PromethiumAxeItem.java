@@ -1,6 +1,8 @@
 package rearth.oritech.item.tools.harvesting;
 
-import com.geckolib.animatable.GeoItem;
+
+
+import net.minecraft.world.item.Item;import net.fabricmc.fabric.api.item.v1.EnchantingContext;import com.geckolib.animatable.GeoItem;
 import com.geckolib.animatable.client.GeoRenderProvider;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
@@ -33,7 +35,8 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.function.Consumer;
 
-public class PromethiumAxeItem extends AxeItem implements GeoItem {
+// Порт: в 26.3 нет AxeItem — топор задаётся свойствами Item.Properties.axe(...)
+public class PromethiumAxeItem extends Item implements GeoItem {
 
     public record PendingBlock(Level level, BlockPos pos, ItemStack tool) {
     }
@@ -43,23 +46,15 @@ public class PromethiumAxeItem extends AxeItem implements GeoItem {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     public PromethiumAxeItem(ToolMaterial material, float attackDamageBaseline, float attackSpeedBaseline, Item.Properties properties) {
-        super(material, attackDamageBaseline, attackSpeedBaseline, properties);
+        super(properties.axe(material, attackDamageBaseline, attackSpeedBaseline));
     }
 
     @Override
-    public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
-        return !enchantment.is(Enchantments.UNBREAKING) && super.supportsEnchantment(stack, enchantment);
+    public boolean canBeEnchantedWith(ItemStack stack, Holder<Enchantment> enchantment, EnchantingContext context) {
+        return !enchantment.is(Enchantments.UNBREAKING) && super.canBeEnchantedWith(stack, enchantment, context);
     }
 
-    @Override
-    public boolean isCombineRepairable(ItemStack stack) {
-        return false;
-    }
 
-    @Override
-    public boolean isDamageable(ItemStack stack) {
-        return false;
-    }
 
     @Override
     public boolean mineBlock(ItemStack stack, Level level, BlockState state, BlockPos pos, LivingEntity miner) {

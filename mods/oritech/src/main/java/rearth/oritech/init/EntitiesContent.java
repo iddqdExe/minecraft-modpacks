@@ -4,7 +4,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import rearth.oritech.port.neo.registries.DeferredRegister;
 import rearth.oritech.Oritech;
 import rearth.oritech.util.PortalEntity;
 

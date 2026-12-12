@@ -6,12 +6,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.capabilities.BlockCapabilityCache;
+import rearth.oritech.port.neo.capabilities.Capabilities;
+import rearth.oritech.port.neo.fluids.FluidType;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.fluid.FluidResource;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import rearth.oritech.Oritech;
 import rearth.oritech.block.blocks.pipes.ExtractablePipeConnectionBlock;
 import rearth.oritech.block.blocks.pipes.fluid.FluidPipeBlock;
@@ -82,7 +82,7 @@ public class FluidPipeInterfaceEntity extends ExtractablePipeInterfaceEntity {
             if (sourceBlock.is(BlockTags.CAULDRONS))
                 transferAmount = FluidType.BUCKET_VOLUME;
 
-            var sourceContainer = level.getCapability(Capabilities.Fluid.BLOCK, sourcePos, sourceBlock, null, accessDirection);
+            var sourceContainer = Capabilities.Fluid.BLOCK.getCapability(level, sourcePos, sourceBlock, null, accessDirection);
             if (sourceContainer == null) continue;
 
             // one transaction per machine that is being extracted from

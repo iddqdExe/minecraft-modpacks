@@ -122,7 +122,7 @@ public abstract class GenericPipeConnectionBlock extends GenericPipeBlock implem
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         return new ItemStack(getNormalBlock().getBlock());
     }
 }

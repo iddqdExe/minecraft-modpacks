@@ -14,8 +14,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.connection.ConnectionType;
+import rearth.oritech.port.neo.network.PacketDistributor;
 import rearth.oritech.Oritech;
 
 // important: when implementing this class and the block has a GUI, make sure to call `this.sendUpdate(SyncType.GUI_OPEN);` in the `writeClientSideData()` method.
@@ -98,7 +97,7 @@ public abstract class NetworkedBlockEntity extends BlockEntity implements BlockE
 
         preNetworkUpdate(type);
 
-        var usedBuf = new RegistryFriendlyByteBuf(Unpooled.buffer(), level.registryAccess(), ConnectionType.NEOFORGE);
+        var usedBuf = new RegistryFriendlyByteBuf(Unpooled.buffer(), level.registryAccess());
         var fieldCount = NetworkManager.encodeFields(this, type, usedBuf, level);
         if (fieldCount == 0) return;
 
@@ -115,7 +114,7 @@ public abstract class NetworkedBlockEntity extends BlockEntity implements BlockE
 
         preNetworkUpdate(type);
 
-        var usedBuf = new RegistryFriendlyByteBuf(Unpooled.buffer(), level.registryAccess(), ConnectionType.NEOFORGE);
+        var usedBuf = new RegistryFriendlyByteBuf(Unpooled.buffer(), level.registryAccess());
         var fieldCount = NetworkManager.encodeFields(this, type, usedBuf, level);
         if (fieldCount == 0) return;
 

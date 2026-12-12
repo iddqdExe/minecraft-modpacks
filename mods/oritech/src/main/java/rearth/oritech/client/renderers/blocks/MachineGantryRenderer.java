@@ -152,7 +152,7 @@ public class MachineGantryRenderer implements BlockEntityRenderer<FrameInteracti
         if (state.hasToolhead) {
             matrices.pushPose();
             matrices.translate(state.targetOffset.x() + 0.4, state.targetOffset.y(), state.targetOffset.z() + 0.4);
-            matrices.mulPose(Axis.YP.rotationDegrees(30));
+            matrices.rotate(Axis.YP.rotationDegrees(30));
             state.toolheadState.submit(matrices, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
             matrices.popPose();
         }

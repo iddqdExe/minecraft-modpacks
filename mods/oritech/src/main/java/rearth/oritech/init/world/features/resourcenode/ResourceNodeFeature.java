@@ -1,23 +1,45 @@
 package rearth.oritech.init.world.features.resourcenode;
 
-import com.mojang.serialization.Codec;
+
+
+
+
+
+import rearth.oritech.port.mc.BlockPosHelper;import net.minecraft.world.level.chunk.ChunkGenerator;import net.minecraft.world.level.WorldGenLevel;import net.minecraft.util.RandomSource;import com.mojang.serialization.MapCodec;import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.synth.ImprovedNoise;
+import rearth.oritech.port.mc.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.synth.PerlinNoise;
 import rearth.oritech.Oritech;
 import rearth.oritech.config.OritechConfig;
 
-public class ResourceNodeFeature extends Feature<ResourceNodeFeatureConfig> {
+// Порт: в 26.3 фича — сама запись с кодеком (configured_feature слиты с feature); логика размещения прежняя.
+public final class ResourceNodeFeature implements Feature {
+    public static final MapCodec<ResourceNodeFeature> CODEC = ResourceNodeFeatureConfig.CODEC.xmap(ResourceNodeFeature::new, ResourceNodeFeature::config);
 
-    public ResourceNodeFeature(Codec<ResourceNodeFeatureConfig> configCodec) {
-        super(configCodec);
+    private final ResourceNodeFeatureConfig config;
+
+    public ResourceNodeFeature(ResourceNodeFeatureConfig config) {
+        this.config = config;
+    }
+
+    public ResourceNodeFeatureConfig config() {
+        return config;
     }
 
     @Override
+    public MapCodec<ResourceNodeFeature> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+        return place(new FeaturePlaceContext<>(level, chunkGenerator, random, origin, config));
+    }
+
     public boolean place(FeaturePlaceContext<ResourceNodeFeatureConfig> context) {
 
         var level = context.level();
@@ -26,7 +48,7 @@ public class ResourceNodeFeature extends Feature<ResourceNodeFeatureConfig> {
         if (level.isClientSide()) return false;
 
         var solidBlockFound = false;
-        var testPos = new BlockPos(origin);
+        var testPos = BlockPosHelper.of(origin);
         var deepNodePos = testPos;
         var boulderPos = testPos;
 
@@ -66,15 +88,15 @@ public class ResourceNodeFeature extends Feature<ResourceNodeFeatureConfig> {
         var overlayBlock = BuiltInRegistries.BLOCK.get(context.config().overlayBlock()).get().value().defaultBlockState();
         var overlayHeight = context.config().overlayHeight();
 
-        var noise = new ImprovedNoise(random);
+        var noise = new PerlinNoise(random);
 
         // the bottom of the "bowl" should start below the top layer of bedrock
         BlockPos centerPos = startPos.above(radius - 2);
 
-        for (BlockPos pos : BlockPos.withinManhattan(centerPos, radius, radius, radius)) {
+        for (BlockPos pos : BlockPosHelper.withinManhattan(centerPos, radius, radius, radius)) {
             // skip anything outside the radius, or outside the vertical cutoff
-            if (Math.sqrt(pos.distSqr(centerPos)) + noise.noise(pos.getX(), pos.getY(), pos.getZ()) > radius
-                    || pos.getY() >= startPos.getY() + overlayHeight + 3 + noise.noise(pos.getX(), pos.getY() + 2, pos.getZ()))
+            if (Math.sqrt(pos.distSqr(centerPos)) + noise.get(pos.getX(), pos.getY(), pos.getZ()) > radius
+                    || pos.getY() >= startPos.getY() + overlayHeight + 3 + noise.get(pos.getX(), pos.getY() + 2, pos.getZ()))
                 continue;
             // randomly replace some blocks below bedrock level with resource nodes
             if (pos.getY() <= startPos.getY() + 1 && random.nextDouble() <= context.config().nodeOreChance()) {
@@ -96,10 +118,10 @@ public class ResourceNodeFeature extends Feature<ResourceNodeFeatureConfig> {
         var radius = context.config().boulderRadius();
         var movedCenter = startPos.relative(Axis.getRandom(random), random.nextIntBetweenInclusive(0, radius - 1));
         var orePool = new WeightedBlockPool(context.config().boulderOres());
-        var noise = new ImprovedNoise(random);
+        var noise = new PerlinNoise(random);
 
-        for (BlockPos pos : BlockPos.withinManhattan(movedCenter, radius, radius, radius)) {
-            if (Math.sqrt(pos.distSqr(movedCenter)) > radius + noise.noise(pos.getX(), pos.getY(), pos.getZ()))
+        for (BlockPos pos : BlockPosHelper.withinManhattan(movedCenter, radius, radius, radius)) {
+            if (Math.sqrt(pos.distSqr(movedCenter)) > radius + noise.get(pos.getX(), pos.getY(), pos.getZ()))
                 continue;
             level.setBlock(pos, orePool.getRandom(random), 0x10);
         }

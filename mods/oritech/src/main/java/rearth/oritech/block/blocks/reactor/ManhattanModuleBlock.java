@@ -1,5 +1,7 @@
 package rearth.oritech.block.blocks.reactor;
 
+
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentGetter;
@@ -66,7 +68,7 @@ public class ManhattanModuleBlock extends Block implements TooltipProvider {
         if (!level.isClientSide()) {
 
             if (OritechConfig.boringManhattanModules.get()) {
-                var center = pos.getCenter();
+                var center = Vec3.atCenterOf(pos);
                 level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
                 level.explode(null, center.x, center.y, center.z, 3, true, Level.ExplosionInteraction.TNT);
                 level.playSound(null, pos.getX(), pos.getY(), pos.getZ(), SoundEvents.LAVA_POP, SoundSource.BLOCKS, 1.0F, 1.0F);

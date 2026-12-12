@@ -1,6 +1,7 @@
 package rearth.oritech.block.entity.interaction;
 
-import net.minecraft.core.BlockPos;
+
+import net.minecraft.world.level.block.BonemealSource;import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.particles.ParticleTypes;
@@ -17,11 +18,11 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import rearth.oritech.port.neo.fluids.FluidType;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.fluid.FluidResource;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.api.networking.SyncField;
 import rearth.oritech.api.networking.SyncType;
@@ -101,7 +102,7 @@ public class FertilizerBlockEntity extends ItemEnergyFrameInteractionBlockEntity
             var targetPosition = toolPosition.below(depth);
             var targetState = level.getBlockState(targetPosition);
             if (isDryFarmland(targetState) || (targetState.getBlock() instanceof BonemealableBlock fertilizable
-                    && fertilizable.isValidBonemealTarget(level, targetPosition, targetState))) {
+                    && fertilizable.isValidBonemealTarget(level, targetPosition, targetState, BonemealSource.INTERACTION))) {
                 return targetPosition;
             } else if (!targetState.isAir()) break; // dont scan through other blocks
         }
@@ -132,9 +133,9 @@ public class FertilizerBlockEntity extends ItemEnergyFrameInteractionBlockEntity
             level.setBlock(targetPosition, cropBlock.getStateForAge(newAge), Block.UPDATE_CLIENTS);
             fertilized = true;
         } else if (targetState.getBlock() instanceof BonemealableBlock fertilizable) {
-            fertilizable.performBonemeal((ServerLevel) level, level.getRandom(), targetPosition, targetState);
+            fertilizable.performBonemeal((ServerLevel) level, level.getRandom(), targetPosition, targetState, BonemealSource.INTERACTION);
             if (fertilizerInInventory) {
-                fertilizable.performBonemeal((ServerLevel) level, level.getRandom(), targetPosition, targetState);
+                fertilizable.performBonemeal((ServerLevel) level, level.getRandom(), targetPosition, targetState, BonemealSource.INTERACTION);
                 fertilized = true;
             }
         }

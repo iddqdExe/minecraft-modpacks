@@ -1,5 +1,9 @@
 package rearth.oritech.block.entity.interaction;
 
+
+
+import rearth.oritech.port.neo.common.extensions.IMenuProviderExtension;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -18,16 +22,16 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
-import net.neoforged.neoforge.transfer.StacksResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.capabilities.Capabilities;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.ResourceHandlerUtil;
+import rearth.oritech.port.neo.transfer.StacksResourceHandler;
+import rearth.oritech.port.neo.transfer.access.ItemAccess;
+import rearth.oritech.port.neo.transfer.energy.EnergyHandler;
+import rearth.oritech.port.neo.transfer.fluid.FluidResource;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.item.PlayerInventoryWrapper;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.api.networking.NetworkedBlockEntity;
 import rearth.oritech.api.networking.SyncField;
@@ -49,7 +53,7 @@ import rearth.oritech.client.init.ParticleContent;
 
 import java.util.List;
 
-public class EquipmentChargerBlockEntity extends NetworkedBlockEntity implements FluidProvider, EnergyProvider, ItemProvider,
+public class EquipmentChargerBlockEntity extends NetworkedBlockEntity implements IMenuProviderExtension, FluidProvider, EnergyProvider, ItemProvider,
         ScreenProvider, MenuProvider {
 
     @SyncField({SyncType.GUI_TICK, SyncType.GUI_OPEN})
@@ -87,7 +91,7 @@ public class EquipmentChargerBlockEntity extends NetworkedBlockEntity implements
         }
 
         if (fluidStorage.getAmount() != startFluid || energyStorage.energy != startEnergy) {
-            var c = pos.getCenter().add(0.1, 0.1, 0);
+            var c = Vec3.atCenterOf(pos).add(0.1, 0.1, 0);
             ParticleContent.sendParticles(serverLevel, ParticleTypes.ENCHANTED_HIT, c.x, c.y, c.z, 1, 0.6, 0.6, 0.6, 0);
         }
 
@@ -117,7 +121,7 @@ public class EquipmentChargerBlockEntity extends NetworkedBlockEntity implements
                 if (remainingEnergy <= 0 || energyStorage.energy <= 0) break;
                 if (player.getInventory().getItem(slot).isEmpty()) continue;
 
-                var itemEnergy = ItemAccess.forPlayerSlot(player, slot).getCapability(Capabilities.Energy.ITEM);
+                var itemEnergy = Capabilities.Energy.ITEM.getCapability(ItemAccess.forPlayerSlot(player, slot));
                 if (itemEnergy == null) continue;
 
                 var moved = transferEnergy(itemEnergy, remainingEnergy);
@@ -151,7 +155,7 @@ public class EquipmentChargerBlockEntity extends NetworkedBlockEntity implements
     // return true if nothing is left to charge/fill
     private boolean chargeItems() {
         var heldStack = inventory.getStacks().get(0);
-        var slotEnergyContainer = heldStack.getCapability(Capabilities.Energy.ITEM, ItemAccess.forHandlerIndexStrict(inventory, 0));
+        var slotEnergyContainer = Capabilities.Energy.ITEM.getCapability(heldStack, ItemAccess.forHandlerIndexStrict(inventory, 0));
         if (slotEnergyContainer != null) {
             transferEnergy(slotEnergyContainer, energyStorage.maxExtract);
             return slotEnergyContainer.getAmountAsLong() >= slotEnergyContainer.getCapacityAsLong();
@@ -178,7 +182,7 @@ public class EquipmentChargerBlockEntity extends NetworkedBlockEntity implements
     private boolean fillItems() {
 
         var heldStack = inventory.getStacks().get(0);
-        var slotFluidContainer = heldStack.getCapability(Capabilities.Fluid.ITEM, ItemAccess.forHandlerIndexStrict(inventory, 0));
+        var slotFluidContainer = Capabilities.Fluid.ITEM.getCapability(heldStack, ItemAccess.forHandlerIndexStrict(inventory, 0));
         if (slotFluidContainer != null) {
             try (var transaction = Transaction.openRoot()) {    // todo use ResourceHandlerUtil for more things
                 var moved = ResourceHandlerUtil.moveFirst(fluidStorage, slotFluidContainer, resource -> true, 100, transaction);

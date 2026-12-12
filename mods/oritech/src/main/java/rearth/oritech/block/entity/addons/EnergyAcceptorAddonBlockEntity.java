@@ -3,7 +3,7 @@ package rearth.oritech.block.entity.addons;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import rearth.oritech.port.neo.transfer.energy.EnergyHandler;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.api.transfer.energy.DelegatingEnergyStorage;
 import rearth.oritech.api.transfer.energy.EnergyProvider;

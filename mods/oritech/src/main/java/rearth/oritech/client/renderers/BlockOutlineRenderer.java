@@ -120,7 +120,7 @@ public class BlockOutlineRenderer {
 
         if (itemStack.getItem().equals(ItemContent.SCHRODINGERS_SAFE.get())) {
             var blockState = level.getBlockState(machinePos);
-            var isValid = BuiltInRegistries.BLOCK.wrapAsHolder(blockState.getBlock()).getData(DataMapContent.SCHRODINGERS_SAFE_SOURCE) != null;
+            var isValid = DataMapContent.SCHRODINGERS_SAFE_SOURCE.get(BuiltInRegistries.BLOCK.wrapAsHolder(blockState.getBlock())) != null;
             if (!isValid) return;
         }
 
@@ -147,7 +147,7 @@ public class BlockOutlineRenderer {
     }
 
     private static void addPromethiumPickaxeOutline(ClientLevel level, LocalPlayer player, ItemStack itemStack, BlockPos blockPos, BlockHitResult hitResult, HashSet<OutlineData> targetOutlines) {
-        if (!itemStack.is(ToolsContent.PROMETHIUM_PICKAXE)) return;
+        if (!itemStack.is(ToolsContent.PROMETHIUM_PICKAXE.get())) return;
 
         // returns in world space
         var offsetBlocks = PromethiumPickaxeItem.getOffsetBlocks(level, player, blockPos);

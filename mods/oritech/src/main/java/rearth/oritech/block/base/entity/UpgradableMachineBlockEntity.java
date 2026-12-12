@@ -1,5 +1,7 @@
 package rearth.oritech.block.base.entity;
 
+
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -13,9 +15,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.StacksResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.transfer.StacksResourceHandler;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.api.networking.NetworkedBlockEntity;
 import rearth.oritech.api.networking.SyncField;
@@ -186,7 +188,7 @@ public abstract class UpgradableMachineBlockEntity extends MachineBlockEntity im
             return;
         }
 
-        var smokePos = worldPosition.getCenter().add(0, 0.35, 0);
+        var smokePos = Vec3.atCenterOf(worldPosition).add(0, 0.35, 0);
         ParticleContent.sendParticles(serverLevel, ParticleTypes.SMOKE, smokePos.x, smokePos.y, smokePos.z, 5, 0.15, 0.1, 0.15, 0.01);
     }
 

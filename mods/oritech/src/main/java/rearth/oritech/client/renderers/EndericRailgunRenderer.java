@@ -11,7 +11,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
+import rearth.oritech.port.neo.transfer.access.ItemAccess;
 import org.jspecify.annotations.Nullable;
 import rearth.oritech.Oritech;
 import rearth.oritech.OritechClient;
@@ -57,7 +57,7 @@ public class EndericRailgunRenderer extends GeoItemRenderer<EndericRailgunItem> 
         var singleShotAge = level.getGameTime() - EndericRailgunItem.lastSingleShot;
         if (!OritechClient.laserActive && singleShotAge > 10) return;
 
-        if (!heldStack.is(ToolsContent.ENDERIC_RAILGUN)) return;
+        if (!heldStack.is(ToolsContent.ENDERIC_RAILGUN.get())) return;
         if (animatable.getStoredEnergy(heldStack, ItemAccess.forStack(heldStack)) < OritechStartupConfig.portableLaserConfig.energyPerTick.get())
             return;
 

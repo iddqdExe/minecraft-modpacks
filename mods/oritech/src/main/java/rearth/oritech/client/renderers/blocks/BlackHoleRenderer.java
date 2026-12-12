@@ -61,7 +61,7 @@ public class BlackHoleRenderer implements BlockEntityRenderer<BlackHoleBlockEnti
 
             var progress = (float) Math.pow((time + partialTicks - pulledBlock.startedAt()) / (float) pulledBlock.pullTime(), 1.3f);
             var startPos = Vec3.atLowerCornerOf(pulledBlock.from());
-            var endPos = blockEntity.getBlockPos().getCenter();
+            var endPos = Vec3.atCenterOf(blockEntity.getBlockPos());
 
             var pullOffset = endPos.subtract(startPos).scale(1 - progress);
             var pullRotation = progress * pulledBlock.pullTime() * 3;
@@ -73,10 +73,10 @@ public class BlackHoleRenderer implements BlockEntityRenderer<BlackHoleBlockEnti
             // matrix for pulled block offset
             var tempStack = new PoseStack();
             tempStack.translate(0.5, 0.5, 0.5);
-            tempStack.mulPose(Axis.YP.rotationDegrees(orbitRotation));
+            tempStack.rotate(Axis.YP.rotationDegrees(orbitRotation));
             tempStack.translate(-pullOffset.x, -pullOffset.y, -pullOffset.z);
-            tempStack.mulPose(Axis.XP.rotationDegrees(pullRotation));
-            tempStack.mulPose(Axis.ZP.rotationDegrees(pullRotation));
+            tempStack.rotate(Axis.XP.rotationDegrees(pullRotation));
+            tempStack.rotate(Axis.ZP.rotationDegrees(pullRotation));
             tempStack.scale(pullScale, pullScale, pullScale);
 
             var pulledState = new BlockModelRenderState();
@@ -119,8 +119,8 @@ public class BlackHoleRenderer implements BlockEntityRenderer<BlackHoleBlockEnti
         // inner / middle parts
         poseStack.pushPose();
         poseStack.translate(0.5f, 0.5f, 0.5f);
-        poseStack.mulPose(Axis.YP.rotationDegrees(rotationY));
-        poseStack.mulPose(Axis.XP.rotationDegrees((float) rotationX));
+        poseStack.rotate(Axis.YP.rotationDegrees(rotationY));
+        poseStack.rotate(Axis.XP.rotationDegrees((float) rotationX));
         poseStack.scale(state.growthScale, state.growthScale, state.growthScale);
         poseStack.translate(-0.5f, -0.5f, -0.5f);
 
@@ -134,8 +134,8 @@ public class BlackHoleRenderer implements BlockEntityRenderer<BlackHoleBlockEnti
         poseStack.pushPose();
         poseStack.translate(0.5f, 0.5f, 0.5f);
 
-        poseStack.mulPose(Axis.YP.rotationDegrees(state.outerRotationY));
-        poseStack.mulPose(Axis.XP.rotationDegrees((float) rotationX));
+        poseStack.rotate(Axis.YP.rotationDegrees(state.outerRotationY));
+        poseStack.rotate(Axis.XP.rotationDegrees((float) rotationX));
         poseStack.scale(state.growthScale, state.growthScale, state.growthScale);
         poseStack.translate(-0.5f, -0.5f, -0.5f);
 

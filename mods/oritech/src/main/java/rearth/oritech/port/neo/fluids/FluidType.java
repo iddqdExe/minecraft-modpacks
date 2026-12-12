@@ -100,6 +100,9 @@ public class FluidType {
         if (type != null) {
             return type;
         }
+        if (fluid instanceof BaseFlowingFluid flowing) {
+            return flowing.getFluidType();
+        }
         return BY_FLUID.computeIfAbsent(fluid, FluidType::fromFabricAttributes);
     }
 

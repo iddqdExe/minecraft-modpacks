@@ -1,5 +1,9 @@
 package rearth.oritech.block.entity.augmenter;
 
+
+
+
+import net.minecraft.world.phys.Vec3;import rearth.oritech.port.mc.BlockPosHelper;import rearth.oritech.port.neo.common.extensions.IMenuProviderExtension;
 import com.geckolib.animatable.GeoBlockEntity;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
@@ -25,13 +29,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.common.crafting.SizedIngredient;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.StacksResourceHandler;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.common.crafting.SizedIngredient;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.StacksResourceHandler;
+import rearth.oritech.port.neo.transfer.energy.EnergyHandler;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.item.PlayerInventoryWrapper;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.networking.NetworkedBlockEntity;
@@ -59,7 +63,7 @@ import rearth.oritech.util.ScreenProvider;
 
 import java.util.*;
 
-public class CyberneticAugmentationCenterEntity extends NetworkedBlockEntity implements MultiblockMachineController, GeoBlockEntity,
+public class CyberneticAugmentationCenterEntity extends NetworkedBlockEntity implements IMenuProviderExtension, MultiblockMachineController, GeoBlockEntity,
         MenuProvider, ItemProvider, EnergyProvider, ScreenProvider {
 
     // config
@@ -257,7 +261,7 @@ public class CyberneticAugmentationCenterEntity extends NetworkedBlockEntity imp
 
         for (int i = 0; i < targetPositions.size(); i++) {
             var candidatePosOffset = targetPositions.get(i);
-            var candidatePos = new BlockPos(Geometry.offsetToWorldPosition(facing, candidatePosOffset, worldPosition));
+            var candidatePos = BlockPosHelper.of(Geometry.offsetToWorldPosition(facing, candidatePosOffset, worldPosition));
 
             var candidateState = currentLevel.getBlockState(candidatePos);
             if (!(candidateState.getBlock() instanceof AugmentResearchStationBlock) || !candidateState.getValue(MultiblockMachine.ASSEMBLED)) {
@@ -369,7 +373,7 @@ public class CyberneticAugmentationCenterEntity extends NetworkedBlockEntity imp
     @Override
     public AbstractContainerMenu createMenu(int syncId, Inventory playerInventory, Player player) {
         this.sendUpdate(SyncType.GUI_OPEN);
-        var dist = player.distanceToSqr(this.worldPosition.getBottomCenter());
+        var dist = player.distanceToSqr(Vec3.atBottomCenterOf(this.worldPosition));
         if (dist > 1 || screenInvOverride)
             return new OritechScreenHandler(syncId, playerInventory, this);
 

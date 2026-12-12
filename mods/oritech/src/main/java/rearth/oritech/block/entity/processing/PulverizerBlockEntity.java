@@ -1,5 +1,7 @@
 package rearth.oritech.block.entity.processing;
 
+
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.particles.ItemParticleOption;
@@ -11,9 +13,9 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import rearth.oritech.block.base.entity.UpgradableMachineBlockEntity;
 import rearth.oritech.client.init.ModScreens;
 import rearth.oritech.config.OritechConfig;
@@ -120,7 +122,7 @@ public class PulverizerBlockEntity extends UpgradableMachineBlockEntity {
 
         if (level.getRandom().nextFloat() > 0.7 && !inventory.getItem(0).isEmpty()) {
             var effect = new ItemParticleOption(ParticleTypes.ITEM, inventory.getItem(0).getItem());
-            var spawnAt = worldPosition.getCenter().add(0, 0.3, 0);
+            var spawnAt = Vec3.atCenterOf(worldPosition).add(0, 0.3, 0);
             var offsetX = (level.getRandom().nextFloat() - 0.5) * 0.1;
             var offsetY = (level.getRandom().nextFloat()) * 0.1;
             var offsetZ = (level.getRandom().nextFloat() - 0.5) * 0.1;

@@ -52,7 +52,7 @@ public class HangarDoorHelperBlock extends Block {
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         var anchorPos = HangarDoorBlock.getAnchorPos(pos, state);
         var anchorState = level.getBlockState(anchorPos);
-        return anchorState.is(BlockContent.HANGAR_DOOR);
+        return anchorState.is(BlockContent.HANGAR_DOOR.get());
     }
 
     @Override
@@ -60,7 +60,7 @@ public class HangarDoorHelperBlock extends Block {
         if (!level.isClientSide()) {
             var anchorPos = HangarDoorBlock.getAnchorPos(pos, state);
             var anchorState = level.getBlockState(anchorPos);
-            if (anchorState.is(BlockContent.HANGAR_DOOR)) {
+            if (anchorState.is(BlockContent.HANGAR_DOOR.get())) {
                 HangarDoorBlock.removeFullStructure(level, anchorPos, anchorState, !player.isCreative());
             }
         }
@@ -73,8 +73,4 @@ public class HangarDoorHelperBlock extends Block {
         return RenderShape.INVISIBLE;
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return null;
-    }
 }

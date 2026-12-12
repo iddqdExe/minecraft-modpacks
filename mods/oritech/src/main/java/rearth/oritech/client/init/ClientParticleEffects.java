@@ -7,7 +7,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import rearth.oritech.port.neo.network.handling.IPayloadContext;
 import rearth.oritech.client.init.ParticleContent.EffectType;
 import rearth.oritech.client.init.ParticleContent.ParticleBatchPayload;
 import rearth.oritech.client.init.ParticleContent.Payload;

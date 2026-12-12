@@ -7,9 +7,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.util.Lazy;
-import net.neoforged.neoforge.fluids.FluidStackTemplate;
-import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
+import rearth.oritech.port.neo.common.util.Lazy;
+import rearth.oritech.port.neo.fluids.FluidStackTemplate;
+import rearth.oritech.port.neo.fluids.crafting.SizedFluidIngredient;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.Oritech;
 

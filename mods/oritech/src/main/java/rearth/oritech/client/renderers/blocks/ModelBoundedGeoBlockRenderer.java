@@ -46,6 +46,6 @@ public class ModelBoundedGeoBlockRenderer<T extends BlockEntity & GeoAnimatable,
                 Math.max(Math.abs(offset.x) + width / 2, Math.abs(offset.z) + width / 2),
                 Math.abs(offset.y - 0.5) + height / 2);
 
-        return AABB.ofSize(blockEntity.getBlockPos().getCenter(), radius * 2, radius * 2, radius * 2);
+        return AABB.ofSize(Vec3.atCenterOf(blockEntity.getBlockPos()), radius * 2, radius * 2, radius * 2);
     }
 }

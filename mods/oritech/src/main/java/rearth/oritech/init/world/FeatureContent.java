@@ -1,8 +1,9 @@
 package rearth.oritech.init.world;
 
-import net.minecraft.core.registries.Registries;
+
+import com.mojang.serialization.MapCodec;import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import rearth.oritech.port.neo.registries.DeferredRegister;
 import rearth.oritech.Oritech;
 import rearth.oritech.init.world.features.oil.OilSpringFeature;
 import rearth.oritech.init.world.features.oil.OilSpringFeatureConfig;
@@ -15,10 +16,11 @@ import java.util.function.Supplier;
 
 public class FeatureContent {
 
-    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, Oritech.MOD_ID);
+    // Порт: в 26.3 регистрируются типы фич (кодеки) в FEATURE_TYPE; сами фичи — данные worldgen/feature.
+    public static final DeferredRegister<MapCodec<? extends Feature>> FEATURES = DeferredRegister.create(Registries.FEATURE_TYPE, Oritech.MOD_ID);
 
-    public static final Supplier<Feature<?>> OIL_SPRING = FEATURES.register("oil_spring", () -> new OilSpringFeature(OilSpringFeatureConfig.CODEC));
-    public static final Supplier<Feature<?>> RESOURCE_NODE = FEATURES.register("resource_node", () -> new ResourceNodeFeature(ResourceNodeFeatureConfig.CODEC));
-    public static final Supplier<Feature<?>> URANIUM_PATCH = FEATURES.register("uranium_patch", () -> new UraniumPatchFeature(UraniumPatchFeatureConfig.CODEC));
+    public static final Supplier<MapCodec<? extends Feature>> OIL_SPRING = FEATURES.register("oil_spring", () -> OilSpringFeature.CODEC);
+    public static final Supplier<MapCodec<? extends Feature>> RESOURCE_NODE = FEATURES.register("resource_node", () -> ResourceNodeFeature.CODEC);
+    public static final Supplier<MapCodec<? extends Feature>> URANIUM_PATCH = FEATURES.register("uranium_patch", () -> UraniumPatchFeature.CODEC);
 
 }

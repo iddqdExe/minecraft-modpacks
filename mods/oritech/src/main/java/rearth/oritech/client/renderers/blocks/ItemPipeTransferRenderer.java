@@ -107,8 +107,8 @@ public class ItemPipeTransferRenderer implements BlockEntityRenderer<ItemPipeInt
             poseStack.pushPose();
             poseStack.translate(item.offset.x + 0.5, item.offset.y + 0.5, item.offset.z + 0.5);
             poseStack.scale(0.4f, 0.4f, 0.4f);
-            poseStack.mulPose(Axis.YP.rotationDegrees(-140));
-            poseStack.mulPose(Axis.XP.rotationDegrees(-30));
+            poseStack.rotate(Axis.YP.rotationDegrees(-140));
+            poseStack.rotate(Axis.XP.rotationDegrees(-30));
 
             item.itemState.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
 

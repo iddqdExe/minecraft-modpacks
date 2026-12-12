@@ -1,10 +1,11 @@
 package rearth.oritech.block.base.entity;
 
-import net.minecraft.core.BlockPos;
+
+import rearth.oritech.port.mc.BlockPosHelper;import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Tuple;
+import rearth.oritech.port.mc.Tuple;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -272,7 +273,7 @@ public abstract class FrameInteractionBlockEntity extends NetworkedBlockEntity {
                 output.store("currentTarget", BlockPos.CODEC, currentTarget);
 
             if (currentDirection != null)
-                output.store("currentDirection", BlockPos.CODEC, new BlockPos(currentDirection));
+                output.store("currentDirection", BlockPos.CODEC, BlockPosHelper.of(currentDirection));
 
             output.putInt("progress", (int) currentProgress);
             output.putBoolean("moving", moving);

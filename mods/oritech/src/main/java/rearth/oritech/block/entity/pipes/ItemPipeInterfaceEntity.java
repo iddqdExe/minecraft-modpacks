@@ -4,19 +4,19 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Tuple;
+import rearth.oritech.port.mc.Tuple;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.capabilities.BlockCapabilityCache;
+import rearth.oritech.port.neo.capabilities.Capabilities;
+import rearth.oritech.port.neo.network.PacketDistributor;
+import rearth.oritech.port.neo.network.handling.IPayloadContext;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import org.apache.commons.lang3.time.StopWatch;
 import rearth.oritech.Oritech;
 import rearth.oritech.block.blocks.pipes.AbstractPipeBlock;
@@ -104,7 +104,7 @@ public class ItemPipeInterfaceEntity extends ExtractablePipeInterfaceEntity {
 
             var sourceBlock = level.getBlockState(sourcePos);
 
-            var sourceContainer = level.getCapability(Capabilities.Item.BLOCK, sourcePos, sourceBlock, null, accessDirection);
+            var sourceContainer = Capabilities.Item.BLOCK.getCapability(level, sourcePos, sourceBlock, null, accessDirection);
             if (sourceContainer == null) continue;
 
             var sourceSlotCount = sourceContainer.size();

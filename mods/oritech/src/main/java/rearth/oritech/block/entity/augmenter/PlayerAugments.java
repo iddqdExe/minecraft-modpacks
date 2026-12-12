@@ -1,11 +1,13 @@
 package rearth.oritech.block.entity.augmenter;
 
+
+import rearth.oritech.port.neo.common.extensions.IPlayerExtension;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import rearth.oritech.port.neo.network.handling.IPayloadContext;
 import rearth.oritech.Oritech;
 import rearth.oritech.block.entity.augmenter.api.Augment;
 import rearth.oritech.init.AttachmentContent;
@@ -47,7 +49,7 @@ public class PlayerAugments {
     }
 
     public static void serverTickAugments(ServerPlayer player) {
-        var data = player.getData(AttachmentContent.ACTIVE_AUGMENTS);
+        var data = player.getAttachedOrCreate(AttachmentContent.ACTIVE_AUGMENTS);
 
         for (var augment : getAllAugments(player.registryAccess()).values()) {
             if (augment.isEnabled(data)) {
@@ -59,7 +61,7 @@ public class PlayerAugments {
 
     // todo check if this needs to be called or can be removed?
     public static void refreshActiveAugments(ServerPlayer player) {
-        var data = player.getData(AttachmentContent.ACTIVE_AUGMENTS);
+        var data = player.getAttachedOrCreate(AttachmentContent.ACTIVE_AUGMENTS);
 
         for (var augment : getAllAugments(player.registryAccess()).values()) {
             if (augment.isEnabled(data)) {
@@ -88,7 +90,7 @@ public class PlayerAugments {
 
         if (entity instanceof CyberneticAugmentationCenterEntity modifierEntity && player instanceof ServerPlayer serverPlayer) {
             modifierEntity.screenInvOverride = true;
-            serverPlayer.openMenu(modifierEntity, modifierEntity.getPosForMultiblock());
+            IPlayerExtension.openMenu(serverPlayer, modifierEntity, modifierEntity.getPosForMultiblock());
         }
     }
 

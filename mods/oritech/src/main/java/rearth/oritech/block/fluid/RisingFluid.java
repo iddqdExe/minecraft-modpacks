@@ -1,6 +1,7 @@
 package rearth.oritech.block.fluid;
 
-import net.minecraft.core.BlockPos;
+
+import rearth.oritech.port.mc.LevelHelper;import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
@@ -16,7 +17,7 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
-import net.neoforged.neoforge.fluids.BaseFlowingFluid;
+import rearth.oritech.port.neo.fluids.BaseFlowingFluid;
 
 /** A finite steam column that spreads upward and stops at obstacles. */
 public abstract class RisingFluid extends BaseFlowingFluid {
@@ -94,7 +95,7 @@ public abstract class RisingFluid extends BaseFlowingFluid {
     private static boolean canHoldFluid(BlockGetter level, BlockPos pos, BlockState state, Fluid fluid) {
         Block block = state.getBlock();
         boolean canHoldAny = block instanceof LiquidBlockContainer
-            || (!state.blocksMotion()
+            || (!LevelHelper.blocksMotion(state)
                 && !(block instanceof DoorBlock)
                 && !state.is(BlockTags.SIGNS)
                 && !state.is(Blocks.LADDER)

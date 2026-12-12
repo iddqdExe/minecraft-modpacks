@@ -131,10 +131,6 @@ public class HangarDoorBlock extends Block implements EntityBlock, TooltipProvid
         super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
     }
 
-    @Override
-    protected MapCodec<? extends Block> codec() {
-        return null;
-    }
 
     @Nullable
     @Override
@@ -191,7 +187,7 @@ public class HangarDoorBlock extends Block implements EntityBlock, TooltipProvid
         for (int part = 1; part <= 2; part++) {
             var helperPos = anchorPos.relative(segmentDirection, part);
             var helperState = level.getBlockState(helperPos);
-            if (!helperState.is(BlockContent.HANGAR_DOOR_HELPER)) return false;
+            if (!helperState.is(BlockContent.HANGAR_DOOR_HELPER.get())) return false;
             if (helperState.getValue(HangarDoorHelperBlock.PART) != part) return false;
             if (helperState.getValue(SURFACE) != surface) return false;
             if (helperState.getValue(OPENED) != opened) return false;
@@ -202,7 +198,7 @@ public class HangarDoorBlock extends Block implements EntityBlock, TooltipProvid
     }
 
     public static void updateDoorState(Level level, BlockPos anchorPos, BlockState anchorState) {
-        if (!anchorState.is(BlockContent.HANGAR_DOOR)) return;
+        if (!anchorState.is(BlockContent.HANGAR_DOOR.get())) return;
 
         if (!isStructureValid(level, anchorPos, anchorState)) {
             return;
@@ -220,7 +216,7 @@ public class HangarDoorBlock extends Block implements EntityBlock, TooltipProvid
 
         for (var connectedAnchorPos : connectedAnchors) {
             var connectedAnchorState = level.getBlockState(connectedAnchorPos);
-            if (!connectedAnchorState.is(BlockContent.HANGAR_DOOR) || !isStructureValid(level, connectedAnchorPos, connectedAnchorState)) {
+            if (!connectedAnchorState.is(BlockContent.HANGAR_DOOR.get()) || !isStructureValid(level, connectedAnchorPos, connectedAnchorState)) {
                 continue;
             }
 
@@ -240,7 +236,7 @@ public class HangarDoorBlock extends Block implements EntityBlock, TooltipProvid
             for (var direction : Direction.values()) {
                 var neighborPos = currentPos.relative(direction);
                 var neighborState = level.getBlockState(neighborPos);
-                if (neighborState.is(BlockContent.HANGAR_DOOR)) {
+                if (neighborState.is(BlockContent.HANGAR_DOOR.get())) {
                     queue.add(neighborPos);
                 }
             }
@@ -252,7 +248,7 @@ public class HangarDoorBlock extends Block implements EntityBlock, TooltipProvid
     private static boolean isAnyDoorPowered(Level level, Set<BlockPos> connectedAnchors) {
         for (var anchorPos : connectedAnchors) {
             var anchorState = level.getBlockState(anchorPos);
-            if (!anchorState.is(BlockContent.HANGAR_DOOR) || !isStructureValid(level, anchorPos, anchorState)) {
+            if (!anchorState.is(BlockContent.HANGAR_DOOR.get()) || !isStructureValid(level, anchorPos, anchorState)) {
                 continue;
             }
 
@@ -271,7 +267,7 @@ public class HangarDoorBlock extends Block implements EntityBlock, TooltipProvid
         for (int part = 1; part <= 2; part++) {
             var helperPos = anchorPos.relative(segmentDirection, part);
             var helperState = level.getBlockState(helperPos);
-            if (helperState.is(BlockContent.HANGAR_DOOR_HELPER)) {
+            if (helperState.is(BlockContent.HANGAR_DOOR_HELPER.get())) {
                 level.setBlockAndUpdate(helperPos, helperState.setValue(OPENED, opened));
             }
         }
@@ -281,7 +277,7 @@ public class HangarDoorBlock extends Block implements EntityBlock, TooltipProvid
         var segmentDirection = getSegmentDirection(anchorState);
         for (int part = 1; part <= 2; part++) {
             var helperPos = anchorPos.relative(segmentDirection, part);
-            if (level.getBlockState(helperPos).is(BlockContent.HANGAR_DOOR_HELPER)) {
+            if (level.getBlockState(helperPos).is(BlockContent.HANGAR_DOOR_HELPER.get())) {
                 level.setBlock(helperPos, Blocks.AIR.defaultBlockState(), 3);
             }
         }

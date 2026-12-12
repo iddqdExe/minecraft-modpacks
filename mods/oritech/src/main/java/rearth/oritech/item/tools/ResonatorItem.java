@@ -1,6 +1,7 @@
 package rearth.oritech.item.tools;
 
-import net.minecraft.ChatFormatting;
+
+import net.fabricmc.fabric.api.item.v1.EnchantingContext;import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -17,7 +18,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
+import rearth.oritech.port.neo.transfer.access.ItemAccess;
 import rearth.oritech.config.OritechStartupConfig;
 import rearth.oritech.init.ComponentContent;
 import rearth.oritech.item.tools.util.OritechEnergyItem;
@@ -77,12 +78,12 @@ public class ResonatorItem extends Item implements OritechEnergyItem {
     }
 
     @Override
-    public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+    public boolean canBeEnchantedWith(ItemStack stack, Holder<Enchantment> enchantment, EnchantingContext context) {
         return enchantment.is(Enchantments.UNBREAKING);
     }
 
     @Override
-    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+    public boolean allowComponentsUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
         return false;
     }
 

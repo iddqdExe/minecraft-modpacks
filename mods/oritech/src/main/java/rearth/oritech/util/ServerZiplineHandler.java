@@ -3,7 +3,7 @@ package rearth.oritech.util;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import rearth.oritech.port.neo.network.handling.IPayloadContext;
 import rearth.oritech.Oritech;
 import rearth.oritech.init.AttachmentContent;
 
@@ -31,12 +31,12 @@ public class ServerZiplineHandler {
 
         if (age > 20) {
             LAST_ZIPLINED_AT.remove(id);
-            if (player.getData(AttachmentContent.ZIPLINING_STATE))
-                player.setData(AttachmentContent.ZIPLINING_STATE, false);
+            if (player.getAttachedOrCreate(AttachmentContent.ZIPLINING_STATE))
+                player.setAttached(AttachmentContent.ZIPLINING_STATE, false);
             return;
         }
 
-        player.setData(AttachmentContent.ZIPLINING_STATE, true);
+        player.setAttached(AttachmentContent.ZIPLINING_STATE, true);
         player.resetFallDistance();
         if (player instanceof ServerPlayer serverPlayer)
             serverPlayer.connection.aboveGroundTickCount = 0;

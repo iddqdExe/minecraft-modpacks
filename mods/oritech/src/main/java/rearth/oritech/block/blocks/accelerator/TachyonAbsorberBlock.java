@@ -45,10 +45,6 @@ public class TachyonAbsorberBlock extends DirectionalBlock implements EntityBloc
         return Objects.requireNonNull(super.getStateForPlacement(ctx)).setValue(DirectionalBlock.FACING, ctx.getNearestLookingDirection().getOpposite());
     }
 
-    @Override
-    protected MapCodec<? extends DirectionalBlock> codec() {
-        return null;
-    }
 
     @Nullable
     @Override

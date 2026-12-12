@@ -2,7 +2,7 @@ package rearth.oritech.block.fluid;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidType;
+import rearth.oritech.port.neo.fluids.FluidType;
 import rearth.oritech.mixin.LivingEntityInvoker;
 
 /** Water movement with a per-fluid swimming speed multiplier. */

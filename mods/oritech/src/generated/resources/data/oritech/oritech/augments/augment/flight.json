@@ -6,10 +6,8 @@
     }
   ],
   "effect": {
-    "type": "modifier",
-    "amount": 1.0,
-    "attributeOperationType": 0,
-    "entityAttributeId": "neoforge:creative_flight"
+    "type": "custom",
+    "customAugmentId": "oritech:augment/flight"
   },
   "requiredStation": "oritech:arcane_augment_station",
   "requirements": [

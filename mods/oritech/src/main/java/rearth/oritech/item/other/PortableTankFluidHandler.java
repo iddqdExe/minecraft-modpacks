@@ -1,11 +1,11 @@
 package rearth.oritech.item.other;
 
 import net.minecraft.core.component.DataComponents;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.fluid.ItemAccessFluidHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import rearth.oritech.port.neo.fluids.SimpleFluidContent;
+import rearth.oritech.port.neo.transfer.access.ItemAccess;
+import rearth.oritech.port.neo.transfer.fluid.FluidResource;
+import rearth.oritech.port.neo.transfer.fluid.ItemAccessFluidHandler;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
 import rearth.oritech.init.ComponentContent;
 
 public class PortableTankFluidHandler extends ItemAccessFluidHandler {

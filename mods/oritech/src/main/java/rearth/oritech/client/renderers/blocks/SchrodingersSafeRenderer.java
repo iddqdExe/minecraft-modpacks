@@ -54,7 +54,7 @@ public class SchrodingersSafeRenderer<R extends BlockEntityRenderState & GeoRend
         poseStack.pushPose();
         poseStack.translate(0.5, 0.35,  0.5);
         poseStack.scale(0.8f, 0.8f, 0.8f);
-        poseStack.mulPose(Axis.YP.rotationDegrees(rotationY));
+        poseStack.rotate(Axis.YP.rotationDegrees(rotationY));
 
         itemModel.submit(poseStack, renderTasks, RenderHelpers.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
 

@@ -26,7 +26,7 @@ public class SmallEnergyStorageBlockItem extends BlockItem implements EnergyProv
     public void appendHoverText(ItemStack itemStack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag tooltipFlag) {
         super.appendHoverText(itemStack, context, display, builder, tooltipFlag);
 
-        var storedEnergy = itemStack.getOrDefault(ComponentContent.ENERGY, 0);
+        var storedEnergy = itemStack.getOrDefault(ComponentContent.ENERGY.get(), 0);
         var capacity = OritechConfig.smallEnergyStorage.energyCapacity.get();
 
         if (storedEnergy != 0) {
@@ -39,7 +39,7 @@ public class SmallEnergyStorageBlockItem extends BlockItem implements EnergyProv
 
     @Override
     public boolean isBarVisible(ItemStack stack) {
-        var contentEmpty = stack.getOrDefault(ComponentContent.ENERGY, 0) <= 0;
+        var contentEmpty = stack.getOrDefault(ComponentContent.ENERGY.get(), 0) <= 0;
         return !contentEmpty;
     }
 
@@ -52,7 +52,7 @@ public class SmallEnergyStorageBlockItem extends BlockItem implements EnergyProv
     public int getBarWidth(ItemStack stack) {
 
         var capacity = OritechConfig.smallEnergyStorage.energyCapacity.get();
-        var fillAmount = stack.getOrDefault(ComponentContent.ENERGY, 0);
+        var fillAmount = stack.getOrDefault(ComponentContent.ENERGY.get(), 0);
 
         return Math.round((fillAmount * 100f / capacity) * MAX_BAR_WIDTH) / 100;
     }

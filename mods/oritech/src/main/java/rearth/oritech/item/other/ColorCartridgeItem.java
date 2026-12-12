@@ -1,5 +1,7 @@
 package rearth.oritech.item.other;
 
+
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -107,7 +109,7 @@ public class ColorCartridgeItem extends Item {
         var level = context.getLevel();
         if (context.getLevel() instanceof ServerLevel serverLevel) {
             for (var pos : targetBlocks) {
-                var at = pos.getCenter().add(level.getRandom().nextFloat() * 0.1, level.getRandom().nextFloat() * 0.1, level.getRandom().nextFloat() * 0.1);
+                var at = Vec3.atCenterOf(pos).add(level.getRandom().nextFloat() * 0.1, level.getRandom().nextFloat() * 0.1, level.getRandom().nextFloat() * 0.1);
                 ParticleContent.sendParticles(serverLevel, ParticleTypes.GUST, at.x, at.y, at.z, 1, level.getRandom().nextFloat(), level.getRandom().nextFloat(), level.getRandom().nextFloat(), 0.15f);
             }
         }

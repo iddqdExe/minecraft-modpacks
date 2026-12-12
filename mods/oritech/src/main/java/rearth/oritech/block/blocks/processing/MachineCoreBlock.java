@@ -1,6 +1,7 @@
 package rearth.oritech.block.blocks.processing;
 
-import net.minecraft.ChatFormatting;
+
+import net.minecraft.server.level.ServerPlayer;import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
@@ -85,7 +86,7 @@ public class MachineCoreBlock extends Block implements EntityBlock, TooltipProvi
     }
 
     @Override
-    public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, ItemStack tool) {
+    public void playerDestroy(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, ItemStack tool) {
         onBlockRemoved(state, level, pos);
         super.playerDestroy(level, player, pos, state, blockEntity, tool);
     }

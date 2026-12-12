@@ -13,11 +13,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
+import rearth.oritech.port.neo.fluids.FluidStack;
+import rearth.oritech.port.neo.fluids.FluidType;
+import rearth.oritech.port.neo.fluids.SimpleFluidContent;
+import rearth.oritech.port.neo.client.network.ClientPacketDistributor;
+import rearth.oritech.port.neo.transfer.access.ItemAccess;
 import rearth.oritech.api.transfer.fluid.FluidProvider;
 import rearth.oritech.client.renderers.blocks.EndericLaserRenderer;
 import rearth.oritech.init.ComponentContent;
@@ -219,12 +219,12 @@ public interface BaseJetpackItem extends OritechEnergyItem, FluidProvider.Item, 
         if (fluidStack.getAmount() < getFuelUsage() || !isValidFuel(fluidStack.getFluid()))
             return false;
         var res = fluidStack.copyWithAmount(fluidStack.getAmount() - getFuelUsage());
-        stack.set(ComponentContent.STORED_FLUID, SimpleFluidContent.copyOf(res));
+        stack.set(ComponentContent.STORED_FLUID.get(), SimpleFluidContent.copyOf(res));
         return true;
     }
 
     default FluidStack getStoredFluid(ItemStack stack) {
-        return stack.getOrDefault(ComponentContent.STORED_FLUID, SimpleFluidContent.EMPTY).copy();
+        return stack.getOrDefault(ComponentContent.STORED_FLUID.get(), SimpleFluidContent.EMPTY).copy();
     }
 
     default void addJetpackTooltip(ItemStack stack, Consumer<Component> builder, boolean includeEnergy) {

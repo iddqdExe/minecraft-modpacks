@@ -1,12 +1,13 @@
 package rearth.oritech.block.entity.processing;
 
-import net.minecraft.core.BlockPos;
+
+import rearth.oritech.port.mc.BlockPosHelper;import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Tuple;
+import rearth.oritech.port.mc.Tuple;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -17,12 +18,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidStackTemplate;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.fluids.FluidStack;
+import rearth.oritech.port.neo.fluids.FluidStackTemplate;
+import rearth.oritech.port.neo.fluids.FluidType;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.fluid.FluidResource;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.networking.NetworkedBlockEntity;
@@ -369,7 +370,7 @@ public class RefineryBlockEntity extends MultiblockMachineEntity implements Flui
     public Optional<ArcaneCatalystBlockEntity> getNearbyNonEmptyCatalyst() {
         if (level == null) return Optional.empty();
 
-        for (var checkPos : BlockPos.withinManhattan(worldPosition, 6, 5, 6)) {
+        for (var checkPos : BlockPosHelper.withinManhattan(worldPosition, 6, 5, 6)) {
             var checkState = level.getBlockState(checkPos);
             if (checkState.getBlock().equals(BlockContent.ARCANE_CATALYST.get())) {
                 var checkEntity = level.getBlockEntity(checkPos, BlockEntitiesContent.ARCANE_CATALYST_BLOCK.get());

@@ -14,7 +14,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.fml.ModList;
+import net.fabricmc.loader.api.FabricLoader;
 import rearth.oracle.OracleClient;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.screen.Insets;
@@ -317,7 +317,7 @@ public abstract class OritechWidgetScreen<T extends AbstractContainerMenu> exten
     protected void addOracleButton(int x, int y, String book, Block block, Optional<String> wikiLink) {
         if (!OritechClientConfig.enableHelpButton.get()) return;
 
-        var installed = ModList.get().isLoaded("oracle_index");
+        var installed = FabricLoader.getInstance().isModLoaded("oracle_index");
         var target = installed ? wikiLink.map(page -> OracleClient.getPage(book, page))
                 .orElseGet(() -> OracleClient.CONTENT_ID_MAP.get(BuiltInRegistries.ITEM.getKey(block.asItem()).toString())) : null;
         if (installed && target == null) return;

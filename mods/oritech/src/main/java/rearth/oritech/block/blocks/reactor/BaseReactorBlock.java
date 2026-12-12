@@ -1,8 +1,8 @@
 package rearth.oritech.block.blocks.reactor;
 
-import net.minecraft.ChatFormatting;
+
+import net.minecraft.locale.Language;import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -40,7 +40,7 @@ public abstract class BaseReactorBlock extends Block implements TooltipProvider 
 
             for (int i = 0; i < 6; i++) {
                 var key = "tooltip.oritech." + machineId + "." + i;
-                if (I18n.exists(key)) {
+                if (Language.getInstance().has(key)) {
                     consumer.accept(Component.translatable(key).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
                 }
             }

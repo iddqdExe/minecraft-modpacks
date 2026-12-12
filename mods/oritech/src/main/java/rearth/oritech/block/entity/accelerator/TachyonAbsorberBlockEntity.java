@@ -12,9 +12,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.capabilities.Capabilities;
+import rearth.oritech.port.neo.transfer.energy.EnergyHandler;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.api.transfer.energy.DynamicEnergyStorage;
 import rearth.oritech.api.transfer.energy.EnergyProvider;
@@ -60,7 +60,7 @@ public class TachyonAbsorberBlockEntity extends BlockEntity implements BlockEnti
         // output energy to back
         // todo caching?
         var target = getOutputPosition(pos, getBlockState().getValue(DirectionalBlock.FACING).getOpposite());
-        var candidate = level.getCapability(Capabilities.Energy.BLOCK, target.getB(), target.getA());
+        var candidate = Capabilities.Energy.BLOCK.getCapability(level, target.getB(), target.getA());
         if (candidate != null) {
             try (var transaction = Transaction.openRoot()) {
                 var inserted = candidate.insert((int) Math.min(Integer.MAX_VALUE, energyStorage.energy), transaction);
@@ -87,7 +87,7 @@ public class TachyonAbsorberBlockEntity extends BlockEntity implements BlockEnti
     public void triggerAnimation() {
         if (level instanceof ServerLevel serverLevel) {
             var forward = getBlockState().getValue(DirectionalBlock.FACING).getUnitVec3i();
-            var at = worldPosition.getCenter().add(Vec3.atCenterOf(forward));
+            var at = Vec3.atCenterOf(worldPosition).add(Vec3.atCenterOf(forward));
             ParticleContent.sendParticles(serverLevel, ParticleTypes.SWEEP_ATTACK, at.x, at.y, at.z, 2, level.getRandom().nextFloat(), level.getRandom().nextFloat(), level.getRandom().nextFloat(), 0.15f);
         }
     }

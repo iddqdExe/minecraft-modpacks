@@ -1,5 +1,7 @@
 package rearth.oritech.block.blocks.augmenter;
 
+
+import rearth.oritech.port.neo.common.extensions.IPlayerExtension;
 import rearth.oritech.util.CollisionShapes;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
@@ -10,7 +12,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Tuple;
+import rearth.oritech.port.mc.Tuple;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Entity;
@@ -112,10 +114,6 @@ public class CyberneticAugmentationCenterBlock extends HorizontalDirectionalBloc
         return RenderShape.INVISIBLE;
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return null;
-    }
 
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, InsideBlockEffectApplier effectApplier, boolean isPrecise) {
@@ -131,7 +129,7 @@ public class CyberneticAugmentationCenterBlock extends HorizontalDirectionalBloc
             }
         }
 
-        var centerPos = pos.getBottomCenter().add(0, 0.2, 0);
+        var centerPos = Vec3.atBottomCenterOf(pos).add(0, 0.2, 0);
 
         var dist = entity.position().distanceTo(centerPos);
 
@@ -149,7 +147,7 @@ public class CyberneticAugmentationCenterBlock extends HorizontalDirectionalBloc
                     blockEntity.loadAvailableStations(player);
                     blockEntity.loadResearchesFromPlayer(player);
 
-                    player.openMenu((MenuProvider) level.getBlockEntity(pos), pos);
+                    IPlayerExtension.openMenu(player, (MenuProvider) level.getBlockEntity(pos), pos);
                 }
             }
         }
@@ -161,7 +159,7 @@ public class CyberneticAugmentationCenterBlock extends HorizontalDirectionalBloc
 
         if (maxVelocity < 0.01 || player.containerMenu instanceof CyberneticAugmentationCenterScreenHandler) return false;
 
-        player.level().playSound(null, player.blockPosition(), SoundEvents.AXE_STRIP, SoundSource.BLOCKS);
+        player.level().playSound(null, player.blockPosition(), SoundEvents.AXE_STRIP.value(), SoundSource.BLOCKS);
 
         var facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
         var rotation = switch (facing) {
@@ -212,7 +210,7 @@ public class CyberneticAugmentationCenterBlock extends HorizontalDirectionalBloc
         var blockEntity = (CyberneticAugmentationCenterEntity) level.getBlockEntity(pos);
         blockEntity.loadAvailableStations(player);
 
-        player.openMenu((MenuProvider) level.getBlockEntity(pos), pos);
+        IPlayerExtension.openMenu(player, (MenuProvider) level.getBlockEntity(pos), pos);
 
         return InteractionResult.SUCCESS;
     }
@@ -259,7 +257,7 @@ public class CyberneticAugmentationCenterBlock extends HorizontalDirectionalBloc
 
     @Override
     public void addToTooltip(Item.TooltipContext tooltipContext, Consumer<Component> consumer, TooltipFlag tooltipFlag, DataComponentGetter dataComponentGetter) {
-        var hotkey = OritechClient.AUGMENT_SELECTOR.getKey().getDisplayName();
+        var hotkey = OritechClient.AUGMENT_SELECTOR.getTranslatedKeyMessage();
         consumer.accept(Component.translatable("tooltip.oritech.augmenter.1").withStyle(ChatFormatting.GRAY));
 
         if (hotkey.tryCollapseToString() != null)

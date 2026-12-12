@@ -1,6 +1,9 @@
 package rearth.oritech.init.world.features.uranium;
 
-import com.mojang.serialization.Codec;
+
+
+
+import rearth.oritech.port.mc.BlockPosHelper;import net.minecraft.world.level.chunk.ChunkGenerator;import com.mojang.serialization.MapCodec;import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
@@ -13,22 +16,39 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import rearth.oritech.port.mc.FeaturePlaceContext;
 import org.joml.Vector2d;
 import rearth.oritech.util.Geometry;
 
 import java.util.List;
 
-public class UraniumPatchFeature extends Feature<UraniumPatchFeatureConfig> {
-    public UraniumPatchFeature(Codec<UraniumPatchFeatureConfig> configCodec) {
-        super(configCodec);
+// Порт: в 26.3 фича — сама запись с кодеком (configured_feature слиты с feature); логика размещения прежняя.
+public final class UraniumPatchFeature implements Feature {
+    public static final MapCodec<UraniumPatchFeature> CODEC = UraniumPatchFeatureConfig.CODEC.xmap(UraniumPatchFeature::new, UraniumPatchFeature::config);
+
+    private final UraniumPatchFeatureConfig config;
+    public UraniumPatchFeature(UraniumPatchFeatureConfig config) {
+        this.config = config;
+    }
+
+    public UraniumPatchFeatureConfig config() {
+        return config;
+    }
+
+    @Override
+    public MapCodec<UraniumPatchFeature> codec() {
+        return CODEC;
+    }
+
+    @Override
+    public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+        return place(new FeaturePlaceContext<>(level, chunkGenerator, random, origin, config));
     }
 
     private static boolean isAirOrWater(BlockState state) {
         return state.isAir() || state.is(Blocks.WATER);
     }
 
-    @Override
     public boolean place(FeaturePlaceContext<UraniumPatchFeatureConfig> context) {
 
         var level = context.level();
@@ -36,7 +56,7 @@ public class UraniumPatchFeature extends Feature<UraniumPatchFeatureConfig> {
 
         if (level.isClientSide()) return false;
 
-        var testPos = new BlockPos(origin.below(3));
+        var testPos = BlockPosHelper.of(origin.below(3));
         if (isAirOrWater(level.getBlockState(testPos)))
             placeStructure(testPos, context);
 
@@ -55,7 +75,7 @@ public class UraniumPatchFeature extends Feature<UraniumPatchFeatureConfig> {
         var closestWall = pos;
 
         // find closest wall
-        for (var candidate : BlockPos.withinManhattan(pos, range, range, range)) {
+        for (var candidate : BlockPosHelper.withinManhattan(pos, range, range, range)) {
             var candidateState = level.getBlockState(candidate);
             if (isAirOrWater(candidateState)) continue;
             closestWall = candidate;

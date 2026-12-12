@@ -165,7 +165,7 @@ public class CustomAugmentsCollection {
             var spawnToPlayer = spawnPos.subtract(player.position()).normalize().scale(0.3);
             spawnPos = spawnPos.subtract(spawnToPlayer);
 
-            var targetPos = player.getData(AttachmentContent.PORTAL_TARGET);
+            var targetPos = player.getAttachedOrCreate(AttachmentContent.PORTAL_TARGET);
             if (targetPos.equals(GlobalPos.of(Level.OVERWORLD, BlockPos.ZERO))) return;
 
             var spawnedEntity = EntitiesContent.PORTAL_ENTITY.get().create((ServerLevel) level, spawner -> {
@@ -187,7 +187,7 @@ public class CustomAugmentsCollection {
 
         @Override
         public void activate(Player player) {
-            player.setData(AttachmentContent.PORTAL_TARGET, GlobalPos.of(
+            player.setAttached(AttachmentContent.PORTAL_TARGET, GlobalPos.of(
                     player.level().dimension(),
                     player.blockPosition()
             ));
@@ -195,7 +195,7 @@ public class CustomAugmentsCollection {
 
         @Override
         public void deactivate(Player player) {
-            player.removeData(AttachmentContent.PORTAL_TARGET);
+            player.removeAttached(AttachmentContent.PORTAL_TARGET);
         }
 
         @Override
@@ -229,8 +229,43 @@ public class CustomAugmentsCollection {
         }
     };
 
+    // Порт: в NeoForge полёт давал атрибут neoforge:creative_flight. На Fabric такого атрибута нет —
+    // аугмент сам выдаёт способность полёта (как творческий режим) и возвращает её после смерти и смены режима.
+    public static final Augment flight = new Augment(Oritech.id("augment/flight"), true) {
+        @Override
+        public void activate(Player player) {
+            setMayFly(player, true);
+        }
+
+        @Override
+        public void deactivate(Player player) {
+            setMayFly(player, false);
+        }
+
+        @Override
+        public void refreshServer(Player player) {
+            if (!player.getAbilities().mayfly) setMayFly(player, true);
+        }
+
+        @Override
+        public int refreshInterval() {
+            return 20;
+        }
+
+        private void setMayFly(Player player, boolean mayFly) {
+            // в творческом режиме и наблюдении полётом управляет режим игры
+            if (player.isCreative() || player.isSpectator()) return;
+            var abilities = player.getAbilities();
+            if (abilities.mayfly == mayFly) return;
+            abilities.mayfly = mayFly;
+            if (!mayFly) abilities.flying = false;
+            player.onUpdateAbilities();
+        }
+    };
+
     static {
         CUSTOM_AUGMENTS.put(feeder.id, feeder);
+        CUSTOM_AUGMENTS.put(flight.id, flight);
         CUSTOM_AUGMENTS.put(magnet.id, magnet);
         CUSTOM_AUGMENTS.put(oreFinder.id, oreFinder);
         CUSTOM_AUGMENTS.put(portal.id, portal);

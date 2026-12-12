@@ -1,6 +1,8 @@
 package rearth.oritech.item.tools.harvesting;
 
-import net.minecraft.ChatFormatting;
+
+
+import net.minecraft.world.item.Item;import net.minecraft.world.InteractionHand;import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.tags.BlockTags;
@@ -10,7 +12,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
+import rearth.oritech.port.neo.transfer.access.ItemAccess;
 import org.jetbrains.annotations.NotNull;
 import rearth.oritech.block.entity.interaction.TreeCutterBlockEntity;
 import rearth.oritech.config.OritechConfig;
@@ -19,34 +21,27 @@ import rearth.oritech.item.tools.util.OritechEnergyItem;
 
 import java.util.function.Consumer;
 
-public class ChainsawItem extends AxeItem implements OritechEnergyItem {
+// Порт: в 26.3 нет AxeItem — топор задаётся свойствами Item.Properties.axe(...)
+public class ChainsawItem extends Item implements OritechEnergyItem {
 
     public static final int BAR_STEP_COUNT = 13;
 
     public ChainsawItem(ToolMaterial material, float attackDamageBaseline, float attackSpeedBaseline, Item.Properties properties) {
-        super(material, attackDamageBaseline, attackSpeedBaseline, properties);
+        super(properties.axe(material, attackDamageBaseline, attackSpeedBaseline));
     }
 
     // this overrides the neoforge specific extensions
     @Override
-    public boolean shouldCauseReequipAnimation(@NotNull ItemStack oldStack, @NotNull ItemStack newStack, boolean slotChanged) {
+    public boolean allowComponentsUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
         return false;
     }
 
     @Override
-    public boolean shouldCauseBlockBreakReset(@NotNull ItemStack oldStack, @NotNull ItemStack newStack) {
-        return false;
+    public boolean allowContinuingBlockBreaking(Player player, ItemStack oldStack, ItemStack newStack) {
+        return true;
     }
 
-    @Override
-    public boolean isCombineRepairable(ItemStack stack) {
-        return false;
-    }
 
-    @Override
-    public boolean isDamageable(ItemStack stack) {
-        return false;
-    }
 
     private long getEnergyUsageMultiplier() {
         return OritechStartupConfig.chainSaw.energyUsage.get();

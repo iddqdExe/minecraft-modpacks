@@ -1,5 +1,8 @@
 package rearth.oritech.block.entity.accelerator;
 
+
+
+import rearth.oritech.port.mc.BlockPosHelper;import rearth.oritech.port.neo.common.extensions.IMenuProviderExtension;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -30,13 +33,13 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.StacksResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.fluids.FluidStack;
+import rearth.oritech.port.neo.network.PacketDistributor;
+import rearth.oritech.port.neo.network.handling.IPayloadContext;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.StacksResourceHandler;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.transfer.item.InOutInventoryStorage;
@@ -61,7 +64,7 @@ import java.util.List;
 
 // networking: last event could be automated. Inject event can just be called on server, and let vanilla handle sounds. Trail should be sent normally,
 // so maybe everything could just be moved to manually sent packets
-public class ParticleAcceleratorBlockEntity extends BlockEntity implements BlockEntityTicker<ParticleAcceleratorBlockEntity>, ItemProvider, MenuProvider, ScreenProvider {
+public class ParticleAcceleratorBlockEntity extends BlockEntity implements IMenuProviderExtension, BlockEntityTicker<ParticleAcceleratorBlockEntity>, ItemProvider, MenuProvider, ScreenProvider {
 
     private AcceleratorParticleLogic.ActiveParticle particle;
     private AcceleratorParticleLogic.ActiveParticle lastParticle;
@@ -122,14 +125,14 @@ public class ParticleAcceleratorBlockEntity extends BlockEntity implements Block
         var posBehind = Geometry.offsetToWorldPosition(facing, new Vec3i(1, 0, 0), worldPosition);
         var directionRight = Geometry.getRight(facing);
 
-        var candidateBlock = level.getBlockState(new BlockPos(posBehind));
+        var candidateBlock = level.getBlockState(BlockPosHelper.of(posBehind));
         if (candidateBlock.getBlock().equals(BlockContent.ACCELERATOR_RING.get())) {
             var startPosition = (BlockPos) posBehind;
             var nextGate = particleLogic.findNextGate(startPosition, directionRight, 1);
-            particle = new AcceleratorParticleLogic.ActiveParticle(startPosition.getCenter(), 1, nextGate, startPosition);
+            particle = new AcceleratorParticleLogic.ActiveParticle(Vec3.atCenterOf(startPosition), 1, nextGate, startPosition);
             activeItemParticle = inventory.getStacks().getFirst().split(1);
 
-            var soundPos = worldPosition.getCenter();
+            var soundPos = Vec3.atCenterOf(worldPosition);
             level.playSound(null, soundPos.x, soundPos.y, soundPos.z, SoundEvents.BAMBOO_WOOD_TRAPDOOR_OPEN, SoundSource.BLOCKS);
             this.setChanged();
         }
@@ -197,7 +200,7 @@ public class ParticleAcceleratorBlockEntity extends BlockEntity implements Block
 
             var impactPos = BlackHoleBlockEntity.basicRaycast(collisionPosition.add(direction.scale(1.2)), direction, rayRange, level);
             if (impactPos != null) {
-                ParticleContent.BlackHoleEmission(level, collisionPosition, impactPos.getCenter());
+                ParticleContent.BlackHoleEmission(level, collisionPosition, Vec3.atCenterOf(impactPos));
 
                 var candidate = level.getBlockEntity(impactPos);
                 if (candidate instanceof TachyonAbsorberBlockEntity collectorEntity) {
@@ -246,9 +249,9 @@ public class ParticleAcceleratorBlockEntity extends BlockEntity implements Block
     private void spawnEndPortal(BlockPos pos) {
 
         // create small end area around the portal
-        for (var candidate : BlockPos.withinManhattan(pos, 8, 4, 8)) {
+        for (var candidate : BlockPosHelper.withinManhattan(pos, 8, 4, 8)) {
 
-            var dist = candidate.getCenter().distanceTo(pos.getCenter());
+            var dist = Vec3.atCenterOf(candidate).distanceTo(Vec3.atCenterOf(pos));
             if (level.getRandom().nextFloat() < dist / 8) continue;
 
             var candidateState = level.getBlockState(candidate);
@@ -282,9 +285,9 @@ public class ParticleAcceleratorBlockEntity extends BlockEntity implements Block
     private void spawnNetherPortal(BlockPos pos) {
 
         // create small nether area around the portal
-        for (var candidate : BlockPos.withinManhattan(pos, 12, 4, 12)) {
+        for (var candidate : BlockPosHelper.withinManhattan(pos, 12, 4, 12)) {
 
-            var dist = candidate.getCenter().distanceTo(pos.getCenter());
+            var dist = Vec3.atCenterOf(candidate).distanceTo(Vec3.atCenterOf(pos));
             if (level.getRandom().nextFloat() < dist / 12) continue;
 
             var candidateState = level.getBlockState(candidate);
@@ -381,11 +384,11 @@ public class ParticleAcceleratorBlockEntity extends BlockEntity implements Block
 
     private void createBlackHole(BlockPos checkPos) {
         if (level instanceof ServerLevel sl) {
-            var c = checkPos.getCenter();
+            var c = Vec3.atCenterOf(checkPos);
             ParticleContent.sendParticles(sl, ParticleTypes.LAVA, c.x, c.y, c.z, 30, 1, 1, 1, 0);
         }
 
-        var center = checkPos.getCenter();
+        var center = Vec3.atCenterOf(checkPos);
         level.explode(null, center.x, center.y, center.z, 10, false, Level.ExplosionInteraction.BLOCK);
 
         level.removeBlock(checkPos, false);
@@ -512,7 +515,7 @@ public class ParticleAcceleratorBlockEntity extends BlockEntity implements Block
         if (level.getBlockEntity(packet.position) instanceof ParticleAcceleratorBlockEntity acceleratorBlock) {
             acceleratorBlock.lastEvent = packet;
 
-            var soundPos = packet.lastEventPosition.getCenter();
+            var soundPos = Vec3.atCenterOf(packet.lastEventPosition);
             if (packet.lastEvent.equals(ParticleEvent.COLLIDED)) {
                 level.playLocalSound(soundPos.x, soundPos.y, soundPos.z, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.BLOCKS, 5f, 1, true);
             } else if (packet.lastEvent.equals(ParticleEvent.EXITED_FAST) || packet.lastEvent.equals(ParticleEvent.EXITED_NO_GATE)) {

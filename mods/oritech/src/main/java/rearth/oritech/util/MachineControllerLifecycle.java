@@ -2,14 +2,12 @@ package rearth.oritech.util;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.neoforge.common.extensions.IBlockEntityExtension;
 import rearth.oritech.block.base.block.MultiblockMachine;
 
-public interface MachineControllerLifecycle extends IBlockEntityExtension {
+// Порт: onLoad из IBlockEntityExtension NeoForge вызывает слушатель ServerBlockEntityEvents.BLOCK_ENTITY_LOAD (Oritech.java)
+public interface MachineControllerLifecycle {
 
-    @Override
     default void onLoad() {
-        IBlockEntityExtension.super.onLoad();
 
         if (!(this instanceof BlockEntity blockEntity) || !(blockEntity.getLevel() instanceof ServerLevel serverLevel))
             return;

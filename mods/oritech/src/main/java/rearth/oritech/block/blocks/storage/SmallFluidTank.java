@@ -1,5 +1,7 @@
 package rearth.oritech.block.blocks.storage;
 
+
+import rearth.oritech.port.neo.common.extensions.IPlayerExtension;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -24,8 +26,8 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.neoforge.fluids.SimpleFluidContent;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import rearth.oritech.port.neo.fluids.SimpleFluidContent;
+import rearth.oritech.port.neo.transfer.fluid.FluidResource;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.api.transfer.fluid.FluidContainerInteraction;
@@ -74,7 +76,7 @@ public class SmallFluidTank extends Block implements EntityBlock {
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 
         if (!level.isClientSide()) {
-            player.openMenu((MenuProvider) level.getBlockEntity(pos), pos);
+            IPlayerExtension.openMenu(player, (MenuProvider) level.getBlockEntity(pos), pos);
 
         }
 
@@ -104,7 +106,7 @@ public class SmallFluidTank extends Block implements EntityBlock {
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         return getStackWithData(level, pos);
     }
 
@@ -115,7 +117,7 @@ public class SmallFluidTank extends Block implements EntityBlock {
 
         if (tankEntity.fluidStorage.getAmount() > 0) {
             var fluidStack = tankEntity.fluidStorage.getContent().copy();
-            stack.set(ComponentContent.STORED_FLUID, SimpleFluidContent.copyOf(fluidStack));
+            stack.set(ComponentContent.STORED_FLUID.get(), SimpleFluidContent.copyOf(fluidStack));
             stack.set(DataComponents.MAX_STACK_SIZE, 1);
         }
 
@@ -130,8 +132,8 @@ public class SmallFluidTank extends Block implements EntityBlock {
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack itemStack) {
         super.setPlacedBy(level, pos, state, placer, itemStack);
 
-        if (itemStack.has(ComponentContent.STORED_FLUID)) {
-            var fluidStack = itemStack.get(ComponentContent.STORED_FLUID);
+        if (itemStack.has(ComponentContent.STORED_FLUID.get())) {
+            var fluidStack = itemStack.get(ComponentContent.STORED_FLUID.get());
             var tankEntity = (PortableTankEntity) level.getBlockEntity(pos);
             tankEntity.fluidStorage.set(0, FluidResource.of(fluidStack.getFluid()), fluidStack.getAmount());
             tankEntity.setChanged();

@@ -1,6 +1,7 @@
 package rearth.oritech.block.base.block;
 
-import net.minecraft.core.BlockPos;
+
+import net.minecraft.server.level.ServerPlayer;import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
@@ -81,7 +82,7 @@ public abstract class MultiblockMachine extends UpgradableMachineBlock {
     }
 
     @Override
-    public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, ItemStack tool) {
+    public void playerDestroy(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity, ItemStack tool) {
         resetMultiblock(state, level, pos);
         super.playerDestroy(level, player, pos, state, blockEntity, tool);
     }

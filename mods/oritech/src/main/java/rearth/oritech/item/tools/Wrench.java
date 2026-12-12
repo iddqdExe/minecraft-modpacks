@@ -1,6 +1,7 @@
 package rearth.oritech.item.tools;
 
-import net.minecraft.core.BlockPos;
+
+import net.minecraft.world.level.block.Block;import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderSet;
 import net.minecraft.network.chat.Component;
@@ -39,31 +40,30 @@ public class Wrench extends Item {
     public static Tool createToolComponent() {
 
         return new Tool(List.of(
-                Tool.Rule.minesAndDrops(HolderSet.direct(
-                        BlockContent.ENERGY_PIPE,
-                        BlockContent.SUPERCONDUCTOR,
-                        BlockContent.FLUID_PIPE,
-                        BlockContent.ITEM_PIPE,
-                        BlockContent.TRANSPARENT_ITEM_PIPE,
-                        BlockContent.ENERGY_PIPE_CONNECTION,
-                        BlockContent.SUPERCONDUCTOR_CONNECTION,
-                        BlockContent.FLUID_PIPE_CONNECTION,
-                        BlockContent.ITEM_PIPE_CONNECTION,
-                        BlockContent.TRANSPARENT_ITEM_PIPE_CONNECTION,
-                        BlockContent.ENERGY_PIPE_DUCT,
-                        BlockContent.SUPERCONDUCTOR_DUCT,
-                        BlockContent.FLUID_PIPE_DUCT,
-                        BlockContent.ITEM_PIPE_DUCT,
-                        BlockContent.FRAMED_ENERGY_PIPE,
-                        BlockContent.FRAMED_SUPERCONDUCTOR,
-                        BlockContent.FRAMED_FLUID_PIPE,
-                        BlockContent.FRAMED_ITEM_PIPE,
-                        BlockContent.FRAMED_ENERGY_PIPE_CONNECTION,
-                        BlockContent.FRAMED_SUPERCONDUCTOR_CONNECTION,
-                        BlockContent.FRAMED_FLUID_PIPE_CONNECTION,
-                        BlockContent.FRAMED_ITEM_PIPE_CONNECTION,
-                        BlockContent.MACHINE_FRAME
-                ), 25f)
+                Tool.Rule.minesAndDrops(HolderSet.direct(Block::builtInRegistryHolder,
+                        BlockContent.ENERGY_PIPE.get(),
+                        BlockContent.SUPERCONDUCTOR.get(),
+                        BlockContent.FLUID_PIPE.get(),
+                        BlockContent.ITEM_PIPE.get(),
+                        BlockContent.TRANSPARENT_ITEM_PIPE.get(),
+                        BlockContent.ENERGY_PIPE_CONNECTION.get(),
+                        BlockContent.SUPERCONDUCTOR_CONNECTION.get(),
+                        BlockContent.FLUID_PIPE_CONNECTION.get(),
+                        BlockContent.ITEM_PIPE_CONNECTION.get(),
+                        BlockContent.TRANSPARENT_ITEM_PIPE_CONNECTION.get(),
+                        BlockContent.ENERGY_PIPE_DUCT.get(),
+                        BlockContent.SUPERCONDUCTOR_DUCT.get(),
+                        BlockContent.FLUID_PIPE_DUCT.get(),
+                        BlockContent.ITEM_PIPE_DUCT.get(),
+                        BlockContent.FRAMED_ENERGY_PIPE.get(),
+                        BlockContent.FRAMED_SUPERCONDUCTOR.get(),
+                        BlockContent.FRAMED_FLUID_PIPE.get(),
+                        BlockContent.FRAMED_ITEM_PIPE.get(),
+                        BlockContent.FRAMED_ENERGY_PIPE_CONNECTION.get(),
+                        BlockContent.FRAMED_SUPERCONDUCTOR_CONNECTION.get(),
+                        BlockContent.FRAMED_FLUID_PIPE_CONNECTION.get(),
+                        BlockContent.FRAMED_ITEM_PIPE_CONNECTION.get(),
+                        BlockContent.MACHINE_FRAME.get()), 25f)
         ), 1.f, 1, true);
     }
 

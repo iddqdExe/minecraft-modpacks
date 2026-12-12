@@ -1,5 +1,7 @@
 package rearth.oritech.block.blocks.interaction;
 
+
+import rearth.oritech.port.neo.common.extensions.IPlayerExtension;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -60,10 +62,6 @@ public class EquipmentChargerBlock extends HorizontalDirectionalBlock implements
         return Block.box(0, 0, 0, 16, 8, 16);
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return null;
-    }
 
     @Nullable
     @Override
@@ -75,7 +73,7 @@ public class EquipmentChargerBlock extends HorizontalDirectionalBlock implements
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
 
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof EquipmentChargerBlockEntity machine) {
-            player.openMenu(machine, pos);
+            IPlayerExtension.openMenu(player, machine, pos);
         }
 
         return InteractionResult.SUCCESS;

@@ -12,9 +12,9 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.capabilities.Capabilities;
+import rearth.oritech.port.neo.transfer.access.ItemAccess;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import org.jspecify.annotations.Nullable;
 import rearth.oritech.config.OritechStartupConfig;
 import rearth.oritech.item.tools.util.OritechEnergyItem;
@@ -47,7 +47,7 @@ public class BackstorageExoArmorItem extends ExoArmorItem implements OritechEner
     private void distributePower(Player player, ItemStack pack) {
 
         var packAccess = ItemAccess.forStack(pack);
-        var packStorage = packAccess.getCapability(Capabilities.Energy.ITEM);
+        var packStorage = Capabilities.Energy.ITEM.getCapability(packAccess);
         if (packStorage == null || packStorage.getAmountAsInt() < 10) return;
 
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
@@ -55,7 +55,7 @@ public class BackstorageExoArmorItem extends ExoArmorItem implements OritechEner
             if (stack.isEmpty() || stack == pack || stack.getCount() > 1) continue;
 
             var stackAccess = ItemAccess.forPlayerSlot(player, i);
-            var stackStorage = stackAccess.getCapability(Capabilities.Energy.ITEM);
+            var stackStorage = Capabilities.Energy.ITEM.getCapability(stackAccess);
             if (stackStorage == null || stackStorage.getAmountAsInt() >= stackStorage.getCapacityAsInt()) continue;
 
             // transfer power

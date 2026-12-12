@@ -1,5 +1,10 @@
 package rearth.oritech.block.entity.interaction;
 
+
+
+
+import rearth.oritech.port.mc.BlockPosHelper;import rearth.oritech.port.neo.common.extensions.IMenuProviderExtension;
+import net.minecraft.world.phys.Vec3;
 import com.geckolib.animatable.GeoBlockEntity;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
@@ -27,11 +32,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.StacksResourceHandler;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import rearth.oritech.port.neo.network.handling.IPayloadContext;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.StacksResourceHandler;
+import rearth.oritech.port.neo.transfer.energy.EnergyHandler;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.networking.NetworkedBlockEntity;
@@ -60,7 +65,7 @@ import java.util.Objects;
 import static rearth.oritech.block.base.block.MultiblockMachine.ASSEMBLED;
 import static rearth.oritech.block.base.entity.MachineBlockEntity.*;
 
-public class AddonSplicerBlockEntity extends NetworkedBlockEntity implements ItemProvider, EnergyProvider, GeoBlockEntity, MenuProvider,
+public class AddonSplicerBlockEntity extends NetworkedBlockEntity implements IMenuProviderExtension, ItemProvider, EnergyProvider, GeoBlockEntity, MenuProvider,
         ScreenProvider, MultiblockMachineController, MachineAddonController, ColorableMachine {
 
     public static final RawAnimation SHRINK = RawAnimation.begin().thenPlay("work");
@@ -130,7 +135,7 @@ public class AddonSplicerBlockEntity extends NetworkedBlockEntity implements Ite
         if (!(level instanceof ServerLevel serverLevel)) return;
 
         var facing = getFacingForAddon();
-        var targetPos = new BlockPos(Geometry.offsetToWorldPosition(facing, getAddonSlots().getFirst(), worldPosition));
+        var targetPos = BlockPosHelper.of(Geometry.offsetToWorldPosition(facing, getAddonSlots().getFirst(), worldPosition));
         var context = new SplicerContext(serverLevel, worldPosition, facing, targetPos, this);
 
         currentOperation = SplicerBehaviors.findOperation(context).orElse(null);
@@ -161,7 +166,7 @@ public class AddonSplicerBlockEntity extends NetworkedBlockEntity implements Ite
         inventory.set(0, ItemResource.of(createdStack), createdStack.getCount());
 
         for (var affectedPos : affected) {
-            var spawnAt = affectedPos.getCenter();
+            var spawnAt = Vec3.atCenterOf(affectedPos);
             ParticleContent.sendParticles(serverLevel, ParticleTypes.GUST, spawnAt.x, spawnAt.y, spawnAt.z, 1, 0, 0.1f, 0, 0.5f);
         }
         serverLevel.playSound(null, worldPosition, SoundEvents.SMALL_AMETHYST_BUD_PLACE, SoundSource.BLOCKS, 2f, 0.5f);

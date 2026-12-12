@@ -1,5 +1,7 @@
 package rearth.oritech.block.entity.interaction;
 
+
+import net.minecraft.world.phys.Vec3;
 import com.geckolib.animatable.GeoBlockEntity;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
@@ -17,11 +19,11 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.fluids.FluidType;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.energy.EnergyHandler;
+import rearth.oritech.port.neo.transfer.fluid.FluidResource;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.networking.NetworkedBlockEntity;
 import rearth.oritech.api.networking.SyncField;
@@ -136,7 +138,7 @@ public class PumpBlockEntity extends NetworkedBlockEntity implements FluidProvid
             lastWorkTime = serverLevel.getGameTime();
 
 
-            var targetPos = pos.getCenter().offsetRandom(serverLevel.getRandom(), 0.5f);
+            var targetPos = Vec3.atCenterOf(pos).offsetRandom(serverLevel.getRandom(), 0.5f);
             var targetType = targetState.getDripParticle();
 
             if (targetType != null)

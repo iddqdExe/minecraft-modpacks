@@ -56,8 +56,8 @@ public class IndustrialSupportGirderBlock extends HorizontalDirectionalBlock imp
     protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction directionToNeighbour, BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
 
         var facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
-        var blockInBack = level.getBlockState(pos.offset(facing.getUnitVec3i())).is(BlockContent.INDUSTRIAL_SUPPORT_GIRDER);
-        var blockInFront = level.getBlockState(pos.offset(facing.getOpposite().getUnitVec3i())).is(BlockContent.INDUSTRIAL_SUPPORT_GIRDER);
+        var blockInBack = level.getBlockState(pos.offset(facing.getUnitVec3i())).is(BlockContent.INDUSTRIAL_SUPPORT_GIRDER.get());
+        var blockInFront = level.getBlockState(pos.offset(facing.getOpposite().getUnitVec3i())).is(BlockContent.INDUSTRIAL_SUPPORT_GIRDER.get());
         var straight = false;
         if (blockInFront && !blockInBack) {
             facing = facing.getOpposite();
@@ -83,8 +83,8 @@ public class IndustrialSupportGirderBlock extends HorizontalDirectionalBlock imp
             facing = ctx.getHorizontalDirection().getOpposite();
         }
 
-        var blockInBack = level.getBlockState(pos.offset(facing.getUnitVec3i())).is(BlockContent.INDUSTRIAL_SUPPORT_GIRDER);
-        var blockInFront = level.getBlockState(pos.offset(facing.getOpposite().getUnitVec3i())).is(BlockContent.INDUSTRIAL_SUPPORT_GIRDER);
+        var blockInBack = level.getBlockState(pos.offset(facing.getUnitVec3i())).is(BlockContent.INDUSTRIAL_SUPPORT_GIRDER.get());
+        var blockInFront = level.getBlockState(pos.offset(facing.getOpposite().getUnitVec3i())).is(BlockContent.INDUSTRIAL_SUPPORT_GIRDER.get());
         var straight = false;
         if (blockInFront && !blockInBack) {
             facing = facing.getOpposite();
@@ -95,8 +95,4 @@ public class IndustrialSupportGirderBlock extends HorizontalDirectionalBlock imp
         return defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, facing).setValue(HEADING, !straight);
     }
 
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return null;
-    }
 }

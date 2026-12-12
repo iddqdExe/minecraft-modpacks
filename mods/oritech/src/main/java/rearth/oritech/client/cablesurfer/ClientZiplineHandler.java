@@ -8,7 +8,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
+import rearth.oritech.port.neo.client.network.ClientPacketDistributor;
 import rearth.oritech.client.init.OritechClientConfig;
 import rearth.oritech.init.AttachmentContent;
 import rearth.oritech.init.ItemContent;
@@ -51,7 +51,7 @@ public class ClientZiplineHandler {
     }
 
     public static boolean isZiplining(Player player) {
-        return player.getData(AttachmentContent.ZIPLINING_STATE);
+        return player.getAttachedOrCreate(AttachmentContent.ZIPLINING_STATE);
     }
 
     public static void start(Vec3 start, Vec3 end, Vec3 parStart, Vec3 parEnd, float initialSpeed) {
@@ -118,7 +118,7 @@ public class ClientZiplineHandler {
         if (!active) return;
 
         var player = Minecraft.getInstance().player;
-        if (player == null || !player.isAlive() || !player.getMainHandItem().is(ItemContent.WRENCH)) {
+        if (player == null || !player.isAlive() || !player.getMainHandItem().is(ItemContent.WRENCH.get())) {
             dismount(false);
             return;
         }

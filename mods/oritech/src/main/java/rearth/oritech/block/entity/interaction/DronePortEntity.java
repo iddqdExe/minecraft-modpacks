@@ -1,5 +1,8 @@
 package rearth.oritech.block.entity.interaction;
 
+
+
+import rearth.oritech.port.mc.BlockPosHelper;import rearth.oritech.port.neo.common.extensions.IMenuProviderExtension;
 import com.geckolib.animatable.GeoBlockEntity;
 import com.geckolib.animatable.instance.AnimatableInstanceCache;
 import com.geckolib.animatable.manager.AnimatableManager;
@@ -26,14 +29,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.StacksResourceHandler;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import rearth.oritech.port.neo.fluids.FluidStack;
+import rearth.oritech.port.neo.transfer.ResourceHandler;
+import rearth.oritech.port.neo.transfer.StacksResourceHandler;
+import rearth.oritech.port.neo.transfer.energy.EnergyHandler;
+import rearth.oritech.port.neo.transfer.fluid.FluidResource;
+import rearth.oritech.port.neo.transfer.item.ItemResource;
+import rearth.oritech.port.neo.transfer.transaction.Transaction;
+import rearth.oritech.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Nullable;
 import rearth.oritech.Oritech;
 import rearth.oritech.api.networking.NetworkedBlockEntity;
@@ -67,8 +70,7 @@ import java.util.Objects;
 import static rearth.oritech.block.base.block.MultiblockMachine.ASSEMBLED;
 
 
-public class DronePortEntity extends NetworkedBlockEntity
-        implements ItemProvider, FluidProvider, EnergyProvider,
+public class DronePortEntity extends NetworkedBlockEntity implements IMenuProviderExtension, ItemProvider, FluidProvider, EnergyProvider,
         GeoBlockEntity, MultiblockMachineController, MachineAddonController, MenuProvider,
         ScreenProvider, RedstoneAddonBlockEntity.RedstoneControllable, ColorableMachine {
 
@@ -212,7 +214,7 @@ public class DronePortEntity extends NetworkedBlockEntity
         // Trigger block updates for pipes to connect
         level.updateNeighborsAt(worldPosition, getBlockState().getBlock());
         for (Vec3i corePosition : getCorePositions()) {
-            var worldPos = new BlockPos(Geometry.offsetToWorldPosition(getFacingForMultiblock(), corePosition, getPosForAddon()));
+            var worldPos = BlockPosHelper.of(Geometry.offsetToWorldPosition(getFacingForMultiblock(), corePosition, getPosForAddon()));
             level.updateNeighborsAt(worldPos, level.getBlockState(worldPos).getBlock());
         }
     }
