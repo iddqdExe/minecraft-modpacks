@@ -51,12 +51,32 @@ file = "datapacks/sbs-core/data/create/recipe/crushing/crimsite_recycling.json"
 hash = "edff120c55d55fefeb672ca21334dac7e21391afb220af66292747d72d0e5bf4"
 
 [[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/deepslate_copper_ore.json"
+hash = "9c175eb5774b8d85713964c612ed9adb6d8eddadcd4a356dcdf66be33a7e644a"
+
+[[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/deepslate_diamond_ore.json"
 hash = "8f1eacc2a8145dc8e24f0ca12af86ff15916a9e2c9f283b535973ff55c9cf245"
 
 [[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/deepslate_gold_ore.json"
+hash = "88a47ed8ad08580d2d47a5534c4052eef856686dda0fc3bb0cadb29c0d2b177f"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/deepslate_iron_ore.json"
+hash = "698005ea746022eb15bf59f6726da6ccbf3e3f99476bd9b1645202b861d9e711"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/deepslate_zinc_ore.json"
+hash = "d3b6fe228793187f9c2d3e2e9cf63b6859765ccaafa49f32504862b8094f8d99"
+
+[[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/diamond_ore.json"
 hash = "7073bc7c44dd6e0412d810ff64048e89b7f6ab2b5172aa31059041f20c504bbf"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/nether_gold_ore.json"
+hash = "f8815f52ff87050158095c76901982e8afc44ae452091d63e12ff00a7107cbf0"
 
 [[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/ochrum.json"
@@ -219,12 +239,24 @@ file = "datapacks/sbs-core/data/oritech/recipe/assembler/motor.json"
 hash = "62d5ca7177795f55aba5c62d8433d5b1d52acab73f8f8eb1336b097a2ac5d062"
 
 [[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/crafting/basicgen.json"
+hash = "7491476774c93d6922120275744d45a8a2e020fde90089da3ec431f3631edfbb"
+
+[[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/crafting/core2.json"
 hash = "7f24d783df766fc7ae465a49b5d3a128c2571c29d9d601937e54a809e332c6d0"
 
 [[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/crafting/core2alt.json"
 hash = "44936ac99b4b112a72feb778240418ebebe33ffd3705c4ee20dc77d8ff126075"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/crafting/electricfurnace.json"
+hash = "03b3d7ed2fc7eb06ad45de044879ce564f26499668eb971d198fda4a9320937f"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/crafting/electricfurnacealt.json"
+hash = "b73181198a95c6c4be0a4ab09364c666531ee69cdce7aa3d19ad6956f4afea45"
 
 [[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/foundry/alloy/netherite.json"
@@ -281,6 +313,18 @@ hash = "da3915c5b1ea114f3af9e4d80843154e9346bc6b7f55b35680ffee98c0b53f24"
 [[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/pulverizer/raw/platinum.json"
 hash = "bc0ea885b3f5fcd92429ad9e6b98849aabc9afcb70fbfb7921701aaa2a367f51"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/pulverizer/recycle/diamond.json"
+hash = "183900d9bb75e2fc6b7d6a71490e1742fec18a847f29707a00d127e84797a456"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/pulverizer/uraniumcrystal.json"
+hash = "4f538a55546a1ff97d61b4fbc227ffac9361a82c1714cf9ed83df8d0f58ee6c1"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/pulverizer/uraniumore.json"
+hash = "b024e3c5dfa5c468606bbec529bc508d03b1fc4160b9784e920fdfe4b727bb5f"
 
 [[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/refinery/rawsheol/copper.json"
@@ -408,7 +452,7 @@ hash = "3e921650c9681c2bdc32a903964ab620ac9484a7f6257278258e69081056eea8"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_0/welcome.json"
-hash = "297a7d8f05284c2317ecf76e7fa7a65b80f6da81d319d336b367c0515cdd2123"
+hash = "54b84bdbe2733c5360358d52c239084e0f095f7954baa30dddfcf318ed04db7f"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_1/campfire.json"
@@ -580,7 +624,7 @@ hash = "aa904c180bbd26bfc5028cda64568673e5db19e9922c1eab23095850758418da"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/addons.json"
-hash = "e9feb0e531da3018f5cc55dba420851b08daba7fb889ae7f2f48a03868dd55eb"
+hash = "4c6f1f7c05186a4dfa8f46e9878edf55324a53201723368b7537e30c17fc5a07"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/assembler.json"
@@ -588,7 +632,7 @@ hash = "435a7913fede19e0f3f87d9c4ee5283ee2c799c3cae9fa5ae6ec45ad1806c366"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/cores.json"
-hash = "08104061f758993581f8cfb1bc84105076636c27cee3d275857eadcb4b8f21bc"
+hash = "755d0448e4c3a92f4815e4e47a41c3e1f2c0b87cc57cf6772ff3feb57595cdbc"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/dielectric.json"
@@ -596,11 +640,11 @@ hash = "1e15f9c3d05524b59752411644fc03dcfccb5ff2457ae8cbb7565b365d4bb6c3"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/gate.json"
-hash = "99af62cefe6609191b013d337da18a94cd5cd48ae2b3e012f7b28030a1710517"
+hash = "b1ed9b1a5ce56b7cb9dd8691bdc3f58bac405efc3eb131909d428f755372cd4b"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/jetpack.json"
-hash = "cf1faf6f2e5959d8c4f5acec10250ca0985d6c1e5cb022e4330fbfe867510816"
+hash = "19abab3cd1be7f34574604c2890d03a5fabdad4f9230074210619cf5b82d0d0a"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/motor.json"
@@ -608,23 +652,23 @@ hash = "d08aeaa07f32de37ea0c28145a46f445b270f3e973f2bbb2cdebc5e270a089e6"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/nickel_coil.json"
-hash = "730bcd368c4b5088548dca9a3fb4d71db1eec463a70afbf5e54104f464792ae2"
+hash = "d2fadf7af9aefce195b49b0566a69fcc05757451ddb20f43a092a90282ddae67"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/oil_refinery.json"
-hash = "bd5a67ccd172acd9a856f8c2b5c6149c0a9d0a569415dee6f391d0027c18213b"
+hash = "582500b7d289c7fa7aba9ef45da3d05ccf8a50d7914cb2017ad69d3df91e8419"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/ore_doubling.json"
-hash = "5081d974d790f670eaeba9e2852f786af24ee57d43437fc9e6abd8793c9cf9c7"
+hash = "e3c89876481420b3b6c92944fa6585a147f65839fe3d0628f091633e3903ebd9"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/powah_gen.json"
-hash = "c7835e8c5c7d728a51a09c6b61e29b04bda3e493471a8dc9c5351235a1e15a60"
+hash = "d923294068f2f790de7b59f3b673947803103f0efd9878a1413f4d7b47926027"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/powah_orb.json"
-hash = "77a5eafeefc0219070e46d5dd318345106df82b16e3c436994f071d32315d531"
+hash = "c220bf9ec95b3ceafd011fc3550b1067c54e04500403f930a0a37a00d40908f0"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/powah_tiers.json"
@@ -636,7 +680,7 @@ hash = "5ee5ca7ba58ccc7b8aab93ffa1c4b879717cee603f6b435a1655f1f72a906d1b"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/unified_steel.json"
-hash = "3e6010c4d8383209bb7d9fed9fd56ec56075975c196f9196ac662aaceac9d4f1"
+hash = "7037d42e54a445111ab605927129c16485682b36c53d289ce958991cbc7ff768"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/recipe/diamond_from_dust.json"
