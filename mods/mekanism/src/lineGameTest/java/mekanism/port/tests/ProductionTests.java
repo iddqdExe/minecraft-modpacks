@@ -64,7 +64,8 @@ public class ProductionTests {
         var input = FluidStorage.SIDED.find(test.getLevel(), test.absolutePos(A), WEST);
         fill(test, input, FluidVariant.of(Fluids.WATER), 162);
         test.assertValueEqual(2L, separator.fluidTank.amountAsLong(), "Перевод капель в mB");
-        charge(test, A, DOWN, separator.energyContainer().getEnergyPerTick());
+        test.assertValueEqual(separator.energyContainer().getEnergyPerTick(), 4, "Две единицы водорода по 2 FE");
+        charge(test, A, DOWN, 4);
         test.startSequence().thenWaitUntil(() -> {
             test.assertTrue(separator.fluidTank.isEmpty() && separator.energyContainer().isEmpty(), "Расход воды и энергии");
             test.assertValueEqual(chemical(test, "hydrogen"), separator.leftTank.resource(), "Левый газ");
@@ -156,12 +157,12 @@ public class ProductionTests {
                   stored += stages[i].getEnergyContainer().getAmountAsLong();
                   test.assertTrue(stages[i].getInventorySlots().stream().allMatch(slot -> slot.isEmpty()), "Остаток на этапе " + i);
               }
-              int cost = 500 * separator.energyContainer().getEnergyPerTick() + 200 * (10 + 3 * (8 + 5 + 5));
+              // Эталон на штатных данных: 500 × 4 + 200 × (10 + 3 × (8 + 5 + 5)).
               long left = oxygen(purifier).amountAsLong() + tube.getTransmitterNetworkNN().getBuffer().amount()
                       + separator.rightTank.amountAsLong();
               System.out.println("Mekanism line " + blocks.getFirst() + " ticks=" + test.getTick() + " FE=" + (75_000 - stored)
                       + " oxygen=" + left);
-              test.assertValueEqual((long) cost, 75_000 - stored, "Энергия электролиза и четырёх стадий");
+              test.assertValueEqual(75_000 - stored, 14_800L, "Энергия электролиза и четырёх стадий");
               test.assertValueEqual(3, barrel.countItem(Items.IRON_INGOT), "Дублирование слитков");
               // Штатный randomizedConsumption не гарантирует ровно 200 единиц расхода.
               long remaining = oxygen(purifier).amountAsLong();
