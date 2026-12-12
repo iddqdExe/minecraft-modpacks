@@ -11,7 +11,6 @@ import mekanism.client.recipe_viewer.jei.HolderRecipeCategory;
 import mekanism.client.recipe_viewer.type.IRecipeViewerRecipeType;
 import mekanism.common.inventory.container.slot.SlotOverlay;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
-import mezz.jei.api.gui.placement.HorizontalAlignment;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
@@ -45,6 +44,6 @@ public class CombinerRecipeCategory extends HolderRecipeCategory<CombinerRecipe>
 
     @Override
     protected void addExperienceText(IRecipeExtrasBuilder builder, float experience) {
-        setExperienceTextPosition(builder.addCookingExperienceText(experience, 48, 10).setTextAlignment(HorizontalAlignment.RIGHT), 86, 17);
+        addExperienceLabel(builder, experience, 48, TextAlignment.RIGHT, 86, 17);
     }
 }

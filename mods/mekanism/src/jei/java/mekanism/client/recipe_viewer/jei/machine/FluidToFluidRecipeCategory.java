@@ -19,7 +19,6 @@ import mekanism.common.content.evaporation.EvaporationMultiblockData;
 import mekanism.common.util.MekanismUtils;
 import mekanism.common.util.UnitDisplayUtils.TemperatureUnit;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
-import mezz.jei.api.gui.placement.HorizontalAlignment;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
@@ -61,6 +60,6 @@ public class FluidToFluidRecipeCategory<BOOK_CATEGORY extends MekanismBookCatego
 
     @Override
     protected void addExperienceText(IRecipeExtrasBuilder builder, float experience) {
-        setExperienceTextPosition(builder.addCookingExperienceText(experience, 86, 10).setTextAlignment(HorizontalAlignment.CENTER), 48, 11);
+        addExperienceLabel(builder, experience, 86, TextAlignment.CENTER, 48, 11);
     }
 }
