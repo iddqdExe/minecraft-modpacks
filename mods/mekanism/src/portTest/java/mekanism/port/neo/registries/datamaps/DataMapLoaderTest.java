@@ -86,7 +86,15 @@ class DataMapLoaderTest {
     }
 
     @Test
-    void replacementClearsEarlierLayersAndRejectsUnknownIds() throws IOException {
+    void unknownKeysDoNotDiscardValidEntriesInSameLayer() throws IOException {
+        var result = read(registry(), NUMBERS, """
+                {"values":{"test:unknown": 42, "test:b": 5}, "remove":["test:absent"]}
+                """);
+        assertEquals(Map.of(B, 5), result.values());
+    }
+
+    @Test
+    void replacementClearsEarlierLayersAndReportsInvalidValues() throws IOException {
         var registry = registry();
         var result = read(registry, NUMBERS, """
                 {"values":{"#test:all": 1}}
@@ -95,7 +103,7 @@ class DataMapLoaderTest {
                 """);
         assertEquals(Map.of(B, 5), result.values());
         var failure = assertThrows(IllegalStateException.class, () -> read(registry, NUMBERS, """
-                {"values":{"test:unknown": 42}}
+                {"values":{"test:a":"bad"}}
                 """));
         assertTrue(failure.getMessage().contains("layer-0"));
         assertTrue(failure.getMessage().contains("attributes.json"));

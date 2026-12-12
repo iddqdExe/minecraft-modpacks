@@ -67,7 +67,10 @@ final class DataMapLoader<R, T> {
             for (var holder : registry.getTagOrEmpty(tag)) consumer.accept(holder.unwrapKey().orElseThrow(), Either.left(tag));
         } else {
             var key = ResourceKey.create(type.registryKey(), Identifier.parse(name));
-            if (!registry.containsKey(key)) throw new IllegalArgumentException("Неизвестный ключ " + key);
+            if (!registry.containsKey(key)) {
+                com.mojang.logging.LogUtils.getLogger().error("Неизвестный ключ {} в карте данных {}", key, type.file());
+                return;
+            }
             consumer.accept(key, Either.right(key));
         }
     }
