@@ -25,6 +25,11 @@
     "MachinePushReactionMixin",
     "BoundingResistanceMixin",
     "BucketSoundMixin",
+    "QIODriveCommitMixin",
+    "QIOTransferMixin",
+    "PersonalStorageRemovalMixin",
+    "PersonalStorageAccessMixin",
+    "DynamicTankRemovalMixin",
     "BlockEntityMixin"
   ],
   "client": [

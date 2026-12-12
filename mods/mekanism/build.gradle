@@ -264,6 +264,16 @@ if (checkEvents) {
     sourceSets.gametest.java.setSrcDirs(['src/eventGameTest/java'])
     sourceSets.gametest.resources.setSrcDirs(['src/eventGameTest/resources'])
 }
+def storageSuite = providers.gradleProperty('storageGameTest').orNull
+if (storageSuite != null) {
+    if (!(storageSuite in ['', 'save', 'resume']) || checkDeep || checkEvents || checkScreens || checkLine ||
+            checkData || checkUpstream ||
+            checkWorldgen || checkpoint != null || generatorsSuite != null || providers.gradleProperty('generatorsClientTest').isPresent()) {
+        throw new GradleException('Отдельно -PstorageGameTest без значения или с save/resume')
+    }
+    sourceSets.gametest.java.setSrcDirs(['src/storageGameTest/java'])
+    sourceSets.gametest.resources.setSrcDirs([storageSuite ? 'src/storageGameTest/world' : 'src/storageGameTest/resources'])
+}
 if (checkScreens) {
     if (checkLine || checkData || checkUpstream || checkWorldgen || checkpoint != null ||
             generatorsSuite != null || providers.gradleProperty('generatorsClientTest').isPresent()) {
@@ -312,6 +322,13 @@ if (generatorsSuite != null && (!generatorsTests.containsKey(generatorsSuite) ||
 def testRoot = generatorsSuite ? "gametest/generators-${generatorsSuite}" : checkLine ? 'gametest/line' : checkWorldgen ? "gametest/worldgen/${UUID.randomUUID()}" : checkUpstream ? 'gametest/upstream' : checkData ? 'gametest/data' : 'gametest/server'
 if (checkDeep) testRoot = checkpoint ? 'gametest/deep-checkpoint' : 'gametest/deep'
 if (checkEvents) testRoot = 'gametest/events'
+if (storageSuite != null) {
+    testRoot = storageSuite ? 'gametest/storage-world' : 'gametest/storage'
+    if (storageSuite) {
+        // Используем ту же проверку чистого HEAD и отчёты save/resume, что у наполнителя.
+        checkpoint = storageSuite
+    }
+}
 def report = "reports/${checkpoint ?: 'results'}.xml"
 loom.runs.named('gameTest') {
     runDir "build/${testRoot}"
@@ -320,7 +337,7 @@ loom.runs.named('gameTest') {
     vmArg "-Dfabric-api.gametest.report-file=${report}"
     if (checkpoint != null) vmArg "-Dmekanism.test.checkpoint=${checkpoint}"
 }
-if (!checkUpstream && !checkWorldgen && !checkScreens && !generatorsSuite && !checkDeep && !checkEvents) {
+if (!checkUpstream && !checkWorldgen && !checkScreens && !generatorsSuite && !checkDeep && !checkEvents && storageSuite == null) {
     dependencies { gametestRuntimeOnly files(prepareFixtures) }
 }
 
@@ -354,6 +371,7 @@ tasks.named('runGameTest') {
                 (checkData || checkWorldgen) ? 1 : checkpoint != null ? 21 : 20
         if (checkDeep) expectedCount = checkpoint ? 1 : 11
         if (checkEvents) expectedCount = 8
+        if (storageSuite != null) expectedCount = storageSuite ? 1 : 14
         if (count != expectedCount || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
             throw new GradleException("Неполный прогон GameTest. См. ${xml}")
         }
