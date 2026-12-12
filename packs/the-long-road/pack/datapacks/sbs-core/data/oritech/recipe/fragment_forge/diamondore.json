@@ -1,0 +1,13 @@
+{
+  "type": "oritech:fragment_forge",
+  "itemInputs": [
+    "#minecraft:diamond_ores"
+  ],
+  "itemResults": [
+    {
+      "count": 6,
+      "id": "sbs_core:diamond_dust"
+    }
+  ],
+  "time": 30
+}

@@ -139,6 +139,46 @@ file = "datapacks/sbs-core/data/ignity/tags/block/needs_igniting.json"
 hash = "5420f63be291278bd0a2e58a6a629cf062880e92a664f7982df5e8b47d09a0b4"
 
 [[files]]
+file = "datapacks/sbs-core/data/mekanism/advancement/recipes/processing/netherite/scrap_to_dust.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/mekanism/recipe/chemical_conversion/diamond/from_dust.json"
+hash = "d725a63e03a05b22bb23191952d059f1ca1571088d267584bbf254e3ade9e260"
+
+[[files]]
+file = "datapacks/sbs-core/data/mekanism/recipe/free_runners_armored.json"
+hash = "ae4a50bcbc39b1035b961b7da9d995a8055a27a09e3cb3da72d9cbe4798a66d6"
+
+[[files]]
+file = "datapacks/sbs-core/data/mekanism/recipe/jetpack_armored.json"
+hash = "bb1b1b4a9f2d4b07b2fa4a59e1d6126743fb16c695a08a8967d8a74e85183574"
+
+[[files]]
+file = "datapacks/sbs-core/data/mekanism/recipe/oxidizing/diamond/from_dust.json"
+hash = "f3f2c6f901cea4e09f7e1211d0d799926c9bf3150586c87205469179cf13cc80"
+
+[[files]]
+file = "datapacks/sbs-core/data/mekanism/recipe/processing/diamond/from_dust.json"
+hash = "3580c926964abf2e6d6ea440e0acd738b4b4dcf8055261fb17582c2027393c8c"
+
+[[files]]
+file = "datapacks/sbs-core/data/mekanism/recipe/processing/diamond/to_deepslate_ore.json"
+hash = "ca222b8ee1aad14d1b63d282a4dff315000db57bd3f5ec778b834636e2771c32"
+
+[[files]]
+file = "datapacks/sbs-core/data/mekanism/recipe/processing/diamond/to_ore.json"
+hash = "90bdd2c37b6408f8bb416bf5d76267a8d7cf6c20098f3ec70093e274631a61ca"
+
+[[files]]
+file = "datapacks/sbs-core/data/mekanism/recipe/processing/netherite/scrap_to_dust.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/mekanism/recipe/upgrade/anchor.json"
+hash = "d9afb4ad64bee53e7ac6f9eb610170fde90bd4d11d70923a320020048debbf1b"
+
+[[files]]
 file = "datapacks/sbs-core/data/minecraft/advancement/recipes/misc/diamond_from_blasting_deepslate_diamond_ore.json"
 hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
 
@@ -325,6 +365,10 @@ hash = "b73181198a95c6c4be0a4ab09364c666531ee69cdce7aa3d19ad6956f4afea45"
 [[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/foundry/alloy/netherite.json"
 hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/fragment_forge/diamondore.json"
+hash = "77dc7d7dbdd14e1ff6d18731359ceb0e344a3b29afddc7bdb8a85660d0405bce"
 
 [[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/fragment_forge/ore/copper.json"
@@ -813,6 +857,10 @@ hash = "7037d42e54a445111ab605927129c16485682b36c53d289ce958991cbc7ff768"
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/recipe/diamond_from_dust.json"
 hash = "7467b512fe16d779ab56f647fc4203abeca7067202202f1d197273493f4155a6"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/recipe/enriching/diamond_from_sbs_dust.json"
+hash = "af9eed4a3f44f3e7380040a579205a52bac6cb1b10a0df8cdd992d4e2b5ed76a"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/recipe/milling/raw_gold.json"

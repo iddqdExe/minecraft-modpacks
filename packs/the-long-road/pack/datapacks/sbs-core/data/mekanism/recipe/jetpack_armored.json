@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism"
+      ]
+    }
+  ],
+  "type": "mekanism:mek_data",
+  "key": {
+    "#": "mekanism:dust_diamond",
+    "I": "#c:ingots/bronze",
+    "P": "mekanism:jetpack",
+    "S": "#c:storage_blocks/steel"
+  },
+  "pattern": [
+    "# #",
+    "ISI",
+    " P "
+  ],
+  "result": {
+    "id": "mekanism:jetpack_armored"
+  }
+}

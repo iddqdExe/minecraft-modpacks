@@ -1,0 +1,20 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism"
+      ]
+    }
+  ],
+  "type": "mekanism:enriching",
+  "experience": 0.5,
+  "group": "diamond",
+  "input": {
+    "count": 1,
+    "ingredient": "mekanism:dust_diamond"
+  },
+  "output": {
+    "id": "minecraft:diamond"
+  }
+}
