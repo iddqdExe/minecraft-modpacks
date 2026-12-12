@@ -340,7 +340,7 @@ tasks.named('runGameTest') {
                 throw new GradleException("Не все сценарии авторов и регрессии порта запущены. См. ${xml}")
             }
         }
-        if (count != (checkDeep ? 4 : generatorsSuite ? generatorsTests[generatorsSuite] : checkLine ? 19 : checkUpstream ? 75 : (checkData || checkWorldgen) ? 1 : checkpoint != null ? 21 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
+        if (count != (checkDeep ? 7 : generatorsSuite ? generatorsTests[generatorsSuite] : checkLine ? 19 : checkUpstream ? 75 : (checkData || checkWorldgen) ? 1 : checkpoint != null ? 21 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
             throw new GradleException("Неполный прогон GameTest. См. ${xml}")
         }
         logger.lifecycle("Mekanism GameTest — ${count} пройдено (${xml})")

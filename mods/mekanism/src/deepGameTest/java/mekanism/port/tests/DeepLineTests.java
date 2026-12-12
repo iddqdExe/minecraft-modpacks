@@ -21,4 +21,19 @@ public class DeepLineTests {
     public void injectBlock(GameTestHelper test) {
         new DeepLine(test).inject(Items.RAW_IRON_BLOCK, 1, 24);
     }
+
+    @GameTest(structure = ROOM, maxTicks = 32_000)
+    public void dissolveOre(GameTestHelper test) {
+        new DeepSlurryLine(test).dissolve(Items.IRON_ORE, 1, 1_000, 5_000, 5);
+    }
+
+    @GameTest(structure = ROOM, maxTicks = 32_000)
+    public void dissolveRaw(GameTestHelper test) {
+        new DeepSlurryLine(test).dissolve(Items.RAW_IRON, 3, 2_000, 10_000, 10);
+    }
+
+    @GameTest(structure = ROOM, maxTicks = 32_000)
+    public void dissolveBlock(GameTestHelper test) {
+        new DeepSlurryLine(test).dissolve(Items.RAW_IRON_BLOCK, 1, 6_000, 30_000, 30);
+    }
 }
