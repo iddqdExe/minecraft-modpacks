@@ -2,6 +2,7 @@
 execute unless score #dragon sbs_core.era matches 1 if entity @a[advancements={minecraft:end/kill_dragon=true}] run scoreboard players set #dragon sbs_core.era 1
 
 # Личные отметки книги следуют за миром. Сами Ока выдаёт SBS Core.
+execute if score #gravitite tlr_eyes matches 1 as @a[advancements={sbs_core:era_8/gravitite=false}] run advancement grant @s only sbs_core:era_8/gravitite
 execute if score #exotic_eye tlr_eyes matches 1 as @a[advancements={sbs_core:era_8/exotic_eye=false}] run advancement grant @s only sbs_core:era_8/exotic_eye
 execute if score #wither_eye tlr_eyes matches 1 as @a[advancements={sbs_core:era_8/wither_eye=false}] run advancement grant @s only sbs_core:era_8/wither_eye
 execute if score #guardian_eye tlr_eyes matches 1 as @a[advancements={sbs_core:era_8/guardian_eye=false}] run advancement grant @s only sbs_core:era_8/guardian_eye

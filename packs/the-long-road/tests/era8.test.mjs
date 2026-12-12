@@ -16,6 +16,8 @@ const wins = ['exotic_eye', 'wither_eye', 'guardian_eye', 'magical_eye'];
 const trials = ['cold_eye', 'lost_eye', 'rogue_eye', 'evil_eye', 'corrupted_eye', 'cryptic_eye',
   'black_eye', 'witch_eye', 'old_eye', 'nether_eye', 'undead_eye', 'cursed_eye'];
 const eyes = [...wins, ...trials];
+const flags = ['gravitite', ...eyes];
+const marks = [...flags, 'eyes', 'dragon'];
 
 test('книга объясняет цену восстановления Ока, смену выбора и подтверждение', () => {
   const text = quest('eyes').description;
@@ -40,9 +42,9 @@ test('книга называет четыре цели Smithing и три до�
   assert.match(description, /компасы Smithing/i);
 });
 
-test('19 квестов связаны с вратами 7. Все испытания доступны независимо друг от друга', () => {
+test('20 квестов связаны с вратами 7. Все испытания доступны независимо друг от друга', () => {
   const names = list();
-  assert.deepEqual(names.sort(), [...eyes, 'eyes', 'dragon', 'gate'].sort());
+  assert.deepEqual(names.sort(), [...marks, 'gate'].sort());
   assert.equal(new Set(names.map(n => quest(n).sort)).size, names.length);
   for (const name of names) {
     const q = quest(name);
@@ -57,6 +59,24 @@ test('19 квестов связаны с вратами 7. Все испыта�
       assert.equal(goal.type, 'justquests:gain_advancement');
       assert.match(goal.label, /[А-ЯЁа-яё]/);
     }
+  }
+});
+
+test('пластина перед Экзотическим Оком даёт только опыт и не закрывает доступ к боссу в книге', () => {
+  const plate = quest('gravitite');
+  const boss = quest('exotic_eye');
+  const order = list().sort((a, b) => quest(a).sort - quest(b).sort);
+  assert.equal(order[order.indexOf('gravitite') + 1], 'exotic_eye');
+  assert.deepEqual(plate['fabric:load_conditions'], boss['fabric:load_conditions']);
+  assert.deepEqual(plate.rewards, [{ type: 'justquests:xp', amount: 25 }]);
+  for (const step of [/джетпак/i, /Amberoot Deposit/, /золотого янтаря/, /Amber Hourglass/,
+    /занит/, /Undershale/, /инертный гравитит/, /алтар/, /осколку амброзиума.*четыре/,
+    /один раз на весь мир/, /останется/, /сундука.*команд.*блока/]) {
+    assert.match(plate.description, step);
+  }
+  for (const step of [/алтаре.*пластину гравитита/, /не разбудит Slider/, /компасе.*Sentry Ruins/,
+    /каждому.*исправная кирка.*Smithing/i, /алмазную/, /до первого удара оба.*зал/i, /350/]) {
+    assert.match(boss.description, step);
   }
 });
 
@@ -85,12 +105,12 @@ test('у каждого Ока своя подсказка и скрытая о�
     assert.match(q.title, /Око/);
     assert.match(q.description, wins.includes(name) ? /обязательн/i : /на выбор/i);
   }
-  for (const name of [...eyes, 'eyes', 'dragon']) {
+  for (const name of marks) {
     assert.deepEqual(advancement(name), { criteria: { world: { trigger: 'minecraft:impossible' } } }, name);
   }
 });
 
-test('650 очков за всю главу, еда и жемчуг, одна команда во вратах', () => {
+test('675 очков за всю главу, еда и жемчуг, одна команда во вратах', () => {
   let total = 0, meals = 0;
   const commands = [];
   for (const name of list()) {
@@ -112,13 +132,13 @@ test('650 очков за всю главу, еда и жемчуг, одна к
       }
     }
   }
-  assert.equal(total, 650);
+  assert.equal(total, 675);
   assert.equal(meals, 7);
   assert.deepEqual(commands, [['gate', 'function sbs_core:era/open_9']]);
   assert.match(read('function/era/open_9.mcfunction'), /^function sbs_core:era\/set \{n:9,name:"Эндгейм",sub:".+"\}$/m);
 });
 
-test('книга только читает флаги Ок, сверяет их редко и выдаёт лишь недостающие отметки', () => {
+test('книга только читает флаги пластины и Ок и выдаёт недостающие отметки при позднем входе', () => {
   const fn = name => read('function/era_8/' + name + '.mcfunction');
   assert.match(read('function/load.mcfunction'), /^schedule function sbs_core:era_8\/watch 1s replace$/m);
   assert.doesNotMatch(read('function/tick.mcfunction'), /era_8/);
@@ -131,13 +151,16 @@ test('книга только читает флаги Ок, сверяет их 
   const all = ['watch', 'sync', 'remember'].map(fn).join('\n');
   assert.doesNotMatch(all, /eyes\/grant|\bgive |\brevoke |scoreboard (players|objectives) .+ tlr_eyes|tlr_tech|#world/);
   const grants = all.split('\n').filter(line => line.includes('advancement grant'));
-  assert.equal(grants.length, eyes.length + 2);
-  for (const name of [...eyes, 'eyes', 'dragon']) {
-    const filter = eyes.includes(name) ? 'if score #' + name + ' tlr_eyes matches 1 '
+  assert.equal(grants.length, marks.length);
+  const beforeChecks = fn('sync').split('run return 0')[0];
+  for (const name of marks) {
+    const filter = flags.includes(name) ? 'if score #' + name + ' tlr_eyes matches 1 '
       : name === 'dragon' ? 'if score #dragon sbs_core.era matches 1 ' : '';
     const mark = ref(name);
-    assert.ok(grants.includes('execute ' + filter + 'as @a[advancements={' + mark
-      + '=false}] run advancement grant @s only ' + mark), name);
+    const grant = 'execute ' + filter + 'as @a[advancements={' + mark
+      + '=false}] run advancement grant @s only ' + mark;
+    assert.ok(grants.includes(grant), name);
+    if (flags.includes(name)) assert.ok(beforeChecks.includes(grant), name);
   }
 });
 
