@@ -291,14 +291,36 @@ if (generatorsSuite != null && (!generatorsTests.containsKey(generatorsSuite) ||
 // У каждой проверки генерации свой мир, иначе повтор проверял бы старые чанки.
 def testRoot = generatorsSuite ? "gametest/generators-${generatorsSuite}" : checkLine ? 'gametest/line' : checkWorldgen ? "gametest/worldgen/${UUID.randomUUID()}" : checkUpstream ? 'gametest/upstream' : checkData ? 'gametest/data' : 'gametest/server'
 def report = "reports/${checkpoint ?: 'results'}.xml"
+
+// Отдельный сервер механизмов. Для повторного открытия мира используются две JVM.
+def machinery = providers.gradleProperty('machineryGameTest').orNull
+def machineryWorld = machinery in ['save', 'resume']
+def machineryCount = machineryWorld ? 1 : 5
+if (machinery != null) {
+    if (!(machinery in ['', 'save', 'resume']) || checkUpstream || checkData || checkLine || checkWorldgen ||
+            checkScreens || checkpoint != null || generatorsSuite != null || providers.gradleProperty('generatorsClientTest').isPresent()) {
+        throw new GradleException('Механизмы проверяются отдельно, -PmachineryGameTest или режим save/resume')
+    }
+    testRoot = machineryWorld ? 'gametest/machinery-world' : 'gametest/machinery'
+    report = "reports/${machinery ?: 'results'}.xml"
+    sourceSets.gametest.java.setSrcDirs(['src/machineryGameTest/java'])
+    sourceSets.gametest.resources.setSrcDirs(['src/machineryGameTest/resources'])
+    tasks.named('processGametestResources') {
+        inputs.property('machineryWorld', machineryWorld)
+        filesMatching('fabric.mod.json') {
+            filter { String line -> line.replace('MachineryTests', machineryWorld ? 'MachineryWorld' : 'MachineryTests') }
+        }
+    }
+}
 loom.runs.named('gameTest') {
     runDir "build/${testRoot}"
     if (checkData) vmArg "-Dmekanism.test.resources=${inventory.asFile.absolutePath}"
     vmArg '-Djava.awt.headless=true'
     vmArg "-Dfabric-api.gametest.report-file=${report}"
     if (checkpoint != null) vmArg "-Dmekanism.test.checkpoint=${checkpoint}"
+    if (machineryWorld) vmArg "-Dmekanism.test.machinery=${machinery}"
 }
-if (!checkUpstream && !checkWorldgen && !checkScreens && !generatorsSuite) {
+if (!checkUpstream && !checkWorldgen && !checkScreens && !generatorsSuite && machinery == null) {
     dependencies { gametestRuntimeOnly files(prepareFixtures) }
 }
 
@@ -309,9 +331,9 @@ tasks.named('runGameTest') {
         def head = providers.exec { commandLine 'git', 'rev-parse', 'HEAD' }.standardOutput.asText.get().trim()
         def dirty = !providers.exec { commandLine 'git', 'status', '--porcelain', '--untracked-files=normal' }.standardOutput.asText.get().trim().isEmpty()
         logger.lifecycle("Mekanism GameTest HEAD=${head} dirty=${dirty} mode=${checkpoint ?: testRoot}")
-        if (checkpoint != null && dirty) throw new GradleException('Для save/resume нужно чистое рабочее дерево')
+        if ((checkpoint != null || machineryWorld) && dirty) throw new GradleException('Для save/resume нужно чистое рабочее дерево')
         xml.delete()
-        if (checkpoint != null) systemProperty 'mekanism.test.head', head
+        if (checkpoint != null || machineryWorld) systemProperty 'mekanism.test.head', head
     }
     doLast {
         def result = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(xml)
@@ -328,7 +350,7 @@ tasks.named('runGameTest') {
                 throw new GradleException("Не все сценарии авторов и регрессии порта запущены. См. ${xml}")
             }
         }
-        if (count != (generatorsSuite ? generatorsTests[generatorsSuite] : checkLine ? 19 : checkUpstream ? 75 : (checkData || checkWorldgen) ? 1 : checkpoint != null ? 21 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
+        if (count != (machinery != null ? machineryCount : generatorsSuite ? generatorsTests[generatorsSuite] : checkLine ? 19 : checkUpstream ? 75 : (checkData || checkWorldgen) ? 1 : checkpoint != null ? 21 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
             throw new GradleException("Неполный прогон GameTest. См. ${xml}")
         }
         logger.lifecycle("Mekanism GameTest — ${count} пройдено (${xml})")
