@@ -23,14 +23,18 @@ public final class EnderiteGate {
 
 	private EnderiteGate() {}
 
-	// Без датапака сборки некому записать победу. Не создаём ни табло, ни счёт.
+	// Без датапака сборки некому записать победу.
+	public static boolean enabled(ServerLevel level) {
+		return ACTIVE && EyeRule.enabled(level) && level.getServer().getFunctions().get(REMEMBER).isPresent();
+	}
+
+	// Не создаём ни табло, ни счёт.
 	public static boolean locked(ItemStack stack, Level world) {
 		if (!ACTIVE || !(world instanceof ServerLevel level) || !ORE.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()))
-				|| !EyeRule.enabled(level)) return false;
-		var server = level.getServer();
-		var board = server.getScoreboard();
+				|| !enabled(level)) return false;
+		var board = level.getServer().getScoreboard();
 		var era = board.getObjective("sbs_core.era");
-		if (era == null || server.getFunctions().get(REMEMBER).isEmpty()) return false;
+		if (era == null) return false;
 		var dragon = board.getPlayerScoreInfo(DRAGON, era);
 		return dragon == null || dragon.value() != 1;
 	}

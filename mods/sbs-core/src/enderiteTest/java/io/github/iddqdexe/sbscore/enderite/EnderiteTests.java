@@ -7,9 +7,12 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.world.entity.EntityTypes;
@@ -84,11 +87,25 @@ public class EnderiteTests {
 		}
 	}
 
-	private static ServerPlayer join(GameTestHelper h, String name) {
+	private static final class Visitor extends ServerPlayer {
+		int hints;
+
+		Visitor(ServerLevel level, CommonListenerCookie login) {
+			super(level.getServer(), level, login.gameProfile(), login.clientInformation());
+		}
+
+		@Override
+		public void sendSystemMessage(Component text) {
+			if (text.getContents() instanceof TranslatableContents hint && hint.getKey().equals("hint.sbs_core.enderite")) hints++;
+			super.sendSystemMessage(text);
+		}
+	}
+
+	private static Visitor join(GameTestHelper h, String name) {
 		var server = h.getLevel().getServer();
 		var profile = new GameProfile(UUID.randomUUID(), name);
 		var cookie = CommonListenerCookie.createInitial(profile, false);
-		var player = new ServerPlayer(server, h.getLevel(), profile, cookie.clientInformation());
+		var player = new Visitor(h.getLevel(), cookie);
 		var connection = new Connection(PacketFlow.SERVERBOUND);
 		new EmbeddedChannel(connection);
 		server.getPlayerList().placeNewPlayer(connection, player, cookie);
@@ -101,6 +118,8 @@ public class EnderiteTests {
 		line.run(false, Machines.SCRAP);
 		recipe(h, false);
 		var winner = join(h, "Winner");
+		line.inspect(winner);
+		h.assertValueEqual(winner.hints, 1, "Одна подсказка о причине остановки");
 		var dragon = h.spawn(EntityTypes.ENDER_DRAGON, 2, 2, 2);
 		dragon.getPhaseManager().setPhase(EnderDragonPhase.SITTING_SCANNING);
 		dragon.hurt(level, dragon.head, winner.damageSources().playerAttack(winner), 1000);
@@ -112,7 +131,10 @@ public class EnderiteTests {
 		var late = join(h, "Late");
 		var kill = server.getAdvancements().get(Identifier.parse("minecraft:end/kill_dragon"));
 		h.assertFalse(late.getAdvancements().getOrStartProgress(kill).isDone(), "Второй игрок в бою не участвовал");
-		new Machines(h, Machines.ORE).run(true, Machines.SCRAP);
+		var next = new Machines(h, Machines.ORE);
+		next.inspect(late);
+		h.assertValueEqual(late.hints, 0, "После победы не должно быть подсказки о запрете");
+		next.run(true, Machines.SCRAP);
 		server.getPlayerList().remove(late);
 		h.spawn(EntityTypes.ENDER_DRAGON, 3, 3, 3);
 		reload(h, () -> {

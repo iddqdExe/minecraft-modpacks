@@ -5,6 +5,7 @@
 	"mixins": [
 		"BlastingRecipeMixin",
 		"CookingTimeMixin",
+		"BlastFurnaceMenuMixin",
 		"BlastingFanMixin",
 		"BeltStackAccess",
 		"FanProcessingMixin"

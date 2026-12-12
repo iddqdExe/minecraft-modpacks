@@ -3,6 +3,7 @@ package io.github.iddqdexe.sbscore.enderite;
 import com.zurrtum.create.content.kinetics.belt.transport.TransportedItemStack;
 import com.zurrtum.create.content.kinetics.fan.processing.AllFanProcessingTypes;
 import com.zurrtum.create.content.kinetics.fan.processing.FanProcessing;
+import com.zurrtum.create.foundation.recipe.CreateSingleStackRollableRecipe;
 import mekanism.common.recipe.MekanismRecipeType;
 import mekanism.common.tile.machine.TileEntityEnergizedSmelter;
 import net.minecraft.core.BlockPos;
@@ -11,6 +12,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -25,6 +27,7 @@ import net.minecraft.world.scores.ScoreHolder;
 import rearth.oritech.block.base.block.MultiblockMachine;
 import rearth.oritech.block.entity.processing.PoweredFurnaceBlockEntity;
 import rearth.oritech.init.BlockContent;
+import rearth.oritech.init.recipes.OritechRecipe;
 
 final class Machines {
 	static final Item ORE = item("cracked_enderite_ore");
@@ -52,6 +55,12 @@ final class Machines {
 		furnace.setItem(1, new ItemStack(Items.BLAZE_ROD));
 		belt = new TransportedItemStack(new ItemStack(input, 3));
 		loose = new ItemEntity(level, 0, 0, 0, new ItemStack(input, 2));
+	}
+
+	void inspect(ServerPlayer player) {
+		var menu = furnace.createMenu(1, player.getInventory(), player);
+		menu.broadcastChanges();
+		menu.broadcastChanges();
 	}
 
 	void run(boolean open, Item output) {
@@ -134,7 +143,18 @@ final class Machines {
 			h.assertValueEqual(!ori.getCurrentRecipe().isEmpty(), iron, "Oritech " + input);
 			if (!iron) {
 				h.assertFalse(MekanismRecipeType.CRUSHING.getInputCache().containsInput(level, stack)
-						|| MekanismRecipeType.ENRICHING.getInputCache().containsInput(level, stack), "Обход через дробление или обогащение");
+						|| MekanismRecipeType.ENRICHING.getInputCache().containsInput(level, stack)
+						|| MekanismRecipeType.PURIFYING.getInputCache().containsInputA(level, stack)
+						|| MekanismRecipeType.INJECTING.getInputCache().containsInputA(level, stack)
+						|| MekanismRecipeType.DISSOLUTION.getInputCache().containsInputA(level, stack), "Обход через Mekanism");
+				// После разрешения тегов проверяем и многокомпонентные входы Oritech.
+				var single = new SingleRecipeInput(stack);
+				for (var holder : level.recipeAccess().getRecipes()) {
+					if (holder.value() instanceof OritechRecipe recipe && recipe.itemInputs().stream().anyMatch(i -> i.test(stack))
+							|| holder.value() instanceof CreateSingleStackRollableRecipe rolling && rolling.matches(single, level)) {
+						h.fail("Обход через " + holder.id());
+					}
+				}
 			}
 		}
 		h.setBlock(electric, Blocks.AIR);
