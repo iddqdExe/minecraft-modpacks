@@ -318,6 +318,11 @@ hash = "ccbdf9557e1b926f9499d8b35d87de82841dd8515a550c442fad5cdb75364f3f"
 metafile = true
 
 [[files]]
+file = "mods/athena-ctm.pw.toml"
+hash = "304f95a53b2baf504423aadadafe4c13b72b3726bfe24329f570f12faf345019"
+metafile = true
+
+[[files]]
 file = "mods/better-advancements.pw.toml"
 hash = "1902870887f8aa75b3b1880bc7295d10312265dac408d361aad6019f2cb56872"
 metafile = true
@@ -408,6 +413,16 @@ hash = "069d81cab53c0141459ad4d70bcf3e10f17652f24cc62d3b4a0fc2cd2b700871"
 metafile = true
 
 [[files]]
+file = "mods/forge-config-api-port.pw.toml"
+hash = "3eb12471fce0aadbda432f7fd5ba4e2120e0e0ebbb3663eea756a17ec0254407"
+metafile = true
+
+[[files]]
+file = "mods/geckolib.pw.toml"
+hash = "96e6f76c367bf89cc570c0e95a16979806e4c3e24f135878b272e3ef43e00b37"
+metafile = true
+
+[[files]]
 file = "mods/globalpacks.pw.toml"
 hash = "0ce66b214634ef9f9c673ceed8898cc7273475aae836e7ce696cf1b264b70f0b"
 metafile = true
@@ -495,6 +510,11 @@ metafile = true
 [[files]]
 file = "mods/nullscape.pw.toml"
 hash = "5b6531cb49ccb6d2c07a9cfe992260e5bcfbdf3d8de3a87d58217fba95e277da"
+metafile = true
+
+[[files]]
+file = "mods/oritech.pw.toml"
+hash = "d1a26a21c0192068290e972cea1e354c094ee5f8b2af9ae9b5308573d5934112"
 metafile = true
 
 [[files]]
