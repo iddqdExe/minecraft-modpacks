@@ -50,6 +50,9 @@ public final class RenderGameTest implements FabricClientGameTest {
             context.waitTicks(125);
             world.getConnection().waitForChunksRender();
             context.runOnClient(client -> {
+                boolean oit = client.gameRenderer.useImprovedTransparency();
+                mekanism.common.Mekanism.logger.info("Проверка рендера мира, OIT={}", oit);
+                if (oit != Boolean.getBoolean("mekanism.test.oit")) throw new AssertionError("Фактический режим OIT " + oit);
                 client.gui.hud.getChat().clearMessages(false);
                 client.player.setYRot(0);
                 client.player.setXRot(1);

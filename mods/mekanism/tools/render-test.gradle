@@ -12,6 +12,8 @@ loom.runs.named('client') { runDir 'build/render-client' }
 tasks.named('runClient') {
     classpath files(renderJar)
     args '--width', '1136', '--height', '680'
+    def oit = providers.gradleProperty('renderOit').isPresent()
+    systemProperty 'mekanism.test.oit', oit.toString()
     systemProperty 'fabric.client.gametest', 'true'
     systemProperty 'fabric.client.gametest.modid', 'mekanism_render_test'
     systemProperty 'fabric.client.gametest.testModResourcesPath', file('src/renderGameTest/resources').absolutePath
@@ -22,7 +24,8 @@ tasks.named('runClient') {
         def options = file('build/render-client/options.txt')
         options.parentFile.mkdirs()
         def lines = options.isFile() ? options.readLines('UTF-8') : ['version:5023']
-        lines.removeAll { it.startsWith('preferredGraphicsBackend:') }
+        lines.removeAll { it.startsWith('preferredGraphicsBackend:') || it.startsWith('improvedTransparency:') }
+        lines.add("improvedTransparency:${oit}")
         lines.add('preferredGraphicsBackend:"vulkan"')
         options.setText(lines.join('\n') + '\n', 'UTF-8')
     }
