@@ -43,7 +43,7 @@ public class RenderDynamicTank<T extends TileEntityDynamicTank> extends Multiblo
                 FluidResource fluid = multiblock.getFluidTank().resource();
                 state.calculateLightCoords(tank.getLevel(), multiblock, fluid.getFluidType().getLightLevel());
                 state.tankTexture = MekanismRenderer.getSinglePicker(MekanismRenderer.getFluidTexture(fluid, MekanismRenderer.FluidTextureType.STILL));
-                state.tankColor = MekanismRenderer.getColorARGB(fluid, scale);
+                state.tankColor = MekanismRenderer.getColorARGB(fluid, scale, tank);
                 state.tankMaxY = ModelRenderer.getMaxY(state.height, scale, MekanismUtils.lighterThanAirGas(fluid));
                 state.valveTexture = MekanismRenderer.getValveTexture(fluid);
                 for (Map.Entry<BlockPos, IValveHandler.ValveData> entry : multiblock.valves.entrySet()) {

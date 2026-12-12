@@ -40,7 +40,7 @@ public class RenderThermalEvaporationPlant extends MultiblockTileEntityRenderer<
         state.calculateLightCoords(controller.getLevel(), multiblock, fluid.getFluidType().getLightLevel());
         state.fluidTexture = MekanismRenderer.getSinglePicker(MekanismRenderer.getFluidTexture(fluid, MekanismRenderer.FluidTextureType.STILL));
         state.valveTexture = MekanismRenderer.getValveTexture(fluid);
-        state.tankColor = MekanismRenderer.getColorARGB(fluid, scale);
+        state.tankColor = MekanismRenderer.getColorARGB(fluid, scale, controller);
         state.tankMaxY = ModelRenderer.getMaxY(state.height, scale, MekanismUtils.lighterThanAirGas(fluid));
         for (Map.Entry<BlockPos, IValveHandler.ValveData> entry : multiblock.valves.entrySet()) {
             state.valves.add(ValveRenderData.get(entry.getValue(), entry.getKey(), state.tankMaxY - 0.01F, state.renderLocation, state.height));
