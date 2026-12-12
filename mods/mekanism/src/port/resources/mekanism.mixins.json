@@ -19,6 +19,8 @@
     "MachinePushReactionMixin",
     "BoundingResistanceMixin",
     "BucketSoundMixin",
+    "QIODriveCommitMixin",
+    "QIOTransferMixin",
     "BlockEntityMixin"
   ],
   "client": [
