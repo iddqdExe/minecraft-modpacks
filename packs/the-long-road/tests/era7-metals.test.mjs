@@ -2,7 +2,7 @@
 // Сначала датапак, затем исходные данные портов. Установленные моды и профиль игры не нужны.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 const data = new URL('../pack/datapacks/sbs-core/data/', import.meta.url);
 const oritech = new URL('../../../mods/oritech/src/generated/resources/data/', import.meta.url);
@@ -53,7 +53,7 @@ for (const [metal, ore] of Object.entries(ores)) {
         return perClump.map(amount => n * amount);
       });
     });
-    assert.deepEqual(totals, Array(4).fill([18, 18, 27]));
+    assert.deepEqual(totals, Array.from({ length: 4 }, () => [18, 18, 27]));
   });
 
   test(`${metal}: одна стопка сгустков, только свои входы, вода и кислота расходуются отдельно`, () => {
@@ -91,6 +91,14 @@ for (const [metal, ore] of Object.entries(ores)) {
       const grind = get(`${machine}/dust`);
       assert.deepEqual(grind.itemInputs, [`#c:ingots/${metal}`]);
       assert.deepEqual(grind.itemResults, [{ id: dust }]);
+      const small = get(`${machine}/smalldust`);
+      assert.deepEqual(small.itemInputs, [metal === 'copper' ? 'minecraft:copper_nugget' : `#c:nuggets/${metal}`]);
+      assert.deepEqual(small.itemResults, [{ id: `oritech:small_${metal}_dust` }]);
+    }
+    for (const furnace of ['smelting', 'blasting']) {
+      const r = recipe(`${metal}_nugget_from_${furnace}_small_${metal}_dust`);
+      assert.equal(r.ingredient, `oritech:small_${metal}_dust`);
+      assert.deepEqual(r.result, { id: `${ns}:${metal}_nugget` });
     }
     for (const form of ['clump', 'dust']) {
       const name = `${metal}_${form}`;
@@ -104,6 +112,23 @@ for (const [metal, ore] of Object.entries(ores)) {
     }
   });
 }
+
+test('в основных рецептах Oritech и датапаке нет других источников сгустков и кристаллов этих металлов', () => {
+  const files = new Set([oritech, data].flatMap(root => readdirSync(root, { recursive: true })
+    .map(name => name.replaceAll('\\', '/')).filter(name => /^[^/]+\/recipe\/.+\.json$/.test(name))));
+  const sources = [];
+  const product = /^oritech:(small_)?(iron|gold|copper|nickel|platinum)_(clump|gem)$/;
+  for (const file of files) {
+    const r = resource(oritech, file.slice(0, -5));
+    const results = [r.result, r.output, ...(r.itemResults ?? []), ...(r.results ?? [])];
+    if (results.some(stack => product.test(stack?.id))) sources.push(file);
+  }
+  const expected = Object.keys(ores).flatMap(metal => [
+    `fragment_forge/raw/${metal}`, `fragment_forge/ore/${metal}`, `centrifuge/clump/${metal}`,
+    `crafting/${metal}_clump_from_packing`, `crafting/small_${metal}_clump_from_unpacking`,
+  ]);
+  assert.deepEqual(sources.sort(), expected.map(id => `oritech/recipe/${id}.json`).sort());
+});
 
 test('золото Незера не попадает в ×2–×5 даже через обмен по тегу в Oredictionificator', () => {
   // Fabric и Assorted Lib включают весь #minecraft:gold_ores. Одной замены входов машин недостаточно.
