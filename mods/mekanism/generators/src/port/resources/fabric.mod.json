@@ -26,6 +26,7 @@
         "sources": "https://github.com/iddqdExe/minecraft-modpacks"
     },
     "entrypoints": {
+        "client": ["mekanism.generators.client.GeneratorsClientRegistration"],
         "mekanism:module": [
             "mekanism.port.generators.GeneratorsFabric"
         ]

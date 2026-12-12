@@ -84,7 +84,7 @@ public record FissionRecipeViewerRecipe(Identifier id, @Nullable ChemicalStackIn
             ));
         }
         //Add recipes for all cooled coolants
-        for (Entry<ResourceKey<Chemical>, CooledCoolant> entry : chemicals.getDataMap(IMekanismDataMapTypes.INSTANCE.cooledChemicalCoolant()).entrySet()) {
+        for (Entry<ResourceKey<Chemical>, CooledCoolant> entry : IMekanismDataMapTypes.INSTANCE.cooledChemicalCoolant().getDataMap(chemicals).entrySet()) {
             ResourceKey<Chemical> key = entry.getKey();
             Optional<Reference<Chemical>> reference = chemicals.get(key);
             if (reference.isPresent()) {

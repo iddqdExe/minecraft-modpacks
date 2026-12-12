@@ -13,7 +13,8 @@ sourceSets {
     generators {
         java.setSrcDirs(['generators/original/src/generators/java', 'generators/src/port/java'])
         java.exclude 'mekanism/generators/common/registries/GeneratorsDatapackRegistries.java'
-        java.exclude 'mekanism/generators/client/**'
+        java.exclude 'mekanism/generators/client/GeneratorsClient.java', 'mekanism/generators/client/recipe_viewer/alias/**',
+              'mekanism/generators/client/render/**', 'mekanism/generators/client/model/**'
         resources.setSrcDirs(['generators/src/port/resources'])
         compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
         runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
