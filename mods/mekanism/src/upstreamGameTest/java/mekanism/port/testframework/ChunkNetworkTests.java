@@ -18,7 +18,9 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ChunkLevel;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.TicketStorage;
 
 /** В отдельной группе тестов принудительно меняем статус среднего чанка двух нагруженных сетей. */
 public final class ChunkNetworkTests implements ModInitializer {
@@ -56,7 +58,9 @@ public final class ChunkNetworkTests implements ModInitializer {
                 else distance.mekanismtests$pending().add(holder);
             }
 
-            void check(boolean together) {
+            void check(boolean together, int expectedLevel) {
+                var holder = distance.mekanismtests$getChunk(key);
+                test.assertValueEqual(holder == null ? UNLOADED : holder.getTicketLevel(), expectedLevel, "Уровень среднего чанка");
                 var power = left.getTransmitterNetworkNN();
                 var pipe = gas.getTransmitterNetworkNN();
                 test.assertValueEqual(power == right.getTransmitterNetworkNN(), together, "Связность кабеля");
@@ -69,6 +73,17 @@ public final class ChunkNetworkTests implements ModInitializer {
             }
         }
         var probe = new Probe();
+        // У структуры GameTest остаётся FORCED 31. Истечение временного билета чтения
+        // пересчитывает уровень по FORCED раньше следующего ручного перехода.
+        // Продлеваем только уже выданные UNKNOWN 33 этого чанка до восстановления.
+        var tickets = world.getDataStorage().get(TicketStorage.TYPE);
+        test.onEachTick(() -> {
+            if (!probe.reloaded) {
+                for (var ticket : tickets.getTickets(key)) {
+                    if (ticket.getType() == TicketType.UNKNOWN && ticket.getTicketLevel() == 33) ticket.resetTicksLeft();
+                }
+            }
+        });
         NeoForge.EVENT_BUS.addListener(ChunkTicketLevelUpdatedEvent.class, event -> {
             if (event.getLevel() == world && event.getChunkPos() == key) {
                 if (event.getOldTicketLevel() == 32 && event.getNewTicketLevel() == 33) probe.down = true;
@@ -91,25 +106,27 @@ public final class ChunkNetworkTests implements ModInitializer {
             probe.original = distance.mekanismtests$getChunk(key).getTicketLevel();
             probe.schedule(32);
         }).thenExecuteAfter(5, () -> {
-            probe.check(true);
+            probe.check(true, 32);
             probe.schedule(33);
         }).thenWaitUntil(() -> test.assertTrue(probe.down, "Нет перехода 32 → 33"))
           .thenExecuteAfter(5, () -> {
               test.assertFalse(probe.unloaded, "Чанк полностью выгружен при уровне 33");
-              probe.check(false);
+              test.assertFalse(probe.up, "Чанк вернулся к уровню 32 раньше команды");
+              probe.check(false, 33);
               probe.schedule(32);
           }).thenWaitUntil(() -> test.assertTrue(probe.up, "Нет перехода 33 → 32"))
           .thenExecuteAfter(5, () -> {
-              probe.check(true);
+              probe.check(true, 32);
               test.assertFalse(probe.unloaded, "Переход 32 → 33 → 32 вызвал выгрузку");
               probe.schedule(UNLOADED);
           }).thenWaitUntil(() -> test.assertTrue(probe.unloaded, "Нет события выгрузки"))
           .thenExecuteAfter(5, () -> {
-              probe.check(false);
+              test.assertFalse(probe.reloaded, "Чанк загрузился раньше команды");
+              probe.check(false, UNLOADED);
               probe.schedule(probe.original);
           }).thenWaitUntil(() -> test.assertTrue(probe.reloaded, "Нет события загрузки"))
           .thenExecuteAfter(8, () -> {
-              probe.check(true);
+              probe.check(true, probe.original);
               System.out.println("Mekanism " + middle + " 32 → 33 → 32, unload/load, FE="
                       + left.getTransmitterNetworkNN().getBuffer() + " O2=" + gas.getTransmitterNetworkNN().getContainer().amountAsLong());
           })
