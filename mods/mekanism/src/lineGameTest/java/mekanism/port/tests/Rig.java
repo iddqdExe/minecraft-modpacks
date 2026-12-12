@@ -1,5 +1,7 @@
 package mekanism.port.tests;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 import mekanism.api.MekanismRegistries;
 import mekanism.api.RelativeSide;
@@ -51,7 +53,7 @@ public final class Rig implements ModInitializer {
 
     private static final class Probe {
         final BlockPos center;
-        int updates;
+        final List<BlockPos> updates = new ArrayList<>();
 
         Probe(BlockPos center) {
             this.center = center;
@@ -64,11 +66,15 @@ public final class Rig implements ModInitializer {
 
     public static void countUpdate(BlockPos pos) {
         for (var probe : probes.values()) {
-            if (probe.center.distManhattan(pos) <= 6) probe.updates++;
+            if (probe.center.distManhattan(pos) <= 6) probe.updates.add(pos.immutable());
         }
     }
 
     static int stopWatching(GameTestHelper test) {
+        return stopWatchingPositions(test).size();
+    }
+
+    static List<BlockPos> stopWatchingPositions(GameTestHelper test) {
         return probes.remove(test).updates;
     }
 
