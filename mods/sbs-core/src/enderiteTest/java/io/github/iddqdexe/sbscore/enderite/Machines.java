@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BlastFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
+import net.minecraft.world.scores.ScoreHolder;
 import rearth.oritech.block.base.block.MultiblockMachine;
 import rearth.oritech.block.entity.processing.PoweredFurnaceBlockEntity;
 import rearth.oritech.init.BlockContent;
@@ -75,11 +76,42 @@ final class Machines {
 					&& result.getOutputs().getFirst().stack.getCount() == 3, "Лента Create не запустилась");
 			h.assertTrue(loose.isAlive() && loose.getItem().is(output) && loose.getItem().getCount() == 2, "Предмет под вентилятором");
 		} else {
+			h.assertFalse(fan.canProcess(belt.stack, level), "Create считает руду горючей");
+			h.assertTrue(fan.process(belt.stack, level) == null, "При отказе Create должен сохранить стек");
 			h.assertTrue(fuel.is(Items.BLAZE_ROD) && furnace.getItem(0).is(ORE) && product.isEmpty(), "Домна израсходовала руду или топливо");
 			h.assertTrue(result.doesNothing() && belt.stack.is(ORE) && belt.stack.getCount() == 3, "Лента Create переработала или сожгла руду");
 			h.assertTrue(loose.isAlive() && loose.getItem().is(ORE) && loose.getItem().getCount() == 2, "Потерян предмет под вентилятором");
 		}
 		if (open) h.setBlock(new BlockPos(1, 1, 1), Blocks.AIR);
+	}
+
+	// После проверки холодного старта переключаем флаг вручную на той же, уже разогретой домне.
+	static void hotFurnace(GameTestHelper h) {
+		var line = new Machines(h, Items.RAW_IRON);
+		var furnace = line.furnace;
+		var level = h.getLevel();
+		var board = level.getScoreboard();
+		var dragon = board.getOrCreatePlayerScore(ScoreHolder.forNameOnly("#dragon"), board.getObjective("sbs_core.era"));
+		for (int i = 0; i < 150; i++) {
+			AbstractFurnaceBlockEntity.serverTick(level, furnace.getBlockPos(), furnace.getBlockState(), furnace);
+		}
+		h.assertTrue(furnace.removeItem(2, 1).is(Items.IRON_INGOT), "Проверка горячей домны");
+		dragon.set(2);
+		furnace.setItem(0, new ItemStack(ORE));
+		for (int i = 0; i < 10; i++) {
+			AbstractFurnaceBlockEntity.serverTick(level, furnace.getBlockPos(), furnace.getBlockState(), furnace);
+		}
+		h.assertTrue(level.recipeAccess().getRecipeFor(RecipeType.BLASTING, new SingleRecipeInput(furnace.getItem(0)), level).isEmpty(),
+				"Значение 2 не равно победе");
+		dragon.set(1);
+		int ticks = 0;
+		while (furnace.getItem(2).isEmpty() && ticks < 500) {
+			AbstractFurnaceBlockEntity.serverTick(level, furnace.getBlockPos(), furnace.getBlockState(), furnace);
+			ticks++;
+		}
+		System.out.println("Эндерит, горячая домна после открытия, тиков " + ticks);
+		h.assertTrue(furnace.getItem(2).is(SCRAP), "Домна не запустилась без нового топлива");
+		h.assertValueEqual(ticks, 400, "Длительность исходного рецепта");
 	}
 
 	static void adapters(GameTestHelper h) {
