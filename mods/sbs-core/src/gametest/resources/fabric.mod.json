@@ -1,0 +1,16 @@
+{
+	"schemaVersion": 1,
+	"id": "sbs_core_gametest",
+	"version": "1.0.0",
+	"name": "SBS Core GameTests",
+	"license": "MIT",
+	"environment": "server",
+	"entrypoints": {
+		"fabric-gametest": [
+			"io.github.iddqdexe.sbscore.SharedLivesGameTest"
+		]
+	},
+	"depends": {
+		"sbs_core": "*"
+	}
+}
