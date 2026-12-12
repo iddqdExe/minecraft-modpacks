@@ -1,6 +1,9 @@
 package mekanism.generators.gametest;
 
 import java.util.List;
+import mekanism.common.Mekanism;
+import mekanism.common.registries.MekanismFluids;
+import net.minecraft.core.registries.BuiltInRegistries;
 import mekanism.common.registries.MekanismItems;
 import mekanism.common.tile.prefab.TileEntityMultiblock;
 import mekanism.generators.client.gui.GuiFissionReactor;
@@ -36,6 +39,7 @@ public class GeneratorsClientTest implements FabricClientGameTest {
         try (var world = context.worldBuilder().create()) {
             var server = world.getServer();
             world.getConnection().waitForChunksRender();
+            context.runOnClient(GeneratorsClientTest::checkModels);
             var origin = server.computeOnServer(GeneratorsClientTest::place);
             context.waitTicks(45);
             world.getConnection().waitForChunksRender();
@@ -88,7 +92,68 @@ public class GeneratorsClientTest implements FabricClientGameTest {
             context.waitTicks(10);
             world.getConnection().waitForChunksRender();
             context.takeScreenshot("structures");
+            server.runOnServer(GeneratorsClientTest::displayModels);
+            context.runOnClient(client -> {
+                client.player.setYRot(0);
+                client.player.setXRot(17);
+            });
+            context.waitTicks(16);
+            world.getConnection().waitForChunksRender();
+            context.takeScreenshot("core-models");
             System.out.println("Generators Fabric — проверены жидкости, лопасти и 9 экранов");
+        }
+    }
+
+    private static void checkModels(net.minecraft.client.Minecraft client) {
+        var manager = client.getModelManager();
+        var blocks = manager.getBlockStateModelSet();
+        var missing = manager.getItemModel(Mekanism.rl("test_missing_model"));
+        var items = new java.util.ArrayList<>(List.of("configuration_card", "crafting_formula", "geiger_counter",
+              "mekasuit_bodyarmor", "mekasuit_boots", "mekasuit_helmet", "mekasuit_pants", "module", "upgrade",
+              "portable_qio_dashboard", "qio_dashboard", "qio_exporter", "qio_redstone_adapter", "qio_importer", "qio_drive_array", "robit"));
+        for (String tier : List.of("basic", "advanced", "elite", "ultimate", "creative")) {
+            items.add(tier + "_energy_cube");
+            items.add(tier + "_fluid_tank");
+        }
+        for (var entry : MekanismFluids.FLUIDS.getEntries()) {
+            items.add(entry.getId().getPath() + "_bucket");
+        }
+        if (items.size() != 44) throw new AssertionError("Состав моделей предметов " + items.size());
+        int count = 0;
+        for (String name : items) {
+            var id = Mekanism.rl(name);
+            var model = manager.getItemModel(id);
+            if (model == null || model == missing) throw new AssertionError("Нет модели предмета " + name);
+            if (name.endsWith("_energy_cube") || name.equals("qio_redstone_adapter")) {
+                var block = BuiltInRegistries.BLOCK.getValue(id);
+                for (var state : block.getStateDefinition().getPossibleStates()) {
+                    if (blocks.get(state) == blocks.missingModel()) throw new AssertionError("Нет варианта " + state);
+                    count++;
+                }
+            }
+        }
+        if (count != 126) throw new AssertionError("Варианты блоков " + count);
+        System.out.println("Mekanism Fabric — проверены 44 модели предметов и " + count + " вариантов блоков");
+    }
+
+    private static void displayModels(MinecraftServer server) {
+        var player = server.getPlayerList().getPlayers().getFirst();
+        var level = player.level();
+        player.connection.teleport(player.getX() + 18, player.getY(), player.getZ(), 0, 15);
+        var start = player.blockPosition().offset(-4, 0, 4);
+        var names = List.of("basic_energy_cube", "creative_energy_cube", "elite_fluid_tank", "qio_redstone_adapter",
+              "qio_drive_array", "oxygen_bucket", "geiger_counter", "configuration_card", "robit");
+        for (int i = 0; i < names.size(); i++) {
+            var id = Mekanism.rl(names.get(i));
+            var stack = new ItemStack(BuiltInRegistries.ITEM.getValue(id));
+            player.getInventory().setItem(i, stack);
+            if (i < 5) {
+                var pos = start.east(i * 2);
+                var block = BuiltInRegistries.BLOCK.getValue(id);
+                level.setBlockAndUpdate(pos, block.defaultBlockState());
+                level.getBlockEntity(pos).applyComponentsFromItemStack(stack);
+                block.setPlacedBy(level, pos, level.getBlockState(pos), player, stack);
+            }
         }
     }
 
