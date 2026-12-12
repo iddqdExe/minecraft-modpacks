@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
+import mekanism.common.recipe.MekanismRecipeType;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 
@@ -17,6 +18,7 @@ public class MekanismDataTest {
         var advancements = level.getServer().getAdvancements().getAllAdvancements().stream().map(adv -> adv.id().toString()).collect(Collectors.toSet());
         check("recipe", recipes, 1968);
         check("advancement", advancements, 2063);
+        test.assertFalse(MekanismRecipeType.checkIncompleteRecipes(level.getServer()), "Неполные рецепты Mekanism, см. журнал тегов");
         test.succeed();
     }
 
