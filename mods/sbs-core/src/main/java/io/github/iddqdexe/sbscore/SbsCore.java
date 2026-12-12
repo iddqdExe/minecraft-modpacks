@@ -1,5 +1,7 @@
 package io.github.iddqdexe.sbscore;
 
+import io.github.iddqdexe.sbscore.eyes.EyeRule;
+import io.github.iddqdexe.sbscore.eyes.SliderReward;
 import io.github.iddqdexe.sbscore.item.SbsItems;
 import io.github.iddqdexe.sbscore.loot.ChestLoot;
 import net.fabricmc.api.ModInitializer;
@@ -17,6 +19,7 @@ public final class SbsCore implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		SbsItems.register();
+		if (EyeRule.ACTIVE) SliderReward.register();
 		LootTableEvents.MODIFY_DROPS.register(ChestLoot::modifyDrops);
 		LOGGER.info("Правила The Long Road подключены: лут сундуков, голод по уровню, алмазная пыль");
 	}
