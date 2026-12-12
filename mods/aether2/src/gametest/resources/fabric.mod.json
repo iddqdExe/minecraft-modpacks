@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "aether_ii_gametest",
+  "version": "1.0.0",
+  "name": "Aether II GameTests",
+  "environment": "*",
+  "license": "LGPL-3.0-only",
+  "entrypoints": {
+    "fabric-gametest": [
+      "com.aetherteam.aetherii.gametest.AetherMechanicsGameTests",
+      "com.aetherteam.aetherii.gametest.AetherDataGameTests"
+    ],
+    "fabric-client-gametest": [
+      "com.aetherteam.aetherii.gametest.client.AetherClientGameTest",
+      "com.aetherteam.aetherii.gametest.client.AetherMultiplayerGameTest"
+    ]
+  },
+  "depends": {
+    "aether_ii": "*"
+  }
+}
