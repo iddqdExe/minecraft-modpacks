@@ -175,6 +175,11 @@ public final class RenderGameTest implements FabricClientGameTest {
                 throw new AssertionError("Не установлен модуль зрения");
             }
             helper.getModuleContainerUnsafe(access.getResource()).get(type).toggleEnabled(access, player, Component.literal("Vision"), transaction);
+            // Ёмкость обычного шлема 400, а на один тик зрения нужно 500.
+            var energy = MekanismModules.ENERGY_UNIT.getDelegate();
+            if (helper.getModuleContainerUnsafe(access.getResource()).addModule(player.registryAccess(), access, energy, 8, transaction) != 8) {
+                throw new AssertionError("Нет расширения ёмкости шлема");
+            }
             transaction.commit();
         }
         var charged = ContainerType.ENERGY.getFilledVariant(access, null);
