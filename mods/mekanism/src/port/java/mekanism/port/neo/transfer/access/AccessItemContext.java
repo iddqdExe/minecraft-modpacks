@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import mekanism.port.bridge.ItemBridge;
+import mekanism.port.neo.transfer.transaction.Transaction;
 
 /**
  * Контекст Fabric поверх ItemAccess: чтобы искать хранилища предмета через поиск API Fabric
@@ -28,7 +29,7 @@ public record AccessItemContext(ItemAccess access) implements ContainerItemConte
                 if (resource.isBlank() || !current.isEmpty() && access.getAmount() > 0 && !ItemBridge.toVariant(current).equals(resource)) {
                     return 0;
                 }
-                return access.insert(ItemBridge.toResource(resource), clamp(maxAmount), mekanism.port.neo.transfer.transaction.TransactionContext.of(transaction));
+                return Transaction.withContext(transaction, ctx -> access.insert(ItemBridge.toResource(resource), clamp(maxAmount), ctx));
             }
 
             @Override
@@ -36,7 +37,7 @@ public record AccessItemContext(ItemAccess access) implements ContainerItemConte
                 if (resource.isBlank()) {
                     return 0;
                 }
-                return access.extract(ItemBridge.toResource(resource), clamp(maxAmount), mekanism.port.neo.transfer.transaction.TransactionContext.of(transaction));
+                return Transaction.withContext(transaction, ctx -> access.extract(ItemBridge.toResource(resource), clamp(maxAmount), ctx));
             }
 
             @Override
@@ -66,7 +67,7 @@ public record AccessItemContext(ItemAccess access) implements ContainerItemConte
         if (itemVariant.isBlank()) {
             return 0;
         }
-        return access.insert(ItemBridge.toResource(itemVariant), clamp(maxAmount), mekanism.port.neo.transfer.transaction.TransactionContext.of(transaction));
+        return Transaction.withContext(transaction, ctx -> access.insert(ItemBridge.toResource(itemVariant), clamp(maxAmount), ctx));
     }
 
     @Override

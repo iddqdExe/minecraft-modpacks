@@ -2,6 +2,8 @@ package mekanism.port.bridge;
 
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import mekanism.port.neo.transfer.energy.EnergyHandler;
+import mekanism.port.neo.transfer.TransferPreconditions;
+import mekanism.port.neo.transfer.transaction.Transaction;
 import team.reborn.energy.api.EnergyStorage;
 
 /** Мост энергии: EnergyHandler (int) ↔ EnergyStorage Team Reborn (long). Запросы больше int урезаются. */
@@ -24,18 +26,19 @@ public final class EnergyBridge {
     }
 
     private static int clamp(long amount) {
-        return (int) Math.min(Integer.MAX_VALUE, Math.max(0, amount));
+        TransferPreconditions.checkNonNegative(amount);
+        return (int) Math.min(Integer.MAX_VALUE, amount);
     }
 
     record ToFabric(EnergyHandler handler) implements EnergyStorage {
         @Override
         public long insert(long maxAmount, TransactionContext transaction) {
-            return handler.insert(clamp(maxAmount), mekanism.port.neo.transfer.transaction.TransactionContext.of(transaction));
+            return Transaction.withContext(transaction, ctx -> handler.insert(clamp(maxAmount), ctx));
         }
 
         @Override
         public long extract(long maxAmount, TransactionContext transaction) {
-            return handler.extract(clamp(maxAmount), mekanism.port.neo.transfer.transaction.TransactionContext.of(transaction));
+            return Transaction.withContext(transaction, ctx -> handler.extract(clamp(maxAmount), ctx));
         }
 
         @Override

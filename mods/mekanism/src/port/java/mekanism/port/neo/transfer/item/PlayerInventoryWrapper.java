@@ -1,6 +1,9 @@
 package mekanism.port.neo.transfer.item;
 
 import net.fabricmc.fabric.api.transfer.v1.item.PlayerInventoryStorage;
+import net.fabricmc.fabric.api.transfer.v1.storage.base.CombinedSlottedStorage;
+import net.minecraft.world.InteractionHand;
+import java.util.List;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import mekanism.port.bridge.ItemBridge;
@@ -29,6 +32,19 @@ public final class PlayerInventoryWrapper extends DelegatingResourceHandler<Item
     /** Основные слоты: хотбар и рюкзак (0–35). */
     public ResourceHandler<ItemResource> getMainSlots() {
         return RangedResourceHandler.of(this, 0, Inventory.INVENTORY_SIZE);
+    }
+
+    public ResourceHandler<ItemResource> getHandSlot(InteractionHand hand) {
+        return ItemBridge.fromFabric(storage.getHandSlot(hand));
+    }
+
+    public ResourceHandler<ItemResource> getHandSlots() {
+        return ItemBridge.fromFabric(new CombinedSlottedStorage<>(List.of(
+                storage.getHandSlot(InteractionHand.MAIN_HAND), storage.getHandSlot(InteractionHand.OFF_HAND))));
+    }
+
+    public void drop(ItemResource resource, int amount, boolean random, boolean retainOwnership, TransactionContext tx) {
+        storage.drop(ItemBridge.toVariant(resource), amount, random, retainOwnership, tx);
     }
 
     /** Кладёт предметы в инвентарь, а не влезшее бросает рядом. */

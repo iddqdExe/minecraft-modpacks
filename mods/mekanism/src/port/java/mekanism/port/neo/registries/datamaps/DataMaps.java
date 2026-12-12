@@ -59,7 +59,7 @@ public final class DataMaps {
                 NeoForge.EVENT_BUS.post(new DataMapsUpdatedEvent(registry)));
     }
 
-    private static <R, T> Table<R, T> read(DataMapType<R, T> type, RegistryAccess registries, ResourceManager resources) {
+    static <R, T> Table<R, T> read(DataMapType<R, T> type, RegistryAccess registries, ResourceManager resources) {
         var loader = new DataMapLoader<>(type, registries.lookupOrThrow(type.registryKey()), RegistryOps.create(JsonOps.INSTANCE, registries));
         for (var layer : resources.getResourceStack(type.file())) {
             try (var reader = layer.openAsReader()) {
@@ -79,13 +79,10 @@ public final class DataMaps {
 
     static <R, T> @Nullable T get(DataMapType<R, T> type, Holder<R> holder) {
         var table = table(type);
-        var key = holder.unwrapKey().orElse(null);
-        // Старый Holder может иметь тот же ID, что и запись нового мира.
-        if (table == null || key == null || table.registry().get(key).orElse(null) != holder) return null;
-        return table.values().get(key);
+        return table == null ? null : table.get(holder);
     }
 
-    static <R, T> Map<ResourceKey<R>, T> values(DataMapType<R, T> type, Registry<R> registry) {
+    static <R, T> Map<ResourceKey<R>, T> values(DataMapType<R, T> type, net.minecraft.core.HolderLookup.RegistryLookup<R> registry) {
         var table = table(type);
         return table != null && table.registry() == registry ? table.values() : Map.of();
     }

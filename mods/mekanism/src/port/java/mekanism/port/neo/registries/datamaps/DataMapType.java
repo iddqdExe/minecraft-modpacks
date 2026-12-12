@@ -42,7 +42,7 @@ public class DataMapType<R, T> {
         return DataMaps.get(this, holder);
     }
 
-    public Map<ResourceKey<R>, T> getDataMap(Registry<R> registry) {
+    public Map<ResourceKey<R>, T> getDataMap(net.minecraft.core.HolderLookup.RegistryLookup<R> registry) {
         return DataMaps.values(this, registry);
     }
 

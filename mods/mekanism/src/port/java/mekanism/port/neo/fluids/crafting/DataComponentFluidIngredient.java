@@ -12,6 +12,8 @@ public record DataComponentFluidIngredient(HolderSet<Fluid> fluidSet, DataCompon
         return new DataComponentFluidIngredient(HolderSet.direct(fluid), components, strict);
     }
 
+    public boolean isStrict() { return strict; }
+
     @Override
     public boolean test(FluidStack stack) {
         return FluidIngredient.super.test(stack) && (strict

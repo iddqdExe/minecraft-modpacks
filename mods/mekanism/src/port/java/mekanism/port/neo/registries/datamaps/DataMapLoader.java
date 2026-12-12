@@ -8,16 +8,25 @@ import java.util.Map;
 import java.util.function.BiConsumer;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
+import org.jspecify.annotations.Nullable;
 
 /** Разбор всех слоёв одной карты, от наименьшего приоритета к наибольшему. */
 final class DataMapLoader<R, T> {
-    record Table<R, T>(Registry<R> registry, Map<ResourceKey<R>, T> values) {}
+    record Table<R, T>(Registry<R> registry, Map<ResourceKey<R>, T> values) {
+        @Nullable T get(Holder<R> holder) {
+            var key = holder.unwrapKey().orElse(null);
+            // Старый Holder может иметь тот же ID, что и запись нового мира.
+            if (key == null || registry.get(key).orElse(null) != holder) return null;
+            return values.get(key);
+        }
+    }
     private record Entry<R, T>(Either<TagKey<R>, ResourceKey<R>> source, T value) {}
 
     private final DataMapType<R, T> type;

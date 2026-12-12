@@ -19,6 +19,7 @@ public class EntityTeleportEvent extends Event {
     }
 
     public Entity getEntity() { return entity; }
+    public net.minecraft.world.phys.Vec3 getTarget() { return new net.minecraft.world.phys.Vec3(x, y, z); }
     public ServerLevel getTargetLevel() { return targetLevel; }
     public double getTargetX() { return x; }
     public double getTargetY() { return y; }

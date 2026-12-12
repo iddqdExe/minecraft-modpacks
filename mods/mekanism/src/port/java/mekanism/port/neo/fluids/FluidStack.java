@@ -5,6 +5,13 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Objects;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipProvider;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentHolder;
 import net.minecraft.core.component.DataComponentMap;
@@ -259,6 +266,20 @@ public final class FluidStack implements DataComponentHolder, FluidInstance {
 
     public Component getHoverName() {
         return getFluidType().getDescription(this);
+    }
+
+    public List<Component> getTooltipLines(Item.TooltipContext context, @Nullable Player player, TooltipFlag flag) {
+        List<Component> tooltip = new ArrayList<>();
+        tooltip.add(getHoverName());
+        for (var entry : getComponents()) {
+            if (entry.value() instanceof TooltipProvider provider) {
+                provider.addToTooltip(context, tooltip::add, flag, getComponents());
+            }
+        }
+        if (flag.isAdvanced()) {
+            tooltip.add(Component.literal(BuiltInRegistries.FLUID.getKey(getFluid()).toString()).withStyle(ChatFormatting.DARK_GRAY));
+        }
+        return tooltip;
     }
 
     public static boolean isSameFluid(FluidStack first, FluidStack second) {

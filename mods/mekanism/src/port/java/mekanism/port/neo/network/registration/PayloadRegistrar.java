@@ -4,11 +4,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.world.entity.player.Player;
 import mekanism.port.neo.network.handling.IPayloadContext;
 import mekanism.port.neo.network.handling.IPayloadHandler;
 
@@ -19,32 +20,37 @@ import mekanism.port.neo.network.handling.IPayloadHandler;
  */
 public final class PayloadRegistrar {
     private static final List<ClientHandler<?>> CLIENT_HANDLERS = new ArrayList<>();
+    private static final List<ClientHandler<?>> CONFIGURATION_HANDLERS = new ArrayList<>();
+    private final String version;
 
     public PayloadRegistrar(String version) {
+        if (version.isBlank()) throw new IllegalArgumentException("Empty payload version");
+        this.version = version;
     }
 
-    public PayloadRegistrar versioned(String version) {
+    public String version() {
+        return version;
+    }
+
+    public <T extends CustomPacketPayload> PayloadRegistrar configurationToServer(CustomPacketPayload.Type<T> type,
+            StreamCodec<? super FriendlyByteBuf, T> codec, IPayloadHandler<T> handler) {
+        PayloadTypeRegistry.serverboundConfiguration().register(type, codec);
+        ServerConfigurationNetworking.registerGlobalReceiver(type, (payload, context) ->
+                context.server().execute(() -> handler.handle(payload, IPayloadContext.of(null, context.responseSender()))));
         return this;
     }
 
-    public PayloadRegistrar optional() {
+    public <T extends CustomPacketPayload> PayloadRegistrar configurationToClient(CustomPacketPayload.Type<T> type,
+            StreamCodec<? super FriendlyByteBuf, T> codec, IPayloadHandler<T> handler) {
+        PayloadTypeRegistry.clientboundConfiguration().register(type, codec);
+        CONFIGURATION_HANDLERS.add(new ClientHandler<>(type, handler));
         return this;
     }
 
-    @SuppressWarnings("unchecked")
     public <T extends CustomPacketPayload> PayloadRegistrar playToServer(CustomPacketPayload.Type<T> type, StreamCodec<? super RegistryFriendlyByteBuf, T> codec, IPayloadHandler<T> handler) {
         PayloadTypeRegistry.serverboundPlay().register(type, codec);
-        ServerPlayNetworking.registerGlobalReceiver(type, (payload, context) -> handler.handle(payload, new IPayloadContext() {
-            @Override
-            public Player player() {
-                return context.player();
-            }
-
-            @Override
-            public void reply(CustomPacketPayload reply) {
-                context.responseSender().sendPacket(reply);
-            }
-        }));
+        ServerPlayNetworking.registerGlobalReceiver(type, (payload, context) ->
+                handler.handle(payload, IPayloadContext.of(context.player(), context.responseSender())));
         return this;
     }
 
@@ -63,6 +69,10 @@ public final class PayloadRegistrar {
 
     public static List<ClientHandler<?>> clientHandlers() {
         return Collections.unmodifiableList(CLIENT_HANDLERS);
+    }
+
+    public static List<ClientHandler<?>> clientConfigurationHandlers() {
+        return Collections.unmodifiableList(CONFIGURATION_HANDLERS);
     }
 
     public record ClientHandler<T extends CustomPacketPayload>(CustomPacketPayload.Type<T> type, IPayloadHandler<T> handler) {

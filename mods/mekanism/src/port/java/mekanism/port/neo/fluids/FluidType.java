@@ -1,6 +1,18 @@
 package mekanism.port.neo.fluids;
 
 import java.util.Map;
+import java.util.EnumMap;
+import mekanism.port.neo.common.SoundActions;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.attribute.EnvironmentAttributes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.FlowingFluid;
 import java.util.concurrent.ConcurrentHashMap;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes;
@@ -56,6 +68,7 @@ public class FluidType {
     private final int temperature;
     private final int viscosity;
     private final Rarity rarity;
+    private final Map<SoundActions, SoundEvent> sounds;
 
     public FluidType(Properties properties) {
         this.descriptionId = properties.descriptionId;
@@ -74,6 +87,7 @@ public class FluidType {
         this.temperature = properties.temperature;
         this.viscosity = properties.viscosity;
         this.rarity = properties.rarity;
+        this.sounds = Map.copyOf(properties.sounds);
     }
 
     /** Регистрирует тип под id: ключ перевода по умолчанию — {@code fluid_type.<ns>.<path>}. */
@@ -196,6 +210,38 @@ public class FluidType {
         return density;
     }
 
+    public boolean isLighterThanAir() {
+        return density < 0;
+    }
+
+    public SoundEvent getSound(@Nullable Player player, Level level, BlockPos pos, SoundActions action) {
+        boolean fill = action == SoundActions.BUCKET_FILL;
+        SoundEvent fallback = this == LAVA ? (fill ? SoundEvents.BUCKET_FILL_LAVA : SoundEvents.BUCKET_EMPTY_LAVA)
+                : (fill ? SoundEvents.BUCKET_FILL : SoundEvents.BUCKET_EMPTY);
+        return sounds.getOrDefault(action, fallback);
+    }
+
+    public ItemStack getBucket(FluidStack fluid) {
+        return fluid.isEmpty() ? ItemStack.EMPTY : new ItemStack(fluid.getFluid().getBucket());
+    }
+
+    public boolean canBePlacedInLevel(Level level, BlockPos pos, FluidStack fluid) {
+        return fluid.getFluid() instanceof FlowingFluid;
+    }
+
+    public boolean isVaporizedOnPlacement(Level level, BlockPos pos, FluidStack fluid) {
+        return waterLike && level.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, pos);
+    }
+
+    public void onVaporize(@Nullable Player player, Level level, BlockPos pos, FluidStack fluid) {
+        level.playSound(player, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.5F,
+                2.6F + (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.8F);
+        for (int i = 0; i < 8; i++) {
+            level.addParticle(ParticleTypes.LARGE_SMOKE, pos.getX() + level.getRandom().nextDouble(),
+                    pos.getY() + level.getRandom().nextDouble(), pos.getZ() + level.getRandom().nextDouble(), 0, 0, 0);
+        }
+    }
+
     public int getDensity(FluidStack stack) {
         return density;
     }
@@ -206,6 +252,10 @@ public class FluidType {
 
     public int getTemperature(FluidStack stack) {
         return temperature;
+    }
+
+    public int getTemperature(FluidState state, Level level, BlockPos pos) {
+        return getTemperature();
     }
 
     public int getViscosity() {
@@ -237,6 +287,12 @@ public class FluidType {
     }
 
     public static final class Properties {
+        private final Map<SoundActions, SoundEvent> sounds = new EnumMap<>(SoundActions.class);
+
+        public Properties sound(SoundActions action, SoundEvent sound) {
+            sounds.put(action, sound);
+            return this;
+        }
         @Nullable
         private String descriptionId;
         private double motionScale = 0.014D;

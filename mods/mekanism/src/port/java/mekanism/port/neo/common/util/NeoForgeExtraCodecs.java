@@ -1,5 +1,6 @@
 package mekanism.port.neo.common.util;
 
+import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
@@ -11,6 +12,10 @@ import java.util.stream.Stream;
 
 public final class NeoForgeExtraCodecs {
     private NeoForgeExtraCodecs() {}
+
+    public static <V> MapCodec<V> withAlternative(MapCodec<V> primary, MapCodec<V> alternate) {
+        return Codec.mapEither(primary, alternate).xmap(value -> value.map(first -> first, second -> second), Either::left);
+    }
 
     public static <V> MapCodec<V> optionalFieldAlwaysWrite(Codec<V> codec, String field, V fallback) {
         return codec.optionalFieldOf(field).xmap(value -> value.orElse(fallback), Optional::of);

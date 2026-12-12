@@ -23,4 +23,9 @@ public final class ItemAttributeModifierEvent extends Event {
     public void addModifier(Holder<Attribute> attribute, AttributeModifier modifier, EquipmentSlotGroup slot) {
         modifiers = modifiers.withModifierAdded(attribute, modifier, slot);
     }
+
+    public void replaceModifier(Holder<Attribute> attribute, AttributeModifier modifier, EquipmentSlotGroup slot) {
+        // Vanilla исключает старую запись с тем же атрибутом и id перед добавлением новой.
+        modifiers = modifiers.withModifierAdded(attribute, modifier, slot);
+    }
 }

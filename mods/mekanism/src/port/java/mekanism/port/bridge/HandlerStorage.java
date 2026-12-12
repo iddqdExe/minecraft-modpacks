@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import mekanism.port.neo.transfer.ResourceHandler;
 import mekanism.port.neo.transfer.resource.Resource;
+import mekanism.port.neo.transfer.transaction.Transaction;
 
 /** Хранилище Mekanism, увиденное как хранилище Fabric со слотами. */
 final class HandlerStorage<R extends Resource, V> implements SlottedStorage<V> {
@@ -18,10 +19,6 @@ final class HandlerStorage<R extends Resource, V> implements SlottedStorage<V> {
     HandlerStorage(ResourceHandler<R> handler, ResourceConverter<R, V> converter) {
         this.handler = handler;
         this.converter = converter;
-    }
-
-    private static mekanism.port.neo.transfer.transaction.TransactionContext ctx(TransactionContext transaction) {
-        return mekanism.port.neo.transfer.transaction.TransactionContext.of(transaction);
     }
 
     private int units(long amount) {
@@ -35,7 +32,7 @@ final class HandlerStorage<R extends Resource, V> implements SlottedStorage<V> {
         if (units == 0 || converted.isEmpty()) {
             return 0;
         }
-        return handler.insert(converted, units, ctx(transaction)) * converter.scale();
+        return Transaction.withContext(transaction, ctx -> handler.insert(converted, units, ctx)) * converter.scale();
     }
 
     @Override
@@ -45,7 +42,7 @@ final class HandlerStorage<R extends Resource, V> implements SlottedStorage<V> {
         if (units == 0 || converted.isEmpty()) {
             return 0;
         }
-        return handler.extract(converted, units, ctx(transaction)) * converter.scale();
+        return Transaction.withContext(transaction, ctx -> handler.extract(converted, units, ctx)) * converter.scale();
     }
 
     @Override
@@ -86,7 +83,7 @@ final class HandlerStorage<R extends Resource, V> implements SlottedStorage<V> {
             if (units == 0 || converted.isEmpty()) {
                 return 0;
             }
-            return handler.insert(index, converted, units, ctx(transaction)) * converter.scale();
+            return Transaction.withContext(transaction, ctx -> handler.insert(index, converted, units, ctx)) * converter.scale();
         }
 
         @Override
@@ -96,7 +93,7 @@ final class HandlerStorage<R extends Resource, V> implements SlottedStorage<V> {
             if (units == 0 || converted.isEmpty()) {
                 return 0;
             }
-            return handler.extract(index, converted, units, ctx(transaction)) * converter.scale();
+            return Transaction.withContext(transaction, ctx -> handler.extract(index, converted, units, ctx)) * converter.scale();
         }
 
         @Override

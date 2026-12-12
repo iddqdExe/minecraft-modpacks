@@ -31,6 +31,10 @@ public abstract class SnapshotJournal<T> implements net.fabricmc.fabric.api.tran
         return snapshotCount > 0;
     }
 
+    public void updateSnapshots(TransactionContext transaction) {
+        updateSnapshots((net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext) transaction);
+    }
+
     public void updateSnapshots(net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext transaction) {
         int depth = transaction.nestingDepth();
         while (snapshots.size() <= depth) {

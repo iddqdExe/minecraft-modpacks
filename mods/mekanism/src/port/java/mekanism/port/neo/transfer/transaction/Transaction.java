@@ -1,5 +1,6 @@
 package mekanism.port.neo.transfer.transaction;
 
+import java.util.function.ToIntFunction;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -7,10 +8,34 @@ import org.jetbrains.annotations.Nullable;
  * как и в NeoForge. Обёртка сама является контекстом Fabric, поэтому её можно отдавать хранилищам других модов.
  */
 public final class Transaction implements TransactionContext, AutoCloseable {
+    // У старых предикатов слота нет аргумента transaction. Видим только явно переданный
+    // на границе Fabric контекст и вложенные транзакции, открытые через этот адаптер.
+    private static final ThreadLocal<TransactionContext> CURRENT = new ThreadLocal<>();
     private final net.fabricmc.fabric.api.transfer.v1.transaction.Transaction delegate;
 
     private Transaction(net.fabricmc.fabric.api.transfer.v1.transaction.Transaction delegate) {
         this.delegate = delegate;
+        TransactionContext previous = CURRENT.get();
+        delegate.addCloseCallback((context, result) -> restore(previous));
+        CURRENT.set(this);
+    }
+
+    private static void restore(@Nullable TransactionContext context) {
+        if (context == null) CURRENT.remove();
+        else CURRENT.set(context);
+    }
+
+    public static int withContext(net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext transaction,
+                                  ToIntFunction<TransactionContext> operation) {
+        TransactionContext context = TransactionContext.of(transaction);
+        TransactionContext previous = CURRENT.get();
+        if (context == previous) return operation.applyAsInt(context);
+        CURRENT.set(context);
+        try {
+            return operation.applyAsInt(context);
+        } finally {
+            restore(previous);
+        }
     }
 
     /** Новая корневая транзакция; падает, если транзакция уже открыта (как openOuter в Fabric). */
@@ -26,8 +51,7 @@ public final class Transaction implements TransactionContext, AutoCloseable {
     /** Текущая открытая транзакция или null. */
     @Nullable
     public static TransactionContext getCurrentOpenedTransaction() {
-        var current = net.fabricmc.fabric.api.transfer.v1.transaction.Transaction.getCurrentUnsafe();
-        return current == null ? null : TransactionContext.of(current);
+        return CURRENT.get();
     }
 
     public void commit() {

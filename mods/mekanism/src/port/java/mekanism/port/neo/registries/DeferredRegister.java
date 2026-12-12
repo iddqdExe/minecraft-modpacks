@@ -24,10 +24,14 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import mekanism.port.neo.fluids.FluidType;
+import mekanism.port.bus.api.IEventBus;
+import mekanism.port.neo.attachment.AttachmentType;
+import net.minecraft.network.syncher.EntityDataSerializer;
+import net.minecraft.network.syncher.EntityDataSerializers;
 
 /**
  * Отложенная регистрация, как DeferredRegister NeoForge. Записи объявляются в статических полях;
- * {@link #register()} ставит реестр в очередь, {@link #registerPending()} из ModInitializer регистрирует всё
+ * {@link #register()} ставит реестр в очередь, {@link #registerPending(IEventBus)} из ModInitializer регистрирует всё
  * в порядке реестров Minecraft (жидкости до блоков, блоки до предметов), как это делает NeoForge.
  */
 public class DeferredRegister<T> {
@@ -103,21 +107,29 @@ public class DeferredRegister<T> {
     }
 
     /** Совместимость с вызовом NeoForge {@code register(modEventBus)}: шина не нужна. */
-    public void register(Object ignoredBus) {
+    public void register(IEventBus ignoredBus) {
         register();
     }
 
     /** Регистрирует все поставленные в очередь реестры в порядке реестров Minecraft. */
-    public static void registerPending() {
+    public static void registerPending(IEventBus bus) {
         var queue = new ArrayList<>(PENDING);
         PENDING.clear();
         queue.sort(Comparator.comparingInt(DeferredRegister::registryOrder));
-        for (var register : queue) {
+        for (int i = 0; i < queue.size(); i++) {
+            var register = queue.get(i);
             register.registerNow();
+            if (i + 1 == queue.size() || !queue.get(i + 1).registryKey.equals(register.registryKey)) {
+                bus.post(new RegisterEvent(register.registryKey));
+            }
         }
     }
 
     private int registryOrder() {
+        // Предметы и блоки Mekanism при конструировании читают свои типы компонентов.
+        if (registryKey.equals(Registries.DATA_COMPONENT_TYPE)) return -4;
+        if (registryKey.equals(NeoForgeRegistries.Keys.ATTACHMENT_TYPES)) return -3;
+        if (registryKey.equals(NeoForgeRegistries.Keys.FLUID_TYPES)) return -2;
         if (NeoForgeRegistries.byKey(registryKey) != null) {
             return -1;
         }
@@ -159,6 +171,10 @@ public class DeferredRegister<T> {
             }
             if (value instanceof FluidType fluidType) {
                 FluidType.register(holder.getId(), fluidType);
+            } else if (value instanceof AttachmentType<?> attachment) {
+                attachment.bind(holder.getId());
+            } else if (value instanceof EntityDataSerializer<?> serializer) {
+                EntityDataSerializers.registerSerializer(serializer);
             }
             Holder<T> registered = Registry.registerForHolder(registry, holder.getKey(), value);
             holder.bind(registered);
