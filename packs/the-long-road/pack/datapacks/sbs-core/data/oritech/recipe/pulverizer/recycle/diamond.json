@@ -1,0 +1,13 @@
+{
+  "type": "oritech:pulverizer",
+  "itemInputs": [
+    "#oritech:recyclable/diamond"
+  ],
+  "itemResults": [
+    {
+      "count": 4,
+      "id": "sbs_core:diamond_dust"
+    }
+  ],
+  "time": 50
+}

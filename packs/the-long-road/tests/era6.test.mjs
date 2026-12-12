@@ -103,6 +103,19 @@ test('алмазная руда — 4 алмазной пыли, а не гот�
   assert.deepEqual(r.itemResults, [{ count: 4, id: 'sbs_core:diamond_dust' }]);
 });
 
+test('алмазное снаряжение в Oritech возвращает один алмаз только после спекания', () => {
+  const recycle = recipe('oritech', 'pulverizer/recycle/diamond');
+  assert.deepEqual(recycle, {
+    type: 'oritech:pulverizer', time: 50, itemInputs: ['#oritech:recyclable/diamond'],
+    itemResults: [{ count: 4, id: 'sbs_core:diamond_dust' }],
+  });
+  const [{ id, count }] = recycle.itemResults;
+  assert.deepEqual(recipe('sbs_core', 'diamond_from_dust'), {
+    type: 'create:compacting', heat_requirement: 'superheated',
+    ingredients: Array(count).fill(id), results: [{ id: 'minecraft:diamond' }],
+  });
+});
+
 test('древний обломок — 2 незеритового лома', () => {
   const r = recipe('sbs_core', 'pulverizer/ancient_debris');
   assert.equal(r.type, 'oritech:pulverizer');

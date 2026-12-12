@@ -299,6 +299,10 @@ file = "datapacks/sbs-core/data/oritech/recipe/pulverizer/raw/platinum.json"
 hash = "bc0ea885b3f5fcd92429ad9e6b98849aabc9afcb70fbfb7921701aaa2a367f51"
 
 [[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/pulverizer/recycle/diamond.json"
+hash = "183900d9bb75e2fc6b7d6a71490e1742fec18a847f29707a00d127e84797a456"
+
+[[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/pulverizer/uraniumcrystal.json"
 hash = "4f538a55546a1ff97d61b4fbc227ffac9361a82c1714cf9ed83df8d0f58ee6c1"
 
