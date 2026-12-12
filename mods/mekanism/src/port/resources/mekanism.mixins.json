@@ -21,6 +21,8 @@
     "BucketSoundMixin",
     "QIODriveCommitMixin",
     "QIOTransferMixin",
+    "PersonalStorageRemovalMixin",
+    "PersonalStorageAccessMixin",
     "BlockEntityMixin"
   ],
   "client": [
