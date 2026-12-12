@@ -7,6 +7,7 @@ import com.aetherteam.aetherii.block.construction.AetherFarmlandBlock;
 import com.aetherteam.aetherii.block.natural.OrangeTreeBlock;
 import com.aetherteam.aetherii.blockentity.IcestoneBlockEntity;
 import com.aetherteam.aetherii.entity.AetherIIEntityTypes;
+import com.aetherteam.aetherii.item.AetherIIItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -15,11 +16,14 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.FarmlandBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 
@@ -142,6 +146,25 @@ public class TerrainGameTests {
 
     @GameTest
     public void orangeHarvest(GameTestHelper h) {
+        harvest(h, GameType.SURVIVAL, true);
+    }
+
+    @GameTest
+    public void orangeTrunk(GameTestHelper h) {
+        harvest(h, GameType.SURVIVAL, false);
+    }
+
+    @GameTest
+    public void orangeCreativeTop(GameTestHelper h) {
+        harvest(h, GameType.CREATIVE, true);
+    }
+
+    @GameTest
+    public void orangeCreativeBottom(GameTestHelper h) {
+        harvest(h, GameType.CREATIVE, false);
+    }
+
+    private static void harvest(GameTestHelper h, GameType mode, boolean upper) {
         var world = h.getLevel();
         var pos = h.absolutePos(CENTER);
         var tree = (OrangeTreeBlock) ORANGE_TREE;
@@ -155,13 +178,26 @@ public class TerrainGameTests {
         var fruit = world.getBlockState(top);
         h.assertTrue(OrangeTreeBlock.keepsBlockOnBreak(fruit) && fruit.canSurvive(world, top), "Крона");
         h.assertTrue(fruit.getSeed(top) == world.getBlockState(pos).getSeed(pos), "Разные варианты модели");
-        var player = h.makeMockServerPlayerInLevel();
-        tree.playerWillDestroy(world, top, fruit, player);
-        tree.playerDestroy(world, player, top, fruit, null, player.getMainHandItem());
-        h.assertTrue(world.getBlockState(pos).getValue(OrangeTreeBlock.AGE) == 3
-                && world.getBlockState(top).getValue(OrangeTreeBlock.AGE) == 3, "После сбора");
-        tree.playerWillDestroy(world, top, world.getBlockState(top), h.makeMockPlayer(GameType.CREATIVE));
-        h.assertTrue(world.isEmptyBlock(pos) && !fruit.canSurvive(world, top), "Нижняя часть осталась");
+        var player = TestPlayers.inMode(h, mode);
+        // При возрасте 4 незачарованная лопатка даёт ровно один плод из таблицы оригинала.
+        player.setItemInHand(InteractionHand.MAIN_HAND, AetherIIItems.ZANITE_TROWEL.getDefaultInstance());
+        var expected = Block.getDrops(world.getBlockState(pos), world, top,
+                null, player, player.getMainHandItem());
+        h.assertTrue(expected.size() == 1 && expected.getFirst().is(AetherIIItems.ORANGE)
+                && expected.getFirst().getCount() == 1, "Таблица не выдала плод " + expected);
+        boolean broken = player.gameMode.destroyBlock(upper ? top : pos);
+        var drops = world.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(2));
+        String result = "Разрушение=" + broken + ", добыча=" + drops + ", дерево="
+                + world.getBlockState(pos) + ", " + world.getBlockState(top);
+        if (mode == GameType.SURVIVAL) {
+            h.assertTrue(broken && drops.size() == 1 && drops.getFirst().getItem().is(AetherIIItems.ORANGE)
+                    && drops.getFirst().getItem().getCount() == 1, result);
+            var bare = tree.defaultBlockState().setValue(OrangeTreeBlock.AGE, 3);
+            h.assertTrue(world.getBlockState(pos) == bare && world.getBlockState(top)
+                    == bare.setValue(OrangeTreeBlock.HALF, DoubleBlockHalf.UPPER), result);
+        } else {
+            h.assertTrue(broken && drops.isEmpty() && world.isEmptyBlock(pos) && world.isEmptyBlock(top), result);
+        }
         h.succeed();
     }
 }

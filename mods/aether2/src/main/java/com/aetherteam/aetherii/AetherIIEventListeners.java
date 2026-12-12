@@ -4,7 +4,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import com.aetherteam.aetherii.advancement.trigger.AetherIIAdvancementTriggers;
 import com.aetherteam.aetherii.attachment.AetherIIDataAttachments;
 import com.aetherteam.aetherii.block.AetherIIBlocks;
-import com.aetherteam.aetherii.block.natural.OrangeTreeBlock;
 import com.aetherteam.aetherii.block.utility.BedrollBlock;
 import com.aetherteam.aetherii.client.event.hooks.BiomeHooks;
 import com.aetherteam.aetherii.data.resources.registries.AetherIIDamageTypes;
@@ -356,8 +355,7 @@ public class AetherIIEventListeners {
         if (player instanceof ServerPlayer serverPlayer) {
             AetherIIAdvancementTriggers.ITEM_BREAK_BLOCK.trigger(serverPlayer, pos, stack);
         }
-        // NeoForge's OrangeTreeBlock#onDestroyedByPlayer: harvesting the ripe top keeps the block
-        return !(state.getBlock() instanceof OrangeTreeBlock && OrangeTreeBlock.keepsBlockOnBreak(state));
+        return true;
     }
 
     public static boolean onBlockUpdateNeighbor(net.minecraft.world.level.LevelAccessor levelAccessor, BlockPos blockPos) {

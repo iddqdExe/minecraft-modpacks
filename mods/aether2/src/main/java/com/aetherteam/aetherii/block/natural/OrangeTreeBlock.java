@@ -122,8 +122,13 @@ public class OrangeTreeBlock extends AetherBushBlock implements BonemealableBloc
         if (level.isClientSide() || state.getValue(AGE) <= SINGLE_AGE_MAX) {
             return super.playerWillDestroy(level, pos, state, player);
         }
-        DoublePlantBlock.preventDropFromBottomPart(level, pos, state, player);
-        if (player.isCreative()) return super.playerWillDestroy(level, pos, state, player);
+        // Если заранее убрать низ спелого дерева, обновление соседей удалит и крону.
+        // Тогда сервер пропустит playerDestroy и не восстановит дерево после сбора.
+        boolean creative = player.isCreative();
+        if (creative || !keepsBlockOnBreak(state)) {
+            DoublePlantBlock.preventDropFromBottomPart(level, pos, state, player);
+        }
+        if (creative) return super.playerWillDestroy(level, pos, state, player);
 
         BlockPos crown = upper(state) ? pos : pos.above();
         var harvest = state.setValue(HALF, DoubleBlockHalf.LOWER);
