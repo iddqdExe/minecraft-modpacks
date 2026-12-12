@@ -124,3 +124,22 @@ test('сталь не в верстаке: рецепт и его достиже
   assert.deepEqual(readJson(path.join(data, 'oritech', 'advancement', 'recipes', 'misc', 'steel_ingot.json')), REMOVER);
   assert.equal(fs.existsSync(path.join(data, 'oritech', 'recipe', 'foundry', 'alloy', 'steel.json')), false);
 });
+
+// Значения одной секции toml-конфига Forge (отступы — табы, комментарии «#»).
+const tomlSection = (file, section) => {
+  const out = {};
+  let inside = false;
+  for (const raw of fs.readFileSync(file, 'utf8').split('\n')) {
+    const line = raw.trim();
+    if (line.startsWith('[')) { inside = line === `[${section}]`; continue; }
+    const kv = /^([A-Za-z0-9_]+)\s*=\s*(.+)$/.exec(line);
+    if (inside && kv) out[kv[1]] = kv[2];
+  }
+  return out;
+};
+
+test('экстрактор Oritech — 200 шагов на руду (около 200 000 RF), энергия на шаг прежняя', () => {
+  const s = tomlSection(path.join(pack, 'config', 'oritech-common.toml'), 'machineSettings.bedrockExtractorConfig');
+  assert.equal(s.stepsPerOre, '200');
+  assert.equal(s.energyPerStep, '1024');
+});

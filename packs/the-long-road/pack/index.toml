@@ -9,6 +9,10 @@ file = "config/justquests.json"
 hash = "fb414c55721348fc65bf3658e5947984202e8339664f1a6dcc4d865352cc37ca"
 
 [[files]]
+file = "config/oritech-common.toml"
+hash = "288bdead73f25590c207d741a4780fafe5f89b52395e2326eabbe30485510d2d"
+
+[[files]]
 file = "config/reliable_remover/primity.json"
 hash = "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
 
