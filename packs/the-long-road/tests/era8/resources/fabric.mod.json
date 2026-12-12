@@ -6,7 +6,6 @@
   "entrypoints": {
     "fabric-gametest": ["io.github.iddqdexe.sbscore.book8.BookTests"]
   },
-  "provides": ${provides},
   "depends": {
     "sbs_core": "*",
     "justquests": "0.6.6"
