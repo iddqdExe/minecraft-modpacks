@@ -81,7 +81,7 @@ public class EnderiteTests {
 			checkOpen(h);
 			reload(h, () -> {
 				checkOpen(h);
-				if (mode.equals("load")) Machines.hotFurnace(h);
+				Machines.hotFurnace(h, partial);
 				h.succeed();
 			});
 		}
