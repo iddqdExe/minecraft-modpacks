@@ -62,9 +62,9 @@ public final class SliderReward {
 	private static boolean inBossRoom(LivingEntity boss, ServerPlayer player) {
 		var output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, boss.registryAccess());
 		boss.saveWithoutId(output);
-		var data = output.buildResult();
-		var dungeon = data.getCompound("Dungeon").orElse(null);
-		if (dungeon == null || !data.getBooleanOr("BossFight", false)) return false;
+		// Флаг BossFight выставляется только после несмертельного первого удара.
+		var dungeon = output.buildResult().getCompound("Dungeon").orElse(null);
+		if (dungeon == null) return false;
 		var min = dungeon.read("min_bounds", Vec3.CODEC).orElse(null);
 		var max = dungeon.read("max_bounds", Vec3.CODEC).orElse(null);
 		if (min == null || max == null) return false;

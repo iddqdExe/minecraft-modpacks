@@ -89,9 +89,13 @@ public class SliderGameTests {
 		return findBoss(h, level, AABB.of(bounds));
 	}
 
-	private static void fight(GameTestHelper h, ServerLevel level, LivingEntity boss, ServerPlayer player) {
+	private static void enter(GameTestHelper h, ServerLevel level, LivingEntity boss, ServerPlayer player) {
 		h.assertTrue(player.teleportTo(level, boss.getX() + 2, boss.getY(), boss.getZ(), Set.of(), 0, 0, true), "Вход в зал");
 		player.setItemInHand(MAIN_HAND, item("aether_ii:zanite_pickaxe"));
+	}
+
+	private static void fight(GameTestHelper h, ServerLevel level, LivingEntity boss, ServerPlayer player) {
+		enter(h, level, boss, player);
 		var source = level.damageSources().playerAttack(player);
 		boss.hurtServer(level, source, 5);
 		h.assertTrue(boss.isAlive(), "Slider погиб до начала боя");
@@ -180,6 +184,36 @@ public class SliderGameTests {
 			fight(h, level, boss, user);
 			h.assertValueEqual(user.getInventory().countItem(eye(REQUIRED).getItem()), 0, "Нет места");
 			h.assertValueEqual(drops(level, boss), 1, "При полном инвентаре нужна ровно одна награда на земле");
+		}
+		h.succeed();
+	}
+
+	@GameTest
+	public void lethalFirstHit(GameTestHelper h) {
+		if (ACTIVE) {
+			var level = isles(h);
+			var user = player(h);
+			var boss = room(h, level, 192);
+			enter(h, level, boss, user);
+			boss.hurtServer(level, level.damageSources().playerAttack(user), 1000);
+			h.assertTrue(boss.isDeadOrDying(), "Удар не был смертельным");
+			h.assertValueEqual(user.getInventory().countItem(eye(REQUIRED).getItem()), 1, "Награда за смертельный первый удар");
+			h.assertValueEqual(drops(level, boss), 0, "Повторная награда");
+		}
+		h.succeed();
+	}
+
+	@GameTest
+	public void commandAfterHit(GameTestHelper h) {
+		if (ACTIVE) {
+			var level = isles(h);
+			var user = player(h);
+			var boss = room(h, level, 240);
+			enter(h, level, boss, user);
+			boss.hurtServer(level, level.damageSources().playerAttack(user), 5);
+			boss.hurtServer(level, level.damageSources().genericKill(), Float.MAX_VALUE);
+			h.assertTrue(boss.isDeadOrDying(), "Не выполнена команда убийства");
+			h.assertValueEqual(user.getInventory().countItem(eye(REQUIRED).getItem()) + drops(level, boss), 0, "Командное убийство");
 		}
 		h.succeed();
 	}
