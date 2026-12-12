@@ -28,7 +28,7 @@ import static net.minecraft.core.Direction.*;
 
 class DeepLine extends DeepRig {
     static final BlockPos INJECT = new BlockPos(7, 2, 6);
-    private final DeepTower tower;
+    final DeepTower tower;
     private final TileEntityElectrolyticSeparator brine;
     private final TileEntityElectrolyticSeparator water;
     private final TileEntityChemicalInfuser chloride;

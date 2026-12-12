@@ -29,7 +29,7 @@ final class DeepSlurryLine extends DeepLine {
     private static final BlockPos WASH = DISSOLVE.east();
     private final TileEntityChemicalDissolutionChamber chamber;
     private final TileEntityChemicalWasher washer;
-    private final TileEntityChemicalCrystallizer crystallizer;
+    final TileEntityChemicalCrystallizer crystallizer;
 
     DeepSlurryLine(GameTestHelper test) {
         super(test);
@@ -90,7 +90,7 @@ final class DeepSlurryLine extends DeepLine {
           });
     }
 
-    void dissolve(Item ore, int count, int slurry, int waterMb, int crystals) {
+    GameTestSequence wash(Item ore, int count, int slurry, int waterMb) {
         supply(DISSOLVE, UP, ore, count);
         var sequence = prepare();
         sequence.thenExecute(() -> {
@@ -123,12 +123,16 @@ final class DeepSlurryLine extends DeepLine {
             sequence.thenExecute(() -> water(WASH, portion))
                     .thenWaitUntil(() -> test.assertTrue(washer.fluidTank.isEmpty(), "Расход порции " + portion));
         }
-        sequence.thenExecute(() -> {
+        return sequence.thenExecute(() -> {
             test.assertTrue(chamber.outputTank.isEmpty() && washer.inputTank.isEmpty(), "Остаток грязной суспензии");
             gas(washer.outputTank, "clean_iron", slurry);
             eject(washer, CHEMICAL, EAST, OUTPUT);
-        }).thenWaitUntil(() -> gas(crystallizer.inputTank, "clean_iron", slurry))
-          .thenWaitUntil(() -> batch(crystallizer, item("crystal_iron"), 1))
+        }).thenWaitUntil(() -> gas(crystallizer.inputTank, "clean_iron", slurry));
+    }
+
+    void dissolve(Item ore, int count, int slurry, int waterMb, int crystals) {
+        var sequence = wash(ore, count, slurry, waterMb);
+        sequence.thenWaitUntil(() -> batch(crystallizer, item("crystal_iron"), 1))
           .thenExecute(() -> gas(crystallizer.inputTank, "clean_iron", slurry - 200));
         release(sequence, crystallizer, "crystal_iron", crystals);
         sequence.thenExecute(() -> {
