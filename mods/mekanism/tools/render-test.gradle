@@ -21,6 +21,9 @@ tasks.named('runClient') {
         logger.lifecycle("Render runClient HEAD=${head} dirty=${dirty}")
         def options = file('build/render-client/options.txt')
         options.parentFile.mkdirs()
-        if (!options.exists()) options.setText('preferredGraphicsBackend:"vulkan"\n', 'UTF-8')
+        def lines = options.isFile() ? options.readLines('UTF-8') : ['version:5023']
+        lines.removeAll { it.startsWith('preferredGraphicsBackend:') }
+        lines.add('preferredGraphicsBackend:"vulkan"')
+        options.setText(lines.join('\n') + '\n', 'UTF-8')
     }
 }

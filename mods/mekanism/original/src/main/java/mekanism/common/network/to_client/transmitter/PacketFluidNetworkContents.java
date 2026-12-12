@@ -18,7 +18,7 @@ public record PacketFluidNetworkContents(UUID networkID, FluidResource fluid) im
     public static final CustomPacketPayload.Type<PacketFluidNetworkContents> TYPE = new CustomPacketPayload.Type<>(Mekanism.rl("fluid_network"));
     public static final StreamCodec<RegistryFriendlyByteBuf, PacketFluidNetworkContents> STREAM_CODEC = StreamCodec.composite(
           UUIDUtil.STREAM_CODEC, PacketFluidNetworkContents::networkID,
-          FluidResource.STREAM_CODEC, PacketFluidNetworkContents::fluid,
+          FluidResource.OPTIONAL_STREAM_CODEC, PacketFluidNetworkContents::fluid,
           PacketFluidNetworkContents::new
     );
 
