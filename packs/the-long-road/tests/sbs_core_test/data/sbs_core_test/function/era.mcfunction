@@ -17,6 +17,10 @@ function sbs_core:era/open_2
 function sbs_core_test:era_get
 execute if score #got sbs_test.tmp matches 3 run tellraw @a "SBS-TEST PASS era no downgrade"
 execute unless score #got sbs_test.tmp matches 3 run tellraw @a "SBS-TEST FAIL era no downgrade"
+function sbs_core:era/open_7
+function sbs_core_test:era_get
+execute if score #got sbs_test.tmp matches 7 run tellraw @a "SBS-TEST PASS era open_7"
+execute unless score #got sbs_test.tmp matches 7 run tellraw @a "SBS-TEST FAIL era open_7"
 execute if score #saved sbs_test.tmp matches 0.. run scoreboard players operation #world sbs_core.era = #saved sbs_test.tmp
 execute if score #saved sbs_test.tmp matches ..-1 run scoreboard players reset #world sbs_core.era
 team leave @s

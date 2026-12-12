@@ -340,7 +340,11 @@ hash = "c0106dd82e90e882ba73ecb446f5213ae7de8ab753e1981a6db1f02181201746"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/era/open_6.mcfunction"
-hash = "2ff519a7d39985fcbd048ffbf9aaf7e2afee29c903be68080ece7fce2e7ac646"
+hash = "11c1bf869392ef6468a4256a6cca08eecf21c5fa69d238ada1efc633a6a17fc4"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/function/era/open_7.mcfunction"
+hash = "1ab3127aa953cbf13412713edb94184be7c5e78884750228b5087315d06cc483"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/era/set.mcfunction"
