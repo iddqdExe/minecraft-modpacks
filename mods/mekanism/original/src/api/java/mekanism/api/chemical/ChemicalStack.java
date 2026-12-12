@@ -57,7 +57,10 @@ public final class ChemicalStack implements SizedChemicalInstance {
         @Override
         public ChemicalStack decode(RegistryFriendlyByteBuf buffer) {
             int amount = ByteBufCodecs.VAR_INT.decode(buffer);
-            if (amount <= 0) {
+            if (amount < 0) {
+                throw new DecoderException("Negative ChemicalStack amount " + amount);
+            }
+            if (amount == 0) {
                 return EMPTY;
             }
             return new ChemicalStack(CHEMICAL_HOLDER_STREAM_CODEC.decode(buffer), amount);

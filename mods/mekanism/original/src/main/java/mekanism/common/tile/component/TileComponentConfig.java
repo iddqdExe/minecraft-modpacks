@@ -297,7 +297,12 @@ public class TileComponentConfig implements ITileComponent, ISpecificContainerTr
                 int sides = RelativeSide.VALUES.size();
                 for (int i = 0; i < sideData.length && i < sides; i++) {
                     RelativeSide side = RelativeSide.VALUES.get(i);
-                    if (info.setDataType(DataType.BY_ID.apply(sideData[i]), side)) {
+                    int id = sideData[i];
+                    if (id < 0 || id >= DataType.VALUES.size()) {
+                        continue;
+                    }
+                    DataType mode = DataType.BY_ID.apply(id);
+                    if (info.supports(mode) && info.setDataType(mode, side)) {
                         onChange.accept(type, side);
                     }
                 }
