@@ -1,0 +1,8 @@
+**/build/
+**/.gradle/
+**/run/
+**/out/
+aether-source/
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+**/logs/

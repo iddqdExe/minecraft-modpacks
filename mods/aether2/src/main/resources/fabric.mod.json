@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "aether_ii",
   "version": "${version}",
-  "name": "The Aether II",
-  "description": "The Iconic Dimension Mod Returns! Step into a renewed and expanded Aether Dimension with The Aether II! The sequel to the quintessential dimension mod.",
+  "name": "The Aether II (неофициальный порт для Fabric)",
+  "description": "Для ресурсов требуется локальная копия оригинала alpha.4.2 с Modrinth. Исходные ассеты не распространяются.",
   "authors": [
     "bconlon",
     "Builderdog",
@@ -22,11 +22,9 @@
   ],
   "contact": {
     "homepage": "https://modrinth.com/mod/aether-ii",
-    "sources": "https://github.com/The-Aether-Team/The-Aether-II",
-    "issues": "https://github.com/The-Aether-Team/The-Aether-II/issues"
+    "sources": "https://github.com/The-Aether-Team/The-Aether-II"
   },
-  "license": "LGPL-3.0",
-  "icon": "aether_ii.png",
+  "license": "LGPL-3.0-only",
   "environment": "*",
   "entrypoints": {
     "main": [
@@ -35,29 +33,34 @@
     "client": [
       "com.aetherteam.aetherii.client.AetherIIClient"
     ],
-    "fabric-datagen": [
-      "com.aetherteam.aetherii.data.AetherIIData"
-    ],
-    "cumulus": [
-      "com.aetherteam.aetherii.api.AetherIIMenus"
-    ],
     "cumulus:menu_initializers": [
       "com.aetherteam.aetherii.api.AetherIIMenus"
+    ],
+    "jei_mod_plugin": [
+      "com.aetherteam.aetherii.integration.jei.AetherIIJEIPlugin"
     ]
   },
-  "accessWidener": "aether_ii.accesswidener",
+  "accessWidener": "aether_ii.classtweaker",
   "mixins": [
     "aether_ii.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.16.0",
+    "fabricloader": ">=0.20.1",
     "minecraft": "~26.3",
-    "fabric-api": "*",
+    "fabric-api": ">=0.169.0",
     "nitrogen_internals": "*",
-    "cumulus_menus": "*",
-    "forgeconfigapiport": "*"
+    "forgeconfigapiport": "*",
+    "java": ">=25"
   },
   "suggests": {
-    "jei": "*"
-  }
+    "jei": "*",
+    "cumulus_menus": "*"
+  },
+  "contributors": [
+    "Glitch (roggy666, Fabric 26.3)",
+    "iddqdExe (неофициальный порт, 12.12.2026)",
+    "The Aether Team",
+    "Former Aether Team collaborators",
+    "GitHub contributors"
+  ]
 }

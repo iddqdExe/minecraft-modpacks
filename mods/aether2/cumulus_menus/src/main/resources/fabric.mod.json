@@ -1,41 +1,41 @@
 {
-    "schemaVersion": 1,
-    "id": "${mod_id}",
-    "version": "${mod_version}",
-    "name": "${mod_name}",
-    "description": "${mod_description}",
-    "authors": [
-        "${mod_authors}"
+  "schemaVersion": 1,
+  "id": "cumulus_menus",
+  "version": "${version}",
+  "name": "Cumulus",
+  "description": "A library for custom menu registration.",
+  "authors": [
+    "AlphaMode",
+    "bconlon",
+    "Blodhgarm"
+  ],
+  "contributors": [
+    "The Aether Team",
+    "kingbdogz (Main Menu API)",
+    "Glitch (roggy666, Fabric 26.3)",
+    "iddqdExe (неофициальный порт, 12.12.2026)"
+  ],
+  "contact": {
+    "sources": "https://github.com/The-Aether-Team/Cumulus"
+  },
+  "license": "LGPL-3.0-only",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "com.aetherteam.cumulus.CumulusFabric"
     ],
-    "contributors": [
-        "${mod_credits}"
-    ],
-    "contact": {
-        "sources": "${mod_url}",
-        "issues": "${mod_tracker}"
-    },
-    "license": "${mod_license}",
-    "icon": "${mod_id}.png",
-    "environment": "client",
-    "entrypoints": {
-        "main": [
-            "com.aetherteam.cumulus.CumulusFabric"
-        ],
-        "client": [
-            "com.aetherteam.cumulus.CumulusFabric"
-        ],
-        "fabric-datagen": [
-            "com.aetherteam.cumulus.data.CumulusDataGenerator"
-        ]
-    },
-    "mixins": [
-        "${mod_id}.mixins.json"
-    ],
-    "depends": {
-        "fabricloader": ">=0.19.5",
-        "minecraft": "~26.3",
-        "java": ">=${java_version}",
-        "fabric-api": "*",
-        "forgeconfigapiport": "*"
-    }
+    "client": [
+      "com.aetherteam.cumulus.CumulusFabric"
+    ]
+  },
+  "mixins": [
+    "cumulus_menus.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.169.0",
+    "forgeconfigapiport": "*"
+  }
 }
