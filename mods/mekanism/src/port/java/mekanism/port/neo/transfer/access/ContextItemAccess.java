@@ -14,6 +14,8 @@ record ContextItemAccess(ContainerItemContext context) implements ItemAccess {
 
     @Override
     public int getAmount() {
+        // При открытии бака пустой рукой Fabric не разрешает запрашивать количество.
+        if (context.getItemVariant().isBlank()) return 0;
         return (int) Math.min(Integer.MAX_VALUE, context.getAmount());
     }
 
