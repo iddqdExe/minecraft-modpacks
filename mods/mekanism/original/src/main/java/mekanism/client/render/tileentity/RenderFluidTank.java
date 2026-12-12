@@ -40,11 +40,11 @@ public class RenderFluidTank extends MekanismTileEntityRenderer<TileEntityFluidT
     public void extractRenderState(TileEntityFluidTank tank, FluidTankRenderState state, float partialTick, Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         super.extractRenderState(tank, state, partialTick, cameraPosition, breakProgress);
         FluidResource fluid = tank.fluidTank.resource();
-        state.fluidTint = MekanismRenderer.getColorARGB(fluid, state.fluidScale);
+        state.fluidScale = fluid.isEmpty() ? 0 : tank.prevScale;
+        state.fluidTint = MekanismRenderer.getColorARGB(fluid, state.fluidScale, tank);
         if (!fluid.isEmpty()) {
             state.lightCoords = LightCoordsUtil.lightCoordsWithEmission(state.lightCoords, fluid.getFluidType().getLightLevel());
         }
-        state.fluidScale = fluid.isEmpty() ? 0 : tank.prevScale;
         boolean gaseous = MekanismUtils.lighterThanAirGas(fluid);
         state.contentsMaxY = state.fluidScale > 0 ? contentsMaxY(state.fluidScale, gaseous) : 0;
         state.fluidTexture = fluid.isEmpty() ? null : MekanismRenderer.getSinglePicker(MekanismRenderer.getFluidTexture(fluid, FluidTextureType.STILL));

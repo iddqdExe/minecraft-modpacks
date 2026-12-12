@@ -22,6 +22,7 @@ import mekanism.common.lib.Color;
 import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.util.MekanismUtils;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.block.FluidModel;
@@ -36,6 +37,7 @@ import net.minecraft.data.AtlasIds;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.CommonColors;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.Fluid;
 import mekanism.port.api.distmarker.Dist;
 import mekanism.port.fml.common.EventBusSubscriber;
@@ -124,11 +126,26 @@ public class MekanismRenderer {
         return tintSource.color(typedInstance.typeHolder().value().defaultFluidState().createLegacyBlock());
     }
 
+    public static int getColorARGB(FluidResource fluid, float scale, BlockEntity tile) {
+        if (!fluid.isEmpty() && tile.getLevel() instanceof ClientLevel level) {
+            BlockTintSource source = getFluidModel(fluid).tintSource();
+            if (source != null) {
+                var state = fluid.typeHolder().value().defaultFluidState().createLegacyBlock();
+                int color = source.colorInWorld(state, level, tile.getBlockPos());
+                return scaleAlpha(fluid, scale, color);
+            }
+        }
+        return getColorARGB(fluid, scale);
+    }
+
     public static int getColorARGB(FluidResource fluidType, float fluidScale) {
         if (fluidType.isEmpty()) {
             return CommonColors.WHITE;
         }
-        int color = getColorARGB(fluidType);
+        return scaleAlpha(fluidType, fluidScale, getColorARGB(fluidType));
+    }
+
+    private static int scaleAlpha(FluidResource fluidType, float fluidScale, int color) {
         if (MekanismUtils.lighterThanAirGas(fluidType)) {
             //TODO: We probably want to factor in the fluid's alpha value somehow
             return getColorARGB(color, Math.min(1, fluidScale + 0.2F));

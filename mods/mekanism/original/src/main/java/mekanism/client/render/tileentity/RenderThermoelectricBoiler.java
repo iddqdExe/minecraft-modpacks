@@ -52,7 +52,7 @@ public class RenderThermoelectricBoiler<T extends TileEntityBoilerCasing> extend
             state.waterTexture = MekanismRenderer.getSinglePicker(MekanismRenderer.getFluidTexture(water, MekanismRenderer.FluidTextureType.STILL));
             state.valveTexture = MekanismRenderer.getValveTexture(water);
             state.waterGlow = LightCoordsUtil.lightCoordsWithEmission(state.lightCoords, water.getFluidType().getLightLevel());
-            state.waterColor = MekanismRenderer.getColorARGB(water, multiblock.prevWaterScale);
+            state.waterColor = MekanismRenderer.getColorARGB(water, multiblock.prevWaterScale, boiler);
             state.waterMaxY = ModelRenderer.getMaxY(state.height, multiblock.prevWaterScale, MekanismUtils.lighterThanAirGas(water));
             state.valves.clear();
             if (multiblock.prevWaterScale > 0) {

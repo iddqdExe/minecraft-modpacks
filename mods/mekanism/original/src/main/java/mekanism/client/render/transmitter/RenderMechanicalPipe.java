@@ -50,7 +50,7 @@ public class RenderMechanicalPipe extends RenderTransmitterBase<TileEntityMechan
         }
         TextureAtlasSprite texture = MekanismRenderer.getFluidTexture(fluidType, FluidTextureType.STILL);
         state.fluidTexture = MekanismRenderer.getSinglePicker(texture);
-        state.fluidTint = MekanismRenderer.getColorARGB(fluidType, network.currentScale);
+        state.fluidTint = MekanismRenderer.getColorARGB(fluidType, network.currentScale, pipe);
         state.modelTint = new int[]{state.fluidTint};
 
         int stage = Math.max(3, ModelRenderer.getStage(fluidType, STAGES, network.currentScale));
