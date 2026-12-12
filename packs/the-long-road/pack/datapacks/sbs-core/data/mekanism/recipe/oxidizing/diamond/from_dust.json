@@ -1,0 +1,21 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism"
+      ]
+    }
+  ],
+  "type": "mekanism:oxidizing",
+  "experience": 0.1,
+  "group": "mekanism:diamond",
+  "input": {
+    "count": 1,
+    "ingredient": "mekanism:dust_diamond"
+  },
+  "output": {
+    "amount": 10,
+    "id": "mekanism:diamond"
+  }
+}

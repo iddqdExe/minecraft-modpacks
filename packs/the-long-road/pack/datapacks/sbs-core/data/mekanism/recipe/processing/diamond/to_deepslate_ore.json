@@ -1,0 +1,25 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism"
+      ]
+    }
+  ],
+  "type": "mekanism:combining",
+  "category": "building",
+  "experience": 2,
+  "extra_input": {
+    "count": 1,
+    "ingredient": "#c:cobblestones/deepslate"
+  },
+  "group": "diamond_ore",
+  "main_input": {
+    "count": 5,
+    "ingredient": "mekanism:dust_diamond"
+  },
+  "output": {
+    "id": "minecraft:deepslate_diamond_ore"
+  }
+}

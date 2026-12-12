@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism"
+      ]
+    }
+  ],
+  "type": "mekanism:enriching",
+  "group": "diamond",
+  "input": {
+    "count": 4,
+    "ingredient": "sbs_core:diamond_dust"
+  },
+  "output": {
+    "id": "minecraft:diamond"
+  }
+}
