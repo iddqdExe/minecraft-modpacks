@@ -50,6 +50,16 @@ public final class ServerDataConverter {
                     }
                     case "data/aether_ii/tags/item/tools/gliders.json" ->
                             output.put("data/aether_ii/tags/item/no_combine_repair.json", tag("#aether_ii:tools/gliders"));
+                    case "data/aether_ii/tags/item/arilum_lantern.json", "data/aether_ii/tags/block/arilum_lantern.json" -> {
+                        // В alpha.4.2 розовая шерсть попала в оба тега фонарей и открыла 15 лишних крафтов.
+                        var tag = json(data);
+                        var values = tag.getAsJsonArray("values");
+                        int pink = values.asList().indexOf(new JsonPrimitive("aether_ii:pink_cloudwool"));
+                        if (pink >= 0) {
+                            values.set(pink, new JsonPrimitive("aether_ii:pink_arilum_lantern"));
+                            data = bytes(tag);
+                        }
+                    }
                     case "data/aether_ii/loot_modifiers/double_drops.json" -> {
                         var index = new JsonObject();
                         index.add("entries", array(json(data).get("type")));

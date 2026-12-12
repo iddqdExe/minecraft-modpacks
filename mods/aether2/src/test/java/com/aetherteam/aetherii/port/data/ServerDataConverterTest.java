@@ -152,6 +152,28 @@ class ServerDataConverterTest {
     }
 
     @Test
+    void arilumLanternTagsOnlyReplaceTheExactPinkWoolEntry() throws IOException {
+        String item = BASE + "tags/item/arilum_lantern.json";
+        String block = BASE + "tags/block/arilum_lantern.json";
+        String other = BASE + "tags/item/cloudwool.json";
+        String wrongNamespace = "data/other/tags/item/arilum_lantern.json";
+        String synthetic = """
+                {"replace":false,"values":["other:pink_cloudwool","aether_ii:pink_cloudwool",
+                  "#aether_ii:pink_cloudwool","aether_ii:pink_cloudwool_extra"]}
+                """;
+        byte[] source = synthetic.getBytes(UTF_8);
+        var result = ServerDataConverter.convert(Map.of(item, source, block, source, other, source, wrongNamespace, source));
+        var expected = JsonParser.parseString(synthetic.replace("\"aether_ii:pink_cloudwool\"", "\"aether_ii:pink_arilum_lantern\""));
+        assertEquals(expected, parse(result.get(item)));
+        assertEquals(expected, parse(result.get(block)));
+        assertArrayEquals(source, result.get(other));
+        assertArrayEquals(source, result.get(wrongNamespace));
+        var second = ServerDataConverter.convert(result);
+        assertArrayEquals(result.get(item), second.get(item));
+        assertArrayEquals(result.get(block), second.get(block));
+    }
+
+    @Test
     @EnabledIfSystemProperty(named = "aether.original", matches = ".+")
     void officialArchiveConvertsDeterministically() throws IOException {
         var input = OriginalArchive.readData(Path.of(System.getProperty("aether.original")));
@@ -159,6 +181,12 @@ class ServerDataConverterTest {
         var result = ServerDataConverter.convert(input);
         assertEquals(5200, result.size());
         assertEquals(34, ServerDataConverter.recipePriorities().size());
+        for (String kind : Set.of("item", "block")) {
+            var lanterns = parse(result.get(BASE + "tags/" + kind + "/arilum_lantern.json")).getAsJsonArray("values");
+            assertEquals(16, lanterns.size());
+            assertEquals(16, lanterns.asList().stream().distinct().count());
+            assertTrue(lanterns.asList().stream().allMatch(id -> id.getAsString().endsWith("_arilum_lantern")));
+        }
         assertEquals(206, count(result, "worldgen/feature/"));
         assertEquals(152, count(result, "worldgen/placed_feature/"));
         assertEquals(16, count(result, "worldgen/biome/"));
