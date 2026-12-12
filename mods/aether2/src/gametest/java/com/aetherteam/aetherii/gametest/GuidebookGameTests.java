@@ -1,6 +1,7 @@
 package com.aetherteam.aetherii.gametest;
 
 import com.aetherteam.aetherii.entity.AetherIIEntityTypes;
+import com.aetherteam.aetherii.attachment.AetherIIDataAttachments;
 import com.aetherteam.aetherii.inventory.menu.GuidebookEquipmentMenu;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
@@ -17,6 +18,22 @@ public class GuidebookGameTests {
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(net.minecraft.world.phys.Vec3.atCenterOf(helper.absolutePos(new BlockPos(2, 1, 2))));
         return player;
+    }
+
+    @GameTest
+    public void loginDoesNotMutateQueuedDiscoveryPacket(GameTestHelper helper) {
+        var player = helper.makeMockServerPlayerInLevel();
+        var type = AetherIIDataAttachments.GUIDEBOOK_DISCOVERY;
+        var queued = player.getAttachedOrCreate(type);
+        var readInNetty = queued.getBestiaryEntries().iterator();
+        helper.assertTrue(!readInNetty.hasNext(), "Ожидается новый игрок");
+        queued.login(player);
+        queued.postTickUpdate(player);
+        var published = player.getAttachedOrThrow(type);
+        helper.assertTrue(published != queued && !published.getBestiaryEntries().isEmpty(), "Нет нового бестиария");
+        helper.assertTrue(!readInNetty.hasNext() && queued.getEffectsEntries().isEmpty(),
+                "Сервер изменил уже переданные в Netty списки открытий");
+        helper.succeed();
     }
 
     @GameTest

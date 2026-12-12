@@ -72,8 +72,10 @@ public class GuidebookDiscoveryAttachment {
             this.shouldSetupAfterJoin = false;
             if (player instanceof ServerPlayer serverPlayer) {
                 ServerPlayNetworking.send(serverPlayer, new FlushGuidebookDataPacket());
-                this.setupEntries(serverPlayer);
-                this.syncTo(serverPlayer);
+                // Fabric уже мог передать прежние списки в Netty для отправки при входе.
+                var ready = new GuidebookDiscoveryAttachment(this.bestiaryEntries, this.effectsEntries, this.explorationEntries);
+                ready.setupEntries(serverPlayer);
+                serverPlayer.setAttached(AetherIIDataAttachments.GUIDEBOOK_DISCOVERY, ready);
             }
         }
     }
