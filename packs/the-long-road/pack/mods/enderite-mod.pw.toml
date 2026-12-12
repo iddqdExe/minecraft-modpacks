@@ -1,0 +1,13 @@
+name = "Enderite Mod"
+filename = "enderitemod-fabric-26.3-1.10.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/6lvRWqbA/versions/sqP6z7QR/enderitemod-fabric-26.3-1.10.0.jar"
+hash-format = "sha512"
+hash = "b729c11302186f620c17c89051963041bb5ef61f87f72b7e8a3a691dad65e8938d7afd0298afef4f8c48b8f549a0bad5cc2705631c932d8bb3da22795a692d47"
+
+[update]
+[update.modrinth]
+mod-id = "6lvRWqbA"
+version = "sqP6z7QR"
