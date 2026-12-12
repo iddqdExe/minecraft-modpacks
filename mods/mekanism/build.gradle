@@ -237,7 +237,12 @@ if (checkData) {
     sourceSets.gametest.java.setSrcDirs(['src/dataCheck/java'])
     sourceSets.gametest.resources.setSrcDirs(['src/dataCheck/resources'])
 }
-def testRoot = checkUpstream ? 'gametest/upstream' : checkData ? 'gametest/data' : 'gametest/server'
+def generatorsSuite = providers.gradleProperty('generatorsGameTest').orNull
+apply from: 'generators/generators.gradle'
+if (generatorsSuite != null && (!generatorsTests.containsKey(generatorsSuite) || checkUpstream || checkData || checkpoint != null)) {
+    throw new GradleException("Выберите отдельный прогон -PgeneratorsGameTest из ${generatorsTests.keySet()}")
+}
+def testRoot = generatorsSuite ? "gametest/generators-${generatorsSuite}" : checkUpstream ? 'gametest/upstream' : checkData ? 'gametest/data' : 'gametest/server'
 def report = "reports/${checkpoint ?: 'results'}.xml"
 loom.runs.named('gameTest') {
     runDir "build/${testRoot}"
@@ -246,7 +251,7 @@ loom.runs.named('gameTest') {
     vmArg "-Dfabric-api.gametest.report-file=${report}"
     if (checkpoint != null) vmArg "-Dmekanism.test.checkpoint=${checkpoint}"
 }
-if (!checkUpstream) {
+if (!checkUpstream && !generatorsSuite) {
     dependencies { gametestRuntimeOnly files(prepareFixtures) }
 }
 
@@ -272,11 +277,9 @@ tasks.named('runGameTest') {
                 throw new GradleException("Не все сценарии авторов и регрессии порта запущены. См. ${xml}")
             }
         }
-        if (count != (checkUpstream ? 73 : checkData ? 1 : checkpoint != null ? 21 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
+        if (count != (generatorsSuite ? generatorsTests[generatorsSuite] : checkUpstream ? 73 : checkData ? 1 : checkpoint != null ? 21 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
             throw new GradleException("Неполный прогон GameTest. См. ${xml}")
         }
         logger.lifecycle("Mekanism GameTest — ${count} пройдено (${xml})")
     }
 }
-
-apply from: 'generators/generators.gradle'
