@@ -6,7 +6,6 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.function.ToIntFunction;
 import mekanism.api.IMekanismAccess;
 import mekanism.api.chemical.ChemicalStack;
 import mekanism.api.recipes.MekanismRecipe;
@@ -39,7 +38,7 @@ import mezz.jei.api.gui.widgets.ITextWidget;
 import mezz.jei.api.helpers.ICodecHelper;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.ingredients.IIngredientType;
-import mezz.jei.api.neoforge.NeoForgeTypes;
+import mezz.jei.api.fabric.constants.FabricTypes;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.IRecipeManager;
 import mezz.jei.api.recipe.RecipeIngredientRole;
@@ -55,11 +54,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.display.DisplayContentsFactory;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.fluids.crafting.display.FluidStackContentsFactory;
+import mekanism.port.bridge.FluidBridge;
+import mekanism.port.neo.fluids.FluidType;
+import mekanism.port.neo.fluids.crafting.display.FluidStackContentsFactory;
 import org.joml.Matrix3x2fStack;
 import org.jspecify.annotations.Nullable;
 
@@ -299,35 +297,31 @@ public abstract class BaseRecipeCategory<RECIPE> extends AbstractContainerEventH
     }
 
     protected IRecipeSlotBuilder initFluid(IRecipeLayoutBuilder builder, RecipeIngredientRole role, GuiGauge<?> gauge, SlotDisplay display) {
-        RecipeTankBuilder tankBuilder = init(builder, NeoForgeTypes.FLUID_STACK, role, gauge, display, FluidStackContentsFactory.INSTANCE, FluidStack::amount);
-        return tankBuilder.slotBuilder().setFluidRenderer(tankBuilder.max(), false, tankBuilder.width(), tankBuilder.height(), TilingDirection.UP_RIGHT);
+        // JEI Fabric не знает ForFluidStacks порта. Разрешаем теги и WithAmount до перевода в капли.
+        var slot = tankSlot(builder, role, gauge);
+        var variants = display.resolve(slot.getContextMap(), FluidStackContentsFactory.INSTANCE)
+              .filter(stack -> !stack.isEmpty()).map(JeiFluids::ingredient).toList();
+        long max = variants.stream().mapToLong(stack -> stack.getAmount()).max().orElse(FluidBridge.toDroplets(FluidType.BUCKET_VOLUME));
+        return slot.addIngredients(FabricTypes.FLUID_STACK, variants)
+              .setFluidRenderer(max, false, gauge.getWidth() - 2, gauge.getHeight() - 2, TilingDirection.UP_RIGHT);
     }
 
     protected IRecipeSlotBuilder initChemical(IRecipeLayoutBuilder builder, RecipeIngredientRole role, GuiElement element, SlotDisplay display) {
         IIngredientType<ChemicalStack> chemicalType = IMekanismAccess.INSTANCE.jeiHelper().getChemicalIngredientType();
-        RecipeTankBuilder tankBuilder = init(builder, chemicalType, role, element, display, ChemicalStackContentsFactory.INSTANCE, ChemicalStack::amount);
-        return tankBuilder.slotBuilder().setCustomRenderer(chemicalType, new ChemicalStackRenderer(tankBuilder.max(), tankBuilder.width(), tankBuilder.height()));
+        var slot = tankSlot(builder, role, element);
+        int max = display.resolve(slot.getContextMap(), ChemicalStackContentsFactory.INSTANCE)
+              .mapToInt(ChemicalStack::amount).filter(amount -> amount > 0).max().orElse(FluidType.BUCKET_VOLUME);
+        return slot.add(chemicalType, display).setCustomRenderer(chemicalType,
+              new ChemicalStackRenderer(max, element.getWidth() - 2, element.getHeight() - 2));
     }
 
-    private <STACK> RecipeTankBuilder init(IRecipeLayoutBuilder builder, IIngredientType<STACK> type, RecipeIngredientRole role, GuiElement element,
-          SlotDisplay display, DisplayContentsFactory<STACK> factory, ToIntFunction<STACK> sizeExtractor) {
-        int width = element.getWidth() - 2;
-        int height = element.getHeight() - 2;
+    private IRecipeSlotBuilder tankSlot(IRecipeLayoutBuilder builder, RecipeIngredientRole role, GuiElement element) {
         int x = element.getX() + 1;
         int y = element.getY() + 1;
         IRecipeSlotBuilder slotBuilder = builder.addSlot(role, x, y);
         if (element instanceof GuiGauge<?> gauge) {
             slotBuilder.setOverlay(getOverlay(gauge), 0, 0);
         }
-        //If we have no max (no fluids or just an empty fluid) we want to ensure the fluid renderer doesn't throw errors,
-        // so we just return a capacity for the render of a bucket
-        int max = display.resolve(slotBuilder.getContextMap(), factory)
-              .mapToInt(sizeExtractor)
-              .filter(stackSize -> stackSize > 0)
-              .max().orElse(FluidType.BUCKET_VOLUME);
-        return new RecipeTankBuilder(slotBuilder.add(type, display), max, width, height);
-    }
-
-    private record RecipeTankBuilder(IRecipeSlotBuilder slotBuilder, int max, int width, int height) {
+        return slotBuilder;
     }
 }

@@ -15,7 +15,7 @@ import mekanism.common.Mekanism;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.ingredients.IIngredientType;
 import mezz.jei.api.ingredients.IIngredientTypeWithSubtypes;
-import mezz.jei.api.neoforge.NeoForgeTypes;
+import mezz.jei.api.fabric.constants.FabricTypes;
 import mezz.jei.api.registration.IIngredientAliasRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
@@ -27,13 +27,12 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
+import mekanism.port.neo.fluids.FluidStack;
+import mekanism.port.neo.fluids.FluidType;
 
 public class JEIAliasHelper implements RVAliasHelper<ItemStack, FluidStack, ChemicalStack> {
 
     private static final Function<ItemStack, String> ITEM_TO_STRING = stack -> stack.getItem().toString();
-    private static final Function<FluidStack, String> FLUID_TO_STRING = stack -> stack.getFluid().toString();
     private static final Function<ChemicalStack, String> CHEMICAL_TO_STRING = stack -> stack.typeHolder().getRegisteredName();
 
     private final IIngredientAliasRegistration registration;
@@ -111,12 +110,13 @@ public class JEIAliasHelper implements RVAliasHelper<ItemStack, FluidStack, Chem
 
     @Override
     public void addFluidHolderAliases(Collection<? extends Holder<Fluid>> fluids, IHasTranslationKey... aliases) {
-        addRawAliases(NeoForgeTypes.FLUID_STACK, fluids.stream().map(Holder::value).toList(), aliases);
+        addRawAliases(FabricTypes.FLUID_STACK, fluids.stream().map(Holder::value).toList(), aliases);
     }
 
     @Override
     public void addFluidAliases(List<FluidStack> stacks, IHasTranslationKey... aliases) {
-        addAliases(NeoForgeTypes.FLUID_STACK, stacks, FLUID_TO_STRING, aliases);
+        addAliases(FabricTypes.FLUID_STACK, stacks.stream().map(JeiFluids::ingredient).toList(),
+              stack -> stack.getFluidVariant().toString(), aliases);
     }
 
     @Override

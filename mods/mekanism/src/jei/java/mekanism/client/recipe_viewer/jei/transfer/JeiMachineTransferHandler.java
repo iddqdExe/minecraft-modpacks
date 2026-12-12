@@ -37,12 +37,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper;
-import net.neoforged.neoforge.transfer.resource.ResourceStack;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.ResourceHandler;
+import mekanism.port.neo.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.item.PlayerInventoryWrapper;
+import mekanism.port.neo.transfer.resource.ResourceStack;
+import mekanism.port.neo.transfer.transaction.Transaction;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 public abstract class JeiMachineTransferHandler<CONTAINER extends MekanismContainer, RECIPE extends MekanismRecipe<?, ?, ?>> implements IRecipeTransferHandler<CONTAINER, RecipeHolder<RECIPE>> {

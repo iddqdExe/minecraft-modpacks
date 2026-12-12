@@ -14,7 +14,7 @@ import mekanism.common.recipe.lookup.IRecipeLookupHandler.RecipeContainers;
 import mekanism.common.registries.MekanismContainerTypes;
 import mekanism.common.tile.machine.TileEntityCombiner;
 import mezz.jei.api.recipe.transfer.IRecipeTransferHandlerHelper;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 
 public class CombinerTransferHandler extends JeiMachineTransferHandler<MekanismTileContainer<TileEntityCombiner>, CombinerRecipe> {
 

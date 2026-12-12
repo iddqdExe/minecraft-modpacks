@@ -16,7 +16,7 @@ import mekanism.api.gear.IModuleHelper;
 import mekanism.api.recipes.ingredients.chemical.display.ChemicalStackContentsFactory;
 import mekanism.api.upgrade.IUpgradeHelper;
 import mekanism.client.gui.GuiMekanism;
-import mekanism.client.gui.robit.GuiRobitRepair;
+import mekanism.port.core.client.RecipeViewerScreens;
 import mekanism.client.recipe_viewer.RecipeViewerUtils;
 import mekanism.client.recipe_viewer.alias.MekanismAliasMapping;
 import mekanism.client.recipe_viewer.jei.machine.BoilerRecipeCategory;
@@ -76,7 +76,8 @@ import mezz.jei.api.ingredients.IIngredientType;
 import mezz.jei.api.ingredients.ISlotDisplayInterpreter;
 import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
-import mezz.jei.api.neoforge.NeoForgeTypes;
+import mezz.jei.api.fabric.constants.FabricTypes;
+import mezz.jei.api.runtime.IRecipesGui;
 import mezz.jei.api.recipe.transfer.IRecipeTransferHandlerHelper;
 import mezz.jei.api.recipe.types.IRecipeHolderType;
 import mezz.jei.api.recipe.types.IRecipeType;
@@ -100,9 +101,9 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplay.ItemSlotDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplayContext;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.fluids.FluidType;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
 
 @JeiPlugin
@@ -200,9 +201,6 @@ public class MekanismJEI implements IModPlugin {
         registration.register(MekanismSlotDisplayTypes.WITH_AMOUNT.get(), VanillaTypes.ITEM_STACK, (display, _, builder) -> builder
               .addChildDisplay(display.source(), stack -> stack.copyWithCount(display.amount()))
         );
-        registration.register(MekanismSlotDisplayTypes.WITH_AMOUNT.get(), NeoForgeTypes.FLUID_STACK, (display, _, builder) -> builder
-              .addChildDisplay(display.source(), stack -> stack.copyWithAmount(display.amount()))
-        );
         IIngredientType<ChemicalStack> chemicalType = IMekanismAccess.INSTANCE.jeiHelper().getChemicalIngredientType();
         registration.register(MekanismSlotDisplayTypes.WITH_AMOUNT.get(), chemicalType, (display, _, builder) -> builder
               .addChildDisplay(display.source(), stack -> stack.copyWithAmount(display.amount()))
@@ -286,7 +284,7 @@ public class MekanismJEI implements IModPlugin {
 
     @Override
     public void registerGuiHandlers(IGuiHandlerRegistration registry) {
-        registry.addRecipeClickArea(GuiRobitRepair.class, 102, 48, 22, 15, RecipeTypes.ANVIL);
+        RecipeViewerScreens.register(IRecipesGui.class);
         registry.addGenericGuiContainerHandler(GuiMekanism.class, new JeiGuiElementHandler(registry.getJeiHelpers().getIngredientManager()));
         registry.addGhostIngredientHandler(GuiMekanism.class, new JeiGhostIngredientHandler<>());
     }
@@ -329,7 +327,7 @@ public class MekanismJEI implements IModPlugin {
         RecipeRegistryHelper.register(registry, RecipeViewerRecipeType.ENERGY_CONVERSION, MekanismRecipeType.ENERGY_CONVERSION);
         RecipeRegistryHelper.register(registry, RecipeViewerRecipeType.CHEMICAL_CONVERSION, MekanismRecipeType.CHEMICAL_CONVERSION);
         //Note: Use a "full" bucket's worth of heavy water, so that JEI renders it as desired in the info page
-        registry.addIngredientInfo(MekanismFluids.HEAVY_WATER.asStack(FluidType.BUCKET_VOLUME), NeoForgeTypes.FLUID_STACK,
+        registry.addIngredientInfo(JeiFluids.ingredient(MekanismFluids.HEAVY_WATER.asStack(FluidType.BUCKET_VOLUME)), FabricTypes.FLUID_STACK,
               MekanismLang.RECIPE_VIEWER_INFO_HEAVY_WATER.translate(MekanismConfig.general.pumpHeavyWaterAmount.get()));
         registry.addIngredientInfo(MekanismRegistries.MODULES.stream().map(data -> IModuleHelper.INSTANCE.asStack(MekanismRegistries.MODULES.wrapAsHolder(data))).toList(),
               VanillaTypes.ITEM_STACK, MekanismLang.RECIPE_VIEWER_INFO_MODULE_INSTALLATION.translate());
@@ -368,7 +366,6 @@ public class MekanismJEI implements IModPlugin {
         RecipeRegistryHelper.addSimpleTransferHandler(registry, MekanismContainerTypes.ENRICHMENT_CHAMBER.get(), RecipeViewerRecipeType.ENRICHING);
         RecipeRegistryHelper.addSimpleTransferHandler(registry, MekanismContainerTypes.CRUSHER.get(), RecipeViewerRecipeType.CRUSHING);
         RecipeRegistryHelper.addSimpleTransferHandler(registry, MekanismContainerTypes.ENERGIZED_SMELTER.get(), RecipeViewerRecipeType.SMELTING);
-        RecipeRegistryHelper.addSimpleTransferHandler(registry, RobitContainer.class, MekanismContainerTypes.SMELTING_ROBIT.get(), RecipeViewerRecipeType.SMELTING);
         RecipeRegistryHelper.addTransferHandler(registry, new CombinerTransferHandler(transferHelper));
         RecipeRegistryHelper.addSimpleTransferHandler(registry, MekanismContainerTypes.CHEMICAL_OXIDIZER.get(), RecipeViewerRecipeType.OXIDIZING);
         RecipeRegistryHelper.addSimpleTransferHandler(registry, MekanismContainerTypes.PRECISION_SAWMILL.get(), RecipeViewerRecipeType.SAWING);

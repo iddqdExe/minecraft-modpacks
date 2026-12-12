@@ -28,7 +28,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.display.DisplayContentsFactory;
-import net.neoforged.neoforge.fluids.FluidType;
+import mekanism.port.neo.fluids.FluidType;
 import org.jspecify.annotations.Nullable;
 
 public class ChemicalStackHelper implements IIngredientHelper<ChemicalStack> {
@@ -68,7 +68,7 @@ public class ChemicalStackHelper implements IIngredientHelper<ChemicalStack> {
 
     @Override
     public Identifier getIdentifier(ChemicalStack ingredient) {
-        ResourceKey<Chemical> key = ingredient.typeHolder().keyOrNull();
+        ResourceKey<Chemical> key = ingredient.typeHolder().unwrapKey().orElse(null);
         if (key != null) {
             return key.identifier();
         } else if (chemicalLookup instanceof Registry<Chemical> registry) {

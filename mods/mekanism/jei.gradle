@@ -1,3 +1,7 @@
+// Плагин Mekanism компилируется с API. Сам JEI не входит в runtime ядра и в jar.
+sourceSets.main.java.srcDir 'src/jei/java'
+sourceSets.main.resources.srcDir 'src/jei/resources'
+
 // Проверка готового jar в обычном наборе без JEI.
 tasks.named('test') {
     def core = tasks.named('jar', Jar).flatMap { it.archiveFile }
