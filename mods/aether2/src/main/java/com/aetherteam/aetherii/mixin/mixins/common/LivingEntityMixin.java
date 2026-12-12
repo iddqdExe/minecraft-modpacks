@@ -2,6 +2,7 @@ package com.aetherteam.aetherii.mixin.mixins.common;
 
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.tags.TagKey;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.aetherteam.aetherii.event.AetherIIEvents;
@@ -120,11 +121,12 @@ public abstract class LivingEntityMixin {
         return container.isCanceled() ? 0.0F : container.getNewDamage();
     }
 
-    @Inject(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;applyItemBlocking(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)F", shift = At.Shift.AFTER))
-    private void aether_ii$shieldBlock(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir, @Local(ordinal = 1) float damageBlocked) {
+    @ModifyExpressionValue(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;applyItemBlocking(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)F"))
+    private float aether_ii$shieldBlock(float damageBlocked, ServerLevel level, DamageSource source, float damage) {
         if (damageBlocked > 0.0F) {
             AetherIIEvents.LIVING_SHIELD_BLOCK.invoker().onShieldBlock((LivingEntity) (Object) this, source, damageBlocked);
         }
+        return damageBlocked;
     }
 
     @Inject(method = "knockback(DDDLnet/minecraft/world/damagesource/DamageSource;FZ)V", at = @At("HEAD"), cancellable = true)
