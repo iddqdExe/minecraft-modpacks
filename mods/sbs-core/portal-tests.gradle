@@ -1,0 +1,61 @@
+def suite = providers.gradleProperty('portalTests').get()
+def scenarios = [both: 'PortalTests', aether: 'AetherOnlyTests', mekanism: 'NoAetherTests', none: 'NoAetherTests']
+if (!scenarios.containsKey(suite)) throw new GradleException("Неизвестный набор: ${suite}")
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'sbs_portal_tests'
+		enableGameTests = true
+		enableClientGameTests = false
+		eula = providers.gradleProperty('acceptGameTestEula').map { it.toBoolean() }.getOrElse(false)
+	}
+}
+
+sourceSets.gametest {
+	java.setSrcDirs(['src/portalGameTest/java'])
+	resources.setSrcDirs(['src/portalGameTest/resources'])
+}
+
+def tests = [scenarios[suite]]
+if (suite == 'both') tests.add('CoreRecipeTest')
+def entries = groovy.json.JsonOutput.toJson(tests.collect { "io.github.iddqdexe.sbscore.portal.test.${it}" })
+tasks.named('processGametestResources') {
+	inputs.property 'suite', suite
+	if (suite != 'both' && suite != 'aether') exclude 'data/aether_ii/**'
+	filesMatching('fabric.mod.json') {
+		filter { line -> line.replace('"TESTS"', entries) }
+	}
+}
+
+def jars = providers.gradleProperty('portalMods').getOrElse('').tokenize(File.pathSeparator)
+dependencies {
+	gametestImplementation files(jars)
+}
+if (suite != 'both') sourceSets.gametest.java.exclude '**/CoreRecipeTest.java', '**/PortalTests.java'
+
+def original = providers.systemProperty('aether.original').orNull
+loom.runs.named('gameTest') {
+	runDir "build/portal/${suite}"
+	vmArg '-Djava.awt.headless=true'
+	vmArg '-Dnitrogen.offline=true'
+	vmArg "-Dsbs.portalTests=${suite}"
+	vmArg '-Xmx2G'
+	vmArg '-Dfabric-api.gametest.report-file=reports/results.xml'
+	if (original) vmArg "-Daether.original=${file(original).absolutePath}"
+}
+
+// Ванильный always_pass проходит, даже если наш тестовый мод не загрузился.
+tasks.named('runGameTest') {
+	def report = layout.buildDirectory.file("portal/${suite}/reports/results.xml").get().asFile
+	doFirst { report.delete() }
+	doLast {
+		def xml = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(report)
+		def cases = xml.getElementsByTagName('testcase')
+		def count = (0..<cases.length).count { cases.item(it).getAttribute('name').startsWith('sbs_portal_tests:') }
+		if (!count || ['failure', 'error', 'skipped'].any { xml.getElementsByTagName(it).length }) {
+			throw new GradleException("Не пройдены проверки портала: ${report}")
+		}
+		logger.lifecycle("Проверки портала (${suite}) — пройдено ${count}")
+	}
+}

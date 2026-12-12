@@ -1,0 +1,9 @@
+{
+	"schemaVersion": 1,
+	"id": "sbs_portal_tests",
+	"version": "1.0.0",
+	"mixins": ["sbs_portal_tests.mixins.json"],
+	"entrypoints": {
+		"fabric-gametest": "TESTS"
+	}
+}

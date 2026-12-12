@@ -20,6 +20,7 @@
 	},
 	"mixins": [
 		"sbs_core.mixins.json",
+		"sbs_core.portal.mixins.json",
 		{
 			"config": "sbs_core.appleskin.mixins.json",
 			"environment": "client"

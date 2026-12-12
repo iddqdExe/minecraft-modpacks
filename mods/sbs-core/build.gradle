@@ -83,3 +83,8 @@ jar {
 		rename { "${it}_$projectName" }
 	}
 }
+
+// Только для изолированных серверных проверок. В обычной сборке нет ни тестовых модов, ни их jar.
+if (providers.gradleProperty('portalTests').isPresent()) {
+	apply from: 'portal-tests.gradle'
+}
