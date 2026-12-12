@@ -30,6 +30,7 @@
     "common.invoker.RecipeBookTypeInvoker",
     "common.AdvancementMixin",
     "common.BoneMealItemMixin",
+    "common.SkyrootBucketMixin",
     "common.CampfireBlockMixin",
     "common.CrossbowItemMixin",
     "common.EnchantmentMixin",
