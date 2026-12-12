@@ -1,7 +1,8 @@
 // Серверный стенд на копии mods/sbs-core. В основной jar и в pack/ он не попадает.
 // -I <путь к этому файлу> -Pbook8=<путь к tests/era8> -PacceptGameTestEula=true
-// В tests/dist нужны justquests.jar, true-ending.jar и endrem.jar из манифеста.
-// С -Pbook8Active добавляются только ID новых модов для проверки условий загрузки.
+// Без портов нужны JustQuests, True Ending и End Remastered. По умолчанию берём их из tests/dist.
+// -Pbook8JustQuests=<jar> -Pbook8Mods=<остальные jar через File.pathSeparator>
+// -Pbook8Active -Pbook8Original=<оригинал Aether II> проверяют обе главы с портами и правилами Ок.
 beforeProject { project ->
 	if (project.name != 'sbs-core') return
 	project.afterEvaluate {
@@ -9,8 +10,21 @@ beforeProject { project ->
 		def active = project.hasProperty('book8Active')
 		def profile = active ? 'active' : 'base'
 		def libs = new File(tests, '../dist')
-		def jq = new File(libs, 'justquests.jar')
-		def mods = [jq, new File(libs, 'true-ending.jar'), new File(libs, 'endrem.jar')]
+		def jq = project.file(project.findProperty('book8JustQuests') ?: new File(libs, 'justquests.jar'))
+		def mods = [jq]
+		if (project.hasProperty('book8Mods')) {
+			mods += project.property('book8Mods').tokenize(File.pathSeparator).collect { project.file(it) }
+		} else {
+			mods += [new File(libs, 'true-ending.jar'), new File(libs, 'endrem.jar')]
+		}
+		mods.each { if (!it.isFile()) throw new GradleException("Нет файла мода: $it") }
+		def original = project.findProperty('book8Original')
+		if (active && (!original || !project.file(original).isFile())) {
+			throw new GradleException('Передайте оригинал Aether II через -Pbook8Original=<jar>')
+		}
+		// В исходной ветке главы 8 ещё нет ни главы 7, ни обработчика Ок.
+		def integrated = project.file('src/main/resources/data/sbs_core/function/eyes/load.mcfunction').isFile()
+				|| new File(tests, '../../pack/datapacks/sbs-core/data/sbs_core/function/era_7/sync.mcfunction').isFile()
 		project.fabricApi.configureTests {
 			createSourceSet = true
 			modId = 'tlr_book8_test'
@@ -24,15 +38,12 @@ beforeProject { project ->
 		}
 		project.dependencies.add('gametestCompileOnly', project.files(jq))
 		project.tasks.named('processGametestResources') {
-			// Только идентификаторы для условия загрузки главы. Машины и портал здесь не нужны.
-			inputs.property('active', active)
-			filesMatching('fabric.mod.json') {
-				expand provides: active ? '["mekanism", "aether_ii"]' : '[]'
-			}
 			from(new File(tests, '../../pack/datapacks/sbs-core')) {
-				include 'data/minecraft/tags/function/**', 'data/sbs_core/function/**',
-						'data/sbs_core/advancement/era_8/**', 'data/sbs_core/predicate/era_8/**',
-						'data/sbs_core/justquests/quests/era_8/**'
+				include 'data/minecraft/tags/function/**', 'data/sbs_core/function/**'
+				for (def era in ['era_7', 'era_8']) {
+					include "data/sbs_core/advancement/$era/**", "data/sbs_core/predicate/$era/**",
+							"data/sbs_core/justquests/quests/$era/**"
+				}
 			}
 		}
 		// Предыдущий сервер сохраняет табло мира и прогресс sbs_road даже после остановки.
@@ -46,9 +57,23 @@ beforeProject { project ->
 			if (name == 'runGameTest') {
 				dependsOn config
 				systemProperty 'java.awt.headless', 'true'
-				systemProperty 'fabric-api.gametest.report-file', project.file("build/book8-${profile}.xml").absolutePath
+				systemProperty 'nitrogen.offline', 'true'
+				if (original) systemProperty 'aether.original', project.file(original).absolutePath
+				if (active) maxHeapSize = '2g'
+				def report = project.file("${run}/server.xml")
+				systemProperty 'fabric-api.gametest.report-file', report.absolutePath
 				systemProperty 'fabric.addMods', mods.join(File.pathSeparator)
 				systemProperty 'book8.active', active
+				systemProperty 'book8.integrated', integrated
+				doLast {
+					// Один minecraft:always_pass ничего не говорит о загрузке нашего теста.
+					def xml = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(report)
+					def cases = xml.getElementsByTagName('testcase')
+					if (!(0..<cases.length).any { cases.item(it).getAttribute('name') == 'tlr_book8_test:book_tests_chapter' }) {
+						throw new GradleException("Не запущен GameTest главы 8: $report")
+					}
+					logger.lifecycle("Проверка главы 8 (${profile}): $report")
+				}
 			}
 		}
 	}
