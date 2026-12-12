@@ -69,7 +69,8 @@ public class TileEntityTurbineRotor extends TileEntityInternalMultiblock impleme
                 //Only send an update packet to the client if we actually have some blades installed
                 // otherwise we don't bother updating the client on what position we are at as they do not
                 // actually need it for rendering, and may not even have the tile placed yet
-                sendUpdatePacket();
+                // Ваниль отправит актуальный тег вместе с изменением блока, после его установки на клиенте.
+                if (level instanceof net.minecraft.server.level.ServerLevel server) server.getChunkSource().blockChanged(getBlockPos());
             }
         }
 
