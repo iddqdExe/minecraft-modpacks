@@ -278,3 +278,5 @@ tasks.named('runGameTest') {
         logger.lifecycle("Mekanism GameTest — ${count} пройдено (${xml})")
     }
 }
+
+apply from: 'generators/generators.gradle'
