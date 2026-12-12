@@ -10,8 +10,11 @@ import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ChunkLevel;
 import net.minecraft.server.level.ChunkResult;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.Ticket;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
@@ -24,6 +27,7 @@ import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement
 final class StructureSearch {
 	private static final int MAX_STARTS = 48;
 	private static final int CHECKS_PER_TICK = 4;
+	static final TicketType SEARCH = new TicketType(20, TicketType.FLAG_LOADING);
 	record Key(Destination target, ChunkPos chunk) {}
 	private record Candidate(ChunkPos chunk, StructurePlacement placement) {}
 
@@ -94,9 +98,15 @@ final class StructureSearch {
 
 	/** true — поиск закончен. При пустом результате в пределах бюджета ничего не нашли. */
 	boolean advance(Cache<Key, Optional<BlockPos>> cache) {
-		if (!prepared && !(prepared = prepare())) return false;
+		if (!prepared) {
+			prepared = prepare();
+			if (!prepared) return false;
+		}
 		if (future != null) {
-			if (!future.isDone()) return false;
+			if (!future.isDone()) {
+				keepStart();
+				return false;
+			}
 			var loaded = future.getNow(null);
 			future = null;
 			if (!loaded.isSuccess()) throw new IllegalStateException(loaded.getError());
@@ -119,11 +129,20 @@ final class StructureSearch {
 				continue;
 			}
 			probes++;
-			// В отличие от getChunkFuture, этот метод ставит штатный короткий билет и не ждёт генерации.
+			keepStart();
 			future = source.getChunkFutureMainThread(pos.x(), pos.z(), ChunkStatus.STRUCTURE_STARTS, true);
 			return false;
 		}
 		return false;
+	}
+
+	// Однотиковый UNKNOWN успевает истечь до ответа генератора. Наш билет не включает
+	// симуляцию и не сохраняется. После отмены или ответа он сам истечёт за секунду.
+	private void keepStart() {
+		if (level.getWorldBorder().isWithinBounds(pending.chunk)) {
+			level.getChunkSource().addTicket(new Ticket(SEARCH, ChunkLevel.byStatus(ChunkStatus.STRUCTURE_STARTS)),
+					pending.chunk);
+		}
 	}
 
 	private Optional<BlockPos> locate(ChunkAccess chunk) {

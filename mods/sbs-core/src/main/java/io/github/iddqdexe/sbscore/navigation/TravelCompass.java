@@ -17,8 +17,11 @@ import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
+import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -49,6 +52,7 @@ public final class TravelCompass implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		if (!MODS.stream().allMatch(FabricLoader.getInstance()::isModLoaded)) return;
+		Registry.register(BuiltInRegistries.TICKET_TYPE, Identifier.parse("sbs_core:compass"), StructureSearch.SEARCH);
 		UseItemCallback.EVENT.register(this::use);
 		ServerTickEvents.END_SERVER_TICK.register(this::tick);
 		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resources, success) -> reset());
