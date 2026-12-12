@@ -22,6 +22,7 @@
     "BlockEntityMixin"
   ],
   "client": [
+    "MekanismFogMixin",
     "MouseHandlerMixin",
     "TextureAtlasMixin",
     "SoundEngineMixin",
