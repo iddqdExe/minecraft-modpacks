@@ -20,6 +20,10 @@ import net.fabricmc.fabric.impl.recipe.sync.SyncedSerializerAwarePreparedRecipe;
 import net.fabricmc.fabric.mixin.recipe.sync.RecipeManagerAccessor;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 
@@ -48,6 +52,11 @@ public class MekanismDataTest {
     private static void verifyLoaded(GameTestHelper test) throws IOException {
         var level = test.getLevel();
         var registries = level.registryAccess();
+        // В плоском мире нет гарантии появления моба, который загрузит обе перегрузки EnchantmentHelper.
+        var pick = new ItemStack(Items.IRON_PICKAXE);
+        var efficiency = registries.getOrThrow(Enchantments.EFFICIENCY);
+        pick.enchant(efficiency, 2);
+        test.assertValueEqual(2, EnchantmentHelper.getItemEnchantmentLevel(efficiency, pick), "Уровень зачарования");
         test.assertTrue(ChemicalResource.EMPTY.typeHolder() == registries.getOrThrow(ChemicalIds.EMPTY), "Устаревший holder пустого химиката");
         var absorption = IMekanismDataMapTypes.INSTANCE.mekaSuitAbsorption().get(registries.getOrThrow(DamageTypes.SONIC_BOOM));
         test.assertValueEqual(new MekaSuitAbsorption(0.75F), absorption, "Серверная data map поглощения урона");
