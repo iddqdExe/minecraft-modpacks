@@ -1,0 +1,23 @@
+{
+  "title": "Кремнёвый топор (откалываем о камень!)",
+  "description": "Первый инструмент для рубки леса\nВерстак для топора НЕ НУЖЕН — навершие откалывается прямо о камень (Smithing Progression)!\nТОЧНЫЙ СПОСОБ:\n1) Возьми кремень в ОБЕ руки, присядь и кликни ПКМ по камню или булыжнику — откроется окно обработки.\n2) Отколи лишнее, чтобы получилось Навершие топора (Flint Axe Head).\n3) Навершие, палки и нить из волокна (или обычная нить) в сетке крафта → Кремнёвый топор.",
+  "icon": "smithing_progression:flint_axe",
+  "sort": 50,
+  "requires": [
+    "sbs_core:era_0/flint",
+    "sbs_core:era_0/fiber"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "smithing_progression:flint_axe",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 3
+    }
+  ]
+}

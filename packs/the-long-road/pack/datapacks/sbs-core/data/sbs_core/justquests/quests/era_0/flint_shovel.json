@@ -1,0 +1,22 @@
+{
+  "title": "Кремнёвая лопата (по желанию)",
+  "description": "Быстрая копка гравия и глины\nХочешь копать гравий и глину быстрее прямо на старте?\nНавершие лопаты откалывается о камень, как у топора; навершие, палки и нить → Кремнёвая лопата.",
+  "icon": "smithing_progression:flint_shovel",
+  "sort": 80,
+  "requires": [
+    "sbs_core:era_0/flint"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "smithing_progression:flint_shovel",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 1
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "ВРАТА ЭПОХИ 3: Чугун",
+  "description": "Медный век завершён\nКомандный квест: прими его кнопкой в чате — засчитываются вещи любого из вас.\nНужно: медная кирка и полный комплект медной брони.\nНаграду получит каждый, а книга откроет главу «Эпоха 3 · Чугун»: медная кирка открывает железную руду.",
+  "icon": "minecraft:copper_pickaxe",
+  "sort": 50,
+  "team": true,
+  "requires": [
+    "sbs_core:era_2/copper_pickaxe",
+    "sbs_core:era_2/copper_armor"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "minecraft:copper_pickaxe",
+      "count": 1
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "minecraft:copper_helmet",
+      "count": 1
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "minecraft:copper_chestplate",
+      "count": 1
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "minecraft:copper_leggings",
+      "count": 1
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "minecraft:copper_boots",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 30
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:cooked_beef",
+      "count": 6
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:torch",
+      "count": 16
+    },
+    {
+      "type": "justquests:command",
+      "command": "function sbs_core:era/open_3"
+    }
+  ]
+}

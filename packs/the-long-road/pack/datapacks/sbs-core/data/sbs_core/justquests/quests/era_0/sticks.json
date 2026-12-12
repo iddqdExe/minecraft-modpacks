@@ -1,0 +1,22 @@
+{
+  "title": "Первые палки",
+  "description": "Добыча дерева без инструментов\nГолой рукой ствол дерева сломать нельзя (мод Primity).\nПодбирай палки на земле, ломай рукой кусты и ЛИСТВУ деревьев — с них выпадают палки.\nСобери минимум 4 палки — они понадобятся для первых кремнёвых инструментов.",
+  "icon": "minecraft:stick",
+  "sort": 20,
+  "requires": [
+    "sbs_core:era_0/welcome"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "minecraft:stick",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 2
+    }
+  ]
+}

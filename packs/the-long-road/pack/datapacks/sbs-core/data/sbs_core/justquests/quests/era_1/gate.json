@@ -1,0 +1,41 @@
+{
+  "title": "ВРАТА ЭПОХИ 2: Медь",
+  "description": "Огонь приручён\nКомандный квест: прими его кнопкой в чате — засчитываются вещи и достижения любого из вас.\nНужно: достижение «Beyond the Campfire» (25 предметов, обожжённых в кильне) и печь.\nНаграду получит каждый, а книга откроет главу «Эпоха 2 · Медь»: первый металл, медные инструменты и броня.",
+  "icon": "minecraft:furnace",
+  "sort": 50,
+  "team": true,
+  "requires": [
+    "sbs_core:era_1/stone_furnace"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:gain_advancement",
+      "advancement": "smithing_progression:furnace_unlock"
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "minecraft:furnace",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 13
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:baked_potato",
+      "count": 6
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:coal",
+      "count": 8
+    },
+    {
+      "type": "justquests:command",
+      "command": "function sbs_core:era/open_2"
+    }
+  ]
+}

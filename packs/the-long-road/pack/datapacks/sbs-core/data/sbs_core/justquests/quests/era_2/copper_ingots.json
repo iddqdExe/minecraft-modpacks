@@ -1,0 +1,27 @@
+{
+  "title": "Первая медь",
+  "description": "Металл без чугуна\nМедная руда копается каменной киркой. Сырую медь плавь в кильне или печи: медь, в отличие от железа, выходит чистой — 1 сырая медь → 1 слиток.\nСобери 9 медных слитков.",
+  "icon": "minecraft:copper_ingot",
+  "sort": 10,
+  "requires": [
+    "sbs_core:era_1/gate"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "minecraft:copper_ingot",
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 12
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:bread",
+      "count": 4
+    }
+  ]
+}

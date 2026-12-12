@@ -219,6 +219,98 @@ file = "datapacks/sbs-core/data/sbs_core/function/tick.mcfunction"
 hash = "a87397408a9deda85e53ef5fb0700e079be4a913de1f796e39fe81db6c69b9f8"
 
 [[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_0/crafting_table.json"
+hash = "bf99718b56b2b2c5c81823c5c30bd1e3299068671fa7a5d7fb5e844ddb026736"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_0/fiber.json"
+hash = "ba593bef9e56f56f5ebd59e87ba9143cade823b9b45389d885b688b66bf61520"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_0/flint.json"
+hash = "08df0e8333de6d0db3bc6217d3755ce3d18c0ba026286a205c991532648d2c20"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_0/flint_axe.json"
+hash = "d3566b697837b92b51555c1d53caad03cf77700403921cebef2c16bcc36b93d7"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_0/flint_pickaxe.json"
+hash = "df442b79446ffdb350212c851f55ae1b0e74fcf9f8f1f45ca4831d3a5e9b806f"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_0/flint_shovel.json"
+hash = "6c1810c43ab487c503caa4c07052827abcc0c1b08b4ff8e1edd20bfe3184b5f0"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_0/gate.json"
+hash = "994de3e7f78f5851e475ee9bf274e7e389558ec5913412d8e1245fbaa9a87e9d"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_0/sticks.json"
+hash = "3e921650c9681c2bdc32a903964ab620ac9484a7f6257278258e69081056eea8"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_0/welcome.json"
+hash = "460090dce73609d9828ae2030863149ebbf4419b029da12ee15479da5fe43402"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_1/campfire.json"
+hash = "e3aa4f3b321f411d02e68f5fb88350a51953a308a6fcc1b8d62c7bfd3bf8f963"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_1/flint_defense.json"
+hash = "84763d3d3a70800ece085bafcbb9b09317feab64a5be10b302a730477552901a"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_1/gate.json"
+hash = "acc2a9e25e9ea3c9794518d409249a69b1257595d6a0b44ceaf3b22983342f1e"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_1/kiln.json"
+hash = "f130d21d2bcf83d8325449287807bda4b8c2ef3dfb8055fa9faf4fd0a88c02ca"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_1/stone_furnace.json"
+hash = "67ab6db313c6d1b33ca9e3ad7b8b35ba332e16368530062e15ffaf90244f28f4"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_2/copper_armor.json"
+hash = "b1f21efa8ae41d80cedddfd5e37a2dd9b80f98c660b108b7fbc9f5a4571ab020"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_2/copper_chest.json"
+hash = "9d1a7be115aa7b1ce7d778524fa0b22598ade132dd870f5a1e1c375c73fe451d"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_2/copper_ingots.json"
+hash = "eb86c7bce2aa390c701c7081b3407b62f793f13da186697fc68370fa7785034b"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_2/copper_pickaxe.json"
+hash = "56c1072b148322c01ac26bc65d1d6648956a922727b72acd8d51a812b0ebba2c"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_2/gate.json"
+hash = "c6ecf18b74c513bb4b6b5ab51d72f2c417b5b074e41a9c976d8998a0722a05b8"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_3/cast_iron.json"
+hash = "0e7b825d788019d98f1bb34f169f2d317bf39c0759bd6cf87df95b4c57d1c858"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_3/first_iron.json"
+hash = "0c010a5911b5181baca6d1d28ecbe39014ef47a5022378e7a22479272cf26437"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_3/gate.json"
+hash = "799595817a39800b389223d70eda07ff09c6d407248003a5867801eeb48c703d"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_3/gold_nuggets.json"
+hash = "2172691958ffb1613698ac63ca5f6855d21d95bb9a80cd7b203c59f3da82e44b"
+
+[[files]]
 file = "datapacks/sbs-core/data/sbs_core/recipe/diamond_from_dust.json"
 hash = "7467b512fe16d779ab56f647fc4203abeca7067202202f1d197273493f4155a6"
 

@@ -1,0 +1,22 @@
+{
+  "title": "Медная кирка",
+  "description": "Путь к железной руде\nМедные вещи делаются улучшением, как каменные:\n1) Глиняный шаблон и медные слитки → Необожжённый шаблон медной кирки; обожги его на костре, в кильне или печи.\n2) На примитивном кузнечном столе: шаблон и каменная кирка → Медная кирка (раскладка — в JEI).\nЖелезную руду добывает только медная кирка или лучше (Smithing Progression).",
+  "icon": "minecraft:copper_pickaxe",
+  "sort": 20,
+  "requires": [
+    "sbs_core:era_2/copper_ingots"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "minecraft:copper_pickaxe",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 14
+    }
+  ]
+}

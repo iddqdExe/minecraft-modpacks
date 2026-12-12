@@ -1,0 +1,27 @@
+{
+  "title": "Первая древесина и Верстак",
+  "description": "Открываем сетку крафта 3×3\nСруби первое дерево кремнёвым топором и переработай брёвна в доски в инвентаре.\nТОЧНЫЙ КРАФТ Верстака: 4 любых доски квадратом 2×2.\nТеперь у тебя есть сетка 3×3 — дальше кремнёвая кирка, а за ней костёр и кильн!",
+  "icon": "minecraft:crafting_table",
+  "sort": 60,
+  "requires": [
+    "sbs_core:era_0/flint_axe"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "minecraft:crafting_table",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 3
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:apple",
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "title": "ВРАТА ЭПОХИ 1: Глина и огонь",
+  "description": "Конец кремнёвого века\nКомандный квест: прими его кнопкой в чате — засчитываются вещи любого из вас.\nНужно: кремнёвый топор, кремнёвая кирка и верстак.\nНаграду получит каждый, а книга откроет главу «Эпоха 1 · Глина и огонь»: костёр, кильн и первые печи.\nВрата ничего не запрещают — они отмечают, где вы на долгом пути.",
+  "icon": "smithing_progression:flint_pickaxe",
+  "sort": 90,
+  "team": true,
+  "requires": [
+    "sbs_core:era_0/flint_pickaxe"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "smithing_progression:flint_axe",
+      "count": 1
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "smithing_progression:flint_pickaxe",
+      "count": 1
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "minecraft:crafting_table",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 6
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:bread",
+      "count": 4
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "smithing_progression:fiber_string",
+      "count": 4
+    },
+    {
+      "type": "justquests:command",
+      "command": "function sbs_core:era/open_1"
+    }
+  ]
+}

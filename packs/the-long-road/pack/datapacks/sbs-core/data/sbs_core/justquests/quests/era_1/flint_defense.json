@@ -1,0 +1,32 @@
+{
+  "title": "Первая защита: Меч и Баклер",
+  "description": "Самооборона без единого слитка железа\nНочи в этой сборке опасны — сделай кремнёвый меч и деревянный щит-баклер.\nМЕЧ (Smithing Progression): мечи открываются после 25 убитых враждебных мобов. Навершие меча откалывается о камень, как у топора; навершие, палки и нить → Кремнёвый меч.\nБАКЛЕР (Primity): 6 досок на верстаке, раскладка — в JEI.",
+  "icon": "smithing_progression:flint_sword",
+  "sort": 30,
+  "requires": [
+    "sbs_core:era_1/campfire"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "smithing_progression:flint_sword",
+      "count": 1
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "primity:buckler",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 3
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:bread",
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Костёр и как его разжечь",
+  "description": "Свет, тепло и лечение\nТОЧНЫЙ КРАФТ Костра (3×3): верх/бока — 3 палки пирамидкой, центр — 1 уголь или древесный уголь, низ — 3 любых бревна.\nВАЖНО (мод Ignity): костёр ставится ПОТУШЕННЫМ!\nКАК РАЗЖЕЧЬ: огнивом Primity (2 палки + 2 растопки: палки, бумага или опавшая листва) — кликай ПКМ по костру, получается не с первого раза.\nБонусы: поешь рядом с горящим костром — получишь «Уют» (Smithing Progression) и будешь лечиться в 5 блоках от него. На костре жарится еда.",
+  "icon": "minecraft:campfire",
+  "sort": 10,
+  "requires": [
+    "sbs_core:era_0/gate"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "primity:fire_starter",
+      "count": 1
+    },
+    {
+      "type": "justquests:have_item",
+      "item": "minecraft:campfire",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 3
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:cooked_porkchop",
+      "count": 2
+    }
+  ]
+}

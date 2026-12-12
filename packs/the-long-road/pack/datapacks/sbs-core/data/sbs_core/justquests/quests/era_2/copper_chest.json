@@ -1,0 +1,27 @@
+{
+  "title": "Медный сундук",
+  "description": "Первый уровень хранения\nМедный сундук Assorted Chests вмещает больше обычного (рецепт — в JEI). Улучшения Assorted Level Upgrades поднимут его дальше, когда появятся новые металлы.",
+  "icon": "assortedchests:chest_copper",
+  "sort": 40,
+  "requires": [
+    "sbs_core:era_2/copper_ingots"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "assortedchests:chest_copper",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 10
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:cooked_beef",
+      "count": 3
+    }
+  ]
+}

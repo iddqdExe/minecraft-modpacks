@@ -1,0 +1,27 @@
+{
+  "title": "Первый железный слиток",
+  "description": "Дорогой металл\nПереплавь Блок чугуна в печи — выйдет 1 Железный слиток. Это 9 сырого железа за слиток: железо здесь дорогое.\nЕго хватит на ведро или наковальню — но копи: доменной печи нужно 5 слитков.",
+  "icon": "minecraft:iron_ingot",
+  "sort": 20,
+  "requires": [
+    "sbs_core:era_3/cast_iron"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "minecraft:iron_ingot",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 20
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:bread",
+      "count": 4
+    }
+  ]
+}

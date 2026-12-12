@@ -1,0 +1,37 @@
+{
+  "title": "ВРАТА ЭПОХИ 4: Механика",
+  "description": "Доменная печь\nКомандный квест: прими его кнопкой в чате — засчитываются вещи любого из вас.\nНужно: доменная печь — печь, 3 гладких камня и 5 железных слитков (45 сырого железа через чугун).\nСырое железо в доменной печи тоже даёт чугун. Чистое железо 1:1 откроет механика Create: жернова, дроблёная руда и доменная печь — это следующая глава, «Эпоха 4 · Механика».",
+  "icon": "minecraft:blast_furnace",
+  "sort": 40,
+  "team": true,
+  "requires": [
+    "sbs_core:era_3/first_iron"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "minecraft:blast_furnace",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 50
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "minecraft:cooked_beef",
+      "count": 8
+    },
+    {
+      "type": "justquests:give_item",
+      "item": "primity:cast_iron_ingot",
+      "count": 9
+    },
+    {
+      "type": "justquests:command",
+      "command": "function sbs_core:era/open_4"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Кремнёвая кирка",
+  "description": "Путь к камню и углю\nНавершие кирки откалывается так же, как у топора: кремень в обе руки, присесть, ПКМ по камню.\nТОЧНЫЙ КРАФТ: Навершие кирки (Flint Pickaxe Head), палки и нить из волокна → Кремнёвая кирка.\nТеперь спускайся за булыжником и углём! Медь потребует каменную кирку, железо — медную.",
+  "icon": "smithing_progression:flint_pickaxe",
+  "sort": 70,
+  "requires": [
+    "sbs_core:era_0/crafting_table"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:have_item",
+      "item": "smithing_progression:flint_pickaxe",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 3
+    }
+  ]
+}
