@@ -1,0 +1,67 @@
+package mekanism.common.content.network;
+
+import java.util.Collection;
+import java.util.UUID;
+import mekanism.api.fluid.IFluidTank;
+import mekanism.common.MekanismLang;
+import mekanism.common.component.containers.type.ContainerType;
+import mekanism.common.component.containers.type.ResourceContainerType;
+import mekanism.common.capabilities.fluid.VariableCapacityFluidTank;
+import mekanism.common.content.network.transmitter.MechanicalPipe;
+import mekanism.common.lib.transmitter.DynamicBufferedResourceNetwork;
+import net.minecraft.network.chat.Component;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.transfer.fluid.FluidResource;
+
+public class FluidNetwork extends DynamicBufferedResourceNetwork<FluidResource, IFluidTank, FluidNetwork, MechanicalPipe> {
+
+    public FluidNetwork(UUID networkID) {
+        super(networkID, VariableCapacityFluidTank::create);
+    }
+
+    public FluidNetwork(Collection<FluidNetwork> networks) {
+        this(UUID.randomUUID());
+        adoptAllAndRegister(networks);
+    }
+
+    @Override
+    public void onUpdate() {
+        super.onUpdate();
+        if (needsUpdate) {
+            NeoForge.EVENT_BUS.post(new FluidTransferEvent(this, getLastType()));
+            needsUpdate = false;
+        }
+        tickEmit();
+    }
+
+    @Override
+    public String toString() {
+        return "[FluidNetwork] " + transmittersSize() + " transmitters, " + getAcceptorCount() + " acceptors.";
+    }
+
+    @Override
+    public Component getNeededInfo(boolean hasShiftDown) {
+        return MekanismLang.FLUID_NETWORK_NEEDED.translate(container.getNeededAsLong(FluidResource.EMPTY) / (float) FluidType.BUCKET_VOLUME);
+    }
+
+    @Override
+    public Component getTextComponent() {
+        return MekanismLang.NETWORK_DESCRIPTION.translate(MekanismLang.FLUID_NETWORK, transmittersSize(), getAcceptorCount());
+    }
+
+    @Override
+    protected ResourceContainerType<FluidResource, IFluidTank> containerType() {
+        return ContainerType.FLUID;
+    }
+
+    public static class FluidTransferEvent extends TransferEvent<FluidNetwork> {
+
+        public final FluidResource fluidType;
+
+        public FluidTransferEvent(FluidNetwork network, FluidResource type) {
+            super(network);
+            fluidType = type;
+        }
+    }
+}
