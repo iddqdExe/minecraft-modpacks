@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 import mekanism.api.IMekanismAccess;
+import mekanism.client.recipe_viewer.recipe.BoilerRecipeViewerRecipe;
 import mekanism.common.Mekanism;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.fabric.constants.FabricTypes;
@@ -164,6 +165,23 @@ final class JeiIndex {
 
     IRecipeLayoutDrawable<?> layout(String name, String path) {
         return layout(category(name), Mekanism.rl(path));
+    }
+
+    void checkBoiler(int amount) {
+        checkBoiler(category("boiler_casing"), amount);
+    }
+
+    private <T> void checkBoiler(IRecipeCategory<T> category, int amount) {
+        var manager = jei.getRecipeManager();
+        var recipes = manager.createRecipeLookup(category.getRecipeType()).get().toList();
+        var coolant = recipes.stream().filter(r -> r instanceof BoilerRecipeViewerRecipe b && b.superHeatedCoolant() != null)
+                .findFirst().orElseThrow(() -> new AssertionError("Нет рецепта бойлера с перегретым натрием"));
+        var layout = manager.createRecipeLayoutDrawable(category, coolant, jei.getJeiHelpers().getFocusFactory().getEmptyFocusGroup()).orElseThrow();
+        chemical(layout, INPUT, "superheated_sodium", amount);
+        chemical(layout, OUTPUT, "sodium", amount);
+        fluid(layout, INPUT, "minecraft:water", 1);
+        chemical(layout, OUTPUT, "steam", 1);
+        System.out.println("JEI: бойлер с перегретым натрием × " + amount);
     }
 
     private <T> IRecipeLayoutDrawable<T> layout(IRecipeCategory<T> category, Identifier id) {

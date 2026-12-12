@@ -1,5 +1,8 @@
 package mekanism.port.tests;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
 import java.util.List;
 import mekanism.client.gui.machine.GuiMetallurgicInfuser;
 import mekanism.common.registries.MekanismBlocks;
@@ -13,6 +16,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.storage.LevelResource;
 
 import static mekanism.port.tests.JeiIndex.require;
 
@@ -25,12 +29,29 @@ public final class JeiGameTest implements FabricClientGameTest {
                 var index = new JeiIndex(JeiTestPlugin.runtime);
                 index.checkCategories(client);
                 index.checkLine();
+                index.checkBoiler(10);
                 require(!hasLateRecipe(), "Лишний рецепт до перезагрузки");
             });
-            LateRecipe.check(context, server, connection);
+            // Вместе с поздним рецептом меняем теплоёмкость теплоносителя в серверном наборе данных.
+            var coolant = server.computeOnServer(s -> s.getWorldPath(LevelResource.DATAPACK_DIR))
+                    .resolve("late_recipe/data/mekanism/data_maps/mekanism/chemical/chemical_attribute_heated_coolant.json");
+            try {
+                Files.createDirectories(coolant.getParent());
+                Files.writeString(coolant, """
+                        {"values":{"mekanism:superheated_sodium":{"cool_variant":"mekanism:sodium","thermal_enthalpy":10.0}}}
+                        """);
+                try {
+                    LateRecipe.check(context, server, connection);
+                } finally {
+                    Files.deleteIfExists(coolant);
+                }
+            } catch (IOException e) {
+                throw new UncheckedIOException(e);
+            }
             context.waitFor(c -> JeiTestPlugin.runtime != null && hasLateRecipe());
             context.runOnClient(client -> {
                 new JeiIndex(JeiTestPlugin.runtime).checkLine();
+                new JeiIndex(JeiTestPlugin.runtime).checkBoiler(5);
                 client.gui.toastManager().clear();
                 System.out.println("JEI: fixture:late_crushing появился в поиске после /reload");
             });
