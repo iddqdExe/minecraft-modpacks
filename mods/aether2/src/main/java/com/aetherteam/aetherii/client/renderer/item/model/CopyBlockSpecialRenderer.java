@@ -53,10 +53,13 @@ public class CopyBlockSpecialRenderer implements SpecialModelRenderer<BlockState
             BlockModelRenderState copyRenderState = new BlockModelRenderState();
             Minecraft.getInstance().getModelManager().getBlockModelSet().get(blockState).update(copyRenderState, blockState, BlockDisplayContext.create(), 42L);
 
-            List<BlockStateModelPart> newParts = new ArrayList<>();
-            if (Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(this.block.value().defaultBlockState()) instanceof CopyBlockModel copyBlockModel) {
-                copyBlockModel.collectCopyParts(((BlockModelRenderStateAccessor) copyRenderState).aether_ii$getModelParts(), newParts);
-                ((BlockModelRenderStateAccessor) copyRenderState).aether_ii$setModelParts(newParts);
+            // У специальной модели или меша Fabric может не быть списка ванильных частей.
+            var accessor = (BlockModelRenderStateAccessor) copyRenderState;
+            var parts = accessor.aether_ii$getModelParts();
+            if (parts != null && !parts.isEmpty() && Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(this.block.value().defaultBlockState()) instanceof CopyBlockModel copyBlockModel) {
+                List<BlockStateModelPart> newParts = new ArrayList<>(parts.size());
+                copyBlockModel.collectCopyParts(parts, newParts);
+                accessor.aether_ii$setModelParts(newParts);
             }
             copyRenderState.submit(poseStack, submitNodeCollector, lightCoords, overlayCoords, outlineColor);
 

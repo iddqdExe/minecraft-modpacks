@@ -3,6 +3,9 @@ package com.aetherteam.aetherii.gametest.client;
 import com.aetherteam.aetherii.block.AetherIIBlocks;
 import com.aetherteam.aetherii.block.portal.AetherPortalForcer;
 import com.aetherteam.aetherii.client.AetherIIAtlases;
+import com.aetherteam.aetherii.client.renderer.item.model.CopyBlockSpecialRenderer;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.SubmitNodeStorage;
 import com.aetherteam.aetherii.client.gui.screen.inventory.AltarScreen;
 import com.aetherteam.aetherii.client.sound.AetherIISoundEvents;
 import com.aetherteam.aetherii.client.sound.instance.MusicSoundInstance;
@@ -251,6 +254,14 @@ public class AetherClientGameTest implements FabricClientGameTest {
     }
 
     private static void checkAssets(Minecraft mc) {
+        var renderer = new CopyBlockSpecialRenderer(mc.getAtlasManager(), AetherIIBlocks.LOCKED_BLOCK.builtInRegistryHolder(),
+                Identifier.parse("aether_ii:dungeon_lock"));
+        // Jade запрашивает значок блока при наведении на стену подземелья.
+        for (Block block : List.of(AetherIIBlocks.HOLYSTONE, Blocks.CHEST, Blocks.AIR)) {
+            var collector = new SubmitNodeStorage();
+            renderer.submit(block.defaultBlockState(), new PoseStack(), collector, 0, 0, false, 0);
+            check(!collector.getSubmitsPerOrder().isEmpty(), "Нет геометрии значка для " + block);
+        }
         menuTrack = null;
         var manager = new MusicManager(mc);
         manager.startPlaying(new Music(Holder.direct(AetherIISoundEvents.MUSIC_MENU), 0, 0, true));
