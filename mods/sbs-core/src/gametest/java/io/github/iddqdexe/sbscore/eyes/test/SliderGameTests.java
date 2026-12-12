@@ -30,6 +30,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.scores.ScoreboardSaveData;
 
 import java.io.IOException;
 import java.util.Set;
@@ -108,6 +109,18 @@ public class SliderGameTests {
 				.map(ItemEntity::getItem).filter(s -> s.is(eye(REQUIRED).getItem())).mapToInt(ItemStack::getCount).sum();
 	}
 
+	private static boolean savedFlag(ServerLevel level) throws IOException {
+		var server = level.getServer();
+		var storage = server.getDataStorage();
+		server.getScoreboard().storeToSaveDataIfDirty(storage.computeIfAbsent(ScoreboardSaveData.TYPE));
+		storage.saveAndJoin();
+		var file = server.getWorldPath(LevelResource.ROOT).resolve("data/minecraft/scoreboard.dat");
+		var tag = NbtIo.readCompressed(file, NbtAccounter.unlimitedHeap());
+		var scores = tag.read("data", ScoreboardSaveData.Packed.CODEC).orElseThrow().scores();
+		return scores.stream().anyMatch(score -> score.owner().equals("#exotic_eye")
+				&& score.objective().equals("tlr_eyes") && score.score().value() == 1);
+	}
+
 	private static boolean savedVictory(ServerLevel level, LivingEntity boss) throws IOException {
 		var server = level.getServer();
 		server.overworld().getDataStorage().saveAndJoin();
@@ -131,6 +144,7 @@ public class SliderGameTests {
 				var rewardItem = eye(REQUIRED).getItem();
 				h.assertValueEqual(inventory.countItem(rewardItem), 1, "Гарантированная награда в инвентаре");
 				h.assertValueEqual(drops(level, boss), 0, "Второй дроп");
+				h.assertTrue(savedFlag(level), "Нет флага в scoreboard.dat");
 				h.assertTrue(savedVictory(level, boss), "Нет записи о победе на диске");
 				var reward = inventory.getNonEquipmentItems().stream().filter(s -> s.is(rewardItem)).findFirst().orElseThrow().split(1);
 				var ops = level.registryAccess().createSerializationContext(NbtOps.INSTANCE);
@@ -155,6 +169,7 @@ public class SliderGameTests {
 					}
 					ring.assertPortal(i == 11);
 				}
+				h.assertTrue(savedFlag(level), "После установки исчез флаг мира");
 				h.assertTrue(!savedVictory(level, boss), "На диске осталась использованная награда");
 				// После потери поля и замены одной рамки награда в другом блоке остаётся действительной.
 				var pos = ring.slots.get(1);
@@ -195,8 +210,41 @@ public class SliderGameTests {
 					"Портал открылся без победы над Древним стражем");
 			h.assertTrue(!ring.filled(11) && extra.getCount() == 1, "Потрачено последнее место Древнего стража");
 			team.set("guardian_eye", 1);
+			team.set("old_eye", 0);
+			var old = eye("guardian_eye");
+			ring.click(partner, 11, old);
+			h.assertTrue(!ring.filled(11) && !old.isEmpty(), "Засчитано старое око без достижения");
+			team.set("old_eye", 1);
 			ring.insert(partner, 11, eye("guardian_eye"));
 			ring.assertPortal(true);
+		}
+		h.succeed();
+	}
+
+	@GameTest
+	public void recoverLast(GameTestHelper h) {
+		if (ACTIVE) try (var team = Team.opened(h)) {
+			var ring = new Ring(h);
+			var winner = player(h);
+			var partner = player(h);
+			for (int i = 0; i < 11; i++) ring.insert(partner, i, eye(OTHERS.get(i)));
+			var price = new ItemStack(Items.ENDER_EYE, 2);
+			partner.setShiftKeyDown(true);
+			ring.click(partner, 11, price);
+			ring.click(partner, 11, price);
+			h.assertTrue(!ring.filled(11) && price.getCount() == 2, "Получено незаработанное око");
+			var isles = isles(h);
+			fight(h, isles, room(h, isles, 336), winner);
+			var real = winner.getInventory().getNonEquipmentItems().stream()
+					.filter(s -> s.is(eye(REQUIRED).getItem())).findFirst().orElseThrow();
+			real.shrink(1);
+			partner.overlay = null;
+			ring.click(partner, 11, price);
+			h.assertTrue(!ring.filled(11) && price.getCount() == 2 && partner.overlay != null, "Расход до подтверждения");
+			ring.click(partner, 11, price);
+			h.assertTrue(ring.filled(11) && price.getCount() == 1, "Не восстановлено потерянное око Slider");
+			ring.assertPortal(true);
+			h.assertValueEqual(partner.getInventory().countItem(eye(REQUIRED).getItem()), 0, "Бесплатная копия");
 		}
 		h.succeed();
 	}
@@ -271,6 +319,24 @@ public class SliderGameTests {
 			fight(h, level, boss, user);
 			h.assertValueEqual(user.getInventory().countItem(eye(REQUIRED).getItem()) + drops(level, boss), 0, "Вне Holy Isles");
 			h.assertValueEqual(team.score(REQUIRED), 0, "Ложный командный флаг");
+		}
+		h.succeed();
+	}
+
+	@GameTest
+	public void noInactiveReward(GameTestHelper h) {
+		if (AETHER) try (var team = new Team(h)) {
+			// Даже ошибочная единица не включает механику без полного набора модов.
+			if (ACTIVE) team.set("enabled", 0);
+			var level = isles(h);
+			var user = player(h);
+			var boss = room(h, level, 384);
+			fight(h, level, boss, user);
+			h.assertValueEqual(team.score(REQUIRED), 0, "Победа до включения правил");
+			if (ENDREM) {
+				h.assertValueEqual(user.getInventory().countItem(eye(REQUIRED).getItem()) + drops(level, boss), 0,
+						"Преждевременная выдача награды");
+			}
 		}
 		h.succeed();
 	}

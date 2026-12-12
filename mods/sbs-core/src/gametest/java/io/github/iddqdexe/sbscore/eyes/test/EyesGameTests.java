@@ -28,7 +28,9 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EndPortalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -89,7 +91,7 @@ public class EyesGameTests {
 	}
 
 	static final class TestPlayer extends ServerPlayer {
-		private Component overlay;
+		Component overlay;
 
 		TestPlayer(ServerLevel level, CommonListenerCookie login) {
 			super(level.getServer(), level, login.gameProfile(), login.clientInformation());
@@ -115,6 +117,29 @@ public class EyesGameTests {
 	}
 
 	@GameTest
+	public void vanillaPrice(GameTestHelper h) {
+		var level = h.getLevel();
+		var input = CraftingInput.of(2, 1, List.of(new ItemStack(Items.ENDER_PEARL), new ItemStack(Items.BLAZE_POWDER)));
+		var recipe = level.getServer().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level).orElseThrow();
+		h.assertTrue(recipe.value().assemble(input).is(Items.ENDER_EYE), "Нет ванильного рецепта ока");
+		h.succeed();
+	}
+
+	@GameTest
+	public void protectedSearch(GameTestHelper h) {
+		if (ACTIVE) try (var team = Team.opened(h)) {
+			var a = player(h);
+			for (var name : List.of("old_eye", "wither_eye", REQUIRED)) {
+				var stack = eye(name);
+				a.setItemInHand(MAIN_HAND, stack);
+				var result = a.gameMode.useItem(a, h.getLevel(), stack, MAIN_HAND);
+				h.assertTrue(result == InteractionResult.FAIL && !stack.isEmpty(), "Разрешён бросок " + name);
+			}
+		}
+		h.succeed();
+	}
+
+	@GameTest
 	public void onlyRewardRecipe(GameTestHelper h) {
 		var level = h.getLevel();
 		var recipes = level.getServer().getRecipeManager();
@@ -125,8 +150,12 @@ public class EyesGameTests {
 		var input = CraftingInput.of(3, 3, Stream.of(Items.BUBBLE_CORAL, Items.CONDUIT, Items.FIRE_CORAL,
 				Items.GLOW_INK_SAC, Items.ENDER_EYE, Items.GLOW_INK_SAC, Items.HORN_CORAL, Items.CONDUIT,
 				Items.TUBE_CORAL).map(ItemStack::new).toList());
-		h.assertValueEqual(recipes.getRecipeFor(RecipeType.CRAFTING, input, level).isPresent(),
-				ENDREM && !ACTIVE, "Крафт из кораллов");
+		var expected = ENDREM && !ACTIVE;
+		try (var team = new Team(h)) {
+			h.assertValueEqual(recipes.getRecipeFor(RecipeType.CRAFTING, input, level).isPresent(), expected, "Крафт из кораллов");
+			team.set("enabled", 0);
+			h.assertValueEqual(recipes.getRecipeFor(RecipeType.CRAFTING, input, level).isPresent(), ENDREM, "Крафт при выключенных правилах");
+		}
 		h.succeed();
 	}
 
@@ -272,6 +301,97 @@ public class EyesGameTests {
 		h.succeed();
 	}
 
+	@GameTest
+	public void eightOptionalAcrossPlayers(GameTestHelper h) {
+		if (ACTIVE) try (var team = Team.opened(h)) {
+			var ring = new Ring(h);
+			var other = new Ring(h, ring.center.above(3));
+			var a = player(h);
+			var b = player(h);
+			var alternatives = OTHERS.stream().filter(id -> !List.of("magical_eye", "guardian_eye", "wither_eye").contains(id)).toList();
+			for (int i = 0; i < 7; i++) ring.insert(a, i, eye(alternatives.get(i)));
+			var tick = ring.level.getGameTime();
+			ring.insert(a, 7, eye(alternatives.get(7)));
+			var ninth = eye(alternatives.get(8));
+			ring.click(b, 8, ninth);
+			h.assertValueEqual(ring.level.getGameTime(), tick, "Игроки не в одном тике");
+			h.assertTrue(!ring.filled(8) && ninth.getCount() == 1, "Не осталось четырёх мест");
+			other.insert(b, 0, ninth);
+			other.insert(a, 1, eye(alternatives.get(0)));
+			ring.insert(b, 8, eye("wither_eye"));
+			ring.insert(b, 9, eye("magical_eye"));
+			ring.insert(b, 10, eye("guardian_eye"));
+			ring.assertPortal(false);
+		}
+		h.succeed();
+	}
+
+	@GameTest
+	public void exactFlagsAndSavedFrames(GameTestHelper h) {
+		if (ACTIVE) try (var team = new Team(h)) {
+			var ring = new Ring(h);
+			var a = player(h);
+			team.set("endrem:wither_eye", 1);
+			team.set("wither_eye_extra", 1);
+			team.set("old_eye", 1);
+			for (int value : new int[]{0, 2, -1}) {
+				team.set("wither_eye", value);
+				ring.click(a, 0, eye("wither_eye"));
+				h.assertTrue(!ring.filled(0) && !a.getMainHandItem().isEmpty(), "Неточный флаг " + value);
+			}
+			ring.click(a, 0, eye("magical_eye"));
+			h.assertTrue(!ring.filled(0) && !a.getMainHandItem().isEmpty(), "Обычная добыча без победы в рейде");
+			ring.insert(a, 0, eye("old_eye"));
+			team.set("old_eye", 0);
+			team.set("wither_eye", 1);
+			ring.click(a, 1, eye("wither_eye"));
+			h.assertTrue(!ring.filled(1) && !a.getMainHandItem().isEmpty(), "Старый глаз без флага");
+			team.set("old_eye", 1);
+			team.set(REQUIRED, 1);
+			for (var invalid : List.of("other:old_eye", "old_eye_extra", REQUIRED)) {
+				ring.rewrite(0, invalid);
+				ring.click(a, 1, eye("wither_eye"));
+				h.assertTrue(!ring.filled(1) && !a.getMainHandItem().isEmpty(), "Неверная запись " + invalid);
+			}
+		}
+		h.succeed();
+	}
+
+	@GameTest
+	public void integrationOff(GameTestHelper h) {
+		if (ENDREM) {
+			var ring = new Ring(h);
+			var a = player(h);
+			ring.insert(a, 0, eye(OTHERS.getFirst()));
+			h.assertTrue(ring.level.getServer().getScoreboard().getObjective("tlr_eyes") == null, "Создан чужой objective");
+			try (var team = new Team(h)) {
+				team.set("enabled", 0);
+				for (int i = 1; i < 12; i++) ring.insert(a, i, eye(OTHERS.get(i)));
+				ring.assertPortal(true);
+			}
+		}
+		h.succeed();
+	}
+
+	@GameTest
+	public void existingPortal(GameTestHelper h) {
+		if (ACTIVE) try (var team = Team.opened(h)) {
+			var ring = new Ring(h);
+			var user = player(h);
+			team.set("enabled", 0);
+			for (int i = 0; i < 12; i++) ring.insert(user, i, eye(OTHERS.get(i)));
+			ring.assertPortal(true);
+			var portal = (EndPortalBlock) Blocks.END_PORTAL;
+			var destination = portal.getPortalDestination(ring.level, user, ring.center);
+			h.assertTrue(destination != null && destination.newLevel().dimension() == Level.END, "Вход без интеграции");
+			team.set("enabled", 1);
+			h.assertTrue(portal.getPortalDestination(ring.level, user, ring.center) == null, "Вход через старый портал без Slider");
+			var end = ring.level.getServer().getLevel(Level.END);
+			h.assertTrue(portal.getPortalDestination(end, user, ring.center) != null, "Заблокирован выход из Энда");
+		}
+		h.succeed();
+	}
+
 	static final class Ring {
 		final GameTestHelper h;
 		final ServerLevel level;
@@ -297,6 +417,15 @@ public class EyesGameTests {
 
 		boolean filled(int slot) {
 			return level.getBlockState(slots.get(slot)).getValue(HAS_EYE);
+		}
+
+		void rewrite(int slot, String name) {
+			var pos = slots.get(slot);
+			var state = level.getBlockState(pos);
+			var tag = level.getBlockEntity(pos).saveWithFullMetadata(level.registryAccess());
+			tag.putString("eye_inside", name);
+			level.removeBlockEntity(pos);
+			level.setBlockEntity(BlockEntity.loadStatic(pos, state, tag, level.registryAccess()));
 		}
 
 		void moveToCorner(int slot) {
