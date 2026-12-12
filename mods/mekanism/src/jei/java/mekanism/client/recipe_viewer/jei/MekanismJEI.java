@@ -42,6 +42,7 @@ import mekanism.client.recipe_viewer.jei.machine.PressurizedReactionRecipeCatego
 import mekanism.client.recipe_viewer.jei.machine.RotaryCondensentratorRecipeCategory;
 import mekanism.client.recipe_viewer.jei.machine.SPSRecipeCategory;
 import mekanism.client.recipe_viewer.jei.machine.SawmillRecipeCategory;
+import mekanism.client.recipe_viewer.jei.transfer.ChemicalMachineTransferHandler;
 import mekanism.client.recipe_viewer.jei.transfer.CombinerTransferHandler;
 import mekanism.client.recipe_viewer.jei.transfer.FormulaicRecipeTransferInfo;
 import mekanism.client.recipe_viewer.jei.transfer.JeiQIOCraftingTransferHandler;
@@ -367,6 +368,20 @@ public class MekanismJEI implements IModPlugin {
         RecipeRegistryHelper.addSimpleTransferHandler(registry, MekanismContainerTypes.CRUSHER.get(), RecipeViewerRecipeType.CRUSHING);
         RecipeRegistryHelper.addSimpleTransferHandler(registry, MekanismContainerTypes.ENERGIZED_SMELTER.get(), RecipeViewerRecipeType.SMELTING);
         RecipeRegistryHelper.addTransferHandler(registry, new CombinerTransferHandler(transferHelper));
+        RecipeRegistryHelper.addTransferHandler(registry, new ChemicalMachineTransferHandler<>(transferHelper,
+              MekanismContainerTypes.METALLURGIC_INFUSER.get(), RecipeViewerRecipeType.METALLURGIC_INFUSING));
+        RecipeRegistryHelper.addTransferHandler(registry, new ChemicalMachineTransferHandler<>(transferHelper,
+              MekanismContainerTypes.PURIFICATION_CHAMBER.get(), RecipeViewerRecipeType.PURIFYING));
+        RecipeRegistryHelper.addTransferHandler(registry, new ChemicalMachineTransferHandler<>(transferHelper,
+              MekanismContainerTypes.CHEMICAL_INJECTION_CHAMBER.get(), RecipeViewerRecipeType.INJECTING));
+        RecipeRegistryHelper.addTransferHandler(registry, new ChemicalMachineTransferHandler<>(transferHelper,
+              MekanismContainerTypes.CHEMICAL_DISSOLUTION_CHAMBER.get(), RecipeViewerRecipeType.DISSOLUTION));
+        RecipeRegistryHelper.addTransferHandler(registry, new ChemicalMachineTransferHandler<>(transferHelper,
+              MekanismContainerTypes.OSMIUM_COMPRESSOR.get(), RecipeViewerRecipeType.COMPRESSING));
+        RecipeRegistryHelper.addTransferHandler(registry, new ChemicalMachineTransferHandler<>(transferHelper,
+              MekanismContainerTypes.ANTIPROTONIC_NUCLEOSYNTHESIZER.get(), RecipeViewerRecipeType.NUCLEOSYNTHESIZING));
+        RecipeRegistryHelper.addTransferHandler(registry, new ChemicalMachineTransferHandler<>(transferHelper,
+              MekanismContainerTypes.PAINTING_MACHINE.get(), RecipeViewerRecipeType.PAINTING));
         RecipeRegistryHelper.addSimpleTransferHandler(registry, MekanismContainerTypes.CHEMICAL_OXIDIZER.get(), RecipeViewerRecipeType.OXIDIZING);
         RecipeRegistryHelper.addSimpleTransferHandler(registry, MekanismContainerTypes.PRECISION_SAWMILL.get(), RecipeViewerRecipeType.SAWING);
         RecipeRegistryHelper.addSimpleTransferHandler(registry, MekanismContainerTypes.NUTRITIONAL_LIQUIFIER.get(), RecipeViewerRecipeType.NUTRITIONAL_LIQUIFICATION);
