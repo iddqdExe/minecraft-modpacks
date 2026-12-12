@@ -48,14 +48,8 @@ public final class SliderReward {
 				|| player.isCreative() || player.isSpectator() || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)
 				|| !EyeRule.enabled(level) || !inBossRoom(boss, player)) return;
 
-		var world = level.getServer().overworld();
-		var rewards = new ArrayList<>(world.getAttachedOrElse(OUTSTANDING, List.of()));
-		String id = boss.getUUID().toString();
-		if (rewards.contains(id)) return;
-		var stack = new ItemStack(BuiltInRegistries.ITEM.get(EyeRule.REQUIRED).orElseThrow().value());
-		CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putString(VICTORY, id));
-		rewards.add(id);
-		world.setAttached(OUTSTANDING, List.copyOf(rewards));
+		var stack = issue(level, boss.getUUID().toString());
+		if (stack.isEmpty()) return;
 		if (!player.getInventory().add(stack)) player.spawnAtLocation(level, stack);
 		if (!EyeRule.unlocked(level, EyeRule.REQUIRED)) {
 			var board = level.getServer().getScoreboard();
@@ -64,6 +58,17 @@ public final class SliderReward {
 			level.getServer().getPlayerList().broadcastSystemMessage(
 					Component.translatable("hint.sbs_core.slider_won", EyeRule.name(EyeRule.REQUIRED)), false);
 		}
+	}
+
+	static ItemStack issue(ServerLevel level, String id) {
+		var world = level.getServer().overworld();
+		var rewards = new ArrayList<>(world.getAttachedOrElse(OUTSTANDING, List.of()));
+		if (rewards.contains(id)) return ItemStack.EMPTY;
+		var stack = new ItemStack(BuiltInRegistries.ITEM.get(EyeRule.REQUIRED).orElseThrow().value());
+		CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putString(VICTORY, id));
+		rewards.add(id);
+		world.setAttached(OUTSTANDING, List.copyOf(rewards));
+		return stack;
 	}
 
 	// BossRoomProcessor проставляет Dungeon при генерации комнаты. Читаем формат
@@ -89,13 +94,18 @@ public final class SliderReward {
 		return level.getServer().overworld().getAttachedOrElse(OUTSTANDING, List.of()).contains(victory(stack));
 	}
 
-	public static void place(ServerLevel level, ItemStack stack, BlockEntity frame) {
+	static boolean revoke(ServerLevel level, String id) {
 		var world = level.getServer().overworld();
 		var rewards = new ArrayList<>(world.getAttachedOrElse(OUTSTANDING, List.of()));
-		if (!rewards.remove(victory(stack))) return;
+		if (!rewards.remove(id)) return false;
+		world.setAttached(OUTSTANDING, List.copyOf(rewards));
+		return true;
+	}
+
+	public static void place(ServerLevel level, ItemStack stack, BlockEntity frame) {
+		if (!revoke(level, victory(stack))) return;
 		frame.setAttached(PLACED, true);
 		frame.setChanged();
-		world.setAttached(OUTSTANDING, List.copyOf(rewards));
 	}
 
 	public static boolean placed(BlockEntity frame) {

@@ -40,8 +40,12 @@ public final class EyeRule {
 		return score != null && score.value() == 1;
 	}
 
+	public static boolean isEye(Identifier id) {
+		return MANDATORY.contains(id) || OPTIONAL.contains(id);
+	}
+
 	static boolean unlocked(ServerLevel level, Identifier id) {
-		return (MANDATORY.contains(id) || OPTIONAL.contains(id)) && flag(level, id.getPath());
+		return isEye(id) && flag(level, id.getPath());
 	}
 
 	static Component name(Identifier id) {

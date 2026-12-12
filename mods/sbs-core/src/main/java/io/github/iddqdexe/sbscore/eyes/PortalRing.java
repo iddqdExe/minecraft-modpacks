@@ -15,6 +15,9 @@ import java.util.HashSet;
 import java.util.Set;
 
 public final class PortalRing {
+	private static final Identifier FRAME = Identifier.parse("endrem:ancient_portal_frame");
+	private static final int OPTIONAL_LIMIT = 12 - EyeRule.MANDATORY.size();
+
 	private PortalRing() {}
 
 	// BlockPattern.find ищет во всём кубе, включая соседние этажи. Для нажатой
@@ -57,7 +60,23 @@ public final class PortalRing {
 
 	// Не более восьми необязательных, даже если свободных гнёзд ещё несколько.
 	static boolean roomForOptional(Set<Identifier> present) {
-		return present.stream().filter(EyeRule.OPTIONAL::contains).count() < 12 - EyeRule.MANDATORY.size();
+		return optionalCount(present) < OPTIONAL_LIMIT;
+	}
+
+	private static long optionalCount(Set<Identifier> present) {
+		return present.stream().filter(EyeRule.OPTIONAL::contains).count();
+	}
+
+	// Старое поле портала могло сохраниться в мире ещё до включения правил.
+	// Проверяем только кольцо, внутри которого находится блок входа.
+	public static boolean canEnter(ServerLevel level, BlockPos entrance, BlockPattern filled) {
+		for (var center : BlockPos.betweenClosed(entrance.offset(-1, 0, -1), entrance.offset(1, 0, 1))) {
+			var match = filled.matches(level, center.offset(2, 0, 2), Direction.DOWN, Direction.SOUTH);
+			if (match == null) continue;
+			var eyes = read(level, match);
+			if (eyes != null && eyes.size() == 12 && eyes.containsAll(EyeRule.MANDATORY)) return true;
+		}
+		return false;
 	}
 
 	// Сверяем и уже установленные глаза: мир мог быть сохранён до включения правил.
@@ -66,6 +85,12 @@ public final class PortalRing {
 			hint(context, "shape");
 			return null;
 		}
+		var present = read(level, match);
+		if (present == null) hint(context, "invalid");
+		return present;
+	}
+
+	private static Set<Identifier> read(ServerLevel level, BlockPattern.BlockPatternMatch match) {
 		var corner = match.getFrontTopLeft();
 		var present = new HashSet<Identifier>();
 		for (var pos : BlockPos.betweenClosed(corner.offset(-4, 0, -4), corner)) {
@@ -73,18 +98,13 @@ public final class PortalRing {
 			var frame = level.getBlockEntity(pos);
 			String name = frame == null ? "" : frame.saveCustomOnly(level.registryAccess()).getStringOr("eye_inside", "");
 			var eye = Identifier.tryBuild("endrem", name);
-			if (frame == null || !Identifier.parse("endrem:ancient_portal_frame").equals(BuiltInRegistries.BLOCK.getKey(frame.getBlockState().getBlock()))
+			if (frame == null || !FRAME.equals(BuiltInRegistries.BLOCK.getKey(frame.getBlockState().getBlock()))
 					|| eye == null || !EyeRule.unlocked(level, eye) || !present.add(eye)
 					|| (EyeRule.REQUIRED.equals(eye) && !SliderReward.placed(frame))) {
-				hint(context, "invalid");
 				return null;
 			}
 		}
-		if (present.stream().filter(EyeRule.OPTIONAL::contains).count() > 12 - EyeRule.MANDATORY.size()) {
-			hint(context, "invalid");
-			return null;
-		}
-		return present;
+		return optionalCount(present) <= OPTIONAL_LIMIT ? present : null;
 	}
 
 	static boolean hint(UseOnContext context, String key, Object... args) {

@@ -54,7 +54,7 @@ tasks.named('runGameTest') {
 		report.parentFile.mkdirs()
 		if (permissive) {
 			config.parentFile.mkdirs()
-			config.setText('{"USE_EYE_OF_ENDER":true,"FRAME_HAS_RANDOM_EYE":true,"CAN_REMOVE_EYE":true}', 'UTF-8')
+			config.setText('{"USE_EYE_OF_ENDER":true,"THROW_EYE_OF_ENDER":true,"FRAME_HAS_RANDOM_EYE":true,"CAN_REMOVE_EYE":true}', 'UTF-8')
 		}
 	}
 	maxHeapSize = '2g'

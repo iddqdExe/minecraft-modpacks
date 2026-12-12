@@ -6,9 +6,14 @@ import io.github.iddqdexe.sbscore.eyes.EyeRule;
 import io.github.iddqdexe.sbscore.eyes.PortalRing;
 import io.github.iddqdexe.sbscore.eyes.SliderReward;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.state.pattern.BlockPattern;
 import org.spongepowered.asm.mixin.Mixin;
@@ -20,6 +25,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Pseudo
 @Mixin(targets = "com.teamremastered.endrem.item.EREnderEye", remap = false)
 abstract class RemasteredEyeMixin {
+	@Inject(method = "use", at = @At("HEAD"), cancellable = true)
+	private void sbs$protect(Level world, Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
+		if (!EyeRule.enabled(world) || !EyeRule.isEye(BuiltInRegistries.ITEM.getKey(player.getItemInHand(hand).getItem()))) return;
+		player.sendOverlayMessage(Component.translatable("hint.sbs_core.no_throw"));
+		cir.setReturnValue(InteractionResult.FAIL);
+	}
+
 	// После выбора пустого гнезда, до чтения EndRem старых блоков и расхода.
 	@Inject(method = "useOn", cancellable = true, at = @At(value = "INVOKE",
 			target = "Lcom/teamremastered/endrem/block/AncientPortalFrame;isFrameAbsent(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/context/UseOnContext;Lnet/minecraft/core/BlockPos;)Z"))
