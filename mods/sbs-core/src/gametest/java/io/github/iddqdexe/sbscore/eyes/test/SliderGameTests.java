@@ -175,6 +175,31 @@ public class SliderGameTests {
 	}
 
 	@GameTest
+	public void missingGuardian(GameTestHelper h) {
+		if (ACTIVE) try (var team = new Team(h)) {
+			OTHERS.stream().filter(name -> !name.equals("guardian_eye")).forEach(name -> team.set(name, 1));
+			var level = isles(h);
+			var winner = player(h);
+			var partner = player(h);
+			var ring = new Ring(h);
+			fight(h, level, room(h, level, 288), winner);
+			var reward = winner.getInventory().getNonEquipmentItems().stream()
+					.filter(s -> s.is(eye(REQUIRED).getItem())).findFirst().orElseThrow().split(1);
+			ring.insert(partner, 0, reward);
+			for (int i = 0; i < 10; i++) ring.insert(partner, i + 1, eye(OTHERS.get(i)));
+			var extra = eye("evil_eye");
+			ring.click(partner, 11, extra);
+			h.assertTrue(!ring.level.getBlockState(ring.center).is(Blocks.END_PORTAL),
+					"Портал открылся без победы над Древним стражем");
+			h.assertTrue(!ring.filled(11) && extra.getCount() == 1, "Потрачено последнее место Древнего стража");
+			team.set("guardian_eye", 1);
+			ring.insert(partner, 11, eye("guardian_eye"));
+			ring.assertPortal(true);
+		}
+		h.succeed();
+	}
+
+	@GameTest
 	public void fullInventory(GameTestHelper h) {
 		if (ACTIVE) {
 			var level = isles(h);
