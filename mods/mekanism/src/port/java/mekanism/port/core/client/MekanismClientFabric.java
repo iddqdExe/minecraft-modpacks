@@ -72,6 +72,9 @@ public final class MekanismClientFabric implements ClientModInitializer {
         registerElectric(MekanismContainerTypes.ENRICHMENT_CHAMBER);
         registerElectric(MekanismContainerTypes.ENERGIZED_SMELTER);
         MenuScreens.register(MekanismContainerTypes.FACTORY.value(), GuiFactory::new);
+        registerAdvancedElectric(MekanismContainerTypes.CHEMICAL_INJECTION_CHAMBER);
+        registerAdvancedElectric(MekanismContainerTypes.OSMIUM_COMPRESSOR);
+        MachineScreens.register();
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> MekanismClient.onJoinServer(handler.getConnection()));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             Lightning.reset();
