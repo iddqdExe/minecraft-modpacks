@@ -26,7 +26,8 @@
 			"environment": "client"
 		},
 		"sbs_core.five.mixins.json",
-		"sbs_core.eyes.mixins.json"
+		"sbs_core.eyes.mixins.json",
+		"sbs_core.reactors.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",

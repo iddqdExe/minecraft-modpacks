@@ -37,6 +37,10 @@ tasks.withType(JavaCompile).configureEach {
 	it.options.encoding = 'UTF-8'
 }
 
+if (project.hasProperty('reactorTest')) {
+	apply from: 'src/reactorTest/reactors.gradle'
+}
+
 // Серверный стенд включается только с локальным универсальным jar Smithing.
 if (project.hasProperty('smithingJar')) {
 	fabricApi {
