@@ -21,12 +21,14 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-// После ALLOW_DAMAGE Fabric, перед пробуждением, щитом и перезарядкой урона.
-@Mixin(value = LivingEntity.class, priority = 900)
+@Mixin(LivingEntity.class)
 abstract class IncomingDamageMixin {
     @Unique private @Nullable LivingIncomingDamageEvent mekanism$armorEvent;
 
-    @Inject(method = "hurtServer", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isSleeping()Z"), cancellable = true)
+    // ALLOW_DAMAGE Fabric стоит перед isSleeping. После запроса, но до пробуждения и щита
+    // нам уже известен результат всех запретов Fabric независимо от приоритета миксинов.
+    @Inject(method = "hurtServer", at = @At(value = "INVOKE",
+          target = "Lnet/minecraft/world/entity/LivingEntity;isSleeping()Z", shift = At.Shift.AFTER), cancellable = true)
     private void mekanism$incoming(ServerLevel level, DamageSource source, float damage, CallbackInfoReturnable<Boolean> cir,
           @Share("incoming") LocalRef<LivingIncomingDamageEvent> incoming, @Local(argsOnly = true) LocalFloatRef amount) {
         var container = new DamageContainer(source, damage);
