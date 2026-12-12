@@ -105,3 +105,19 @@ test('предмет, недобываемый в выживании, в цел�
   has(errors, 'sbs_core:era_0/flint: unobtainable item smithing_progression:fiber_string in objective');
   has(errors, 'sbs_core:era_1/kiln: unobtainable item smithing_progression:fiber_string in reward');
 });
+
+// Книга до главы 6: к чистой книге — врата глав 2–5 с опытом ровно по бюджету и врата главы 6 с опытом xp6.
+function bookToEra6(xp6) {
+  const b = cleanBook();
+  const budget = { 2: 80, 3: 110, 4: 140, 5: 165 };
+  for (const n of [2, 3, 4, 5, 6]) {
+    b[`era_${n}/gate`] = { title: 'Врата', team: true, requires: [`sbs_core:era_${n - 1}/gate`],
+      objectives: [have('minecraft:cobblestone')], rewards: [xp(n === 6 ? xp6 : budget[n]), open(n + 1)] };
+  }
+  return b;
+}
+
+test('глава 6: бюджет опыта 650 очков', () => {
+  assert.deepEqual(run(bookToEra6(650)), []);
+  has(run(bookToEra6(500)), 'era_6: xp 500, budget 650');
+});
