@@ -1,0 +1,13 @@
+{
+    "schemaVersion": 1,
+    "id": "mekanism_jei_test",
+    "version": "1.0.0",
+    "entrypoints": {
+        "main": ["mekanism.port.tests.LateRecipe"],
+        "jei_mod_plugin": ["mekanism.port.tests.JeiTestPlugin"],
+        "fabric-client-gametest": ["mekanism.port.tests.JeiGameTest"]
+    },
+    "depends": {
+        "jei": "=31.25.0.136"
+    }
+}
