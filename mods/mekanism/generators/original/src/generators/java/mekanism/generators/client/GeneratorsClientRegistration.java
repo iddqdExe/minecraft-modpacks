@@ -43,6 +43,9 @@ import mekanism.generators.common.tile.fission.TileEntityFissionReactorCasing;
 import mekanism.generators.common.tile.turbine.TileEntityTurbineCasing;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.client.gui.screens.MenuScreens;
 
 public class GeneratorsClientRegistration implements ClientModInitializer {
@@ -51,6 +54,8 @@ public class GeneratorsClientRegistration implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         WindModels.register();
+        ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(MekanismGenerators.rl("gui_colors"),
+              (ResourceManagerReloadListener) _ -> GeneratorsSpecialColors.GUI_OBJECTS.parse(MekanismGenerators.rl("textures/colormap/gui_objects.png")));
         for (var entry : GeneratorsFluids.FLUIDS.getEntries()) {
             var type = entry.getFluidType();
             FluidRenderingRegistry.register(entry.get(), entry.getFlowingFluid().get(), new FluidModel.Unbaked(
