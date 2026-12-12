@@ -54,6 +54,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.Vec3;
@@ -167,6 +168,16 @@ public class NetworkTests {
 
     @GameTest(structure = ROOM, maxTicks = 100)
     public void pumpFillsRealPipes(GameTestHelper test) {
+        checkPump(test, true);
+    }
+
+    @GameTest(structure = ROOM, environment = "mekanism_gametest:finite_water", maxTicks = 100)
+    public void pumpDrainsFiniteSource(GameTestHelper test) {
+        checkPump(test, false);
+    }
+
+    private static void checkPump(GameTestHelper test, boolean renewable) {
+        test.assertValueEqual(test.getLevel().getGameRules().get(GameRules.WATER_SOURCE_CONVERSION), renewable, "Режим воды");
         var pump = place(test, A, ELECTRIC_PUMP.value(), TileEntityElectricPump.class);
         var sink = place(test, A.above().east(3), BASIC_FLUID_TANK.value(), TileEntityFluidTank.class);
         for (int i = 0; i < 3; i++) test.setBlock(A.above().east(i), BASIC_MECHANICAL_PIPE.value());
@@ -175,10 +186,21 @@ public class NetworkTests {
         test.assertTrue(FluidStorage.SIDED.find(test.getLevel(), test.absolutePos(A), WEST) == null, "Лишний выход насоса");
         test.assertValueEqual(19, pump.getTicksRequired(), "Длительность цикла насоса");
         charge(test, A, SOUTH, pump.energyContainer().getEnergyPerTick());
+        var pipe = test.getBlockEntity(A.above(), TileEntityMechanicalPipe.class).getTransmitter();
+        java.util.function.LongSupplier total = () -> pump.fluidTank.amountAsLong() + sink.fluidTank.amountAsLong()
+                + pipe.getTransmitterNetworkNN().getBuffer().amount();
         test.startSequence().thenExecuteAfter(18, () -> {
-            test.assertTrue(pump.fluidTank.isEmpty() && sink.fluidTank.isEmpty(), "Преждевременная добыча воды");
+            test.assertValueEqual(pump.operatingTicks, 18, "Тик перед добычей");
+            test.assertValueEqual(total.getAsLong(), 0L, "Преждевременная добыча воды");
+            test.assertTrue(test.getBlockState(A.below()).getFluidState().isSource(), "Исчез источник до добычи");
+        }).thenExecuteAfter(1, () -> {
+            test.assertValueEqual(pump.operatingTicks, 0, "Окончание цикла на 19-м тике");
+            test.assertValueEqual(total.getAsLong(), 1_000L, "Добыча ровно на 19-м тике");
+            var source = test.getBlockState(A.below());
+            test.assertTrue(renewable ? source.getFluidState().isSource() : source.isAir(), "Состояние источника после добычи");
         }).thenWaitUntil(() -> {
-            test.assertValueEqual(1_000L, sink.fluidTank.amountAsLong(), "Ведро из насоса");
+            test.assertValueEqual(sink.fluidTank.amountAsLong(), 1_000L, "Ведро из насоса");
+            test.assertValueEqual(total.getAsLong(), 1_000L, "Остаток в сети после доставки");
             test.assertTrue(pump.fluidTank.isEmpty() && pump.energyContainer().isEmpty(), "Остаток в насосе");
         }).thenSucceed();
     }
