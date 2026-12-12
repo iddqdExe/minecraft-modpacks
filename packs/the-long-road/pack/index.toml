@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/Mekanism/machine-storage.toml"
+hash = "ad04d46aaf7da0e30ec9f6b7205bee32812176781f6035916a5b0a1979ad022e"
+
+[[files]]
 file = "config/baunilla/primity.json5"
 hash = "4705e53fb5f990aa60f4a1570132b997e577ad259ceb8a555d93a0b3a06f3113"
 
