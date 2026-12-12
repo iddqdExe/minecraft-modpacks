@@ -94,20 +94,19 @@ public final class IslandEquipment {
 				case LEGS -> 6;
 				default -> 3;
 			};
+			// Например, у поножей эха два вклада (7 и 0,5). Цель задаём один раз на всю вещь.
+			var own = new Protection();
 			stack.forEachModifier(slot, (attribute, modifier) -> {
 				if (modifier.operation() != ADD_VALUE || modifier.amount() <= 0) return;
-				if (attribute.equals(Attributes.ARMOR)) {
-					double points = modifier.amount();
-					if (echo || exo) points = base + 0.25;
-					if (stellar && !isles) points = base + 0.75;
-					armor += (isles ? points * 0.75 : points) - modifier.amount();
-				}
-				if (attribute.equals(Attributes.ARMOR_TOUGHNESS)) {
-					if (isles) toughness -= modifier.amount() * 0.50;
-					else if (stellar) toughness += 4 - modifier.amount();
-				}
+				if (attribute.equals(Attributes.ARMOR)) own.armor += modifier.amount();
+				if (attribute.equals(Attributes.ARMOR_TOUGHNESS)) own.toughness += modifier.amount();
 			});
-			if (exo) toughness += isles ? 1.5 : 3;
+			double points = own.armor;
+			if (echo || exo) points = base + 0.25;
+			if (stellar && !isles) points = base + 0.75;
+			double hardness = exo ? 3 : stellar && !isles ? 4 : own.toughness;
+			armor += (isles ? points * 0.75 : points) - own.armor;
+			toughness += (isles ? hardness * 0.50 : hardness) - own.toughness;
 		}
 	}
 

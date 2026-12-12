@@ -234,6 +234,16 @@ public class SliderGameTests {
 			user.setItemSlot(EquipmentSlot.CHEST, chest);
 			user.doTick();
 			h.assertValueEqual(user.getAttributeValue(Attributes.ARMOR), 8.75, "Одна часть Champion");
+			var split = chest.copy();
+			split.set(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS,
+					chest.get(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS).withModifierAdded(
+							Attributes.ARMOR, new net.minecraft.world.entity.ai.attributes.AttributeModifier(
+									Identifier.parse("sbs_core:extra_half"), 0.5,
+									net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),
+							net.minecraft.world.entity.EquipmentSlotGroup.CHEST));
+			user.setItemSlot(EquipmentSlot.CHEST, split);
+			user.doTick();
+			h.assertValueEqual(user.getAttributeValue(Attributes.ARMOR), 8.75, "Второй модификатор той же вещи");
 			user.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
 			user.doTick();
 			h.assertValueEqual(user.getArmorValue(), 0, "После снятия нет бонуса");

@@ -69,7 +69,7 @@ public final class CombatGear {
 			return Math.min(0, limit - attack[0]);
 		}
 		return switch (stellarId(hand)) {
-			case "shulker_sword" -> 2.5;
+			case "shulker_sword" -> 2.25;
 			case "shulker_axe", "shulker_spear" -> 2;
 			case "dragonblade", "prismember", "stellar_striker" -> 3;
 			case "tamaris" -> 3.5;
