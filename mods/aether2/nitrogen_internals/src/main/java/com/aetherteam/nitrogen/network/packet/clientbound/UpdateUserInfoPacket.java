@@ -1,0 +1,31 @@
+package com.aetherteam.nitrogen.network.packet.clientbound;
+
+import com.aetherteam.nitrogen.Nitrogen;
+import com.aetherteam.nitrogen.api.users.User;
+import com.aetherteam.nitrogen.api.users.UserData;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+
+/**
+ * Updates the {@link User} on the client.
+ */
+public record UpdateUserInfoPacket(User user) implements CustomPacketPayload {
+    public static final Type<UpdateUserInfoPacket> TYPE = new Type<>(Identifier.fromNamespaceAndPath(Nitrogen.MODID, "update_user_info"));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, UpdateUserInfoPacket> STREAM_CODEC = StreamCodec.composite(User.STREAM_CODEC, UpdateUserInfoPacket::user, UpdateUserInfoPacket::new);
+
+    @Override
+    public Type<UpdateUserInfoPacket> type() {
+        return TYPE;
+    }
+
+    public static void execute(UpdateUserInfoPacket payload, IPayloadContext context) {
+        if (Minecraft.getInstance().player != null && Minecraft.getInstance().level != null) {
+            UserData.Client.setClientUser(payload.user());
+        }
+    }
+}
