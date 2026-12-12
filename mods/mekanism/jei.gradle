@@ -1,0 +1,85 @@
+// Плагин Mekanism компилируется с API. Сам JEI не входит в runtime ядра и в jar.
+sourceSets.main.java.srcDir 'src/jei/java'
+sourceSets.main.resources.srcDir 'src/jei/resources'
+
+// Проверка готового jar в обычном наборе без JEI.
+tasks.named('test') {
+    def core = tasks.named('jar', Jar).flatMap { it.archiveFile }
+    inputs.file(core)
+    systemProperty 'mekanism.jei.jar', core.get().asFile
+}
+
+// Только для явных проверок с JEI. Файлы The Long Road, без изменения pack и runtime ядра.
+if (providers.gradleProperty('jeiGameTest').isPresent()) {
+    if (['screenGameTest', 'generatorsClientTest', 'generators'].any { providers.gradleProperty(it).isPresent() }) {
+        throw new GradleException('Клиент JEI запускается отдельно')
+    }
+    def fixtures = [
+        'jei.jar': ['u6dRKJwZ/versions/E9rh5OqA/jei-26.3-fabric-31.25.0.136.jar',
+                    'b0efb9f2d484c8f125c228428e1bcbc59de27d337494c193eb2efadfdeba545a2a9045abe56c78fe5aab20ad2b586a438b96cca521d5fc6bae4481922316aba2'],
+        'mezz_config.jar': ['7tEfOcA7/versions/OHxIqd3B/mezz_config-26.3-fabric-0.7.3.jar',
+                    '8438dcb7cd94af54b6ff20fb68da0157e8e8eae860a2d38e11fcd96a2ffa61af722f219af00bb78c53520ced919499b11698f40c915c7b09ff45f6d207695f96']
+    ]
+    def dir = layout.buildDirectory.dir('jei-libs')
+    def mods = files(fixtures.keySet().collect { dir.get().file(it) })
+    def offline = gradle.startParameter.offline
+    def prepare = tasks.register('prepareJeiTestMods') {
+        inputs.property('artifacts', fixtures)
+        doLast {
+            fixtures.each { name, spec ->
+                def target = dir.get().file(name).asFile
+                def sha = { bytes -> java.security.MessageDigest.getInstance('SHA-512').digest(bytes).encodeHex().toString() }
+                if (!target.isFile() || sha(target.bytes) != spec[1]) {
+                    if (offline) throw new GradleException("Нет проверенного файла ${name} для JEI")
+                    byte[] bytes = new URI("https://cdn.modrinth.com/data/${spec[0]}").toURL().getBytes(connectTimeout: 20000, readTimeout: 90000)
+                    if (sha(bytes) != spec[1]) throw new GradleException("Не совпадает хеш ${name}")
+                    target.parentFile.mkdirs()
+                    target.bytes = bytes
+                }
+            }
+        }
+    }
+    sourceSets {
+        jeiGameTest {
+            compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        }
+    }
+    tasks.named('compileJeiGameTestJava') {
+        source file('src/screenGameTest/java/mekanism/port/tests/LateRecipe.java')
+    }
+    def testMod = tasks.register('jeiGameTestJar', Jar) {
+        destinationDirectory = layout.buildDirectory.dir('client-fixtures')
+        archiveBaseName = 'mekanism-jei-test'
+        from sourceSets.jeiGameTest.output
+    }
+    loom.runs.named('client') { runDir 'build/gametest/jei' }
+    tasks.named('runClient') {
+        dependsOn prepare
+        classpath files(testMod, mods)
+        args '--width', '1160', '--height', '720'
+        systemProperty 'fabric.client.gametest', 'true'
+        systemProperty 'fabric.client.gametest.modid', 'mekanism_jei_test'
+        systemProperty 'fabric.client.gametest.testModResourcesPath', file('src/jeiGameTest/resources').absolutePath
+        doFirst {
+            def head = providers.exec { commandLine 'git', 'rev-parse', 'HEAD' }.standardOutput.asText.get().trim()
+            def dirty = !providers.exec { commandLine 'git', 'status', '--porcelain' }.standardOutput.asText.get().trim().isEmpty()
+            logger.lifecycle("JEI runClient HEAD=${head} dirty=${dirty}")
+            def root = layout.buildDirectory.dir('gametest/jei').get().asFile
+            root.mkdirs()
+            new File(root, 'eula.txt').text = 'eula=true\n'
+        }
+    }
+    tasks.register('jeiCodecTest', Test) {
+        group = 'verification'
+        dependsOn prepare, 'testClasses'
+        useJUnitPlatform()
+        testClassesDirs = sourceSets.test.output.classesDirs
+        classpath = sourceSets.test.runtimeClasspath + mods
+        include 'mekanism/recipe/**'
+    }
+    // Тот же выделенный сервер и неизменённые проверки ядра с JEI на стороне сервера.
+    tasks.named('runGameTest') {
+        dependsOn prepare
+        classpath mods
+    }
+}

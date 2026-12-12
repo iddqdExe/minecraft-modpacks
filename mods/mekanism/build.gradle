@@ -131,6 +131,8 @@ def verifyJar = tasks.register('verifyInfuserJar') {
             def row = line.split('\\t')
             row[5] == '-' ? [:] : [(row[5]): row[2]]
         }
+        hashes['META-INF/services/mekanism.api.integration.jei.IMekanismJEIHelper'] =
+                'a24af9afadb99424075e8ebc9f98fe904571e2e372bd18c947781131130d20ab'
         fileTree(fabricModelsDir).visit { entry ->
             if (!entry.directory) hashes[entry.path] = MessageDigest.getInstance('SHA-256').digest(entry.file.bytes).encodeHex().toString()
         }
@@ -315,6 +317,7 @@ if (checkData) {
     sourceSets.gametest.resources.setSrcDirs(['src/dataCheck/resources'])
 }
 apply from: 'generators/generators.gradle'
+apply from: 'jei.gradle'
 if (generatorsSuite != null && (!generatorsTests.containsKey(generatorsSuite) || checkUpstream || checkWorldgen || checkLine || checkData || checkpoint != null)) {
     throw new GradleException("Выберите отдельный прогон -PgeneratorsGameTest из ${generatorsTests.keySet()}")
 }

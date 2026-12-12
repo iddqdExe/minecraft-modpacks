@@ -34,6 +34,8 @@
   ],
   "client": [
     "MouseHandlerMixin",
+    "RecipeViewerScreenMixin",
+    "RecipeViewerRecipesMixin",
     "TextureAtlasMixin",
     "SoundEngineMixin",
     "MekanismClientUseMixin"
