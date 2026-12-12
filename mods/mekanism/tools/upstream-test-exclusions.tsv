@@ -1,0 +1,8 @@
+source	method	reason
+test/java/mekanism/api/TagMatchesTest.java	testBabyBoggedBlacklist	Проверяет BabyType из модуля Additions, вне импорта ядра.
+test/java/mekanism/api/TagMatchesTest.java	testBabyCreeperBlacklist	Проверяет BabyType из модуля Additions, вне импорта ядра.
+test/java/mekanism/api/TagMatchesTest.java	testBabyEndermanBlacklist	Проверяет BabyType из модуля Additions, вне импорта ядра.
+test/java/mekanism/api/TagMatchesTest.java	testBabyParchedBlacklist	Проверяет BabyType из модуля Additions, вне импорта ядра.
+test/java/mekanism/api/TagMatchesTest.java	testBabySkeletonBlacklist	Проверяет BabyType из модуля Additions, вне импорта ядра.
+test/java/mekanism/api/TagMatchesTest.java	testBabyStrayBlacklist	Проверяет BabyType из модуля Additions, вне импорта ядра.
+test/java/mekanism/api/TagMatchesTest.java	testBabyWitherSkeletonBlacklist	Проверяет BabyType из модуля Additions, вне импорта ядра.

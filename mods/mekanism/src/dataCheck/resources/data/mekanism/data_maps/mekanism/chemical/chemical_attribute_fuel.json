@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": {
+    "mekanism:hydrogen": {"maxBurnPerTick": 1, "energy": 1},
+    "mekanism:ethene": "deliberately_invalid"
+  }
+}

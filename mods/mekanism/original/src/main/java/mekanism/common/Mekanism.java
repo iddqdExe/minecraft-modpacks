@@ -1,0 +1,419 @@
+package mekanism.common;
+
+import com.mojang.authlib.GameProfile;
+import com.mojang.logging.LogUtils;
+import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+import java.util.UUID;
+import mekanism.api.MekanismAPI;
+import mekanism.api.MekanismRegistries;
+import mekanism.api.chemical.ChemicalResource;
+import mekanism.api.datamaps.IMekanismDataMapTypes;
+import mekanism.api.datamaps.chemical.attribute.ChemicalAttributeTypeRegistrationEvent;
+import mekanism.api.upgrade.Upgrade;
+import mekanism.common.advancements.MekanismCriteriaTriggers;
+import mekanism.common.base.IModModule;
+import mekanism.common.base.KeySync;
+import mekanism.common.base.MekFakePlayer;
+import mekanism.common.base.MekanismPermissions;
+import mekanism.common.base.PlayerState;
+import mekanism.common.base.TagCache;
+import mekanism.common.base.holiday.HolidayManager;
+import mekanism.common.capabilities.Capabilities;
+import mekanism.common.command.CommandMek;
+import mekanism.common.command.builders.BuildCommand;
+import mekanism.common.command.builders.Builders.BoilerBuilder;
+import mekanism.common.command.builders.Builders.EvaporationBuilder;
+import mekanism.common.command.builders.Builders.MatrixBuilder;
+import mekanism.common.command.builders.Builders.SPSBuilder;
+import mekanism.common.command.builders.Builders.TankBuilder;
+import mekanism.common.config.MekanismConfig;
+import mekanism.common.content.boiler.BoilerMultiblockData;
+import mekanism.common.content.gear.MekaSuitDispenseBehavior;
+import mekanism.common.content.gear.ModuleDispenseBehavior;
+import mekanism.common.content.gear.ModuleHelper;
+import mekanism.common.content.network.ChemicalNetwork.ChemicalTransferEvent;
+import mekanism.common.content.network.EnergyNetwork.EnergyTransferEvent;
+import mekanism.common.content.network.FluidNetwork.FluidTransferEvent;
+import mekanism.common.content.qio.QIOGlobalItemLookup;
+import mekanism.common.content.transporter.PathfinderCache;
+import mekanism.common.content.transporter.TransporterManager;
+import mekanism.common.integration.MekanismHooks;
+import mekanism.common.item.block.ItemBlockFluidTank.FluidTankCauldronInteraction;
+import mekanism.common.item.block.ItemBlockFluidTank.FluidTankItemDispenseBehavior;
+import mekanism.common.item.interfaces.IHasConditionalAttributes;
+import mekanism.common.item.loot.MekanismLootFunctions;
+import mekanism.common.item.predicate.MekanismItemPredicates;
+import mekanism.common.lib.MekAnnotationScanner;
+import mekanism.common.lib.Version;
+import mekanism.common.lib.frequency.FrequencyControllerManager;
+import mekanism.common.lib.frequency.FrequencyTypes;
+import mekanism.common.lib.inventory.personalstorage.PersonalStorageManager;
+import mekanism.common.lib.multiblock.MekanismMultiblocks;
+import mekanism.common.lib.radiation.PlayerExposure;
+import mekanism.common.lib.radiation.RadiationManager;
+import mekanism.common.lib.transmitter.TransmitterNetworkRegistry;
+import mekanism.common.network.PacketHandler;
+import mekanism.common.network.PacketUtils;
+import mekanism.common.network.to_client.transmitter.PacketChemicalNetworkContents;
+import mekanism.common.network.to_client.transmitter.PacketFluidNetworkContents;
+import mekanism.common.network.to_client.transmitter.PacketNetworkScale;
+import mekanism.common.recipe.MekanismRecipeType;
+import mekanism.common.recipe.condition.MekanismRecipeConditions;
+import mekanism.common.registries.MekanismAttachmentTypes;
+import mekanism.common.registries.MekanismBlocks;
+import mekanism.common.registries.MekanismChemicalIngredientTypes;
+import mekanism.common.registries.MekanismChemicals;
+import mekanism.common.registries.MekanismContainerTypes;
+import mekanism.common.registries.MekanismCreativeTabs;
+import mekanism.common.registries.MekanismDataComponentPredicates;
+import mekanism.common.registries.MekanismDataComponents;
+import mekanism.common.registries.MekanismDataMapTypes;
+import mekanism.common.registries.MekanismDataSerializers;
+import mekanism.common.registries.MekanismEntityTypes;
+import mekanism.common.registries.MekanismFeatureTypes;
+import mekanism.common.registries.MekanismFluids;
+import mekanism.common.registries.MekanismGameEvents;
+import mekanism.common.registries.MekanismHeightProviderTypes;
+import mekanism.common.registries.MekanismIntProviderTypes;
+import mekanism.common.registries.MekanismItems;
+import mekanism.common.registries.MekanismModules;
+import mekanism.common.registries.MekanismParticleTypes;
+import mekanism.common.registries.MekanismPlacementModifiers;
+import mekanism.common.registries.MekanismRecipeBookCategories;
+import mekanism.common.registries.MekanismRecipeDisplays;
+import mekanism.common.registries.MekanismRecipeSerializersInternal;
+import mekanism.common.registries.MekanismRobitSkins;
+import mekanism.common.registries.MekanismSlotDisplayTypes;
+import mekanism.common.registries.MekanismSounds;
+import mekanism.common.registries.MekanismTicketTypes;
+import mekanism.common.registries.MekanismTileEntityTypes;
+import mekanism.common.tags.MekanismTags;
+import mekanism.common.tile.component.TileComponentChunkLoader;
+import mekanism.common.tile.machine.TileEntityOredictionificator.ODConfigValueInvalidationListener;
+import mekanism.common.world.GenHandler;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.dispenser.DispenseItemBehavior;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.DispenserBlock;
+import mekanism.port.bus.api.EventPriority;
+import mekanism.port.bus.api.IEventBus;
+import mekanism.port.fml.ModContainer;
+import mekanism.port.fml.common.Mod;
+import mekanism.port.fml.event.config.ModConfigEvent;
+import mekanism.port.fml.event.lifecycle.FMLCommonSetupEvent;
+import mekanism.port.fml.event.lifecycle.InterModEnqueueEvent;
+import mekanism.port.neo.capabilities.RegisterCapabilitiesEvent;
+import mekanism.port.neo.common.NeoForge;
+import mekanism.port.neo.common.NeoForgeMod;
+import mekanism.port.neo.common.world.chunk.RegisterTicketControllersEvent;
+import mekanism.port.neo.event.ItemAttributeModifierEvent;
+import mekanism.port.neo.event.RegisterCauldronInteractionEvent;
+import mekanism.port.neo.event.RegisterCommandsEvent;
+import mekanism.port.neo.event.TagsUpdatedEvent;
+import mekanism.port.neo.event.level.LevelEvent;
+import mekanism.port.neo.event.server.ServerStartedEvent;
+import mekanism.port.neo.event.server.ServerStoppedEvent;
+import mekanism.port.neo.registries.NewDatapackRegistryEvent;
+import mekanism.port.neo.registries.NewRegistryEvent;
+import mekanism.port.neo.registries.datamaps.DataMapsUpdatedEvent;
+import mekanism.port.neo.server.permission.events.PermissionGatherEvent;
+import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
+
+@Mod(Mekanism.MODID)
+public class Mekanism {
+
+    public static final String MODID = MekanismAPI.MEKANISM_MODID;
+    public static final String MOD_NAME = "Mekanism";
+    public static final String LOG_TAG = '[' + MOD_NAME + ']';
+    public static final PlayerState playerState = new PlayerState();
+    /// Mekanism Packet Pipeline
+    private final PacketHandler packetHandler;
+    /// Mekanism logger instance
+    public static final Logger logger = LogUtils.getLogger();
+
+    /// Mekanism mod instance
+    @Nullable
+    public static Mekanism instance;
+    /// Mekanism hooks instance
+    public static final MekanismHooks hooks = new MekanismHooks();
+    /// Mekanism version number
+    public final Version versionNumber;
+
+    /// List of Mekanism modules loaded
+    public static final List<IModModule> modulesLoaded = new ArrayList<>();
+    /// The server's world tick handler.
+    public static final CommonWorldTickHandler worldTickHandler = new CommonWorldTickHandler();
+    /// The GameProfile used by the dummy Mekanism player
+    public static final GameProfile gameProfile = new GameProfile(UUID.nameUUIDFromBytes("mekanism.common".getBytes(StandardCharsets.UTF_8)), LOG_TAG);
+    public static final KeySync keyMap = new KeySync();
+    public static final Set<GlobalPos> activeVibrators = new ObjectOpenHashSet<>();
+
+    @Nullable
+    private ReloadListener recipeCacheManager;
+
+    public Mekanism(ModContainer modContainer, IEventBus modEventBus) {
+        instance = this;
+        //Set our version number to match the neoforge.mods.toml file, which matches the one in our build.gradle
+        versionNumber = new Version(modContainer);
+        MekanismConfig.registerConfigs(modContainer);
+
+        NeoForgeMod.enableMilkFluid();
+        NeoForge.EVENT_BUS.addListener(EnergyTransferEvent.class, this::onEnergyTransferred);
+        NeoForge.EVENT_BUS.addListener(ChemicalTransferEvent.class, this::onChemicalTransferred);
+        NeoForge.EVENT_BUS.addListener(FluidTransferEvent.class, this::onLiquidTransferred);
+        NeoForge.EVENT_BUS.addListener(ItemAttributeModifierEvent.class, this::onModifyItemAttributes);
+        NeoForge.EVENT_BUS.addListener(LevelEvent.Load.class, this::onWorldLoad);
+        NeoForge.EVENT_BUS.addListener(LevelEvent.Unload.class, this::onWorldUnload);
+        NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, this::registerCommands);
+        NeoForge.EVENT_BUS.addListener(ServerStartedEvent.class, this::serverStarted);
+        NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, this::serverStopped);
+        ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resources, success) -> {
+            if (success) {
+                getRecipeCacheManager().onResourceManagerReload(resources);
+                IncompleteRecipeScanner.recipes(new mekanism.port.neo.event.OnDatapackSyncEvent(server.getPlayerList(), null));
+            }
+        });
+        NeoForge.EVENT_BUS.addListener(TagsUpdatedEvent.class, this::onTagsReload);
+        NeoForge.EVENT_BUS.addListener(DataMapsUpdatedEvent.class, this::onDataMapsUpdated);
+        NeoForge.EVENT_BUS.addListener(PermissionGatherEvent.Nodes.class, MekanismPermissions::registerPermissionNodes);
+        mekanism.port.ChemicalLifecycle.register();
+        NeoForge.EVENT_BUS.register(IncompleteRecipeScanner.class);
+        modEventBus.addListener(EventPriority.HIGH, RegisterCapabilitiesEvent.class, Capabilities::registerProxyableCapabilities);
+        modEventBus.addListener(RegisterCapabilitiesEvent.class, Capabilities::registerCapabilities);
+        modEventBus.addListener(RegisterCauldronInteractionEvent.Interaction.class, this::registerCauldronInteractions);
+        modEventBus.addListener(FMLCommonSetupEvent.class, this::commonSetup);
+        modEventBus.addListener(RegisterTicketControllersEvent.class, this::registerChunkTicketControllers);
+        modEventBus.addListener(ModConfigEvent.class, MekanismConfig::onConfigLoad);
+        modEventBus.addListener(InterModEnqueueEvent.class, hooks::sendIMCMessages);
+        addRegistrationListeners(modEventBus);
+        FrequencyTypes.init();
+        MekanismMultiblocks.register(modEventBus);
+        packetHandler = new PacketHandler(modEventBus, versionNumber);
+    }
+
+    public static synchronized void addModule(IModModule modModule) {
+        modulesLoaded.add(modModule);
+    }
+
+    public static PacketHandler packetHandler() {
+        return Objects.requireNonNull(instance).packetHandler;
+    }
+
+    private void addRegistrationListeners(IEventBus modEventBus) {
+        modEventBus.addListener(NewRegistryEvent.class, this::registerRegistries);
+        modEventBus.addListener(NewDatapackRegistryEvent.class, this::registerSimpleDPRegistries);
+        modEventBus.addListener(ChemicalAttributeTypeRegistrationEvent.class, this::registerChemicalAttributeTypes);
+
+        MekanismItems.ITEMS.register(modEventBus);
+        MekanismBlocks.BLOCKS.register(modEventBus);
+        MekanismFluids.FLUIDS.register(modEventBus);
+        MekanismAttachmentTypes.ATTACHMENT_TYPES.register(modEventBus);
+        MekanismContainerTypes.CONTAINER_TYPES.register(modEventBus);
+        MekanismCreativeTabs.CREATIVE_TABS.register(modEventBus);
+        MekanismCriteriaTriggers.CRITERIA_TRIGGERS.register(modEventBus);
+        MekanismDataComponents.register(modEventBus);
+        MekanismDataComponentPredicates.DATA_COMPONENT_PREDICATE_TYPES.register(modEventBus);
+        MekanismEntityTypes.ENTITY_TYPES.register(modEventBus);
+        MekanismTileEntityTypes.TILE_ENTITY_TYPES.register(modEventBus);
+        MekanismGameEvents.GAME_EVENTS.register(modEventBus);
+        MekanismSounds.SOUND_EVENTS.register(modEventBus);
+        MekanismParticleTypes.PARTICLE_TYPES.register(modEventBus);
+        MekanismHeightProviderTypes.HEIGHT_PROVIDER_TYPES.register(modEventBus);
+        MekanismIntProviderTypes.INT_PROVIDER_TYPES.register(modEventBus);
+        MekanismPlacementModifiers.PLACEMENT_MODIFIERS.register(modEventBus);
+        MekanismFeatureTypes.FEATURE_TYPES.register(modEventBus);
+        MekanismRecipeType.RECIPE_TYPES.register(modEventBus);
+        MekanismRecipeSerializersInternal.RECIPE_SERIALIZERS.register(modEventBus);
+        MekanismRecipeDisplays.RECIPE_DISPLAY_TYPE.register(modEventBus);
+        MekanismDataSerializers.DATA_SERIALIZERS.register(modEventBus);
+        MekanismLootFunctions.REGISTER.register(modEventBus);
+        MekanismChemicals.createAndRegisterDatapack(modEventBus);
+        MekanismChemicalIngredientTypes.INGREDIENT_TYPES.register(modEventBus);
+        MekanismRobitSkins.createAndRegisterDatapack(modEventBus);
+        MekanismModules.MODULES.register(modEventBus);
+        MekanismRecipeConditions.register();
+        MekanismItemPredicates.PREDICATES.register(modEventBus);
+        MekanismDataMapTypes.REGISTER.register(modEventBus);
+        MekanismRecipeBookCategories.RECIPE_BOOK_CATEGORIES.register(modEventBus);
+        MekanismSlotDisplayTypes.SLOT_DISPLAY_TYPES.register(modEventBus);
+        MekanismTicketTypes.TICKET_TYPES.register(modEventBus);
+    }
+
+    private void registerSimpleDPRegistries(NewDatapackRegistryEvent event) {
+        event.worldRegistry(MekanismRegistries.Keys.UPGRADES, Upgrade.DIRECT_CODEC, Upgrade.DIRECT_CODEC);
+    }
+
+    private void registerRegistries(NewRegistryEvent event) {
+        event.register(MekanismRegistries.CHEMICAL_SERIALIZERS);
+        event.register(MekanismRegistries.CHEMICAL_INGREDIENT_TYPES);
+        event.register(MekanismRegistries.MODULES);
+        event.register(MekanismRegistries.ROBIT_SKIN_SERIALIZERS);
+    }
+
+    private void registerChemicalAttributeTypes(ChemicalAttributeTypeRegistrationEvent event) {
+        event.register(IMekanismDataMapTypes.INSTANCE.chemicalRadioactivity());
+        event.register(IMekanismDataMapTypes.INSTANCE.chemicalFuel());
+        event.register(IMekanismDataMapTypes.INSTANCE.cooledChemicalCoolant());
+        event.register(IMekanismDataMapTypes.INSTANCE.heatedChemicalCoolant());
+    }
+
+    public static Identifier rl(String path) {
+        return Identifier.fromNamespaceAndPath(MODID, path);
+    }
+
+    private void setRecipeCacheManager(ReloadListener manager) {
+        if (recipeCacheManager == null) {
+            recipeCacheManager = manager;
+        } else {
+            logger.warn("Recipe cache manager has already been set.");
+        }
+    }
+
+    private ReloadListener getRecipeCacheManager() {
+        return Objects.requireNonNull(recipeCacheManager, "Recipe cache manager not set.");
+    }
+
+    private void onTagsReload(TagsUpdatedEvent event) {
+        TagCache.resetTagCaches();
+    }
+
+    private void onDataMapsUpdated(DataMapsUpdatedEvent event) {
+        ModuleHelper.get().processDataMaps(event);
+        //TODO: Re-evaluate the performance impact of looking up the data map values for elements from the holders themselves rather than caching the values somewhere
+    }
+
+    private void registerCommands(RegisterCommandsEvent event) {
+        BuildCommand.register("boiler", MekanismLang.BOILER, new BoilerBuilder());
+        BuildCommand.register("matrix", MekanismLang.MATRIX, new MatrixBuilder());
+        BuildCommand.register("tank", MekanismLang.DYNAMIC_TANK, new TankBuilder());
+        BuildCommand.register("evaporation", MekanismLang.EVAPORATION_PLANT, new EvaporationBuilder());
+        BuildCommand.register("sps", MekanismLang.SPS, new SPSBuilder());
+        event.getDispatcher().register(CommandMek.register(event.getBuildContext()));
+    }
+
+    private void serverStarted(ServerStartedEvent event) {
+        QIOGlobalItemLookup.serverLoad(event.getServer());
+        FrequencyControllerManager.serverLoad(event.getServer());
+    }
+
+    private void serverStopped(ServerStoppedEvent event) {
+        //Clear all cache data, wait until server stopper though so that we make sure saving can use any data it needs
+        playerState.clear(false);
+        activeVibrators.clear();
+        BoilerMultiblockData.hotMap.clear();
+
+        //Reset consistent managers
+        MekanismRecipeType.clearCache();
+        QIOGlobalItemLookup.reset();
+        PlayerExposure.clear();
+        FrequencyControllerManager.reset();
+        TransporterManager.reset();
+        PathfinderCache.reset();
+        TransmitterNetworkRegistry.reset();
+        GenHandler.reset();
+        PersonalStorageManager.reset();
+    }
+
+    private void commonSetup(FMLCommonSetupEvent event) {
+        //Initialization notification
+        logger.info("Version {} initializing...", versionNumber);
+        hooks.hookCommonSetup();
+        setRecipeCacheManager(new ReloadListener());
+        HolidayManager.init();
+
+        event.enqueueWork(() -> {
+            //Collect annotation scan data
+            MekAnnotationScanner.collectScanData();
+            //Register dispenser behaviors
+            MekanismFluids.FLUIDS.registerBucketDispenserBehavior();
+            DispenserBlock.registerBehavior(MekanismBlocks.BASIC_FLUID_TANK.asItem(), FluidTankItemDispenseBehavior.INSTANCE);
+            DispenserBlock.registerBehavior(MekanismBlocks.ADVANCED_FLUID_TANK.asItem(), FluidTankItemDispenseBehavior.INSTANCE);
+            DispenserBlock.registerBehavior(MekanismBlocks.ELITE_FLUID_TANK.asItem(), FluidTankItemDispenseBehavior.INSTANCE);
+            DispenserBlock.registerBehavior(MekanismBlocks.ULTIMATE_FLUID_TANK.asItem(), FluidTankItemDispenseBehavior.INSTANCE);
+            DispenserBlock.registerBehavior(MekanismBlocks.CREATIVE_FLUID_TANK.asItem(), FluidTankItemDispenseBehavior.INSTANCE);
+
+            registerDispenseBehavior(new ModuleDispenseBehavior(), MekanismItems.MEKA_TOOL);
+            registerDispenseBehavior(new MekaSuitDispenseBehavior(), MekanismItems.MEKASUIT_HELMET, MekanismItems.MEKASUIT_BODYARMOR, MekanismItems.MEKASUIT_PANTS,
+                  MekanismItems.MEKASUIT_BOOTS);
+        });
+
+        //Register player tracker
+        NeoForge.EVENT_BUS.register(new CommonPlayerTracker());
+        NeoForge.EVENT_BUS.register(new CommonPlayerTickHandler());
+        NeoForge.EVENT_BUS.register(worldTickHandler);
+
+        NeoForge.EVENT_BUS.register(RadiationManager.get());
+
+        //Fire chemical attribute type register event
+        ((MekanismDataMapTypes) IMekanismDataMapTypes.INSTANCE).collectAttributeTypes();
+
+        //Fake player info
+        logger.info("Fake player readout: UUID = {}, name = {}", gameProfile.id(), gameProfile.name());
+        logger.info("Mod loaded.");
+    }
+
+    @SafeVarargs
+    private static void registerDispenseBehavior(DispenseItemBehavior behavior, Holder<Item>... items) {
+        for (Holder<Item> item : items) {
+            DispenserBlock.registerBehavior(item.value(), behavior);
+        }
+    }
+
+    private void registerCauldronInteractions(RegisterCauldronInteractionEvent.Interaction event) {
+        event.registerToAll(MekanismTags.BlockItems.FLUID_TANKS.item(), FluidTankCauldronInteraction.INSTANCE);
+    }
+
+    private void registerChunkTicketControllers(RegisterTicketControllersEvent event) {
+        event.register(TileComponentChunkLoader.TICKET_CONTROLLER);
+    }
+
+    private void onEnergyTransferred(EnergyTransferEvent event) {
+        PacketUtils.sendToAllTracking(event.network, new PacketNetworkScale(event.network));
+    }
+
+    private void onChemicalTransferred(ChemicalTransferEvent event) {
+        UUID networkID = event.network.getUUID();
+        PacketUtils.log("Sending type '{}' update message for chemical network with id {}", event.transferType.typeHolder().getRegisteredName(), networkID);
+        PacketUtils.sendToAllTracking(event.network, new PacketNetworkScale(event.network), new PacketChemicalNetworkContents(networkID, event.transferType));
+    }
+
+    private void onLiquidTransferred(FluidTransferEvent event) {
+        UUID networkID = event.network.getUUID();
+        PacketUtils.log("Sending type '{}' update message for fluid network with id {}", event.fluidType.typeHolder().getRegisteredName(), networkID);
+        PacketUtils.sendToAllTracking(event.network, new PacketNetworkScale(event.network), new PacketFluidNetworkContents(networkID, event.fluidType));
+    }
+
+    private void onModifyItemAttributes(ItemAttributeModifierEvent event) {
+        if (event.getItemStack().getItem() instanceof IHasConditionalAttributes item) {
+            item.adjustAttributes(event);
+        }
+    }
+
+    private void onWorldLoad(LevelEvent.Load event) {
+        playerState.init(event.getLevel());
+    }
+
+    private void onWorldUnload(LevelEvent.Unload event) {
+        // Make sure the global fake player drops its reference to the World
+        // when the server shuts down
+        if (event.getLevel() instanceof ServerLevel level) {
+            MekFakePlayer.releaseInstance(level);
+        }
+        if (event.getLevel() instanceof Level level && MekanismConfig.general.validOredictionificatorFilters.hasInvalidationListeners()) {
+            //Remove any invalidation listeners that loaded oredictionificators might have added if the OD was in the given level
+            MekanismConfig.general.validOredictionificatorFilters.removeInvalidationListenersMatching(level, (listener, world) ->
+                  listener instanceof ODConfigValueInvalidationListener odListener && odListener.isIn(world));
+        }
+    }
+}

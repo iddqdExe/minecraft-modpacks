@@ -1,0 +1,44 @@
+{
+    "schemaVersion": 1,
+    "id": "mekanismgenerators",
+    "version": "${version}",
+    "name": "Mekanism: Generators Fabric",
+    "description": "Неофициальный порт Mekanism Generators 10.8.0 alpha на Fabric 26.3. В разработке.",
+    "environment": "*",
+    "authors": [
+        "Aidan C. Brady",
+        "Thommy101",
+        "Thiakil",
+        "pupnewfster",
+        "dizzyd"
+    ],
+    "contributors": [
+        "unpairedbracket",
+        "CyanideX",
+        "Ridanisaurus",
+        "Cheapshot",
+        "Archadia",
+        "iddqdExe (Fabric)"
+    ],
+    "license": "MIT",
+    "contact": {
+        "homepage": "https://github.com/mekanism/Mekanism",
+        "sources": "https://github.com/iddqdExe/minecraft-modpacks"
+    },
+    "entrypoints": {
+        "client": ["mekanism.generators.client.GeneratorsClientRegistration"],
+        "mekanism:module": [
+            "mekanism.port.generators.GeneratorsFabric"
+        ]
+    },
+    "mixins": ["mekanismgenerators.mixins.json"],
+    "depends": {
+        "fabricloader": ">=0.20.1",
+        "minecraft": "~26.3",
+        "java": ">=25",
+        "fabric-api": ">=0.169.0",
+        "team_reborn_energy": ">=5.0.0",
+        "forgeconfigapiport": ">=26.3.1",
+        "mekanism": "=${version}"
+    }
+}

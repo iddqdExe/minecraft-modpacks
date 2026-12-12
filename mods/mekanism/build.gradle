@@ -1,0 +1,336 @@
+import java.security.MessageDigest
+import java.util.jar.JarFile
+
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = 'mekanism'
+base { archivesName = 'mekanism-fabric' }
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = 'https://maven.blamejared.com/' } }
+        filter { includeGroup 'mezz.jei' }
+    }
+    exclusiveContent {
+        forRepository { maven { url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/' } }
+        filter { includeGroup 'fuzs.forgeconfigapiport' }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    include(api("teamreborn:energy:${energy_version}")) { transitive = false }
+    implementation("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${config_version}") {
+        exclude group: 'net.fabricmc.fabric-api'
+    }
+    testImplementation "org.ow2.asm:asm-analysis:9.10.1"
+    testImplementation "net.fabricmc:fabric-loader-junit:${loader_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-fabric-api:31.25.0.136"
+}
+
+loom { accessWidenerPath = file('src/port/resources/mekanism.classtweaker') }
+
+// Промежуточная проверка API без классов от прежней реализации и без исходников ядра.
+tasks.register('compileMekanismApi', JavaCompile) {
+    group = 'verification'
+    source fileTree('original/src/api/java') {
+        exclude 'mekanism/api/integration/emi/**'
+    }
+    source fileTree('src/port/java') { exclude 'mekanism/port/mixin/**', 'mekanism/port/core/**' }
+    classpath = sourceSets.main.compileClasspath
+    destinationDirectory = layout.buildDirectory.dir('classes/mekanismApi')
+    options.compilerArgs += ['-Xmaxerrs', '3000']
+}
+
+// В сборке только ядро, API и адаптеры Fabric. Запрет классов прототипа проверяет verifyInfuserJar.
+sourceSets.main.java.setSrcDirs(['original/src/api/java', 'original/src/main/java', 'src/port/java'])
+sourceSets.main.java.exclude 'mekanism/api/integration/emi/**', 'mekanism/common/registries/MekanismDatapackRegistries.java'
+sourceSets.main.java.exclude file('tools/client-exclusions.txt').readLines('UTF-8')
+sourceSets.main.resources.setSrcDirs(['src/port/resources'])
+tasks.named('compileJava') { options.compilerArgs += ['-Xmaxerrs', '6000'] }
+
+def apiClasses = tasks.named('compileMekanismApi', JavaCompile).flatMap { it.destinationDirectory }
+def portTests = tasks.register('compilePortTest', JavaCompile) {
+    source 'src/portTest/java', file('src/test/java/mekanism/TestBootstrap.java')
+    classpath = files(apiClasses, configurations.testCompileClasspath)
+    destinationDirectory = layout.buildDirectory.dir('classes/portTest')
+}
+tasks.register('portTest', Test) {
+    group = 'verification'
+    useJUnitPlatform()
+    testClassesDirs = files(portTests.flatMap { it.destinationDirectory })
+    classpath = files(testClassesDirs, apiClasses, configurations.testRuntimeClasspath)
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+    withSourcesJar()
+}
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+def fabricData = layout.buildDirectory.dir('converted-data')
+def convertData = tasks.register('convertMekanismData', Exec) {
+    inputs.file('tools/convert-data.mjs')
+    inputs.file('tools/lang/ru_ru.json')
+    inputs.file('original/src/main/resources/assets/mekanism/lang/ru_ru.json')
+    inputs.dir('original/src/datagen/generated/mekanism/data')
+    outputs.dir(fabricData)
+    commandLine 'node', 'tools/convert-data.mjs', '--reference', 'original', '--output', fabricData.get().asFile
+}
+tasks.register('verifyMekanismData', Exec) {
+    dependsOn convertData
+    group = 'verification'
+    commandLine 'node', 'tools/verify-upstream.mjs', '--converted', fabricData.get().asFile
+}
+apply from: 'tools/client-models.gradle'
+processResources {
+    dependsOn convertData
+    from(fabricData)
+    from('original/src/main/resources') {
+        include 'assets/**', 'META-INF/services/**'
+        exclude 'assets/mekanism/lang/ru_ru.json'
+        exclude fabricModelPaths
+    }
+    from('original/src/datagen/generated/mekanism') {
+        include 'assets/**'
+        exclude fabricModelPaths
+    }
+    from tasks.named('convertClientModels')
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand(version: project.version) }
+}
+tasks.withType(Jar).configureEach {
+    from('original/LICENSE') { rename { 'LICENSE_mekanism' } }
+    from('LICENSE') { rename { 'LICENSE_mekanism_fabric' } }
+    from('original/README.md') { rename { 'CREDITS_mekanism.md' } }
+    from('tools/REVISION') { rename { 'UPSTREAM_mekanism' } }
+}
+test { useJUnitPlatform() }
+
+def artifact = tasks.named('jar', Jar).flatMap { it.archiveFile }
+def inventory = layout.projectDirectory.file('tools/resources.tsv')
+def verifyJar = tasks.register('verifyInfuserJar') {
+    group = 'verification'
+    inputs.file(artifact)
+    inputs.file(inventory)
+    inputs.file('tools/client-links.tsv')
+    inputs.dir(fabricModelsDir)
+    doLast {
+        // В оригинале есть общие классы с клиентскими ветками. Зафиксированы только их текущие связи.
+        def allowed = file('tools/client-links.tsv').readLines('UTF-8').drop(1) as Set
+        def clientMixins = new groovy.json.JsonSlurper().parse(file('src/port/resources/mekanism.mixins.json')).client
+                .collect { "mekanism/port/mixin/${it}.class".toString() } as Set
+        def hashes = inventory.asFile.readLines('UTF-8').drop(1).collectEntries { line ->
+            def row = line.split('\\t')
+            row[5] == '-' ? [:] : [(row[5]): row[2]]
+        }
+        fileTree(fabricModelsDir).visit { entry ->
+            if (!entry.directory) hashes[entry.path] = MessageDigest.getInstance('SHA-256').digest(entry.file.bytes).encodeHex().toString()
+        }
+        def required = ['META-INF/MANIFEST.MF', 'fabric.mod.json', 'LICENSE_mekanism', 'CREDITS_mekanism.md',
+                        'UPSTREAM_mekanism', "META-INF/jars/energy-${energy_version}.jar".toString(),
+                        'LICENSE_mekanism_fabric', 'mekanism.classtweaker', 'mekanism.mixins.json',
+                        'mekanism/port/core/MekanismFabric.class', 'mekanism/common/Mekanism.class',
+                        'mekanism/common/tile/machine/TileEntityMetallurgicInfuser.class'] as Set
+        new JarFile(artifact.get().asFile).withCloseable { jar ->
+            jar.entries().each { entry ->
+                String name = entry.name
+                if (entry.directory) return
+                boolean expected = required.remove(name)
+                if (hashes.containsKey(name)) {
+                    def bytes = jar.getInputStream(entry).bytes
+                    def hash = MessageDigest.getInstance('SHA-256').digest(bytes).encodeHex().toString()
+                    if (hashes.remove(name) != hash) throw new GradleException("Изменён ресурс ${name}")
+                } else if (name.startsWith('mekanism/') && name.endsWith('.class') && !name.startsWith('mekanism/gametest/')) {
+                    def bytecode = new String(jar.getInputStream(entry).bytes, 'ISO-8859-1')
+                    if (name.startsWith('mekanism/machine/') || name.startsWith('mekanism/menu/') ||
+                            name.startsWith('mekanism/recipe/') || name.startsWith('mekanism/transfer/') ||
+                            name in ['mekanism/Mekanism.class', 'mekanism/client/InfuserScreen.class']) {
+                        throw new GradleException("В jar попал класс прототипа ${name}")
+                    }
+                    if (!name.startsWith('mekanism/client/') && !name.startsWith('mekanism/port/core/client/') &&
+                            !name.startsWith('mekanism/port/neo/client/') && !clientMixins.contains(name)) {
+                        def targets = bytecode.findAll(~/(?:net\/minecraft\/client\/|mekanism\/client\/|net\/fabricmc\/fabric\/api\/client\/)[\w$\/]+/) as Set
+                        targets.each { target ->
+                            if (!allowed.remove(name + '\t' + target)) {
+                                throw new GradleException("Новая клиентская ссылка ${name} → ${target}")
+                            }
+                        }
+                    }
+                    if (bytecode.contains('org/lwjgl/opengl/')) throw new GradleException("Прямой OpenGL в ${name}")
+                } else if (!expected) {
+                    throw new GradleException("Посторонний файл в jar — ${name}")
+                }
+            }
+        }
+        if (allowed) throw new GradleException("Удалите устаревшие клиентские ссылки из tools/client-links.tsv — ${allowed}")
+        if (hashes || required) throw new GradleException("Неполный jar — ${hashes.keySet()} ${required}")
+    }
+}
+tasks.named('test') {
+    inputs.file('README.md')
+    systemProperty 'mekanism.test.classes', tasks.named('compileJava').get().destinationDirectory.get().asFile
+}
+
+tasks.named('check') { dependsOn verifyJar, 'verifyMekanismData', 'portTest' }
+
+def testServerEula = true
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'mekanism_gametest'
+        enableGameTests = true
+        enableClientGameTests = false
+        eula = testServerEula
+    }
+}
+
+apply from: 'upstream-tests.gradle'
+
+// Только серверный стенд. Версии и контрольные суммы из The Long Road на dbafbe8a.
+def fixtures = [
+    'powah.jar': [
+        'https://github.com/iddqdExe/minecraft-modpacks/releases/download/powah-26.3.0-alpha%2Bfabric.1/powah-fabric-26.3.0-alpha%2Bfabric.1.jar',
+        'SHA-256', '629c6bbed8e81e4190a9d9828fffa8a4c4744ef0f948b65fba36c6da8f123538'],
+    'cloth-config.jar': [
+        'https://cdn.modrinth.com/data/9s6osm5g/versions/x10ElkQ0/cloth-config-fabric-26.3.161.jar',
+        'SHA-512', '6c258fd152cc37d54d08e39a28bcf1e0bf663079f5c49dcd38d4065d9ec74b902de0c65f2bcea0525ed35e4a25da76b0f4c5e88255799e3abca3426d838f86d5']
+]
+def fixtureDir = layout.buildDirectory.dir('gametest-libs')
+def offline = gradle.startParameter.offline
+def prepareFixtures = tasks.register('prepareGameTestMods') {
+    inputs.property('artifacts', fixtures)
+    outputs.files(fixtures.keySet().collect { fixtureDir.get().file(it) })
+    doLast {
+        fixtures.each { name, spec ->
+            File target = fixtureDir.get().file(name).asFile
+            def digest = { bytes -> MessageDigest.getInstance(spec[1]).digest(bytes).encodeHex().toString() }
+            if (!target.isFile() || digest(target.bytes) != spec[2]) {
+                if (offline) throw new GradleException("Нет проверенного файла ${name} для серверного GameTest")
+                byte[] bytes = new URI(spec[0]).toURL().getBytes(connectTimeout: 20000, readTimeout: 90000)
+                if (digest(bytes) != spec[2]) throw new GradleException("Не совпадает хеш ${name}")
+                target.parentFile.mkdirs()
+                target.bytes = bytes
+            }
+        }
+    }
+}
+
+def checkpoint = providers.gradleProperty('checkpoint').orNull
+if (checkpoint != null && !(checkpoint in ['save', 'resume'])) {
+    throw new GradleException('Допустимые режимы -Pcheckpoint=save и -Pcheckpoint=resume')
+}
+def checkData = providers.gradleProperty('checkWorldData').isPresent()
+if (checkpoint != null) {
+    tasks.named('processGametestResources') {
+        inputs.property('worldCheckpoint', true)
+        filesMatching('fabric.mod.json') {
+            filter { String line ->
+                line.replace('"mekanism.gametest.InfuserTransferGameTests"',
+                        '"mekanism.gametest.InfuserTransferGameTests", "mekanism.gametest.WorldCheckpointTests"')
+            }
+        }
+    }
+}
+def checkUpstream = providers.gradleProperty('upstreamGameTest').isPresent()
+def checkWorldgen = providers.gradleProperty('worldgenGameTest').isPresent()
+def checkLine = providers.gradleProperty('lineGameTest').isPresent()
+def generatorsSuite = providers.gradleProperty('generatorsGameTest').orNull
+def checkScreens = providers.gradleProperty('screenGameTest').isPresent()
+if (checkScreens) {
+    if (checkLine || checkData || checkUpstream || checkWorldgen || checkpoint != null ||
+            generatorsSuite != null || providers.gradleProperty('generatorsClientTest').isPresent()) {
+        throw new GradleException('Экраны проверяются отдельно')
+    }
+    sourceSets.gametest.java.setSrcDirs(['src/screenGameTest/java'])
+    sourceSets.gametest.resources.setSrcDirs(['src/screenGameTest/resources'])
+    loom.runs.named('client') {
+        source sourceSets.gametest
+        runDir 'build/gametest/screens'
+        vmArg '-Dfabric.client.gametest'
+        programArgs '--width', '1060', '--height', '640'
+    }
+    // У выделенного сервера внутри runClient свой каталог, отдельный от runGameTest.
+    tasks.named('runClient') {
+        doFirst {
+            def dir = layout.buildDirectory.dir('gametest/screens').get().asFile
+            dir.mkdirs()
+            new File(dir, 'eula.txt').text = "eula=${testServerEula}\n"
+        }
+    }
+}
+if (checkLine) {
+    if (checkData || checkUpstream || checkWorldgen || checkpoint != null) throw new GradleException('Линия проверяется отдельно')
+    sourceSets.gametest.java.setSrcDirs(['src/lineGameTest/java'])
+    sourceSets.gametest.resources.setSrcDirs(['src/lineGameTest/resources'])
+}
+if (checkWorldgen) {
+    if (checkData || checkUpstream || checkpoint != null) throw new GradleException('Мир руд проверяется отдельно')
+    sourceSets.gametest.java.setSrcDirs(['src/worldgenGameTest/java'])
+    sourceSets.gametest.resources.setSrcDirs(['src/worldgenGameTest/resources'])
+}
+if (checkUpstream && (checkpoint != null || checkData)) {
+    throw new GradleException('Сценарии авторов запускаются отдельным сервером без checkpoint и checkWorldData')
+}
+if (checkData) {
+    if (checkpoint != null) throw new GradleException('Проверка датапака выполняется отдельно от save/resume')
+    sourceSets.gametest.java.setSrcDirs(['src/dataCheck/java'])
+    sourceSets.gametest.resources.setSrcDirs(['src/dataCheck/resources'])
+}
+apply from: 'generators/generators.gradle'
+if (generatorsSuite != null && (!generatorsTests.containsKey(generatorsSuite) || checkUpstream || checkWorldgen || checkLine || checkData || checkpoint != null)) {
+    throw new GradleException("Выберите отдельный прогон -PgeneratorsGameTest из ${generatorsTests.keySet()}")
+}
+// У каждой проверки генерации свой мир, иначе повтор проверял бы старые чанки.
+def testRoot = generatorsSuite ? "gametest/generators-${generatorsSuite}" : checkLine ? 'gametest/line' : checkWorldgen ? "gametest/worldgen/${UUID.randomUUID()}" : checkUpstream ? 'gametest/upstream' : checkData ? 'gametest/data' : 'gametest/server'
+def report = "reports/${checkpoint ?: 'results'}.xml"
+loom.runs.named('gameTest') {
+    runDir "build/${testRoot}"
+    if (checkData) vmArg "-Dmekanism.test.resources=${inventory.asFile.absolutePath}"
+    vmArg '-Djava.awt.headless=true'
+    vmArg "-Dfabric-api.gametest.report-file=${report}"
+    if (checkpoint != null) vmArg "-Dmekanism.test.checkpoint=${checkpoint}"
+}
+if (!checkUpstream && !checkWorldgen && !checkScreens && !generatorsSuite) {
+    dependencies { gametestRuntimeOnly files(prepareFixtures) }
+}
+
+// Сценарий minecraft:always_pass исполняется и без тестового мода.
+tasks.named('runGameTest') {
+    File xml = layout.buildDirectory.file("${testRoot}/${report}").get().asFile
+    doFirst {
+        def head = providers.exec { commandLine 'git', 'rev-parse', 'HEAD' }.standardOutput.asText.get().trim()
+        def dirty = !providers.exec { commandLine 'git', 'status', '--porcelain', '--untracked-files=normal' }.standardOutput.asText.get().trim().isEmpty()
+        logger.lifecycle("Mekanism GameTest HEAD=${head} dirty=${dirty} mode=${checkpoint ?: testRoot}")
+        if (checkpoint != null && dirty) throw new GradleException('Для save/resume нужно чистое рабочее дерево')
+        xml.delete()
+        if (checkpoint != null) systemProperty 'mekanism.test.head', head
+    }
+    doLast {
+        def result = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(xml)
+        def tests = result.getElementsByTagName('testcase')
+        def count = (0..<tests.length).count { tests.item(it).getAttribute('name').startsWith('mekanism_gametest:') }
+        if (checkUpstream) {
+            def names = (0..<tests.length).collect { tests.item(it).getAttribute('name') } as Set
+            def expected = layout.buildDirectory.file('generated/upstreamGames/ids.txt').get().asFile.readLines('UTF-8') as Set
+            if (expected.size() != 71 || !names.containsAll(expected) ||
+                    !names.contains('mekanism_gametest:port_regression_tests_template_order_ignores_nbt') ||
+                    !names.contains('mekanism_gametest:port_regression_tests_dashboard_menu_target') ||
+                    !names.contains('mekanism_gametest:chunk_network_tests_middle_chunk_transitions') ||
+                    !names.contains('mekanism_gametest:port_regression_tests_deferred_item_identity')) {
+                throw new GradleException("Не все сценарии авторов и регрессии порта запущены. См. ${xml}")
+            }
+        }
+        if (count != (generatorsSuite ? generatorsTests[generatorsSuite] : checkLine ? 19 : checkUpstream ? 75 : (checkData || checkWorldgen) ? 1 : checkpoint != null ? 21 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
+            throw new GradleException("Неполный прогон GameTest. См. ${xml}")
+        }
+        logger.lifecycle("Mekanism GameTest — ${count} пройдено (${xml})")
+    }
+}

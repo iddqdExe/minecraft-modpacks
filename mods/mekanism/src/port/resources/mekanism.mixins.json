@@ -1,0 +1,33 @@
+{
+  "required": true,
+  "package": "mekanism.port.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "MekanismEnchantmentsMixin",
+    "MekanismGlideMixin",
+    "MekanismItemEntityMixin",
+    "MekanismItemStackMixin",
+    "MekanismPickItemMixin",
+    "MekanismPiglinMixin",
+    "MekanismServerUseMixin",
+    "MekanismSnowMixin",
+    "TypedInstanceMixin",
+    "RecipeMapMixin",
+    "ResultSlotMixin",
+    "SideConfigurationMixin",
+    "BatchConfigurationMixin",
+    "MachinePushReactionMixin",
+    "BoundingResistanceMixin",
+    "BucketSoundMixin",
+    "BlockEntityMixin"
+  ],
+  "client": [
+    "MouseHandlerMixin",
+    "TextureAtlasMixin",
+    "SoundEngineMixin",
+    "MekanismClientUseMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
