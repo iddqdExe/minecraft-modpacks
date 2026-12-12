@@ -12,6 +12,7 @@ import mekanism.api.chemical.ChemicalIds;
 import mekanism.api.chemical.ChemicalResource;
 import mekanism.api.datamaps.IMekanismDataMapTypes;
 import mekanism.api.datamaps.MekaSuitAbsorption;
+import mekanism.api.datamaps.chemical.attribute.ChemicalFuel;
 import mekanism.common.recipe.MekanismRecipeType;
 import mekanism.port.core.RecipeSerializersPayload;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -61,6 +62,8 @@ public class MekanismDataTest {
         test.assertTrue(ChemicalResource.EMPTY.typeHolder() == registries.getOrThrow(ChemicalIds.EMPTY), "Устаревший holder пустого химиката");
         var absorption = IMekanismDataMapTypes.INSTANCE.mekaSuitAbsorption().get(registries.getOrThrow(DamageTypes.SONIC_BOOM));
         test.assertValueEqual(new MekaSuitAbsorption(0.75F), absorption, "Серверная data map поглощения урона");
+        var fuel = IMekanismDataMapTypes.INSTANCE.chemicalFuel().get(registries.getOrThrow(ChemicalIds.HYDROGEN));
+        test.assertValueEqual(new ChemicalFuel(10, 2), fuel, "Слой с ошибкой частично изменил водород");
         var manager = level.getServer().getRecipeManager();
         var prepared = (SyncedSerializerAwarePreparedRecipe) ((RecipeManagerAccessor) manager).getRecipes();
         var packet = RecipeSerializersPayload.from(manager.getRecipes());
