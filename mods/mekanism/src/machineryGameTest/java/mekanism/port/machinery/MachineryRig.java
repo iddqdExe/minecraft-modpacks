@@ -27,6 +27,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
@@ -99,7 +100,10 @@ public final class MachineryRig implements ModInitializer {
     }
 
     static TileEntityTeleporter gate(GameTestHelper test, BlockPos pos, FrequencyIdentity id) {
-        var level = test.getLevel();
+        return gate(test, test.getLevel(), pos, id);
+    }
+
+    static TileEntityTeleporter gate(GameTestHelper test, ServerLevel level, BlockPos pos, FrequencyIdentity id) {
         var frame = MekanismBlocks.TELEPORTER_FRAME.get().defaultBlockState();
         for (int i = 0; i <= 3; i++) {
             level.setBlockAndUpdate(pos.above(i).east(), frame);
@@ -111,7 +115,7 @@ public final class MachineryRig implements ModInitializer {
         tile.applyComponentsFromItemStack(new ItemStack(MekanismBlocks.TELEPORTER));
         tile.getSecurity().setOwnerUUID(id.ownerUUID());
         tile.setFrequency(FrequencyTypes.TELEPORTER, id, id.ownerUUID());
-        test.assertValueEqual(Direction.UP, tile.getFrameDirection(), "Рама телепорта");
+        test.assertValueEqual(tile.getFrameDirection(), Direction.UP, "Рама телепорта");
         return tile;
     }
 
@@ -122,7 +126,7 @@ public final class MachineryRig implements ModInitializer {
         test.assertTrue(stack.useOn(use).consumesAction(), "Установка Robit на площадку");
         test.assertTrue(player.getMainHandItem().isEmpty(), "После установки остался предмет Robit");
         var robots = test.getLevel().getEntitiesOfClass(EntityRobit.class, new AABB(pad).inflate(2));
-        test.assertValueEqual(1, robots.size(), "Число Robit на площадке");
+        test.assertValueEqual(robots.size(), 1, "Число Robit на площадке");
         return robots.getFirst();
     }
 }

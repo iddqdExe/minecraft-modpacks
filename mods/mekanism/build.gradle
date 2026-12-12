@@ -295,7 +295,11 @@ def report = "reports/${checkpoint ?: 'results'}.xml"
 // Отдельный сервер механизмов. Для повторного открытия мира используются две JVM.
 def machinery = providers.gradleProperty('machineryGameTest').orNull
 def machineryWorld = machinery in ['save', 'resume']
-def machineryCount = machineryWorld ? 1 : 5
+def machineryIds = machineryWorld ? ['machinery_world_persistent_machines'] : [
+    'filtered_mining', 'miner_cargo', 'miner_experience', 'robit_cycle', 'robit_damage',
+    'framed_teleport', 'portable_access', 'cross_dimension', 'server_commands'
+].collect { "machinery_tests_${it}" }
+def machineryCount = machineryIds.size()
 if (machinery != null) {
     if (!(machinery in ['', 'save', 'resume']) || checkUpstream || checkData || checkLine || checkWorldgen ||
             checkScreens || checkpoint != null || generatorsSuite != null || providers.gradleProperty('generatorsClientTest').isPresent()) {
@@ -339,6 +343,12 @@ tasks.named('runGameTest') {
         def result = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(xml)
         def tests = result.getElementsByTagName('testcase')
         def count = (0..<tests.length).count { tests.item(it).getAttribute('name').startsWith('mekanism_gametest:') }
+        if (machinery != null) {
+            def names = (0..<tests.length).collect { tests.item(it).getAttribute('name') } as Set
+            if (!names.containsAll(machineryIds.collect { "mekanism_gametest:${it}".toString() })) {
+                throw new GradleException("Не все сценарии механизмов запущены. См. ${xml}")
+            }
+        }
         if (checkUpstream) {
             def names = (0..<tests.length).collect { tests.item(it).getAttribute('name') } as Set
             def expected = layout.buildDirectory.file('generated/upstreamGames/ids.txt').get().asFile.readLines('UTF-8') as Set
