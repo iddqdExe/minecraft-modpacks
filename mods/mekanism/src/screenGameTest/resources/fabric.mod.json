@@ -1,0 +1,9 @@
+{
+    "schemaVersion": 1,
+    "id": "mekanism_gametest",
+    "version": "1.0.0",
+    "entrypoints": {
+        "main": ["mekanism.port.tests.LateRecipe"],
+        "fabric-client-gametest": ["mekanism.port.tests.MachineScreensTest"]
+    }
+}

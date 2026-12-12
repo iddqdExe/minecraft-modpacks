@@ -2,6 +2,7 @@ package mekanism.port.tests;
 
 import com.mojang.authlib.GameProfile;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.UUID;
 import mekanism.api.RelativeSide;
@@ -11,6 +12,7 @@ import mekanism.common.capabilities.Capabilities;
 import mekanism.common.content.transporter.SorterItemStackFilter;
 import mekanism.common.lib.transmitter.ConnectionType;
 import mekanism.common.network.MekClickType;
+import mekanism.common.network.to_server.configuration_update.PacketBatchConfiguration;
 import mekanism.common.network.to_server.configuration_update.PacketSideData;
 import mekanism.common.registries.MekanismContainerTypes;
 import mekanism.common.tile.TileEntityBoundingBlock;
@@ -32,6 +34,8 @@ import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
@@ -50,6 +54,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.Vec3;
@@ -163,6 +168,16 @@ public class NetworkTests {
 
     @GameTest(structure = ROOM, maxTicks = 100)
     public void pumpFillsRealPipes(GameTestHelper test) {
+        checkPump(test, true);
+    }
+
+    @GameTest(structure = ROOM, environment = "mekanism_gametest:finite_water", maxTicks = 100)
+    public void pumpDrainsFiniteSource(GameTestHelper test) {
+        checkPump(test, false);
+    }
+
+    private static void checkPump(GameTestHelper test, boolean renewable) {
+        test.assertValueEqual(test.getLevel().getGameRules().get(GameRules.WATER_SOURCE_CONVERSION), renewable, "Режим воды");
         var pump = place(test, A, ELECTRIC_PUMP.value(), TileEntityElectricPump.class);
         var sink = place(test, A.above().east(3), BASIC_FLUID_TANK.value(), TileEntityFluidTank.class);
         for (int i = 0; i < 3; i++) test.setBlock(A.above().east(i), BASIC_MECHANICAL_PIPE.value());
@@ -171,10 +186,21 @@ public class NetworkTests {
         test.assertTrue(FluidStorage.SIDED.find(test.getLevel(), test.absolutePos(A), WEST) == null, "Лишний выход насоса");
         test.assertValueEqual(19, pump.getTicksRequired(), "Длительность цикла насоса");
         charge(test, A, SOUTH, pump.energyContainer().getEnergyPerTick());
+        var pipe = test.getBlockEntity(A.above(), TileEntityMechanicalPipe.class).getTransmitter();
+        java.util.function.LongSupplier total = () -> pump.fluidTank.amountAsLong() + sink.fluidTank.amountAsLong()
+                + pipe.getTransmitterNetworkNN().getBuffer().amount();
         test.startSequence().thenExecuteAfter(18, () -> {
-            test.assertTrue(pump.fluidTank.isEmpty() && sink.fluidTank.isEmpty(), "Преждевременная добыча воды");
+            test.assertValueEqual(pump.operatingTicks, 18, "Тик перед добычей");
+            test.assertValueEqual(total.getAsLong(), 0L, "Преждевременная добыча воды");
+            test.assertTrue(test.getBlockState(A.below()).getFluidState().isSource(), "Исчез источник до добычи");
+        }).thenExecuteAfter(1, () -> {
+            test.assertValueEqual(pump.operatingTicks, 0, "Окончание цикла на 19-м тике");
+            test.assertValueEqual(total.getAsLong(), 1_000L, "Добыча ровно на 19-м тике");
+            var source = test.getBlockState(A.below());
+            test.assertTrue(renewable ? source.getFluidState().isSource() : source.isAir(), "Состояние источника после добычи");
         }).thenWaitUntil(() -> {
-            test.assertValueEqual(1_000L, sink.fluidTank.amountAsLong(), "Ведро из насоса");
+            test.assertValueEqual(sink.fluidTank.amountAsLong(), 1_000L, "Ведро из насоса");
+            test.assertValueEqual(total.getAsLong(), 1_000L, "Остаток в сети после доставки");
             test.assertTrue(pump.fluidTank.isEmpty() && pump.energyContainer().isEmpty(), "Остаток в насосе");
         }).thenSucceed();
     }
@@ -247,20 +273,50 @@ public class NetworkTests {
                 }).thenSucceed();
     }
 
-    @GameTest(structure = ROOM, maxTicks = 80)
-    public void powahRediscoversInputAfterSidePacket(GameTestHelper test) {
+    private static IPayloadContext openInfuser(GameTestHelper test, TileEntityMetallurgicInfuser tile) {
         var block = METALLURGIC_INFUSER.value();
-        var tile = place(test, A, block, TileEntityMetallurgicInfuser.class);
         var player = (ServerPlayer) test.makeMockServerPlayer(GameType.SURVIVAL);
         var pos = test.absolutePos(A);
         player.setPos(Vec3.atCenterOf(pos.north()));
         var provider = MekanismContainerTypes.METALLURGIC_INFUSER.getProvider(block.getName(), tile, true);
         player.containerMenu = provider.createMenu(5, player.getInventory(), player);
-        var context = new IPayloadContext() {
+        return new IPayloadContext() {
             @Override public ServerPlayer player() { return player; }
             @Override public void reply(CustomPacketPayload payload) { throw test.assertionException("Лишний ответ"); }
             @Override public void disconnect(Component reason) { throw test.assertionException(reason.getString()); }
         };
+    }
+
+    @GameTest(structure = ROOM)
+    public void batchResetNotifiesEachNeighborOnce(GameTestHelper test) {
+        var tile = place(test, A, METALLURGIC_INFUSER.value(), TileEntityMetallurgicInfuser.class);
+        var context = openInfuser(test, tile);
+        var pos = test.absolutePos(A);
+        var packet = new PacketBatchConfiguration(pos, null, NONE);
+        var expected = new HashSet<BlockPos>();
+        for (Direction side : Direction.values()) expected.add(pos.relative(side));
+
+        watch(test, A);
+        packet.handle(context);
+        var updates = stopWatchingPositions(test);
+        test.assertValueEqual(updates.size(), 6, "Число уведомлений при очистке всех типов");
+        test.assertValueEqual(new HashSet<>(updates), expected, "Адреса соседей");
+        for (var type : tile.getConfig().getTransmissions()) {
+            for (var side : RelativeSide.VALUES) {
+                test.assertValueEqual(tile.getConfig().getConfig(type).getDataType(side), NONE, "Сброс " + type + " " + side);
+            }
+        }
+        watch(test, A);
+        packet.handle(context);
+        test.assertValueEqual(stopWatching(test), 0, "Уведомления при повторе сброса");
+        test.succeed();
+    }
+
+    @GameTest(structure = ROOM, maxTicks = 80)
+    public void powahRediscoversInputAfterSidePacket(GameTestHelper test) {
+        var tile = place(test, A, METALLURGIC_INFUSER.value(), TileEntityMetallurgicInfuser.class);
+        var context = openInfuser(test, tile);
+        var pos = test.absolutePos(A);
         var east = RelativeSide.fromDirections(tile.getDirection(), EAST);
         var disable = new PacketSideData(pos, MekClickType.SHIFT_LEFT, east, ENERGY);
         var enable = new PacketSideData(pos, MekClickType.LEFT, east, ENERGY);

@@ -181,13 +181,14 @@ tasks.named('test') {
 
 tasks.named('check') { dependsOn verifyJar, 'verifyMekanismData', 'portTest' }
 
+def testServerEula = true
 fabricApi {
     configureTests {
         createSourceSet = true
         modId = 'mekanism_gametest'
         enableGameTests = true
         enableClientGameTests = false
-        eula = true
+        eula = testServerEula
     }
 }
 
@@ -241,6 +242,30 @@ if (checkpoint != null) {
 def checkUpstream = providers.gradleProperty('upstreamGameTest').isPresent()
 def checkWorldgen = providers.gradleProperty('worldgenGameTest').isPresent()
 def checkLine = providers.gradleProperty('lineGameTest').isPresent()
+def generatorsSuite = providers.gradleProperty('generatorsGameTest').orNull
+def checkScreens = providers.gradleProperty('screenGameTest').isPresent()
+if (checkScreens) {
+    if (checkLine || checkData || checkUpstream || checkWorldgen || checkpoint != null ||
+            generatorsSuite != null || providers.gradleProperty('generatorsClientTest').isPresent()) {
+        throw new GradleException('Экраны проверяются отдельно')
+    }
+    sourceSets.gametest.java.setSrcDirs(['src/screenGameTest/java'])
+    sourceSets.gametest.resources.setSrcDirs(['src/screenGameTest/resources'])
+    loom.runs.named('client') {
+        source sourceSets.gametest
+        runDir 'build/gametest/screens'
+        vmArg '-Dfabric.client.gametest'
+        programArgs '--width', '1060', '--height', '640'
+    }
+    // У выделенного сервера внутри runClient свой каталог, отдельный от runGameTest.
+    tasks.named('runClient') {
+        doFirst {
+            def dir = layout.buildDirectory.dir('gametest/screens').get().asFile
+            dir.mkdirs()
+            new File(dir, 'eula.txt').text = "eula=${testServerEula}\n"
+        }
+    }
+}
 if (checkLine) {
     if (checkData || checkUpstream || checkWorldgen || checkpoint != null) throw new GradleException('Линия проверяется отдельно')
     sourceSets.gametest.java.setSrcDirs(['src/lineGameTest/java'])
@@ -259,7 +284,6 @@ if (checkData) {
     sourceSets.gametest.java.setSrcDirs(['src/dataCheck/java'])
     sourceSets.gametest.resources.setSrcDirs(['src/dataCheck/resources'])
 }
-def generatorsSuite = providers.gradleProperty('generatorsGameTest').orNull
 apply from: 'generators/generators.gradle'
 if (generatorsSuite != null && (!generatorsTests.containsKey(generatorsSuite) || checkUpstream || checkWorldgen || checkLine || checkData || checkpoint != null)) {
     throw new GradleException("Выберите отдельный прогон -PgeneratorsGameTest из ${generatorsTests.keySet()}")
@@ -274,7 +298,7 @@ loom.runs.named('gameTest') {
     vmArg "-Dfabric-api.gametest.report-file=${report}"
     if (checkpoint != null) vmArg "-Dmekanism.test.checkpoint=${checkpoint}"
 }
-if (!checkUpstream && !checkWorldgen && !generatorsSuite) {
+if (!checkUpstream && !checkWorldgen && !checkScreens && !generatorsSuite) {
     dependencies { gametestRuntimeOnly files(prepareFixtures) }
 }
 
@@ -299,11 +323,12 @@ tasks.named('runGameTest') {
             if (expected.size() != 71 || !names.containsAll(expected) ||
                     !names.contains('mekanism_gametest:port_regression_tests_template_order_ignores_nbt') ||
                     !names.contains('mekanism_gametest:port_regression_tests_dashboard_menu_target') ||
+                    !names.contains('mekanism_gametest:chunk_network_tests_middle_chunk_transitions') ||
                     !names.contains('mekanism_gametest:port_regression_tests_deferred_item_identity')) {
                 throw new GradleException("Не все сценарии авторов и регрессии порта запущены. См. ${xml}")
             }
         }
-        if (count != (generatorsSuite ? generatorsTests[generatorsSuite] : checkLine ? 16 : checkUpstream ? 74 : (checkData || checkWorldgen) ? 1 : checkpoint != null ? 21 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
+        if (count != (generatorsSuite ? generatorsTests[generatorsSuite] : checkLine ? 19 : checkUpstream ? 75 : (checkData || checkWorldgen) ? 1 : checkpoint != null ? 21 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
             throw new GradleException("Неполный прогон GameTest. См. ${xml}")
         }
         logger.lifecycle("Mekanism GameTest — ${count} пройдено (${xml})")

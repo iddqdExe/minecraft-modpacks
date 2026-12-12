@@ -53,20 +53,39 @@ final class DataMapLoader<R, T> {
             var condition = ResourceCondition.CONDITION_CODEC.parse(ops, layer.get(ResourceConditions.CONDITIONS_KEY)).getOrThrow();
             if (!condition.test(ops::getter)) return;
         }
-        if (GsonHelper.getAsBoolean(layer, "replace", false)) entries.clear();
-        if (layer.has("values")) layer.getAsJsonObject("values").asMap().forEach(this::add);
+        var values = GsonHelper.getAsJsonObject(layer, "values");
+        if (replaces(layer)) entries.clear();
+        values.asMap().forEach(this::add);
 
         // Удаления идут после добавлений того же слоя, позволяя исключить часть тега.
         if (layer.has("remove")) {
             var removals = layer.get("remove");
             if (removals.isJsonArray()) {
                 for (var target : removals.getAsJsonArray()) {
-                    expand(target.getAsString(), (key, source) -> entries.remove(key));
+                    if (target.isJsonObject()) {
+                        var partial = target.getAsJsonObject();
+                        subtract(targetName(partial.get("key")), partial.get("remover"));
+                    } else {
+                        expand(targetName(target), (key, source) -> entries.remove(key));
+                    }
                 }
             } else {
                 removals.getAsJsonObject().asMap().forEach(this::subtract);
             }
         }
+    }
+
+    private static String targetName(JsonElement target) {
+        if (target == null || !target.isJsonPrimitive() || !target.getAsJsonPrimitive().isString()) {
+            throw new IllegalArgumentException("Для удаления нужен ID или тег");
+        }
+        return target.getAsString();
+    }
+
+    private static boolean replaces(JsonObject object) {
+        if (!object.has("replace")) return false;
+        if (!object.getAsJsonPrimitive("replace").isBoolean()) throw new IllegalArgumentException("Ожидается логический replace");
+        return object.get("replace").getAsBoolean();
     }
 
     private void expand(String name, BiConsumer<ResourceKey<R>, Either<TagKey<R>, ResourceKey<R>>> consumer) {
@@ -84,8 +103,8 @@ final class DataMapLoader<R, T> {
     }
 
     private void add(String target, JsonElement raw) {
-        boolean wrapped = raw.isJsonObject() && raw.getAsJsonObject().has("value") && raw.getAsJsonObject().has("replace");
-        boolean replace = wrapped && GsonHelper.getAsBoolean(raw.getAsJsonObject(), "replace");
+        boolean wrapped = raw.isJsonObject() && raw.getAsJsonObject().has("value");
+        boolean replace = wrapped && replaces(raw.getAsJsonObject());
         var value = type.codec().parse(ops, wrapped ? raw.getAsJsonObject().get("value") : raw).getOrThrow();
         expand(target, (key, source) -> {
             var previous = entries.get(key);
@@ -97,6 +116,7 @@ final class DataMapLoader<R, T> {
 
     private void subtract(String target, JsonElement raw) {
         if (type.remover == null) throw new IllegalArgumentException("Карта " + type.id() + " не поддерживает частичное удаление");
+        if (raw == null) throw new IllegalArgumentException("Не задан remover для " + target);
         var remover = type.remover.parse(ops, raw).getOrThrow();
         expand(target, (key, source) -> entries.computeIfPresent(key, (k, entry) ->
                 remover.remove(entry.value(), registry, entry.source(), registry.getValueOrThrow(key))

@@ -118,6 +118,26 @@ class DataMapLoaderTest {
     }
 
     @Test
+    void invalidSchemaNeverClearsLowerPack() throws IOException {
+        for (String invalid : List.of("""
+                {"replace":true, "valuse":{}}
+                """, """
+                {"replace":true, "values":[]}
+                """, """
+                {"replace":"true", "values":{}}
+                """, """
+                {"replace":true, "values":{}, "remove":[false]}
+                """)) {
+            var result = read(registry(), NUMBERS, """
+                    {"values":{"test:a": 1}}
+                    """, invalid, """
+                    {"values":{"test:b":{"value":5}}}
+                    """);
+            assertEquals(Map.of(A, 1, B, 5), result.values(), invalid);
+        }
+    }
+
+    @Test
     void holderSetsUseOriginalMekanismMergerAndRemover() throws IOException {
         var registry = registry();
         Codec<Holder<String>> holder = registry.holderByNameCodec();
@@ -139,10 +159,14 @@ class DataMapLoaderTest {
         assertEquals(2, combined.values().get(A).size());
         assertEquals(1, combined.values().get(B).size());
         var trimmed = read(registry, type, base, extra, """
-                {"remove":{"#test:all":"test:b"}}
+                {"values":{}, "remove":{"#test:all":"test:b"}}
                 """);
         assertTrue(trimmed.values().get(A).contains(registry.getOrThrow(A)));
         assertFalse(trimmed.values().get(A).contains(registry.getOrThrow(B)));
         assertFalse(trimmed.values().containsKey(B));
+        var listed = read(registry, type, base, extra, """
+                {"values":{}, "remove":[{"key":"test:a", "remover":"test:b"}, "test:b"]}
+                """);
+        assertEquals(trimmed.values(), listed.values());
     }
 }

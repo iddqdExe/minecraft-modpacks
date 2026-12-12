@@ -4,7 +4,6 @@ import mekanism.port.neo.capabilities.Capabilities;
 import mekanism.port.neo.common.SoundActions;
 import mekanism.port.neo.fluids.FluidStack;
 import mekanism.port.neo.fluids.FluidType;
-import mekanism.port.neo.fluids.StatefulBucketPickup;
 import mekanism.port.neo.transfer.ResourceHandler;
 import mekanism.port.neo.transfer.ResourceHandlerUtil;
 import mekanism.port.neo.transfer.access.ItemAccess;
@@ -21,7 +20,7 @@ import net.minecraft.world.level.block.BucketPickup;
 import net.minecraft.world.level.block.LiquidBlockContainer;
 import org.jspecify.annotations.Nullable;
 
-/** Обмен жидкостями в мВ. Ванильные побочные эффекты ожидают подтверждения транзакции. */
+/** Обмен жидкостями в мВ. Забор меняет источник под откат, звук воспроизводится после commit. */
 public final class FluidUtil {
     private FluidUtil() {}
 
@@ -54,12 +53,7 @@ public final class FluidUtil {
         if (resource.isEmpty()) return FluidStack.EMPTY;
         try (var tx = Transaction.open(context)) {
             if (handler.insert(resource, FluidType.BUCKET_VOLUME, tx) != FluidType.BUCKET_VOLUME) return FluidStack.EMPTY;
-            new RootCommitJournal(() -> {
-                if (!pickup.pickupBlock(player, level, at, state).isEmpty()) {
-                    var pickupSound = pickup instanceof StatefulBucketPickup block ? block.getPickupSound(state) : pickup.getPickupSound();
-                    pickupSound.ifPresent(sound -> level.playSound(null, at, sound, SoundSource.BLOCKS, 1, 1));
-                }
-            }).updateSnapshots(tx);
+            if (!PickupJournal.take(level, at, state, pickup, player, tx)) return FluidStack.EMPTY;
             tx.commit();
             return resource.toStack(FluidType.BUCKET_VOLUME);
         }
