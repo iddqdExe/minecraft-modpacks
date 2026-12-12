@@ -13,6 +13,7 @@
     "MekanismSnowMixin",
     "TypedInstanceMixin",
     "RecipeMapMixin",
+    "ItemResourcePropertyMixin",
     "ResultSlotMixin",
     "SideConfigurationMixin",
     "BatchConfigurationMixin",
