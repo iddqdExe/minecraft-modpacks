@@ -17,7 +17,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
 
 //TODO - V11: Rewrite/refactor usages of this to better handle tags for fluids and chemicals by allowing them to make use of the super OredictionificatorFilter class

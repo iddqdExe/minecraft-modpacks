@@ -7,9 +7,9 @@ import java.util.function.Supplier;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import mekanism.port.bus.api.IEventBus;
+import mekanism.port.neo.registries.DeferredHolder;
+import mekanism.port.neo.registries.DeferredRegister;
 
 public class DoubleDeferredRegister<PRIMARY, SECONDARY> {
 

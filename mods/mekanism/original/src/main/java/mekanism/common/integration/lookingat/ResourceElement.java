@@ -6,7 +6,7 @@ import mekanism.common.MekanismLang;
 import mekanism.common.util.text.TextUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.CommonColors;
-import net.neoforged.neoforge.transfer.resource.Resource;
+import mekanism.port.neo.transfer.resource.Resource;
 
 public abstract sealed class ResourceElement<RESOURCE extends Resource> extends LookingAtElement permits ChemicalElement, FluidElement {
 

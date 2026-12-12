@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 import mekanism.common.capabilities.holder.IHolder;
 import net.minecraft.core.Direction;
-import net.neoforged.neoforge.capabilities.BlockCapability;
+import mekanism.port.neo.capabilities.BlockCapability;
 import org.jspecify.annotations.Nullable;
 
 public class BasicSidedCapabilityResolver<HOLDER extends IHolder, HANDLER> implements ICapabilityResolver<@Nullable Direction> {

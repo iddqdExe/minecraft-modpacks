@@ -24,7 +24,7 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
 
 public class GuiModuleScrollList extends GuiInstallableScrollList<ModuleData<?>> {

@@ -36,10 +36,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.Equippable;
-import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.event.ItemAttributeModifierEvent;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.energy.EnergyHandler;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 
 public class ItemFreeRunners extends ItemSpecialArmor implements IItemHUDProvider, ICustomCreativeTabContents, IAttachmentBasedModeItem<FreeRunnerMode>,
       IHasConditionalAttributes, IFreeRunnerItem {

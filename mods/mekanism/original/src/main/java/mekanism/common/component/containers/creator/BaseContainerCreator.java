@@ -2,7 +2,7 @@ package mekanism.common.component.containers.creator;
 
 import java.util.List;
 import mekanism.common.component.containers.IAttachedContainers;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.access.ItemAccess;
 
 public abstract class BaseContainerCreator<ATTACHED extends IAttachedContainers<?, ATTACHED>, CONTAINER> implements IContainerCreator<CONTAINER, ATTACHED> {
 

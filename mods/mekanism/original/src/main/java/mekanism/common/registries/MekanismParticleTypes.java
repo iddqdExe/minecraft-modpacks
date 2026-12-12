@@ -5,8 +5,8 @@ import mekanism.common.particle.LaserParticleType;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import mekanism.port.neo.registries.DeferredHolder;
+import mekanism.port.neo.registries.DeferredRegister;
 
 public class MekanismParticleTypes {
 

@@ -4,8 +4,8 @@ import mekanism.api.text.IHasTextComponent;
 import mekanism.common.MekanismLang;
 import mekanism.common.util.UnitDisplayUtils;
 import net.minecraft.network.chat.Component;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import mekanism.port.fml.loading.FMLEnvironment;
+import mekanism.port.neo.transfer.energy.EnergyHandler;
 
 public class EnergyDisplay implements IHasTextComponent {
 

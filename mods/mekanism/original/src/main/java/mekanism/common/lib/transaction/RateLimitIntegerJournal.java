@@ -6,8 +6,8 @@ import java.util.function.LongSupplier;
 import java.util.function.Predicate;
 import mekanism.api.AutomationType;
 import mekanism.api.transaction.RateLimitTracker;
-import net.neoforged.neoforge.transfer.TransferPreconditions;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.TransferPreconditions;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 
 class RateLimitIntegerJournal extends GameTimeBasedJournal<Integer> implements RateLimitTracker {
 

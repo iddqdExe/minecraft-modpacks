@@ -4,7 +4,7 @@ import java.util.UUID;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.item.ItemResource;
 
 public record UUIDItemResource(UUID uuid, ItemResource itemType) {
 

@@ -7,7 +7,7 @@ import mekanism.common.component.containers.energy.ComponentBackedResistiveEnerg
 import mekanism.common.tile.machine.TileEntityResistiveHeater;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 public class ResistiveHeaterEnergyContainer extends MachineEnergyContainer<TileEntityResistiveHeater> {

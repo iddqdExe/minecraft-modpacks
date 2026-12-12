@@ -7,7 +7,7 @@ import mekanism.common.network.IMekanismPacket;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import mekanism.port.neo.network.handling.IPayloadContext;
 
 public record PacketKey(int key, boolean add) implements IMekanismPacket {
 

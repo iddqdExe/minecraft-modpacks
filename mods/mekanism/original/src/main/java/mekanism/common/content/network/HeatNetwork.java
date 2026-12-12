@@ -11,7 +11,7 @@ import mekanism.common.lib.transmitter.DynamicNetwork;
 import mekanism.common.util.MekanismUtils;
 import mekanism.common.util.UnitDisplayUtils.TemperatureUnit;
 import net.minecraft.network.chat.Component;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import mekanism.port.neo.transfer.transaction.Transaction;
 
 public class HeatNetwork extends DynamicNetwork<IHeatHandler, HeatNetwork, ThermodynamicConductor> {
 

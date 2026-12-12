@@ -8,8 +8,8 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedList;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.transaction.Transaction;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 /// Keeps track of a target for emitting from various networks.

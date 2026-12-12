@@ -25,7 +25,7 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.item.ItemResource;
 import org.joml.Matrix3x2fStack;
 import org.jspecify.annotations.Nullable;
 

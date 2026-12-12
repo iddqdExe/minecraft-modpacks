@@ -23,10 +23,10 @@ import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.network.PacketDistributor;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.transaction.Transaction;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 public record ModuleMagneticAttractionUnit(Range range) implements ICustomModule<ModuleMagneticAttractionUnit> {

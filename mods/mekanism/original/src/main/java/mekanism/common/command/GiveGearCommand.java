@@ -27,8 +27,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.transaction.Transaction;
 
 public class GiveGearCommand {
 

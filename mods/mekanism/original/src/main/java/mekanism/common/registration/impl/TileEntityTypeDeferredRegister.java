@@ -28,11 +28,11 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.BlockEntityType.BlockEntitySupplier;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.capabilities.BlockCapability;
-import net.neoforged.neoforge.capabilities.ICapabilityProvider;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import mekanism.port.bus.api.IEventBus;
+import mekanism.port.neo.capabilities.BlockCapability;
+import mekanism.port.neo.capabilities.ICapabilityProvider;
+import mekanism.port.neo.capabilities.RegisterCapabilitiesEvent;
+import mekanism.port.neo.registries.DeferredHolder;
 import org.jspecify.annotations.Nullable;
 
 public class TileEntityTypeDeferredRegister extends MekanismDeferredRegister<BlockEntityType<?>> {

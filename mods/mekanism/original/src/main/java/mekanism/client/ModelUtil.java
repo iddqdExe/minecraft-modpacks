@@ -14,7 +14,7 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.context.ContextMap;
-import net.neoforged.neoforge.client.model.NeoForgeModelProperties;
+import mekanism.port.neo.client.model.NeoForgeModelProperties;
 import org.joml.Matrix4f;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
@@ -41,7 +41,7 @@ public class ModelUtil {
         return builder.build();
     }
 
-    /// copied from Neo [net.neoforged.neoforge.client.extensions.ResolvedModelExtension] as it's private
+    /// copied from Neo [mekanism.port.neo.client.extensions.ResolvedModelExtension] as it's private
     private static void fillAdditionalProperties(@Nullable ResolvedModel model, ContextMap.Builder propertiesBuilder) {
         if (model != null) {
             fillAdditionalProperties(model.parent(), propertiesBuilder);

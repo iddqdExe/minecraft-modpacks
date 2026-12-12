@@ -1,7 +1,7 @@
 package mekanism.common.lib.transaction;
 
 import java.util.function.LongSupplier;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 
 public class LastEnergyTracker extends GameTimeBasedJournal<Long> {
 

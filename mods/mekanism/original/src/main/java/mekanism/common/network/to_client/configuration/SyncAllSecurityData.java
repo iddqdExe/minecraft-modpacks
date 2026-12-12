@@ -6,7 +6,7 @@ import mekanism.common.network.to_client.security.PacketBatchSecurityUpdate;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.protocol.configuration.ServerConfigurationPacketListener;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.network.configuration.ICustomConfigurationTask;
+import mekanism.port.neo.network.configuration.ICustomConfigurationTask;
 
 public record SyncAllSecurityData(ServerConfigurationPacketListener listener) implements ICustomConfigurationTask {
 

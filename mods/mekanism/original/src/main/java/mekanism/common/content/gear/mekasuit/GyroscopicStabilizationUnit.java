@@ -7,7 +7,7 @@ import mekanism.common.Mekanism;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
+import mekanism.port.neo.event.ItemAttributeModifierEvent;
 
 public class GyroscopicStabilizationUnit implements ICustomModule<GyroscopicStabilizationUnit> {
 

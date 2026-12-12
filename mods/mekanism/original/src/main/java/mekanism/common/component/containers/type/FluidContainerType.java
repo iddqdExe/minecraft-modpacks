@@ -19,12 +19,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.fluid.FluidUtil;
-import net.neoforged.neoforge.transfer.resource.Resource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.fml.loading.FMLEnvironment;
+import mekanism.port.neo.transfer.ResourceHandler;
+import mekanism.port.neo.transfer.fluid.FluidResource;
+import mekanism.port.neo.transfer.fluid.FluidUtil;
+import mekanism.port.neo.transfer.resource.Resource;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 public class FluidContainerType extends ResourceContainerType<FluidResource, IFluidTank> {

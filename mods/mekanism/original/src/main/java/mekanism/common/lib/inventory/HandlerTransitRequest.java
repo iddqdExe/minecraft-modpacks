@@ -10,10 +10,10 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import mekanism.common.Mekanism;
 import mekanism.common.lib.transaction.SimpleIntegerJournal;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.ResourceHandler;
+import mekanism.port.neo.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.transaction.Transaction;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 public class HandlerTransitRequest extends CollectionTransitRequest {

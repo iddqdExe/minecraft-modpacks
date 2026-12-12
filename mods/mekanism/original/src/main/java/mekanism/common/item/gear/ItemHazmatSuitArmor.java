@@ -12,7 +12,7 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.Equippable;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import mekanism.port.neo.capabilities.RegisterCapabilitiesEvent;
 
 public class ItemHazmatSuitArmor extends Item implements ICapabilityAware {
 

@@ -7,11 +7,11 @@ import mekanism.api.resource.IMekanismResourceHandler;
 import mekanism.api.resource.IResourceContainer;
 import mekanism.api.resource.LargeResourceStack;
 import mekanism.common.component.containers.type.ResourceContainerType;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.resource.Resource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.ResourceHandler;
+import mekanism.port.neo.transfer.ResourceHandlerUtil;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.resource.Resource;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 public class ResourceRecipeData<RESOURCE extends Resource> implements RecipeUpgradeData<ResourceRecipeData<RESOURCE>> {

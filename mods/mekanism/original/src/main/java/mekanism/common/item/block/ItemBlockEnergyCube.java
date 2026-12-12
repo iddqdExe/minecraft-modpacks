@@ -21,7 +21,7 @@ import net.minecraft.util.Util;
 import net.minecraft.world.item.CreativeModeTab.ItemDisplayParameters;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.item.ItemResource;
 
 public class ItemBlockEnergyCube extends MekanismBlockItem implements ICustomCreativeTabContents {
 

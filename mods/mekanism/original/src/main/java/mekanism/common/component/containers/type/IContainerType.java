@@ -13,12 +13,12 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.util.ValueIOSerializable;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.bus.api.IEventBus;
+import mekanism.port.neo.common.util.ValueIOSerializable;
+import mekanism.port.neo.registries.DeferredHolder;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 public interface IContainerType<CONTAINER extends ValueIOSerializable, ATTACHED> {

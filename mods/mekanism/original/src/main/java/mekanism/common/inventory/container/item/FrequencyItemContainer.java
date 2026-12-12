@@ -13,7 +13,7 @@ import mekanism.common.registries.MekanismDataComponents;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.access.ItemAccess;
 import org.jspecify.annotations.Nullable;
 
 public abstract class FrequencyItemContainer<FREQ extends Frequency> extends MekanismItemContainer {

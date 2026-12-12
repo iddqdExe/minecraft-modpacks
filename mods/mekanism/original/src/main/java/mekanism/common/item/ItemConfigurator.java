@@ -62,10 +62,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.neoforge.common.ItemAbility;
-import net.neoforged.neoforge.common.util.Lazy;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.common.ItemAbility;
+import mekanism.port.neo.common.util.Lazy;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Unmodifiable;
 import org.jspecify.annotations.Nullable;
 

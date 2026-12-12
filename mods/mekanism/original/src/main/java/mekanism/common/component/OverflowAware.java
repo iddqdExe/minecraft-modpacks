@@ -17,7 +17,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ExtraCodecs;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.item.ItemResource;
 
 /// @param overflow Note: Sorted map to ensure each call to save is in the same order so that there is more uniformity
 public record OverflowAware(Object2IntSortedMap<ItemResource> overflow) {

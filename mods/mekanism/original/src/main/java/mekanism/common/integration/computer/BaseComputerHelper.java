@@ -54,11 +54,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.util.Lazy;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.common.Tags;
+import mekanism.port.neo.common.util.Lazy;
+import mekanism.port.neo.fluids.FluidStack;
+import mekanism.port.neo.transfer.fluid.FluidResource;
+import mekanism.port.neo.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
 
 /// Provides methods to get parameters from a computer integration and return converted values back. NB: new conversions should have an entry added to

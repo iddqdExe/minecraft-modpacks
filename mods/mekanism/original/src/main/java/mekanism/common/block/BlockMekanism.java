@@ -50,9 +50,9 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.redstone.Redstone;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.util.BlockRelocability;
-import net.neoforged.neoforge.network.PacketDistributor;
+import mekanism.port.neo.common.Tags;
+import mekanism.port.neo.common.util.BlockRelocability;
+import mekanism.port.neo.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
 
 public abstract class BlockMekanism extends Block {

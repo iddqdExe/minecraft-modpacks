@@ -23,7 +23,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import mekanism.port.neo.registries.DeferredHolder;
 
 public class BlockDeferredRegister extends DoubleDeferredRegister<Block, Item> {
 

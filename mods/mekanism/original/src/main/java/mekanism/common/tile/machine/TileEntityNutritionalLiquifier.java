@@ -70,8 +70,8 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.fluids.FluidType;
+import mekanism.port.neo.transfer.item.ItemResource;
 import org.jetbrains.annotations.UnknownNullability;
 import org.jspecify.annotations.Nullable;
 

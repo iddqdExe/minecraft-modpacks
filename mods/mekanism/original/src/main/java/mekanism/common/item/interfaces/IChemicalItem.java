@@ -15,7 +15,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab.ItemDisplayParameters;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.access.ItemAccess;
 
 @FunctionalInterface
 public interface IChemicalItem extends ICustomCreativeTabContents {

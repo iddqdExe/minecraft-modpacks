@@ -9,10 +9,10 @@ import java.util.Objects;
 import java.util.function.Supplier;
 import mekanism.common.Mekanism;
 import net.minecraft.resources.Identifier;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import mekanism.port.bus.api.IEventBus;
+import mekanism.port.neo.attachment.AttachmentType;
+import mekanism.port.neo.registries.DeferredRegister;
+import mekanism.port.neo.registries.NeoForgeRegistries;
 import org.jetbrains.annotations.ApiStatus.Internal;
 
 /// Registers MultiblockTypes and their associated AttachmentTypes for the manager instance. Otherwise, should be used much like a normal deferred registry.

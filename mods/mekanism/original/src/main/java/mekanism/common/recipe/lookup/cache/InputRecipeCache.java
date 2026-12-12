@@ -18,8 +18,8 @@ import mekanism.common.recipe.lookup.cache.type.ItemInputCache;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.common.util.TriPredicate;
-import net.neoforged.neoforge.fluids.FluidStack;
+import mekanism.port.neo.common.util.TriPredicate;
+import mekanism.port.neo.fluids.FluidStack;
 
 public class InputRecipeCache {
 

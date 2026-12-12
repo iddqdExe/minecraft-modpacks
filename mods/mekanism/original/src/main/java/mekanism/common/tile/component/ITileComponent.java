@@ -7,7 +7,7 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.common.util.ValueIOSerializable;
+import mekanism.port.neo.common.util.ValueIOSerializable;
 
 public interface ITileComponent extends ValueIOSerializable {
 

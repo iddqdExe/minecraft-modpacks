@@ -17,7 +17,7 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import mekanism.port.neo.transfer.energy.EnergyHandler;
 import org.joml.Matrix3x2fStack;
 import org.jspecify.annotations.Nullable;
 

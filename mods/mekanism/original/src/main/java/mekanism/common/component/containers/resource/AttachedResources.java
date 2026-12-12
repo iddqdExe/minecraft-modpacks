@@ -5,7 +5,7 @@ import java.util.List;
 import mekanism.api.resource.LargeResourceStack;
 import mekanism.common.component.containers.IAttachedContainers;
 import net.minecraft.core.NonNullList;
-import net.neoforged.neoforge.transfer.resource.Resource;
+import mekanism.port.neo.transfer.resource.Resource;
 
 public record AttachedResources<RESOURCE extends Resource>(List<LargeResourceStack<RESOURCE>> containers)
       implements IAttachedContainers<LargeResourceStack<RESOURCE>, AttachedResources<RESOURCE>> {

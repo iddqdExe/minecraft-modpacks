@@ -36,11 +36,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.connection.ConnectionType;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import mekanism.port.neo.client.network.ClientPacketDistributor;
+import mekanism.port.neo.network.PacketDistributor;
+import mekanism.port.neo.network.connection.ConnectionType;
+import mekanism.port.neo.network.handling.IPayloadContext;
+import mekanism.port.neo.server.ServerLifecycleHooks;
 import org.jspecify.annotations.Nullable;
 
 public class PacketUtils {

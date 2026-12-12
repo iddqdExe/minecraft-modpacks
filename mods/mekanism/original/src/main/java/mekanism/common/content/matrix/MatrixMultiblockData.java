@@ -23,7 +23,7 @@ import mekanism.common.util.WorldUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.LevelReader;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import mekanism.port.neo.transfer.energy.EnergyHandler;
 
 public class MatrixMultiblockData extends MultiblockData {
 

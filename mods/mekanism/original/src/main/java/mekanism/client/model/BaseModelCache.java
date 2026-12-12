@@ -30,11 +30,11 @@ import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.ComposedModelState;
-import net.neoforged.neoforge.client.model.obj.ObjGeometry;
-import net.neoforged.neoforge.client.model.standalone.SimpleUnbakedStandaloneModel;
-import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
+import mekanism.port.neo.client.event.ModelEvent;
+import mekanism.port.neo.client.model.ComposedModelState;
+import mekanism.port.neo.client.model.obj.ObjGeometry;
+import mekanism.port.neo.client.model.standalone.SimpleUnbakedStandaloneModel;
+import mekanism.port.neo.client.model.standalone.StandaloneModelKey;
 import org.joml.Matrix4f;
 import org.jspecify.annotations.Nullable;
 

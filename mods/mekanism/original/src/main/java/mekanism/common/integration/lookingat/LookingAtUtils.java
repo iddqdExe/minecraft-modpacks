@@ -38,10 +38,10 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.resource.Resource;
+import mekanism.port.neo.transfer.ResourceHandler;
+import mekanism.port.neo.transfer.energy.EnergyHandler;
+import mekanism.port.neo.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.resource.Resource;
 import org.jspecify.annotations.Nullable;
 
 /// Utils for simplifying the code for interacting with various mods that you look at things for (TOP, and Hwyla)

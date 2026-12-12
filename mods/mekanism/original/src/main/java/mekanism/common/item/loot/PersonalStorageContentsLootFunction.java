@@ -17,9 +17,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
-import net.neoforged.fml.util.thread.EffectiveSide;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import mekanism.port.fml.util.thread.EffectiveSide;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.transaction.Transaction;
 
 /// Loot function which copies the Personal Storage inventory to the saved data and adds an inv id to the stack
 public class PersonalStorageContentsLootFunction implements LootItemFunction {

@@ -29,9 +29,9 @@ import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.level.redstone.Redstone;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.model.data.ModelData;
-import net.neoforged.neoforge.model.data.ModelProperty;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.model.data.ModelData;
+import mekanism.port.neo.model.data.ModelProperty;
+import mekanism.port.neo.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
 
 public class TileEntityQIORedstoneAdapter extends TileEntityQIOComponent {

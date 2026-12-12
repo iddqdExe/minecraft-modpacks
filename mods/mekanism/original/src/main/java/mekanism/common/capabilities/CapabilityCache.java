@@ -9,7 +9,7 @@ import mekanism.common.Mekanism;
 import mekanism.common.capabilities.resolver.ICapabilityResolver;
 import mekanism.common.tile.component.TileComponentConfig;
 import net.minecraft.core.Direction;
-import net.neoforged.neoforge.capabilities.BlockCapability;
+import mekanism.port.neo.capabilities.BlockCapability;
 import org.jspecify.annotations.Nullable;
 
 public class CapabilityCache {

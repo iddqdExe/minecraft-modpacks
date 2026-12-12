@@ -8,9 +8,9 @@ import mekanism.api.chemical.ChemicalSerializer;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
-import net.neoforged.neoforge.registries.RegistryBuilder;
+import mekanism.port.bus.api.IEventBus;
+import mekanism.port.neo.registries.NewDatapackRegistryEvent;
+import mekanism.port.neo.registries.RegistryBuilder;
 
 public class AdvancedDatapackDeferredRegister<T, SERIALIZER> extends MekanismDeferredRegister<SERIALIZER> {
 

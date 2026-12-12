@@ -33,8 +33,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.server.ServerLifecycleHooks;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.server.ServerLifecycleHooks;
+import mekanism.port.neo.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
 
 public class SpecialConverters {

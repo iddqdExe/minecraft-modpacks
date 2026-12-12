@@ -6,9 +6,9 @@ import mekanism.api.SerializationConstants;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.common.util.ValueIOSerializable;
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.common.util.ValueIOSerializable;
+import mekanism.port.neo.transfer.transaction.SnapshotJournal;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 public enum LastTransferDirection implements StringRepresentable {

@@ -26,8 +26,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.transfer.resource.Resource;
+import mekanism.port.neo.fluids.FluidStack;
+import mekanism.port.neo.transfer.resource.Resource;
 import org.apache.commons.lang3.ClassUtils;
 import org.jspecify.annotations.Nullable;
 

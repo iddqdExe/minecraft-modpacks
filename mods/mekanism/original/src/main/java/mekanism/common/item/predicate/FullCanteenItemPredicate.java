@@ -8,7 +8,7 @@ import mekanism.common.config.MekanismConfig;
 import mekanism.common.registries.MekanismFluids;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.predicates.DataComponentPredicate;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import mekanism.port.neo.transfer.fluid.FluidResource;
 
 public class FullCanteenItemPredicate implements DataComponentPredicate {
 

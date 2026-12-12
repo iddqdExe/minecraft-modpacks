@@ -23,10 +23,10 @@ import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import mekanism.port.neo.transfer.ResourceHandler;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.fluid.FluidResource;
+import mekanism.port.neo.transfer.transaction.Transaction;
 
 public class ItemCanteen extends Item implements IFluidItem {
 

@@ -13,7 +13,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import mekanism.port.neo.capabilities.RegisterCapabilitiesEvent;
 
 public class MekanismBlockItem extends BlockItem implements ICapabilityAware {
 

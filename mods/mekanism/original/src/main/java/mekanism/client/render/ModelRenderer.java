@@ -2,8 +2,8 @@ package mekanism.client.render;
 
 import mekanism.common.util.MekanismUtils;
 import net.minecraft.core.Direction;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import mekanism.port.neo.fluids.FluidType;
+import mekanism.port.neo.transfer.fluid.FluidResource;
 
 public final class ModelRenderer {
 

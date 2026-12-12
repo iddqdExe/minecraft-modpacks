@@ -2,7 +2,7 @@ package mekanism.common.integration.computer;
 
 import java.util.function.BiFunction;
 import mekanism.api.chemical.ChemicalStack;
-import net.neoforged.neoforge.fluids.FluidStack;
+import mekanism.port.neo.fluids.FluidStack;
 import org.jspecify.annotations.Nullable;
 
 /// Wrapper type for a method which may return a different static type at runtime. Ensures that the result can still be converted.

@@ -14,10 +14,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent.ItemCraftedEvent;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import mekanism.port.neo.event.entity.player.PlayerEvent.ItemCraftedEvent;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.transaction.Transaction;
 
 //TODO: Test this recipe in various modded crafting tables/auto crafters
 public class BinInsertRecipe extends BinRecipe {

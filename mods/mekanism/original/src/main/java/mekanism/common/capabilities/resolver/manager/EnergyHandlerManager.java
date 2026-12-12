@@ -8,8 +8,8 @@ import mekanism.common.capabilities.proxy.ProxyEnergyHandler;
 import mekanism.common.capabilities.resolver.BasicSingleContainerHandlerManager;
 import mekanism.common.lib.transaction.LastEnergyTracker;
 import net.minecraft.core.Direction;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.energy.EnergyHandler;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Range;
 import org.jspecify.annotations.Nullable;
 

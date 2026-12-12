@@ -16,7 +16,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.access.ItemAccess;
 
 public class ItemSeismicReader extends Item {
 

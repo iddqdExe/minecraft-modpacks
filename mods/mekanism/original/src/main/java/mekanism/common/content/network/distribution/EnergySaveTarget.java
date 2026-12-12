@@ -2,7 +2,7 @@ package mekanism.common.content.network.distribution;
 
 import mekanism.api.energy.IEnergyContainer;
 import mekanism.common.lib.distribution.Target;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 public class EnergySaveTarget extends Target<EnergySaveTarget.SaveHandler, @Nullable Void> {

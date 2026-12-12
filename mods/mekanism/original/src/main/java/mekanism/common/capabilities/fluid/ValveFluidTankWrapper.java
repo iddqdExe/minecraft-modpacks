@@ -4,8 +4,8 @@ import mekanism.api.AutomationType;
 import mekanism.api.fluid.IFluidTank;
 import mekanism.api.resource.ResourceContainerWrapper;
 import mekanism.common.lib.multiblock.IValveHandler.ValveData;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.fluid.FluidResource;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Range;
 
 public class ValveFluidTankWrapper extends ResourceContainerWrapper<FluidResource, IFluidTank> implements IFluidTank {

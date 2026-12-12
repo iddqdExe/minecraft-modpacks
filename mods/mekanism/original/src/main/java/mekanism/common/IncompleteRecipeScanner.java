@@ -5,9 +5,9 @@ import mekanism.api.text.EnumColor;
 import mekanism.common.recipe.MekanismRecipeType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.event.OnDatapackSyncEvent;
-import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import mekanism.port.bus.api.SubscribeEvent;
+import mekanism.port.neo.event.OnDatapackSyncEvent;
+import mekanism.port.neo.event.server.ServerStartedEvent;
 
 public class IncompleteRecipeScanner {
 

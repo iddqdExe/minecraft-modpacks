@@ -7,8 +7,8 @@ import mekanism.api.recipes.ingredients.chemical.display.ForChemicalStacks;
 import net.minecraft.client.gui.screens.recipebook.SlotSelectTime;
 import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.crafting.display.ForFluidStacks;
+import mekanism.port.neo.fluids.FluidStack;
+import mekanism.port.neo.fluids.crafting.display.ForFluidStacks;
 
 public interface IGhostRecipeComponent {
 

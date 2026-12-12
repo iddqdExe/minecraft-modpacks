@@ -2,8 +2,8 @@ package mekanism.common.component.containers;
 
 import mekanism.common.component.containers.type.IContainerType;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.common.util.ValueIOSerializable;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
+import mekanism.port.neo.common.util.ValueIOSerializable;
+import mekanism.port.neo.transfer.access.ItemAccess;
 import org.jspecify.annotations.Nullable;
 
 public abstract class ComponentBackedHandler<CONTAINER extends ValueIOSerializable, ATTACHED, CONTAINER_TYPE extends IContainerType<CONTAINER, ATTACHED>> {

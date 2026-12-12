@@ -3,7 +3,7 @@ package mekanism.common.network.to_client.container.property.resource;
 import mekanism.common.inventory.container.MekanismContainer;
 import mekanism.common.network.to_client.container.property.PropertyData;
 import mekanism.common.network.to_client.container.property.PropertyType;
-import net.neoforged.neoforge.transfer.resource.Resource;
+import mekanism.port.neo.transfer.resource.Resource;
 
 public class ResourcePropertyData<RESOURCE extends Resource> extends PropertyData {
 

@@ -2,7 +2,7 @@ package mekanism.common.content.network.distribution;
 
 import mekanism.common.content.network.transmitter.UniversalCable;
 import mekanism.common.lib.distribution.Target;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 public class EnergyTransmitterSaveTarget extends Target<UniversalCable.SaveShareJournal, @Nullable Void> {

@@ -15,7 +15,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 import mekanism.common.integration.computer.ComputerMethodFactory.ComputerFunctionCaller;
-import net.neoforged.neoforge.common.util.Lazy;
+import mekanism.port.neo.common.util.Lazy;
 import org.jspecify.annotations.Nullable;
 
 public abstract class BoundMethodHolder {

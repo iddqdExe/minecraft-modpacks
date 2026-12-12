@@ -16,14 +16,14 @@ import mekanism.common.inventory.slot.BasicInventorySlot;
 import mekanism.common.registries.MekanismDataComponents;
 import mekanism.common.util.ItemAccessUtils;
 import net.minecraft.world.level.storage.SavedDataStorage;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.util.thread.EffectiveSide;
-import net.neoforged.neoforge.event.server.ServerStartedEvent;
-import net.neoforged.neoforge.event.server.ServerStoppedEvent;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.bus.api.SubscribeEvent;
+import mekanism.port.fml.common.EventBusSubscriber;
+import mekanism.port.fml.util.thread.EffectiveSide;
+import mekanism.port.neo.event.server.ServerStartedEvent;
+import mekanism.port.neo.event.server.ServerStoppedEvent;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 @EventBusSubscriber(modid = Mekanism.MODID)

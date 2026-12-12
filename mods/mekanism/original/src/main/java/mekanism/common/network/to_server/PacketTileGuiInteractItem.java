@@ -18,7 +18,7 @@ import net.minecraft.util.ByIdMap.OutOfBoundsStrategy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import mekanism.port.neo.network.handling.IPayloadContext;
 
 /// Used for informing the server that an action including an item happened in a tile GUI
 public record PacketTileGuiInteractItem(GuiInteractionItem itemInteraction, BlockPos pos, ItemStack extraItem) implements IMekanismPacket {

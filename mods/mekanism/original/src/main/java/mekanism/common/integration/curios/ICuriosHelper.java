@@ -5,7 +5,7 @@ import java.util.function.Predicate;
 import mekanism.api.MekanismAPI;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.access.ItemAccess;
 import org.jspecify.annotations.Nullable;
 
 public interface ICuriosHelper {

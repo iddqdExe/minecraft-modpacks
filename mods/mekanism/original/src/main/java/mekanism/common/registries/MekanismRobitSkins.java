@@ -19,7 +19,7 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Util;
-import net.neoforged.bus.api.IEventBus;
+import mekanism.port.bus.api.IEventBus;
 import org.jspecify.annotations.Nullable;
 
 public class MekanismRobitSkins {

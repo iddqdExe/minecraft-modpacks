@@ -16,7 +16,7 @@ import mekanism.common.registration.AdvancedDatapackDeferredRegister;
 import mekanism.common.registration.MekanismDeferredHolder;
 import mekanism.common.resource.PrimaryResource;
 import net.minecraft.util.Util;
-import net.neoforged.bus.api.IEventBus;
+import mekanism.port.bus.api.IEventBus;
 
 public class MekanismChemicals {
 

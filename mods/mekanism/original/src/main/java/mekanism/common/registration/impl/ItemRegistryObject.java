@@ -29,10 +29,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.common.util.ValueIOSerializable;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.bus.api.IEventBus;
+import mekanism.port.neo.capabilities.RegisterCapabilitiesEvent;
+import mekanism.port.neo.common.util.ValueIOSerializable;
+import mekanism.port.neo.transfer.item.ItemResource;
 import org.jetbrains.annotations.ApiStatus.Internal;
 import org.jspecify.annotations.Nullable;
 

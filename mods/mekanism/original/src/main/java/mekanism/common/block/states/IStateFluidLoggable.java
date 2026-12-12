@@ -20,8 +20,8 @@ import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
+import mekanism.port.neo.fluids.FluidStack;
+import mekanism.port.neo.fluids.FluidType;
 import org.jspecify.annotations.Nullable;
 
 public interface IStateFluidLoggable extends BucketPickup, LiquidBlockContainer {

@@ -5,7 +5,7 @@ import mekanism.common.network.to_client.container.property.PropertyType;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import mekanism.port.neo.transfer.fluid.FluidResource;
 
 public class FluidResourcePropertyData extends ResourcePropertyData<FluidResource> {
 

@@ -13,7 +13,7 @@ import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import mekanism.common.Mekanism;
-import net.neoforged.neoforge.common.util.Lazy;
+import mekanism.port.neo.common.util.Lazy;
 import org.apache.commons.lang3.tuple.Pair;
 import org.jspecify.annotations.Nullable;
 

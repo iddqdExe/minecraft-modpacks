@@ -12,7 +12,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.item.ItemResource;
 
 //Note: While technically we could use an ItemStack or ItemStackTemplate for the list of contents, we use the custom large resource stack as it is immutable
 // and then if we do decide to make it so that the dashboard can hold long amount of items (and natively handle referencing empty stacks), then it will natively support it

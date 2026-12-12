@@ -9,9 +9,9 @@ import mekanism.common.capabilities.resolver.ICapabilityResolver;
 import mekanism.common.content.network.transmitter.LogisticalTransporterBase;
 import mekanism.common.util.WorldUtils;
 import net.minecraft.core.Direction;
-import net.neoforged.neoforge.capabilities.BlockCapability;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.capabilities.BlockCapability;
+import mekanism.port.neo.transfer.ResourceHandler;
+import mekanism.port.neo.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
 
 public class TransporterCapabilityResolver implements ICapabilityResolver<@Nullable Direction> {

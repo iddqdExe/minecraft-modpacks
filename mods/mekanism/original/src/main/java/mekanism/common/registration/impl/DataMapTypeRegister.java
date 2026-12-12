@@ -13,11 +13,11 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.codec.HolderSetCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.datamaps.AdvancedDataMapType;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
-import net.neoforged.neoforge.registries.datamaps.DataMapValueRemover;
-import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
+import mekanism.port.bus.api.IEventBus;
+import mekanism.port.neo.registries.datamaps.AdvancedDataMapType;
+import mekanism.port.neo.registries.datamaps.DataMapType;
+import mekanism.port.neo.registries.datamaps.DataMapValueRemover;
+import mekanism.port.neo.registries.datamaps.RegisterDataMapTypesEvent;
 
 public final class DataMapTypeRegister {
 

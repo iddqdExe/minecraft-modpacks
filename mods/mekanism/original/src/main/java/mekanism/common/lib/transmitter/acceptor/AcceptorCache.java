@@ -13,8 +13,8 @@ import mekanism.common.util.EnumUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.neoforged.neoforge.capabilities.BlockCapability;
-import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
+import mekanism.port.neo.capabilities.BlockCapability;
+import mekanism.port.neo.capabilities.BlockCapabilityCache;
 import org.jspecify.annotations.Nullable;
 
 public class AcceptorCache<ACCEPTOR> {

@@ -15,7 +15,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.util.ByIdMap;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import mekanism.port.neo.network.handling.IPayloadContext;
 import org.joml.Vector3fc;
 
 public record PacketLightningRender(LightningPreset preset, int renderer, Vector3fc start, Vector3fc end, int segments) implements IMekanismPacket {

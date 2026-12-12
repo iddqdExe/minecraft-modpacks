@@ -22,9 +22,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.capabilities.BlockCapability;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.resource.Resource;
+import mekanism.port.neo.capabilities.BlockCapability;
+import mekanism.port.neo.transfer.ResourceHandler;
+import mekanism.port.neo.transfer.resource.Resource;
 import org.jspecify.annotations.Nullable;
 
 public abstract class TileEntityResourceTransmitter<RESOURCE extends Resource, CONTAINER extends IResourceContainer<RESOURCE>,

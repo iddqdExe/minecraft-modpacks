@@ -11,8 +11,8 @@ import mekanism.api.chemical.ChemicalAttributeValidator;
 import mekanism.common.component.containers.resource.ComponentBackedResourceContainer;
 import mekanism.common.component.containers.type.ContainerType;
 import mekanism.common.component.containers.type.ResourceContainerType;
-import net.neoforged.neoforge.transfer.TransferPreconditions;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.TransferPreconditions;
+import mekanism.port.neo.transfer.access.ItemAccess;
 import org.jspecify.annotations.Nullable;
 
 public class ComponentBackedChemicalTank extends ComponentBackedResourceContainer<ChemicalResource> implements IChemicalTank {

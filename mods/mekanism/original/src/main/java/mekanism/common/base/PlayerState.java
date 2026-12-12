@@ -30,8 +30,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LevelAccessor;
-import net.neoforged.neoforge.common.NeoForgeMod;
-import net.neoforged.neoforge.network.PacketDistributor;
+import mekanism.port.neo.common.NeoForgeMod;
+import mekanism.port.neo.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
 
 public class PlayerState {

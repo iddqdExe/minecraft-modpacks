@@ -189,8 +189,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.registries.DeferredHolder;
+import mekanism.port.neo.transfer.item.ItemResource;
 
 public class MekanismBlocks {
 

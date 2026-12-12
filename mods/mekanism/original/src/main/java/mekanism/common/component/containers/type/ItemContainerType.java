@@ -8,8 +8,8 @@ import mekanism.common.capabilities.Capabilities;
 import mekanism.common.inventory.slot.CraftingWindowOutputInventorySlot;
 import mekanism.common.registries.MekanismDataComponents;
 import mekanism.common.tile.base.TileEntityMekanism;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.resource.Resource;
+import mekanism.port.neo.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.resource.Resource;
 
 public class ItemContainerType extends ResourceContainerType<ItemResource, IInventorySlot> {
 

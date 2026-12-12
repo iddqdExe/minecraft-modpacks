@@ -9,7 +9,7 @@ import mekanism.api.resource.IMekanismResourceHandler;
 import mekanism.api.resource.IResourceContainer;
 import mekanism.api.resource.LargeResourceStack;
 import net.minecraft.util.Util;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.item.ItemResource;
 
 public abstract class AbstractPersonalStorageItemInventory implements IMekanismResourceHandler<ItemResource, IInventorySlot>, IContentsListener {
 

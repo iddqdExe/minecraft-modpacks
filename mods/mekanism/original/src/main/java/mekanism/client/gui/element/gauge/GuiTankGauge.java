@@ -29,8 +29,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item.TooltipContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.neoforged.neoforge.client.ClientTooltipFlag;
-import net.neoforged.neoforge.transfer.resource.Resource;
+import mekanism.port.neo.client.ClientTooltipFlag;
+import mekanism.port.neo.transfer.resource.Resource;
 import org.jspecify.annotations.Nullable;
 
 public abstract class GuiTankGauge<RESOURCE extends Resource, CONTAINER extends IResourceContainer<RESOURCE>> extends GuiGauge<RESOURCE>

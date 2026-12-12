@@ -4,7 +4,7 @@ import java.util.UUID;
 import mekanism.api.security.ISecurityObject;
 import mekanism.api.security.SecurityMode;
 import mekanism.common.tile.component.TileComponentSecurity;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 public interface ISecurityTile extends ISecurityObject {

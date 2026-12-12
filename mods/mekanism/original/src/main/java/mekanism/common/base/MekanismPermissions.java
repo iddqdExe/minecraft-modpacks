@@ -9,14 +9,14 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionCheck;
-import net.neoforged.neoforge.server.permission.PermissionAPI;
-import net.neoforged.neoforge.server.permission.events.PermissionGatherEvent;
-import net.neoforged.neoforge.server.permission.nodes.PermissionDynamicContext;
-import net.neoforged.neoforge.server.permission.nodes.PermissionDynamicContextKey;
-import net.neoforged.neoforge.server.permission.nodes.PermissionNode;
-import net.neoforged.neoforge.server.permission.nodes.PermissionNode.PermissionResolver;
-import net.neoforged.neoforge.server.permission.nodes.PermissionType;
-import net.neoforged.neoforge.server.permission.nodes.PermissionTypes;
+import mekanism.port.neo.server.permission.PermissionAPI;
+import mekanism.port.neo.server.permission.events.PermissionGatherEvent;
+import mekanism.port.neo.server.permission.nodes.PermissionDynamicContext;
+import mekanism.port.neo.server.permission.nodes.PermissionDynamicContextKey;
+import mekanism.port.neo.server.permission.nodes.PermissionNode;
+import mekanism.port.neo.server.permission.nodes.PermissionNode.PermissionResolver;
+import mekanism.port.neo.server.permission.nodes.PermissionType;
+import mekanism.port.neo.server.permission.nodes.PermissionTypes;
 import org.jspecify.annotations.Nullable;
 
 public class MekanismPermissions {

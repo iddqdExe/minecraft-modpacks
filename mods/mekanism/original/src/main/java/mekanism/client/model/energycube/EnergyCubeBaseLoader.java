@@ -7,8 +7,8 @@ import mekanism.common.Mekanism;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
-import net.neoforged.neoforge.client.model.StandardModelParameters;
-import net.neoforged.neoforge.client.model.UnbakedModelLoader;
+import mekanism.port.neo.client.model.StandardModelParameters;
+import mekanism.port.neo.client.model.UnbakedModelLoader;
 
 public class EnergyCubeBaseLoader implements UnbakedModelLoader<EnergyCubeBaseUnbakedModel>, ResourceManagerReloadListener {
     public static final EnergyCubeBaseLoader INSTANCE = new EnergyCubeBaseLoader();

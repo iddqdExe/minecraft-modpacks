@@ -9,7 +9,7 @@ import mekanism.api.IContentsListener;
 import mekanism.api.functions.ConstantPredicates;
 import mekanism.api.transaction.RateLimitTracker;
 import mekanism.common.lib.multiblock.MultiblockData;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import mekanism.port.neo.transfer.fluid.FluidResource;
 import org.jspecify.annotations.Nullable;
 import org.jetbrains.annotations.Range;
 

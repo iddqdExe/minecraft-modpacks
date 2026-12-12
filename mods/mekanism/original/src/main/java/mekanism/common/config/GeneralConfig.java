@@ -23,7 +23,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.food.FoodConstants;
 import net.neoforged.fml.config.ModConfig.Type;
 import net.neoforged.neoforge.common.ModConfigSpec;
-import net.neoforged.neoforge.fluids.FluidType;
+import mekanism.port.neo.fluids.FluidType;
 
 public class GeneralConfig extends BaseMekanismConfig {
 

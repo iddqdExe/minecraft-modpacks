@@ -8,7 +8,7 @@ import mekanism.common.lib.transmitter.TransmissionType;
 import mekanism.common.tile.TileEntityQuantumEntangloporter;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.util.Lazy;
+import mekanism.port.neo.common.util.Lazy;
 import org.jspecify.annotations.Nullable;
 
 public class QEEnergyHolder extends QESingleContainerHolder<IEnergyContainer> {

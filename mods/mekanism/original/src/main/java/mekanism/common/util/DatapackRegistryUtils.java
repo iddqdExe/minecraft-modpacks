@@ -17,9 +17,9 @@ import net.minecraft.world.level.storage.loot.predicates.LootPredicates;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ConditionalValue;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
-import net.neoforged.neoforge.common.world.BiomeModifier;
-import net.neoforged.neoforge.common.world.StructureModifier;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import mekanism.port.neo.common.world.BiomeModifier;
+import mekanism.port.neo.common.world.StructureModifier;
+import mekanism.port.neo.registries.NeoForgeRegistries;
 
 public class DatapackRegistryUtils {
 

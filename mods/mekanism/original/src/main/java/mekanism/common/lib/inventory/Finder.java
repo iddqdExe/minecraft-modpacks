@@ -3,7 +3,7 @@ package mekanism.common.lib.inventory;
 import mekanism.common.lib.WildcardMatcher;
 import mekanism.common.util.MekanismUtils;
 import net.minecraft.core.HolderLookup;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.item.ItemResource;
 
 @FunctionalInterface
 public interface Finder {

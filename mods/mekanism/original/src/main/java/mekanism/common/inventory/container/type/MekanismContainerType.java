@@ -17,7 +17,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuConstructor;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.neoforge.network.IContainerFactory;
+import mekanism.port.neo.network.IContainerFactory;
 import org.jspecify.annotations.Nullable;
 
 public class MekanismContainerType<T, CONTAINER extends AbstractContainerMenu> extends BaseMekanismContainerType<CONTAINER, IMekanismContainerFactory<T, CONTAINER>> {

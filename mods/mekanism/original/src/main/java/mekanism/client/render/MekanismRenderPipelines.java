@@ -11,10 +11,10 @@ import mekanism.common.Mekanism;
 import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.oit.OitPipelineSet;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
+import mekanism.port.api.distmarker.Dist;
+import mekanism.port.bus.api.SubscribeEvent;
+import mekanism.port.fml.common.EventBusSubscriber;
+import mekanism.port.neo.client.event.RegisterRenderPipelinesEvent;
 
 @EventBusSubscriber(modid = Mekanism.MODID, value = Dist.CLIENT)
 public class MekanismRenderPipelines {

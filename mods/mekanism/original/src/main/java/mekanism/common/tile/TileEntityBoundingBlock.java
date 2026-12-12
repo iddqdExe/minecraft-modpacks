@@ -35,8 +35,8 @@ import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.capabilities.BlockCapability;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import mekanism.port.neo.capabilities.BlockCapability;
+import mekanism.port.neo.capabilities.RegisterCapabilitiesEvent;
 import org.jspecify.annotations.Nullable;
 
 /// Multi-block used by wind turbines, solar panels, and other machines

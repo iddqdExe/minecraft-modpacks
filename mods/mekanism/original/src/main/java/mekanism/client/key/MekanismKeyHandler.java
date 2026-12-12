@@ -24,7 +24,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import mekanism.port.neo.client.event.RegisterKeyMappingsEvent;
 
 public class MekanismKeyHandler {
 

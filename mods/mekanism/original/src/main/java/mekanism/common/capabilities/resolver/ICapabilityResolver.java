@@ -1,7 +1,7 @@
 package mekanism.common.capabilities.resolver;
 
 import java.util.List;
-import net.neoforged.neoforge.capabilities.BlockCapability;
+import mekanism.port.neo.capabilities.BlockCapability;
 import org.jspecify.annotations.Nullable;
 
 public interface ICapabilityResolver<CONTEXT extends @Nullable Object> {

@@ -4,9 +4,9 @@ import mekanism.api.text.ILangEntry;
 import mekanism.common.base.holiday.HolidayManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.neoforge.client.gui.modlist.DefaultModDisplayInfo;
-import net.neoforged.neoforge.client.gui.modlist.ImageResource;
+import mekanism.port.fml.ModContainer;
+import mekanism.port.neo.client.gui.modlist.DefaultModDisplayInfo;
+import mekanism.port.neo.client.gui.modlist.ImageResource;
 import org.jspecify.annotations.Nullable;
 
 public class MekanismModDisplayInfo extends DefaultModDisplayInfo {

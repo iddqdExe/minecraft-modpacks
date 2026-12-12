@@ -5,9 +5,9 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Optional;
 import mekanism.api.SerializationConstants;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.common.conditions.ICondition;
+import mekanism.port.fml.ModContainer;
+import mekanism.port.fml.ModList;
+import mekanism.port.neo.common.conditions.ICondition;
 import org.apache.maven.artifact.versioning.ComparableVersion;
 
 public record ModVersionLoadedCondition(String modid, String minVersion) implements ICondition {

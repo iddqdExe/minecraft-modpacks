@@ -42,10 +42,10 @@ import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.resource.RegisteredResource;
+import mekanism.port.neo.fluids.FluidStack;
+import mekanism.port.neo.transfer.ResourceHandler;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.resource.RegisteredResource;
 import org.jspecify.annotations.Nullable;
 
 public class GuiDictionaryTarget extends GuiElement implements IRecipeViewerGhostTarget {

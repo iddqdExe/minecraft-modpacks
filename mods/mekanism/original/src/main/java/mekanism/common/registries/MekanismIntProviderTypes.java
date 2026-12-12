@@ -6,8 +6,8 @@ import mekanism.common.world.ConfigurableConstantInt;
 import mekanism.common.world.ConfigurableUniformInt;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.valueproviders.IntProvider;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import mekanism.port.neo.registries.DeferredHolder;
+import mekanism.port.neo.registries.DeferredRegister;
 
 public class MekanismIntProviderTypes {
 

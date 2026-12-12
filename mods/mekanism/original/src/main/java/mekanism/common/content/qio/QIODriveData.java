@@ -7,9 +7,9 @@ import mekanism.common.component.qio.DriveMetadata;
 import mekanism.common.component.qio.DriveMetadata.DriveCapacity;
 import mekanism.common.inventory.slot.QIODriveSlot;
 import mekanism.common.registries.MekanismDataComponents;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.transaction.SnapshotJournal;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.VisibleForTesting;
 
 public class QIODriveData extends SnapshotJournal<QIODriveData.Snapshot> {

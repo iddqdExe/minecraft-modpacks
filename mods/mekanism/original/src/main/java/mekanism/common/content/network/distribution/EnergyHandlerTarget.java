@@ -3,8 +3,8 @@ package mekanism.common.content.network.distribution;
 import com.google.common.primitives.Ints;
 import java.util.Collection;
 import mekanism.common.lib.distribution.Target;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.energy.EnergyHandler;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 public class EnergyHandlerTarget extends Target<EnergyHandler, @Nullable Void> {

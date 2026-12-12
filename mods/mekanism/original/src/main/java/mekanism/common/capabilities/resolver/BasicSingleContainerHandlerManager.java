@@ -2,7 +2,7 @@ package mekanism.common.capabilities.resolver;
 
 import mekanism.common.capabilities.holder.single.ISingleContainerHolder;
 import net.minecraft.core.Direction;
-import net.neoforged.neoforge.capabilities.BlockCapability;
+import mekanism.port.neo.capabilities.BlockCapability;
 import org.jspecify.annotations.Nullable;
 
 public class BasicSingleContainerHandlerManager<CONTAINER, HANDLER> extends BasicSidedCapabilityResolver<ISingleContainerHolder<CONTAINER>, HANDLER> {

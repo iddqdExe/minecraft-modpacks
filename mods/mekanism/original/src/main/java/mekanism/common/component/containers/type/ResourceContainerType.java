@@ -37,13 +37,13 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.redstone.Redstone;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.resource.Resource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.registries.DeferredHolder;
+import mekanism.port.neo.transfer.ResourceHandler;
+import mekanism.port.neo.transfer.ResourceHandlerUtil;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.resource.Resource;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 public abstract class ResourceContainerType<RESOURCE extends Resource, CONTAINER extends IResourceContainer<RESOURCE>>
@@ -391,7 +391,7 @@ public abstract class ResourceContainerType<RESOURCE extends Resource, CONTAINER
     ///
     /// @return Amount inserted
     ///
-    /// @see net.neoforged.neoforge.transfer.ResourceHandlerUtil#insertStacking(ResourceHandler, Resource, int, TransactionContext)
+    /// @see mekanism.port.neo.transfer.ResourceHandlerUtil#insertStacking(ResourceHandler, Resource, int, TransactionContext)
     public int insertInto(ResourceHandler<RESOURCE> handler, RESOURCE resource, final int amount, TransactionContext transaction, AutomationType automationType) {
         if (handler instanceof IMekanismResourceHandler<RESOURCE, ?> mekHandler) {
             return mekHandler.insert(resource, amount, transaction, automationType);
@@ -411,7 +411,7 @@ public abstract class ResourceContainerType<RESOURCE extends Resource, CONTAINER
     ///
     /// @return true if the interaction succeeded, false otherwise.
     ///
-    /// @see net.neoforged.neoforge.transfer.fluid.FluidUtil#interactWithFluidHandler(Player, InteractionHand, BlockPos, ResourceHandler, TransactionContext)
+    /// @see mekanism.port.neo.transfer.fluid.FluidUtil#interactWithFluidHandler(Player, InteractionHand, BlockPos, ResourceHandler, TransactionContext)
     public boolean interactWithHandler(Player player, InteractionHand hand, @Nullable BlockPos pos, ResourceHandler<RESOURCE> handler, @Nullable TransactionContext transaction) {
         //TODO - 26.3: Should we add a variant of this that allows following a container edit mode?
         // That way it can be set to force fill/drain the item instead of doing its best guess? I suspect this would be a nice QoL change

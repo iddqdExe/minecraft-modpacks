@@ -13,7 +13,7 @@ import mekanism.common.recipe.lookup.cache.type.IInputCache;
 import net.minecraft.core.TypedInstance;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.util.TriPredicate;
+import mekanism.port.neo.common.util.TriPredicate;
 import org.jspecify.annotations.Nullable;
 
 /// Basic implementation for [IInputRecipeCache] for handling recipes with a single input.

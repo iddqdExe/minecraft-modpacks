@@ -27,8 +27,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.CommonHooks;
-import net.neoforged.neoforge.common.util.BlockRelocability;
+import mekanism.port.neo.common.CommonHooks;
+import mekanism.port.neo.common.util.BlockRelocability;
 
 public class ItemBlockCardboardBox extends BlockItem {
 

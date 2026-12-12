@@ -8,9 +8,9 @@ import mekanism.common.capabilities.MultiTypeCapability;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.resource.Resource;
+import mekanism.port.neo.capabilities.BlockCapabilityCache;
+import mekanism.port.neo.transfer.ResourceHandler;
+import mekanism.port.neo.transfer.resource.Resource;
 import org.jspecify.annotations.Nullable;
 
 public class BelowContainerCache<RESOURCE extends Resource, CONTAINER extends IResourceContainer<RESOURCE>> {

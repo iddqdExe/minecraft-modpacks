@@ -24,7 +24,7 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.Direction.AxisDirection;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import mekanism.port.neo.transfer.fluid.FluidResource;
 import org.jspecify.annotations.Nullable;
 
 public class RenderMechanicalPipe extends RenderTransmitterBase<TileEntityMechanicalPipe, PipeRenderState> {

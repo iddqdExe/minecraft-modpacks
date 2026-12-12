@@ -11,7 +11,7 @@ import mekanism.common.inventory.container.slot.InventoryContainerSlot;
 import mekanism.common.recipe.lookup.monitor.RecipeCacheLookupMonitor;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
 
 public class OutputInventorySlot extends BasicInventorySlot {

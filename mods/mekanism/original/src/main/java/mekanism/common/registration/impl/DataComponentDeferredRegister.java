@@ -27,7 +27,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Unit;
-import net.neoforged.neoforge.transfer.resource.Resource;
+import mekanism.port.neo.transfer.resource.Resource;
 
 public class DataComponentDeferredRegister extends MekanismDeferredRegister<DataComponentType<?>> {
 

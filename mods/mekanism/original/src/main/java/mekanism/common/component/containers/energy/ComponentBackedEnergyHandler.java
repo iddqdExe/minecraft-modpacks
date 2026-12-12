@@ -5,13 +5,13 @@ import mekanism.api.energy.IEnergyContainer;
 import mekanism.api.math.MathUtils;
 import mekanism.common.component.containers.ComponentBackedHandler;
 import mekanism.common.component.containers.type.EnergyContainerType;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.energy.EnergyHandler;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.energy.EnergyHandler;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Range;
 import org.jspecify.annotations.Nullable;
 
-///Similar to [net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler] in that it scales the results based on the amount of items in the backing attached access.
+///Similar to [mekanism.port.neo.transfer.energy.ItemAccessEnergyHandler] in that it scales the results based on the amount of items in the backing attached access.
 public class ComponentBackedEnergyHandler extends ComponentBackedHandler<IEnergyContainer, Long, EnergyContainerType> implements EnergyHandler {
 
     @Nullable

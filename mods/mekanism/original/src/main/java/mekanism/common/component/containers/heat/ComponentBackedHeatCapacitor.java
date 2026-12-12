@@ -11,8 +11,8 @@ import mekanism.common.component.containers.type.ContainerType;
 import mekanism.common.component.containers.type.HeatContainerType;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 public class ComponentBackedHeatCapacitor extends SimpleComponentBackedContainer<HeatCapacitorData> implements IHeatCapacitor {

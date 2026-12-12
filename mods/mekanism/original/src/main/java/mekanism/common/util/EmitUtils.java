@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Objects;
 import mekanism.common.lib.distribution.SplitInfo;
 import mekanism.common.lib.distribution.Target;
-import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.capabilities.BlockCapabilityCache;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 public class EmitUtils {

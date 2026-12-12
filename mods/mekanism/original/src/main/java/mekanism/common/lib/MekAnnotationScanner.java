@@ -18,11 +18,11 @@ import java.util.Set;
 import java.util.function.Predicate;
 import mekanism.common.Mekanism;
 import mekanism.common.inventory.container.sync.dynamic.SyncMapper;
-import net.neoforged.fml.ModList;
-import net.neoforged.fml.loading.modscan.ModAnnotation;
-import net.neoforged.neoforgespi.language.IModFileInfo;
-import net.neoforged.neoforgespi.language.ModFileScanData;
-import net.neoforged.neoforgespi.language.ModFileScanData.AnnotationData;
+import mekanism.port.fml.ModList;
+import mekanism.port.fml.loading.modscan.ModAnnotation;
+import mekanism.port.neoforgespi.language.IModFileInfo;
+import mekanism.port.neoforgespi.language.ModFileScanData;
+import mekanism.port.neoforgespi.language.ModFileScanData.AnnotationData;
 import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Type;
 

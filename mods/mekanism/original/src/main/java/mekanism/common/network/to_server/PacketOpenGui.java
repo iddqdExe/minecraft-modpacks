@@ -17,7 +17,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.util.ByIdMap;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import mekanism.port.neo.network.handling.IPayloadContext;
 
 public record PacketOpenGui(GuiType guiType) implements IMekanismPacket {
 

@@ -17,7 +17,7 @@ import mekanism.common.content.qio.QIOGlobalItemLookup;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.item.ItemResource;
 //Sorted map so that the save order is consistent
 public record DriveContents(Object2LongSortedMap<UUID> namedItemMap) {
 

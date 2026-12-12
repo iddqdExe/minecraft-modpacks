@@ -5,7 +5,7 @@ import java.util.UUID;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.attachment.AttachmentType;
+import mekanism.port.neo.attachment.AttachmentType;
 
 public record MultiblockType<DATA extends MultiblockData>(
       Identifier id,

@@ -15,7 +15,7 @@ import net.minecraft.util.ByIdMap;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import mekanism.port.neo.network.handling.IPayloadContext;
 import org.jspecify.annotations.Nullable;
 
 /// Used for informing the server that a click happened in a GUI and the gui window needs to change

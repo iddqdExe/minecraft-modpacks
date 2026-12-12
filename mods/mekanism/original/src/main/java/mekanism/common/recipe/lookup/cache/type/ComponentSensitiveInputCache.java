@@ -20,7 +20,7 @@ import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.PatchedDataComponentMap;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.neoforged.neoforge.common.util.strategy.BasicStrategy;
+import mekanism.port.neo.common.util.strategy.BasicStrategy;
 import org.jspecify.annotations.Nullable;
 
 /// Extended input cache that implements the backend handling to allow for both the basic key based input lookup that [BaseInputCache] provides, and also a more advanced

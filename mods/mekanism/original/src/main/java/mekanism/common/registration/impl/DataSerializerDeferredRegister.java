@@ -8,7 +8,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import mekanism.port.neo.registries.NeoForgeRegistries;
 
 public class DataSerializerDeferredRegister extends MekanismDeferredRegister<EntityDataSerializer<?>> {
 

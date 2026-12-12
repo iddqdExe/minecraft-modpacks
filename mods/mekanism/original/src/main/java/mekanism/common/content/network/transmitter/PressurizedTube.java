@@ -23,7 +23,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.transfer.ResourceHandler;
+import mekanism.port.neo.transfer.ResourceHandler;
 
 public class PressurizedTube extends BufferedResourceTransmitter<ChemicalResource, IChemicalTank, ChemicalNetwork, PressurizedTube> {
 

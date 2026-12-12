@@ -3,7 +3,7 @@ package mekanism.common.inventory.slot;
 import mekanism.api.inventory.IInventorySlot;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.item.ItemResource;
 
 public record VanillaSlotAccess(IInventorySlot slot, boolean readOnly) implements SlotAccess {
 

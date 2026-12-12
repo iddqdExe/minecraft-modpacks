@@ -10,8 +10,8 @@ import mekanism.common.Mekanism;
 import mekanism.common.tile.qio.TileEntityQIODriveArray.DriveStatus;
 import net.minecraft.client.resources.model.ResolvedModel;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.client.event.ModelEvent.BakingCompleted;
-import net.neoforged.neoforge.client.model.obj.ObjGeometry;
+import mekanism.port.neo.client.event.ModelEvent.BakingCompleted;
+import mekanism.port.neo.client.model.obj.ObjGeometry;
 import org.jetbrains.annotations.UnmodifiableView;
 import org.jspecify.annotations.Nullable;
 

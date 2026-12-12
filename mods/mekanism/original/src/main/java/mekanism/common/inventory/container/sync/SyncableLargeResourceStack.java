@@ -8,7 +8,7 @@ import mekanism.common.network.to_client.container.property.LongPropertyData;
 import mekanism.common.network.to_client.container.property.PropertyData;
 import mekanism.common.network.to_client.container.property.resource.ResourceStackPropertyData;
 import net.minecraft.core.RegistryAccess;
-import net.neoforged.neoforge.transfer.resource.Resource;
+import mekanism.port.neo.transfer.resource.Resource;
 import org.jetbrains.annotations.ApiStatus.Internal;
 import org.jspecify.annotations.Nullable;
 

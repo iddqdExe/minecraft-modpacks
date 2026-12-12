@@ -5,7 +5,7 @@ import net.minecraft.SharedConstants;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.TicketType;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import mekanism.port.neo.registries.DeferredRegister;
 
 public class MekanismTicketTypes {
 

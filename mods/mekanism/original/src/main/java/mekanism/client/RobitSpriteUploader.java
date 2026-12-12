@@ -7,8 +7,8 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.resources.model.sprite.AtlasManager.AtlasConfig;
 import net.minecraft.resources.Identifier;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.client.event.RegisterTextureAtlasesEvent;
+import mekanism.port.bus.api.SubscribeEvent;
+import mekanism.port.neo.client.event.RegisterTextureAtlasesEvent;
 
 public class RobitSpriteUploader {
 

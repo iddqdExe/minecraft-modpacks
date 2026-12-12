@@ -11,8 +11,8 @@ import mekanism.common.component.containers.resource.AttachedResources;
 import mekanism.common.component.containers.resource.ResourceContainersBuilder;
 import mekanism.common.component.containers.creator.BaseContainerCreator;
 import mekanism.common.config.MekanismConfig;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.fluid.FluidResource;
 
 public class FluidTanksBuilder extends ResourceContainersBuilder<FluidResource, IFluidTank, FluidTanksBuilder> {
 

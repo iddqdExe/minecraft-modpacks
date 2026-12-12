@@ -12,7 +12,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueInput.ValueInputList;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.ValueOutput.ValueOutputList;
-import net.neoforged.neoforge.common.util.ValueIOSerializable;
+import mekanism.port.neo.common.util.ValueIOSerializable;
 import org.jspecify.annotations.Nullable;
 
 public interface IListContainerType<TYPE, CONTAINER extends ValueIOSerializable, ATTACHED extends IAttachedContainers<TYPE, ATTACHED>> extends IContainerType<CONTAINER, ATTACHED> {

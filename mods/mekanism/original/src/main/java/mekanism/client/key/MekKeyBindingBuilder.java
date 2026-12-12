@@ -8,9 +8,9 @@ import java.util.function.Consumer;
 import mekanism.api.functions.ConstantPredicates;
 import mekanism.api.text.IHasTranslationKey;
 import net.minecraft.client.KeyMapping;
-import net.neoforged.neoforge.client.settings.IKeyConflictContext;
-import net.neoforged.neoforge.client.settings.KeyConflictContext;
-import net.neoforged.neoforge.client.settings.KeyModifier;
+import mekanism.port.neo.client.settings.IKeyConflictContext;
+import mekanism.port.neo.client.settings.KeyConflictContext;
+import mekanism.port.neo.client.settings.KeyModifier;
 import org.jspecify.annotations.Nullable;
 
 public class MekKeyBindingBuilder {

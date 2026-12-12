@@ -13,12 +13,12 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper;
-import net.neoforged.neoforge.transfer.resource.ResourceStack;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import mekanism.port.neo.network.handling.IPayloadContext;
+import mekanism.port.neo.transfer.ResourceHandler;
+import mekanism.port.neo.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.item.PlayerInventoryWrapper;
+import mekanism.port.neo.transfer.resource.ResourceStack;
+import mekanism.port.neo.transfer.transaction.Transaction;
 
 public record PacketTransferMekanismRecipe(Int2ObjectMap<ResourceStack<ItemResource>> resultState, int transferId) implements IMekanismPacket {
 

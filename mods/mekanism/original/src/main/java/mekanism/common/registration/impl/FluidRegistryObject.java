@@ -8,11 +8,11 @@ import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidStackTemplate;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import mekanism.port.neo.fluids.FluidStack;
+import mekanism.port.neo.fluids.FluidStackTemplate;
+import mekanism.port.neo.fluids.FluidType;
+import mekanism.port.neo.registries.DeferredHolder;
+import mekanism.port.neo.transfer.fluid.FluidResource;
 
 public class FluidRegistryObject<TYPE extends FluidType, STILL extends Fluid, FLOWING extends Fluid, BLOCK extends LiquidBlock, BUCKET extends BucketItem>
     extends MekanismDeferredHolder<Fluid, STILL> implements IHasTextComponent, IHasTranslationKey {

@@ -20,9 +20,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item.TooltipContext;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.crafting.display.FluidStackContentsFactory;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import mekanism.port.neo.fluids.FluidStack;
+import mekanism.port.neo.fluids.crafting.display.FluidStackContentsFactory;
+import mekanism.port.neo.transfer.fluid.FluidResource;
 import org.jspecify.annotations.Nullable;
 
 public class GuiFluidGauge extends GuiTankGauge<FluidResource, IFluidTank> {

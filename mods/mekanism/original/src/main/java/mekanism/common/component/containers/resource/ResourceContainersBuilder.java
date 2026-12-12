@@ -19,8 +19,8 @@ import mekanism.common.recipe.IMekanismRecipeTypeProvider;
 import mekanism.common.recipe.lookup.cache.IInputRecipeCache;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeInput;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.resource.Resource;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.resource.Resource;
 import org.jetbrains.annotations.Contract;
 
 public abstract class ResourceContainersBuilder<RESOURCE extends Resource, CONTAINER extends IResourceContainer<RESOURCE>,

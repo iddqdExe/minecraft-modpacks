@@ -18,8 +18,8 @@ import mekanism.common.util.EnumUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
-import net.neoforged.fml.util.thread.EffectiveSide;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import mekanism.port.fml.util.thread.EffectiveSide;
+import mekanism.port.neo.transfer.transaction.Transaction;
 import org.jspecify.annotations.Nullable;
 
 public abstract class DynamicNetwork<ACCEPTOR, NETWORK extends DynamicNetwork<ACCEPTOR, NETWORK, TRANSMITTER>,

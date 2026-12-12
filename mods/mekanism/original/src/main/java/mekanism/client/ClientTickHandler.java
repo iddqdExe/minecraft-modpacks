@@ -49,14 +49,14 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.FogType;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.InputEvent.MouseScrollingEvent;
-import net.neoforged.neoforge.client.event.ViewportEvent;
-import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import mekanism.port.bus.api.SubscribeEvent;
+import mekanism.port.neo.client.event.ClientTickEvent;
+import mekanism.port.neo.client.event.InputEvent.MouseScrollingEvent;
+import mekanism.port.neo.client.event.ViewportEvent;
+import mekanism.port.neo.event.entity.EntityJoinLevelEvent;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.transaction.Transaction;
 import org.jspecify.annotations.Nullable;
 
 /// Client-side tick handler for Mekanism. Used mainly for the update check upon startup.

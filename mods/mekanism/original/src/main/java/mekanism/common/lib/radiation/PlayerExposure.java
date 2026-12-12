@@ -16,11 +16,11 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import mekanism.port.bus.api.SubscribeEvent;
+import mekanism.port.fml.common.EventBusSubscriber;
+import mekanism.port.neo.event.tick.EntityTickEvent;
+import mekanism.port.neo.network.PacketDistributor;
+import mekanism.port.neo.server.ServerLifecycleHooks;
 import org.jspecify.annotations.Nullable;
 
 @EventBusSubscriber(modid = Mekanism.MODID)

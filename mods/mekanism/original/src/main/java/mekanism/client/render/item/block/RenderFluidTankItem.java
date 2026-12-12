@@ -21,9 +21,9 @@ import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.util.Lazy;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import mekanism.port.neo.common.util.Lazy;
+import mekanism.port.neo.transfer.ResourceHandler;
+import mekanism.port.neo.transfer.fluid.FluidResource;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 

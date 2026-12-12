@@ -14,7 +14,7 @@ import mekanism.common.content.network.transmitter.PressurizedTube;
 import mekanism.common.lib.transmitter.DynamicBufferedResourceNetwork;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.NeoForge;
+import mekanism.port.neo.common.NeoForge;
 
 /// A DynamicNetwork extension created specifically for the transfer of Chemicals.
 public class ChemicalNetwork extends DynamicBufferedResourceNetwork<ChemicalResource, IChemicalTank, ChemicalNetwork, PressurizedTube> {

@@ -4,8 +4,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import mekanism.common.component.containers.type.IListContainerType;
-import net.neoforged.neoforge.common.util.ValueIOSerializable;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
+import mekanism.port.neo.common.util.ValueIOSerializable;
+import mekanism.port.neo.transfer.access.ItemAccess;
 import org.jspecify.annotations.Nullable;
 import org.jetbrains.annotations.Range;
 

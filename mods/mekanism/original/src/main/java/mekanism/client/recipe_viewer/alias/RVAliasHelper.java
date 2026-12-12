@@ -20,8 +20,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.registries.DeferredHolder;
+import mekanism.port.neo.fluids.FluidStack;
+import mekanism.port.neo.registries.DeferredHolder;
 
 public interface RVAliasHelper<ITEM, FLUID, CHEMICAL> {
 

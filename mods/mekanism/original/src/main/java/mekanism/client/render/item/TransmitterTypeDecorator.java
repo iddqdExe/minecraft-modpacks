@@ -7,8 +7,8 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.IItemDecorator;
-import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
+import mekanism.port.neo.client.IItemDecorator;
+import mekanism.port.neo.client.event.RegisterItemDecorationsEvent;
 
 public class TransmitterTypeDecorator implements IItemDecorator {
 

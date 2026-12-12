@@ -21,8 +21,8 @@ import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.Recipe.CommonInfo;
 import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.neoforged.neoforge.common.util.NeoForgeExtraCodecs;
-import net.neoforged.neoforge.fluids.FluidStackTemplate;
+import mekanism.port.neo.common.util.NeoForgeExtraCodecs;
+import mekanism.port.neo.fluids.FluidStackTemplate;
 
 public class RotaryRecipeSerializer {
 

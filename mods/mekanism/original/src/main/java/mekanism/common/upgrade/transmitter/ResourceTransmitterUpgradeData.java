@@ -2,7 +2,7 @@ package mekanism.common.upgrade.transmitter;
 
 import mekanism.api.resource.IResourceContainer;
 import mekanism.common.lib.transmitter.ConnectionType;
-import net.neoforged.neoforge.transfer.resource.Resource;
+import mekanism.port.neo.transfer.resource.Resource;
 
 public class ResourceTransmitterUpgradeData<RESOURCE extends Resource> extends TransmitterUpgradeData {
 

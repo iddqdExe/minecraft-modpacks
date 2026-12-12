@@ -7,12 +7,12 @@ import mekanism.api.resource.IResourceContainer;
 import mekanism.api.resource.LargeResourceStack;
 import mekanism.common.component.containers.ComponentBackedListHandler;
 import mekanism.common.component.containers.type.ResourceContainerType;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.resource.Resource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.resource.Resource;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Range;
 
-///Similar to [net.neoforged.neoforge.transfer.ItemAccessResourceHandler] in that it scales the results based on the amount of items in the backing attached access.
+///Similar to [mekanism.port.neo.transfer.ItemAccessResourceHandler] in that it scales the results based on the amount of items in the backing attached access.
 public class ComponentBackedResourceHandler<RESOURCE extends Resource, CONTAINER extends IResourceContainer<RESOURCE>>
       extends ComponentBackedListHandler<LargeResourceStack<RESOURCE>, CONTAINER, AttachedResources<RESOURCE>, ResourceContainerType<RESOURCE, CONTAINER>>
       implements IMekanismResourceHandler<RESOURCE, CONTAINER> {

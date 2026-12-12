@@ -1,8 +1,8 @@
 package mekanism.common.lib.transaction;
 
 import java.util.function.LongSupplier;
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.transaction.SnapshotJournal;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 public abstract class GameTimeBasedJournal<TYPE extends @Nullable Object> extends SnapshotJournal<TYPE> {

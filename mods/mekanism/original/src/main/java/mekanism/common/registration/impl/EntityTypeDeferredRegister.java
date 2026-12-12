@@ -17,9 +17,9 @@ import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import mekanism.port.bus.api.IEventBus;
+import mekanism.port.neo.event.entity.EntityAttributeCreationEvent;
+import mekanism.port.neo.event.entity.RegisterSpawnPlacementsEvent;
 import org.jspecify.annotations.Nullable;
 
 public class EntityTypeDeferredRegister extends MekanismDeferredRegister<EntityType<?>> {

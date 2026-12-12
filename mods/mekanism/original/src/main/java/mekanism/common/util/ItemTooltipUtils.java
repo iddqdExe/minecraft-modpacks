@@ -16,8 +16,8 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.component.TooltipProvider;
 import net.minecraft.world.level.Level;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.common.tooltip.TooltipAppender;
+import mekanism.port.fml.loading.FMLEnvironment;
+import mekanism.port.neo.common.tooltip.TooltipAppender;
 import org.jspecify.annotations.Nullable;
 
 public class ItemTooltipUtils {

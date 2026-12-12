@@ -7,12 +7,12 @@ import mekanism.common.config.IMekanismConfig;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.capabilities.ICapabilityProvider;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.common.util.ValueIOSerializable;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
+import mekanism.port.bus.api.IEventBus;
+import mekanism.port.neo.capabilities.ICapabilityProvider;
+import mekanism.port.neo.capabilities.RegisterCapabilitiesEvent;
+import mekanism.port.neo.common.util.ValueIOSerializable;
+import mekanism.port.neo.registries.DeferredHolder;
+import mekanism.port.neo.transfer.access.ItemAccess;
 import org.jspecify.annotations.Nullable;
 
 public abstract class CapableContainerType<CONTAINER extends ValueIOSerializable, ATTACHED, HANDLER> extends AbstractContainerType<CONTAINER, ATTACHED> {

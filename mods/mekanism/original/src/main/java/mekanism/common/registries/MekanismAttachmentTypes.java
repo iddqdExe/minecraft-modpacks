@@ -10,10 +10,10 @@ import mekanism.common.lib.radiation.RadiationLevelData;
 import mekanism.common.world.QueuedRegenLevelData;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.util.ExtraCodecs;
-import net.neoforged.neoforge.attachment.AttachmentType;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import mekanism.port.neo.attachment.AttachmentType;
+import mekanism.port.neo.registries.DeferredHolder;
+import mekanism.port.neo.registries.DeferredRegister;
+import mekanism.port.neo.registries.NeoForgeRegistries;
 
 public class MekanismAttachmentTypes {
 

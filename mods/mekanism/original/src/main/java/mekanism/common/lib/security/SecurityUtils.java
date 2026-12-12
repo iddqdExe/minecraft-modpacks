@@ -17,8 +17,8 @@ import mekanism.common.lib.frequency.FrequencyTypes;
 import mekanism.common.util.MekanismUtils;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.server.permission.PermissionAPI;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.server.permission.PermissionAPI;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 /// @apiNote Do not instantiate this class directly as it will be done via the service loader. Instead, access instances of this via [ISecurityUtils#INSTANCE]

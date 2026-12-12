@@ -9,7 +9,7 @@ import mekanism.api.SerializationConstants;
 import mekanism.api.inventory.IInventorySlot;
 import mekanism.common.Mekanism;
 import net.minecraft.util.ExtraCodecs;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
 
 /// Inventory for Personal Storages when an item. Handled by the Block when placed in world.

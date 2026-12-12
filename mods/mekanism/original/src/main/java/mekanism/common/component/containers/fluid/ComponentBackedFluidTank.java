@@ -9,8 +9,8 @@ import mekanism.api.fluid.IFluidTank;
 import mekanism.common.component.containers.resource.ComponentBackedResourceContainer;
 import mekanism.common.component.containers.type.ContainerType;
 import mekanism.common.component.containers.type.ResourceContainerType;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.fluid.FluidResource;
 
 public class ComponentBackedFluidTank extends ComponentBackedResourceContainer<FluidResource> implements IFluidTank {
 

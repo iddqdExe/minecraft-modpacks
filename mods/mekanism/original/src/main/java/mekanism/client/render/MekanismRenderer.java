@@ -37,12 +37,12 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.CommonColors;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.TextureAtlasStitchedEvent;
-import net.neoforged.neoforge.client.fluid.FluidTintSource;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import mekanism.port.api.distmarker.Dist;
+import mekanism.port.bus.api.SubscribeEvent;
+import mekanism.port.fml.common.EventBusSubscriber;
+import mekanism.port.neo.client.event.TextureAtlasStitchedEvent;
+import mekanism.port.neo.client.fluid.FluidTintSource;
+import mekanism.port.neo.transfer.fluid.FluidResource;
 import org.jspecify.annotations.Nullable;
 
 @EventBusSubscriber(modid = Mekanism.MODID, value = Dist.CLIENT)

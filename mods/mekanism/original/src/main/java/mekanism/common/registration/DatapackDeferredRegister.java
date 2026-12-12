@@ -9,12 +9,12 @@ import mekanism.api.robit.RobitSkin;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.world.BiomeModifier;
-import net.neoforged.neoforge.common.world.StructureModifier;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
-import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
-import net.neoforged.neoforge.registries.RegistryBuilder;
+import mekanism.port.bus.api.IEventBus;
+import mekanism.port.neo.common.world.BiomeModifier;
+import mekanism.port.neo.common.world.StructureModifier;
+import mekanism.port.neo.registries.NeoForgeRegistries;
+import mekanism.port.neo.registries.NewDatapackRegistryEvent;
+import mekanism.port.neo.registries.RegistryBuilder;
 
 public class DatapackDeferredRegister<T> extends DeferredMapCodecRegister<T> {
 

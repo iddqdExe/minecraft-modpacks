@@ -2,8 +2,8 @@ package mekanism.common.content.network.distribution;
 
 import mekanism.common.content.network.transmitter.BufferedResourceTransmitter;
 import mekanism.common.lib.distribution.Target;
-import net.neoforged.neoforge.transfer.resource.Resource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.resource.Resource;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 
 public class ResourceTransmitterSaveTarget<RESOURCE extends Resource> extends Target<BufferedResourceTransmitter<RESOURCE, ?, ?, ?>.SaveShareJournal, RESOURCE> {
 

@@ -33,9 +33,9 @@ import mekanism.common.lib.math.voxel.VoxelCuboid;
 import mekanism.common.network.to_client.container.property.PropertyType;
 import mekanism.common.util.LambdaMetaFactoryUtil;
 import net.minecraft.core.BlockPos;
-import net.neoforged.neoforge.transfer.resource.Resource;
-import net.neoforged.neoforgespi.language.IModFileInfo;
-import net.neoforged.neoforgespi.language.ModFileScanData.AnnotationData;
+import mekanism.port.neo.transfer.resource.Resource;
+import mekanism.port.neoforgespi.language.IModFileInfo;
+import mekanism.port.neoforgespi.language.ModFileScanData.AnnotationData;
 import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.Type;
 

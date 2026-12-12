@@ -5,7 +5,7 @@ import java.util.function.Supplier;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import mekanism.port.neo.registries.DeferredRegister;
 
 public class MekanismDeferredRegister<T> extends DeferredRegister<T> {
 

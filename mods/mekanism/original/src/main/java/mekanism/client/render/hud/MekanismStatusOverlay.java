@@ -11,7 +11,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import mekanism.port.neo.client.gui.GuiLayer;
 import org.joml.Matrix3x2fStack;
 
 public class MekanismStatusOverlay implements GuiLayer {

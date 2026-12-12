@@ -32,9 +32,9 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.crafting.display.RecipeDisplayEntry;
 import net.minecraft.world.item.crafting.display.RecipeDisplayId;
 import net.minecraft.world.item.crafting.display.SlotDisplay.ItemStackContentsFactory;
-import net.neoforged.neoforge.client.ClientTooltipFlag;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.crafting.display.FluidStackContentsFactory;
+import mekanism.port.neo.client.ClientTooltipFlag;
+import mekanism.port.neo.fluids.FluidStack;
+import mekanism.port.neo.fluids.crafting.display.FluidStackContentsFactory;
 
 public class MekanismRecipeButton extends RecipeButton implements IRecipeViewerIngredientHelper {
 

@@ -7,8 +7,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import mekanism.port.neo.registries.DeferredHolder;
+import mekanism.port.neo.registries.DeferredRegister;
 
 public class MekanismLootFunctions {
 

@@ -13,7 +13,7 @@ import net.minecraft.core.TypedInstance;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.fluids.FluidStack;
+import mekanism.port.neo.fluids.FluidStack;
 import org.jspecify.annotations.Nullable;
 
 /// Similar in concept to [SingleInputRecipeCache] except specialized to handle Rotary Condensentrator recipes for the purposes of being able to handle both the gas to

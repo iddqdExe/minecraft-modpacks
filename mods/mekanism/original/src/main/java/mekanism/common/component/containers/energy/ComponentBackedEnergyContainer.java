@@ -16,8 +16,8 @@ import mekanism.common.component.containers.type.EnergyContainerType;
 import mekanism.common.config.MekanismConfig;
 import mekanism.common.util.EnergyUtils;
 import mekanism.common.util.MekanismUtils;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Range;
 import org.jspecify.annotations.Nullable;
 

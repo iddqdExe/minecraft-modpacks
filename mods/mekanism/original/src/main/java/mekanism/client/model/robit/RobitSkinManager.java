@@ -39,11 +39,11 @@ import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.Unit;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
-import net.neoforged.neoforge.client.model.standalone.UnbakedStandaloneModel;
+import mekanism.port.bus.api.SubscribeEvent;
+import mekanism.port.neo.client.event.AddClientReloadListenersEvent;
+import mekanism.port.neo.client.event.ModelEvent;
+import mekanism.port.neo.client.model.standalone.StandaloneModelKey;
+import mekanism.port.neo.client.model.standalone.UnbakedStandaloneModel;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
 

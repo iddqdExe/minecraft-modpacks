@@ -4,7 +4,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Optional;
 import mekanism.api.SerializationConstants;
-import net.neoforged.neoforge.common.conditions.ICondition;
+import mekanism.port.neo.common.conditions.ICondition;
 import org.jspecify.annotations.Nullable;
 
 public record ConditionExistsCondition(@Nullable ICondition condition) implements ICondition {

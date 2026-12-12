@@ -24,7 +24,7 @@ import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.core.Direction;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.context.ContextMap;
-import net.neoforged.neoforge.client.model.ExtendedUnbakedGeometry;
+import mekanism.port.neo.client.model.ExtendedUnbakedGeometry;
 import org.joml.Matrix4fc;
 
 // Holds the unbaked quads to render

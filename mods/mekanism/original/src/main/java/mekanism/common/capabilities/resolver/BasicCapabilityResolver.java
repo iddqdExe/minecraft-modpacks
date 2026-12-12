@@ -2,8 +2,8 @@ package mekanism.common.capabilities.resolver;
 
 import java.util.List;
 import java.util.function.Supplier;
-import net.neoforged.neoforge.capabilities.BlockCapability;
-import net.neoforged.neoforge.common.util.Lazy;
+import mekanism.port.neo.capabilities.BlockCapability;
+import mekanism.port.neo.common.util.Lazy;
 import org.jspecify.annotations.Nullable;
 
 public class BasicCapabilityResolver<CAPABILITY, CONTEXT extends @Nullable Object> implements ICapabilityResolver<CONTEXT> {

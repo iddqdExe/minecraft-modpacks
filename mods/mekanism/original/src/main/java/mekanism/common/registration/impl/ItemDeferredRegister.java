@@ -22,11 +22,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SpawnEggItem;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
-import net.neoforged.neoforge.registries.RegisterEvent;
+import mekanism.port.bus.api.EventPriority;
+import mekanism.port.bus.api.IEventBus;
+import mekanism.port.neo.capabilities.RegisterCapabilitiesEvent;
+import mekanism.port.neo.event.ModifyDefaultComponentsEvent;
+import mekanism.port.neo.registries.RegisterEvent;
 
 public class ItemDeferredRegister extends MekanismDeferredRegister<Item> {
 

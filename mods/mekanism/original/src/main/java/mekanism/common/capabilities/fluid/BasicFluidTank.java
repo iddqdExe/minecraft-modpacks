@@ -10,7 +10,7 @@ import mekanism.api.fluid.IFluidTank;
 import mekanism.api.functions.ConstantPredicates;
 import mekanism.api.resource.BasicResourceContainer;
 import mekanism.api.transaction.RateLimitTracker;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import mekanism.port.neo.transfer.fluid.FluidResource;
 import org.jspecify.annotations.Nullable;
 import org.jetbrains.annotations.Range;
 

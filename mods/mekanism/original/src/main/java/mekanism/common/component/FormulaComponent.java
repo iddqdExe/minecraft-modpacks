@@ -23,7 +23,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.Item.TooltipContext;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipProvider;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.item.ItemResource;
 
 public record FormulaComponent(List<ItemResource> inventory, boolean invalid) implements TooltipProvider {
 

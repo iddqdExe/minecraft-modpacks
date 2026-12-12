@@ -12,7 +12,7 @@ import mekanism.common.component.containers.resource.AttachedResources;
 import mekanism.common.component.containers.resource.ResourceContainersBuilder;
 import mekanism.common.component.containers.creator.BaseContainerCreator;
 import mekanism.common.config.MekanismConfig;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.access.ItemAccess;
 
 public class ChemicalTanksBuilder extends ResourceContainersBuilder<ChemicalResource, IChemicalTank, ChemicalTanksBuilder> {
 

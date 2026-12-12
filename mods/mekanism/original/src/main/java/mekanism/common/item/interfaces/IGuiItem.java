@@ -2,7 +2,7 @@ package mekanism.common.item.interfaces;
 
 import mekanism.common.registration.impl.ContainerTypeRegistryObject;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.item.ItemResource;
 
 public interface IGuiItem {
 

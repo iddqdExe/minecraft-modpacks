@@ -23,7 +23,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.neoforge.common.util.FriendlyByteBufUtil;
+import mekanism.port.neo.common.util.FriendlyByteBufUtil;
 import org.jspecify.annotations.Nullable;
 
 public class SyncableStreamCodec<OBJECT extends @Nullable Object> implements ISyncableData {

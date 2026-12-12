@@ -1,8 +1,8 @@
 package mekanism.client.model.energycube;
 
 import net.minecraft.client.resources.model.geometry.UnbakedGeometry;
-import net.neoforged.neoforge.client.model.AbstractUnbakedModel;
-import net.neoforged.neoforge.client.model.StandardModelParameters;
+import mekanism.port.neo.client.model.AbstractUnbakedModel;
+import mekanism.port.neo.client.model.StandardModelParameters;
 
 // The unbaked model contains all the information read from the JSON.
 // It provides the basic settings and geometry.

@@ -1,6 +1,6 @@
 package mekanism.common.lib.transaction;
 
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
+import mekanism.port.neo.transfer.transaction.SnapshotJournal;
 
 public class SimpleLongJournal extends SnapshotJournal<Long> {
 

@@ -68,9 +68,9 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
-import net.neoforged.neoforge.common.world.BiomeModifiers.AddFeaturesBiomeModifier;
-import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import mekanism.port.neo.common.world.BiomeModifiers.AddFeaturesBiomeModifier;
+import mekanism.port.neo.data.event.GatherDataRegistryEntriesEvent;
+import mekanism.port.neo.registries.NeoForgeRegistries;
 
 public class MekanismDatapackRegistries {
 

@@ -3,7 +3,7 @@ package mekanism.common.component.containers.heat;
 import java.util.function.Function;
 import mekanism.api.heat.IHeatCapacitor;
 import mekanism.common.component.containers.creator.IContainerCreator;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.access.ItemAccess;
 
 public class HeatCapacitorBuilder {
 

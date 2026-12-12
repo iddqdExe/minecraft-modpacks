@@ -5,7 +5,7 @@ import java.util.function.BiFunction;
 import mekanism.common.capabilities.holder.IHolder;
 import mekanism.common.capabilities.resolver.BasicSidedCapabilityResolver;
 import net.minecraft.core.Direction;
-import net.neoforged.neoforge.capabilities.BlockCapability;
+import mekanism.port.neo.capabilities.BlockCapability;
 import org.jspecify.annotations.Nullable;
 
 public class CapabilityHandlerManager<HOLDER extends IHolder, CONTAINER, HANDLER> extends BasicSidedCapabilityResolver<HOLDER, HANDLER>

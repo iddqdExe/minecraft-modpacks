@@ -39,14 +39,14 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.NeoForgeMod;
-import net.neoforged.neoforge.common.SoundActions;
-import net.neoforged.neoforge.fluids.BaseFlowingFluid;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import mekanism.port.bus.api.IEventBus;
+import mekanism.port.neo.common.NeoForgeMod;
+import mekanism.port.neo.common.SoundActions;
+import mekanism.port.neo.fluids.BaseFlowingFluid;
+import mekanism.port.neo.fluids.FluidType;
+import mekanism.port.neo.registries.DeferredHolder;
+import mekanism.port.neo.registries.DeferredRegister;
+import mekanism.port.neo.registries.NeoForgeRegistries;
 
 public class FluidDeferredRegister {
 

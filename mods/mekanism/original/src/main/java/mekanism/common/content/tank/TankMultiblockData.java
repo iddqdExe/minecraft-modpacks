@@ -39,8 +39,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.redstone.Redstone;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
+import mekanism.port.neo.transfer.ResourceHandler;
+import mekanism.port.neo.transfer.fluid.FluidResource;
 import org.jetbrains.annotations.UnknownNullability;
 
 public class TankMultiblockData extends MultiblockData implements IValveHandler {

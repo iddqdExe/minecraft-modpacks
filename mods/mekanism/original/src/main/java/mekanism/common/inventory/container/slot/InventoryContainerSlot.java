@@ -9,10 +9,10 @@ import mekanism.common.inventory.warning.ISupportsWarning;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
-import net.neoforged.neoforge.world.inventory.StackCopySlot;
+import mekanism.port.neo.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.item.ResourceHandlerSlot;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
+import mekanism.port.neo.world.inventory.StackCopySlot;
 import org.jspecify.annotations.Nullable;
 
 /// Like [ResourceHandlerSlot], except directly interacts with the [IInventorySlot] instead

@@ -17,9 +17,9 @@ import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.transfer.fluid.BucketResourceHandler;
+import mekanism.port.neo.capabilities.RegisterCapabilitiesEvent;
+import mekanism.port.neo.fluids.FluidType;
+import mekanism.port.neo.transfer.fluid.BucketResourceHandler;
 
 public class ItemNutritionalPasteBucket extends BucketItem implements ICapabilityAware {
 

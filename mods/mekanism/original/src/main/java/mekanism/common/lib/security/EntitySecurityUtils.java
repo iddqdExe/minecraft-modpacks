@@ -10,7 +10,7 @@ import mekanism.api.security.SecurityMode;
 import mekanism.common.capabilities.Capabilities;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.capabilities.EntityCapability;
+import mekanism.port.neo.capabilities.EntityCapability;
 import org.jspecify.annotations.Nullable;
 
 /// @apiNote Do not instantiate this class directly as it will be done via the service loader. Instead, access instances of this via [IEntitySecurityUtils#INSTANCE]

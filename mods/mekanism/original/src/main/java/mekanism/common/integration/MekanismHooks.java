@@ -9,14 +9,14 @@ import mekanism.common.integration.computer.FactoryRegistry;
 import mekanism.common.recipe.bin.BinInsertRecipe;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
-import net.neoforged.fml.InterModComms;
-import net.neoforged.fml.ModList;
-import net.neoforged.fml.event.lifecycle.InterModEnqueueEvent;
-import net.neoforged.neoforge.capabilities.EntityCapability;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent.ItemCraftedEvent;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.fml.InterModComms;
+import mekanism.port.fml.ModList;
+import mekanism.port.fml.event.lifecycle.InterModEnqueueEvent;
+import mekanism.port.neo.capabilities.EntityCapability;
+import mekanism.port.neo.common.NeoForge;
+import mekanism.port.neo.event.entity.player.PlayerEvent.ItemCraftedEvent;
+import mekanism.port.neo.transfer.ResourceHandler;
+import mekanism.port.neo.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
 
 /// Hooks for Mekanism. Use to grab items or blocks out of different mods.

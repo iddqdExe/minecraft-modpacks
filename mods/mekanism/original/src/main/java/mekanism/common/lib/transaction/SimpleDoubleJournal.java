@@ -1,7 +1,7 @@
 package mekanism.common.lib.transaction;
 
-import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.transaction.SnapshotJournal;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 
 public class SimpleDoubleJournal extends SnapshotJournal<Double> {
 

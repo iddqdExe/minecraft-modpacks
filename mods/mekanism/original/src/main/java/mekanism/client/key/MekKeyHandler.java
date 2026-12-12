@@ -2,8 +2,8 @@ package mekanism.client.key;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
-import net.neoforged.neoforge.client.settings.IKeyConflictContext;
-import net.neoforged.neoforge.client.settings.KeyModifier;
+import mekanism.port.neo.client.settings.IKeyConflictContext;
+import mekanism.port.neo.client.settings.KeyModifier;
 import org.lwjgl.sdl.SDLMouse;
 
 public class MekKeyHandler {

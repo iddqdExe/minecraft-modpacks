@@ -14,7 +14,7 @@ import mekanism.common.content.sps.SPSValidator;
 import mekanism.common.content.tank.TankCache;
 import mekanism.common.content.tank.TankMultiblockData;
 import mekanism.common.content.tank.TankValidator;
-import net.neoforged.bus.api.IEventBus;
+import mekanism.port.bus.api.IEventBus;
 
 public class MekanismMultiblocks {
 

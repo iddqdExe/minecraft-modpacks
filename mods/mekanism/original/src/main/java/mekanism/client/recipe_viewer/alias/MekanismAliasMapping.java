@@ -32,7 +32,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.neoforged.neoforge.data.loading.DatagenModLoader;
+import mekanism.port.neo.data.loading.DatagenModLoader;
 
 public final class MekanismAliasMapping implements IAliasMapping {
 

@@ -13,7 +13,7 @@ import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.resources.model.ModelBaker;
 import net.minecraft.client.resources.model.SimpleModelWrapper;
 import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
+import mekanism.port.neo.client.model.block.CustomUnbakedBlockStateModel;
 
 public record HolidayBasedModelSelector(Variant defaultModel, Map<Holiday, Identifier> holidayVariants) implements CustomUnbakedBlockStateModel {
 

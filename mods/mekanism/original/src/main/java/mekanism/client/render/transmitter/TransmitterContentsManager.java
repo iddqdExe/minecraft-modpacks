@@ -22,10 +22,10 @@ import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.context.ContextMap;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.model.standalone.SimpleUnbakedStandaloneModel;
-import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
+import mekanism.port.bus.api.SubscribeEvent;
+import mekanism.port.neo.client.event.ModelEvent;
+import mekanism.port.neo.client.model.standalone.SimpleUnbakedStandaloneModel;
+import mekanism.port.neo.client.model.standalone.StandaloneModelKey;
 import org.jspecify.annotations.Nullable;
 
 public class TransmitterContentsManager {

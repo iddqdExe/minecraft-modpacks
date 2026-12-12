@@ -1,6 +1,6 @@
 package mekanism.common.lib;
 
-import net.neoforged.fml.ModContainer;
+import mekanism.port.fml.ModContainer;
 import org.apache.maven.artifact.versioning.ArtifactVersion;
 import org.jspecify.annotations.Nullable;
 

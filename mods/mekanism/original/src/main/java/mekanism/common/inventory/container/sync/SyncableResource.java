@@ -8,9 +8,9 @@ import mekanism.common.network.to_client.container.property.resource.ChemicalRes
 import mekanism.common.network.to_client.container.property.resource.FluidResourcePropertyData;
 import mekanism.common.network.to_client.container.property.resource.ItemResourcePropertyData;
 import net.minecraft.core.RegistryAccess;
-import net.neoforged.neoforge.transfer.fluid.FluidResource;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.resource.Resource;
+import mekanism.port.neo.transfer.fluid.FluidResource;
+import mekanism.port.neo.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.resource.Resource;
 
 /// Version of [net.minecraft.world.inventory.DataSlot] for handling resources
 public class SyncableResource<RESOURCE extends Resource> implements ISyncableData {

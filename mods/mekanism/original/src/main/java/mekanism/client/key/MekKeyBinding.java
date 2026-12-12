@@ -5,8 +5,8 @@ import java.util.function.BiConsumer;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import net.minecraft.client.KeyMapping;
-import net.neoforged.neoforge.client.settings.IKeyConflictContext;
-import net.neoforged.neoforge.client.settings.KeyModifier;
+import mekanism.port.neo.client.settings.IKeyConflictContext;
+import mekanism.port.neo.client.settings.KeyModifier;
 import org.jspecify.annotations.Nullable;
 
 public class MekKeyBinding extends KeyMapping {

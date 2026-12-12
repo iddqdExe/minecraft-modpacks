@@ -31,8 +31,8 @@ import net.minecraft.world.item.crafting.display.FurnaceRecipeDisplay;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.RecipeDisplayId;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.crafting.display.FluidStackContentsFactory;
+import mekanism.port.neo.fluids.FluidStack;
+import mekanism.port.neo.fluids.crafting.display.FluidStackContentsFactory;
 
 //TODO - 26.4: Make this extend OverlayRecipeButton directly
 public class MekanismOverlayRecipeButton {

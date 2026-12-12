@@ -11,7 +11,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
+import mekanism.port.neo.event.ItemAttributeModifierEvent;
 
 public class SoulSurferUnit implements EnchantmentAwareModule<SoulSurferUnit> {
 

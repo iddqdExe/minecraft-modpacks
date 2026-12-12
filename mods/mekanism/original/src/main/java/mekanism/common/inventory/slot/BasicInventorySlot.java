@@ -19,14 +19,14 @@ import mekanism.common.inventory.warning.ISupportsWarning;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.item.ItemResource;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Range;
 import org.jspecify.annotations.Nullable;
 
 //TODO: Should we make some sort of "ITickableSlot" or something that lets us tick a bunch of slots at once instead of having to manually call the relevant methods
-///Semi similar to Neo's new [net.neoforged.neoforge.transfer.item.ItemStackResourceHandler]
+///Semi similar to Neo's new [mekanism.port.neo.transfer.item.ItemStackResourceHandler]
 public class BasicInventorySlot extends BasicResourceContainer<ItemResource> implements IInventorySlot {
 
     public static final Supplier<@Nullable Level> NO_LEVEL = () -> null;

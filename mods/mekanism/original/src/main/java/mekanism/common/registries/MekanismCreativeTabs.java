@@ -29,8 +29,8 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import mekanism.port.neo.common.Tags;
+import mekanism.port.neo.event.BuildCreativeModeTabContentsEvent;
 
 public class MekanismCreativeTabs {
 

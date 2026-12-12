@@ -9,13 +9,13 @@ import mekanism.common.component.containers.type.ResourceContainerType;
 import mekanism.common.inventory.slot.LastTransferDirection;
 import mekanism.common.inventory.slot.LastTransferDirection.LastDirectionJournal;
 import mekanism.common.util.ItemAccessUtils;
-import net.neoforged.neoforge.capabilities.ItemCapability;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.item.ItemResource;
-import net.neoforged.neoforge.transfer.resource.Resource;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.capabilities.ItemCapability;
+import mekanism.port.neo.transfer.ResourceHandler;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.resource.Resource;
+import mekanism.port.neo.transfer.transaction.Transaction;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 
 public class InOutSlotResourceItemAccess<RESOURCE extends Resource> extends InventorySlotItemAccess {
 

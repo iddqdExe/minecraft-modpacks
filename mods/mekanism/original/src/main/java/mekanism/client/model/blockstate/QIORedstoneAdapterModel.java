@@ -19,9 +19,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
-import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
-import net.neoforged.neoforge.model.data.ModelData;
+import mekanism.port.neo.client.model.DynamicBlockStateModel;
+import mekanism.port.neo.client.model.block.CustomUnbakedBlockStateModel;
+import mekanism.port.neo.model.data.ModelData;
 
 public class QIORedstoneAdapterModel implements DynamicBlockStateModel {
 

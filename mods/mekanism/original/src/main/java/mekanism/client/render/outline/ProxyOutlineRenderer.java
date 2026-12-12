@@ -12,7 +12,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.CommonColors;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.CustomBlockOutlineRenderer;
+import mekanism.port.neo.client.CustomBlockOutlineRenderer;
 
 public class ProxyOutlineRenderer implements CustomBlockOutlineRenderer {
 

@@ -124,9 +124,9 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.server.ServerLifecycleHooks;
+import mekanism.port.fml.loading.FMLEnvironment;
+import mekanism.port.neo.registries.DeferredRegister;
+import mekanism.port.neo.server.ServerLifecycleHooks;
 import org.jspecify.annotations.Nullable;
 
 public class MekanismRecipeType<VANILLA_INPUT extends RecipeInput, BOOK_CATEGORY extends MekanismBookCategory, BOOK_INFO extends Recipe.BookInfo<BOOK_CATEGORY>,

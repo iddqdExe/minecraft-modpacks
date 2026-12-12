@@ -9,7 +9,7 @@ import mekanism.common.MekanismLang;
 import mekanism.common.util.MekanismUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.fml.util.thread.EffectiveSide;
+import mekanism.port.fml.util.thread.EffectiveSide;
 import org.jspecify.annotations.Nullable;
 
 public class OwnerDisplay implements IHasTextComponent {

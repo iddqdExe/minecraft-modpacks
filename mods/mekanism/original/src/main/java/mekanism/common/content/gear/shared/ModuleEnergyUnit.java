@@ -10,8 +10,8 @@ import mekanism.common.capabilities.Capabilities;
 import mekanism.common.component.containers.type.ContainerType;
 import mekanism.common.registries.MekanismModules;
 import mekanism.common.util.EnergyUtils;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 
 public class ModuleEnergyUnit implements ICustomModule<ModuleEnergyUnit> {
 

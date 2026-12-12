@@ -3,7 +3,7 @@ package mekanism.common.util;
 import mekanism.api.resource.IResourceContainer;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.neoforge.transfer.resource.Resource;
+import mekanism.port.neo.transfer.resource.Resource;
 
 public class ValueUtils {
 

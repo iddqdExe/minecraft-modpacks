@@ -4,8 +4,8 @@ import mekanism.api.resource.IResourceContainer;
 import mekanism.common.capabilities.MultiTypeCapability;
 import mekanism.common.capabilities.holder.container.IContainerHolder;
 import mekanism.common.capabilities.proxy.ProxyResourceHandler;
-import net.neoforged.neoforge.transfer.ResourceHandler;
-import net.neoforged.neoforge.transfer.resource.Resource;
+import mekanism.port.neo.transfer.ResourceHandler;
+import mekanism.port.neo.transfer.resource.Resource;
 
 /// Helper class to make reading easier rather than having super messy generics
 public class ResourceHandlerManager<RESOURCE extends Resource, CONTAINER extends IResourceContainer<RESOURCE>> extends CapabilityHandlerManager<IContainerHolder<CONTAINER>, CONTAINER, ResourceHandler<RESOURCE>> {

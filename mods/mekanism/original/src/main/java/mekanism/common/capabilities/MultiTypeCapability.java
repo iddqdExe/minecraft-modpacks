@@ -13,11 +13,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.BlockCapability;
-import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
-import net.neoforged.neoforge.capabilities.EntityCapability;
-import net.neoforged.neoforge.capabilities.ItemCapability;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
+import mekanism.port.neo.capabilities.BlockCapability;
+import mekanism.port.neo.capabilities.BlockCapabilityCache;
+import mekanism.port.neo.capabilities.EntityCapability;
+import mekanism.port.neo.capabilities.ItemCapability;
+import mekanism.port.neo.transfer.access.ItemAccess;
 import org.jspecify.annotations.Nullable;
 
 public record MultiTypeCapability<HANDLER>(BlockCapability<HANDLER, @Nullable Direction> block,

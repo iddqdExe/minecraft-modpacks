@@ -9,7 +9,7 @@ import mekanism.api.functions.ConstantPredicates;
 import mekanism.api.transaction.RateLimitTracker;
 import mekanism.common.inventory.container.slot.ContainerSlotType;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.transfer.item.ItemResource;
+import mekanism.port.neo.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
 import org.jetbrains.annotations.Range;
 

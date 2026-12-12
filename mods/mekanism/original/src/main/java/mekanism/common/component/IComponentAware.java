@@ -1,6 +1,6 @@
 package mekanism.common.component;
 
-import net.neoforged.bus.api.IEventBus;
+import mekanism.port.bus.api.IEventBus;
 
 @FunctionalInterface
 public interface IComponentAware {

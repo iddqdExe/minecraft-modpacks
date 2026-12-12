@@ -3,8 +3,8 @@ package mekanism.client.key;
 import mekanism.client.gui.GuiRadialSelector;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
-import net.neoforged.neoforge.client.settings.IKeyConflictContext;
-import net.neoforged.neoforge.client.settings.KeyConflictContext;
+import mekanism.port.neo.client.settings.IKeyConflictContext;
+import mekanism.port.neo.client.settings.KeyConflictContext;
 
 public class RadialConflictContext implements IKeyConflictContext {
 

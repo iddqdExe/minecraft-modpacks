@@ -25,7 +25,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
-import net.neoforged.neoforge.transfer.resource.RegisteredResource;
+import mekanism.port.neo.transfer.resource.RegisteredResource;
 import org.jspecify.annotations.Nullable;
 
 public abstract class OredictionificatorFilter<TYPE, RESOURCE extends RegisteredResource<TYPE>, FILTER extends OredictionificatorFilter<TYPE, RESOURCE, FILTER>> extends BaseFilter<FILTER> {

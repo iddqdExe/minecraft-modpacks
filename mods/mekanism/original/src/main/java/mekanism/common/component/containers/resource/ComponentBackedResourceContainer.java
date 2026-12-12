@@ -14,10 +14,10 @@ import mekanism.api.transaction.RateLimitTracker;
 import mekanism.common.component.containers.ComponentBackedContainer;
 import mekanism.common.component.containers.type.ResourceContainerType;
 import mekanism.common.util.MekanismUtils;
-import net.neoforged.neoforge.transfer.TransferPreconditions;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
-import net.neoforged.neoforge.transfer.resource.Resource;
-import net.neoforged.neoforge.transfer.transaction.TransactionContext;
+import mekanism.port.neo.transfer.TransferPreconditions;
+import mekanism.port.neo.transfer.access.ItemAccess;
+import mekanism.port.neo.transfer.resource.Resource;
+import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Range;
 import org.jspecify.annotations.Nullable;
 
