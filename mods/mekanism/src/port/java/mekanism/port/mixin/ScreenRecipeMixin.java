@@ -22,6 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 // список рецептов и индекс. Оба строит и сбрасывает сам Mekanism.
 @Mixin(MekanismRecipeType.class)
 abstract class ScreenRecipeMixin {
+    @Unique private static final String RECIPES = "getRecipes(Lnet/fabricmc/fabric/api/recipe/v1/sync/SynchronizedRecipes;)Ljava/util/List;";
     @Unique private IInputRecipeCache mekanism$screenInputs;
     @Unique private List<?> mekanism$screenRecipes;
 
@@ -44,13 +45,13 @@ abstract class ScreenRecipeMixin {
         return mekanism$clientThread() ? mekanism$screenInputs : original;
     }
 
-    @ModifyExpressionValue(method = "getRecipes", require = 2, at = @At(value = "FIELD", opcode = Opcodes.GETFIELD,
+    @ModifyExpressionValue(method = RECIPES, require = 2, at = @At(value = "FIELD", opcode = Opcodes.GETFIELD,
             target = "Lmekanism/common/recipe/MekanismRecipeType;cachedRecipes:Ljava/util/List;"))
     private List<?> mekanism$recipes(List<?> original) {
         return mekanism$clientThread() ? mekanism$screenRecipes : original;
     }
 
-    @WrapOperation(method = {"getRecipes", "clearCaches"}, require = 2, at = @At(value = "FIELD", opcode = Opcodes.PUTFIELD,
+    @WrapOperation(method = {RECIPES, "clearCaches"}, require = 2, at = @At(value = "FIELD", opcode = Opcodes.PUTFIELD,
             target = "Lmekanism/common/recipe/MekanismRecipeType;cachedRecipes:Ljava/util/List;"))
     private void mekanism$storeRecipes(MekanismRecipeType<?, ?, ?, ?, ?> type, List<?> recipes, Operation<Void> original) {
         if (mekanism$clientThread()) mekanism$screenRecipes = recipes;
