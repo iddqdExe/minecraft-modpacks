@@ -1,19 +1,25 @@
 package mekanism.port.tests;
 
+import mekanism.api.RelativeSide;
 import mekanism.common.capabilities.Capabilities;
 import mekanism.common.content.transporter.SorterItemStackFilter;
 import mekanism.common.lib.transmitter.ConnectionType;
+import mekanism.common.network.MekClickType;
+import mekanism.common.network.to_server.configuration_update.PacketSideData;
+import mekanism.common.registries.MekanismContainerTypes;
 import mekanism.common.tile.TileEntityBoundingBlock;
 import mekanism.common.tile.TileEntityChemicalTank;
 import mekanism.common.tile.TileEntityEnergyCube;
 import mekanism.common.tile.TileEntityFluidTank;
 import mekanism.common.tile.TileEntityLogisticalSorter;
 import mekanism.common.tile.machine.TileEntityElectricPump;
+import mekanism.common.tile.machine.TileEntityMetallurgicInfuser;
 import mekanism.common.tile.machine.TileEntitySolarNeutronActivator;
 import mekanism.common.tile.transmitter.TileEntityMechanicalPipe;
 import mekanism.common.tile.transmitter.TileEntityPressurizedTube;
 import mekanism.common.tile.transmitter.TileEntityUniversalCable;
 import mekanism.port.neo.capabilities.BlockCapabilityCache;
+import mekanism.port.neo.network.handling.IPayloadContext;
 import mekanism.port.neo.transfer.item.ItemResource;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
@@ -22,12 +28,17 @@ import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.Vec3;
 
 import static mekanism.common.lib.transmitter.TransmissionType.CHEMICAL;
 import static mekanism.common.lib.transmitter.TransmissionType.ENERGY;
@@ -59,7 +70,7 @@ public class NetworkTests {
             var net = first.getTransmitterNetworkNN();
             test.assertTrue(net == last.getTransmitterNetworkNN() && net.transmittersSize() == 5, "Слияние кабелей");
             test.assertValueEqual(40_000L, net.getCapacity(), "Ёмкость пяти кабелей");
-            int merge = stopWatching();
+            int merge = stopWatching(test);
             System.out.println("Mekanism neighbor updates on merge=" + merge);
             test.assertTrue(merge == 6, "Каскад обновлений при соединении " + merge);
             watch(test, middle);
@@ -67,12 +78,12 @@ public class NetworkTests {
         }).thenExecuteAfter(5, () -> {
             test.assertTrue(first.getTransmitterNetworkNN() != last.getTransmitterNetworkNN(), "Разрыв не разделил сеть");
             test.assertValueEqual(2, last.getTransmitterNetworkNN().transmittersSize(), "Длина отделённой ветви");
-            int split = stopWatching();
+            int split = stopWatching(test);
             System.out.println("Mekanism neighbor updates on split=" + split);
             test.assertTrue(split == 6, "Каскад при разрыве " + split);
             watch(test, middle);
         }).thenExecuteAfter(6, () -> {
-            test.assertValueEqual(0, stopWatching(), "Стабильная сеть обновляет соседей");
+            test.assertValueEqual(0, stopWatching(test), "Стабильная сеть обновляет соседей");
             test.setBlock(middle, cable);
         }).thenExecuteAfter(5, () -> {
             test.assertTrue(first.getTransmitterNetworkNN() == last.getTransmitterNetworkNN(), "Восстановление сети");
@@ -217,5 +228,46 @@ public class NetworkTests {
                     test.assertValueEqual(500L, port(test, A.east(2), WEST).getAmount(), "Энергия ячейки Powah");
                     test.assertTrue(cube.energyContainer().isEmpty(), "Источник сохранил переданную энергию");
                 }).thenSucceed();
+    }
+
+    @GameTest(structure = ROOM, maxTicks = 80)
+    public void powahRediscoversInputAfterSidePacket(GameTestHelper test) {
+        var block = METALLURGIC_INFUSER.value();
+        var tile = place(test, A, block, TileEntityMetallurgicInfuser.class);
+        var player = (ServerPlayer) test.makeMockServerPlayer(GameType.SURVIVAL);
+        var pos = test.absolutePos(A);
+        player.setPos(Vec3.atCenterOf(pos.north()));
+        var provider = MekanismContainerTypes.METALLURGIC_INFUSER.getProvider(block.getName(), tile, true);
+        player.containerMenu = provider.createMenu(5, player.getInventory(), player);
+        var context = new IPayloadContext() {
+            @Override public ServerPlayer player() { return player; }
+            @Override public void reply(CustomPacketPayload payload) { throw test.assertionException("Лишний ответ"); }
+            @Override public void disconnect(Component reason) { throw test.assertionException(reason.getString()); }
+        };
+        var east = RelativeSide.fromDirections(tile.getDirection(), EAST);
+        var disable = new PacketSideData(pos, MekClickType.SHIFT_LEFT, east, ENERGY);
+        var enable = new PacketSideData(pos, MekClickType.LEFT, east, ENERGY);
+        disable.handle(context);
+        test.setBlock(A.east(2), BuiltInRegistries.BLOCK.getOptional(Identifier.parse("powah:energy_cell_creative")).orElseThrow());
+        test.setBlock(A.east(), BuiltInRegistries.BLOCK.getOptional(Identifier.parse("powah:energy_cable_basic")).orElseThrow());
+        test.startSequence().thenExecuteAfter(12, () -> {
+            test.assertTrue(tile.energyContainer().isEmpty(), "Powah зарядил отключённую сторону");
+            watch(test, A);
+            disable.handle(context);
+            test.assertValueEqual(0, stopWatching(test), "Уведомление без изменения настройки");
+            watch(test, A);
+            enable.handle(context);
+            test.assertValueEqual(INPUT, tile.getConfig().getConfig(ENERGY).getDataType(east), "Включение входа");
+        }).thenExecuteAfter(8, () -> {
+            int updates = stopWatching(test);
+            System.out.println("Mekanism neighbor updates on PacketSideData=" + updates);
+            test.assertTrue(!tile.energyContainer().isEmpty(), "Powah не обнаружил включённый вход");
+            test.assertValueEqual(1, updates, "Обновление кабеля при включении");
+            watch(test, A);
+            disable.handle(context);
+        }).thenExecuteAfter(5, () -> {
+            test.assertValueEqual(1, stopWatching(test), "Обновление кабеля при отключении");
+            test.assertValueEqual(NONE, tile.getConfig().getConfig(ENERGY).getDataType(east), "Отключение входа");
+        }).thenSucceed();
     }
 }

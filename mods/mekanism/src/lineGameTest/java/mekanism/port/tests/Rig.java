@@ -47,21 +47,29 @@ public final class Rig implements ModInitializer {
         });
     }
 
-    private static BlockPos center;
-    private static int updates;
+    private static final java.util.Map<GameTestHelper, Probe> probes = new java.util.IdentityHashMap<>();
+
+    private static final class Probe {
+        final BlockPos center;
+        int updates;
+
+        Probe(BlockPos center) {
+            this.center = center;
+        }
+    }
 
     static void watch(GameTestHelper test, BlockPos relative) {
-        center = test.absolutePos(relative);
-        updates = 0;
+        probes.put(test, new Probe(test.absolutePos(relative)));
     }
 
     public static void countUpdate(BlockPos pos) {
-        if (center != null && center.distManhattan(pos) <= 6) updates++;
+        for (var probe : probes.values()) {
+            if (probe.center.distManhattan(pos) <= 6) probe.updates++;
+        }
     }
 
-    static int stopWatching() {
-        center = null;
-        return updates;
+    static int stopWatching(GameTestHelper test) {
+        return probes.remove(test).updates;
     }
 
     static <T extends BlockEntity> T place(GameTestHelper test, BlockPos pos, Block block, Class<T> type) {
