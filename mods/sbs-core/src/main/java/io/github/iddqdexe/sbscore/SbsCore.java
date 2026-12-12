@@ -2,6 +2,7 @@ package io.github.iddqdexe.sbscore;
 
 import io.github.iddqdexe.sbscore.item.SbsItems;
 import io.github.iddqdexe.sbscore.loot.ChestLoot;
+import io.github.iddqdexe.sbscore.portal.AetherGate;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import org.slf4j.Logger;
@@ -17,6 +18,7 @@ public final class SbsCore implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		SbsItems.register();
+		AetherGate.register();
 		LootTableEvents.MODIFY_DROPS.register(ChestLoot::modifyDrops);
 		LOGGER.info("Правила The Long Road подключены: лут сундуков, голод по уровню, алмазная пыль");
 	}
