@@ -2,6 +2,7 @@
 	"hint.sbs_core.slider_eye": "This portal needs the %s earned by defeating the Slider in the Holy Isles.",
 	"hint.sbs_core.slider_won": "Your team defeated the Slider and unlocked the %s.",
 	"hint.sbs_core.duplicate": "This portal already has the %s.",
+	"hint.sbs_core.no_throw": "Reward eyes cannot be thrown. Save this one for the portal.",
 	"hint.sbs_core.locked": "Your team must complete the challenge for the %s before placing it.",
 	"hint.sbs_core.reserved": "All eight optional slots are full. You still need the %s.",
 	"hint.sbs_core.shape": "Check all 12 frames. Each must face the centre.",

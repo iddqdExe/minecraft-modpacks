@@ -145,7 +145,7 @@ public class EyesGameTests {
 		var recipes = level.getServer().getRecipeManager();
 		for (String name : List.of(REQUIRED, "undead_eye", "witch_eye")) {
 			boolean present = recipes.byKey(ResourceKey.create(Registries.RECIPE, Identifier.parse("endrem:" + name))).isPresent();
-			h.assertValueEqual(present, ENDREM && (!ACTIVE || !REQUIRED.equals(name)), name);
+			h.assertValueEqual(present, ENDREM, name);
 		}
 		var input = CraftingInput.of(3, 3, Stream.of(Items.BUBBLE_CORAL, Items.CONDUIT, Items.FIRE_CORAL,
 				Items.GLOW_INK_SAC, Items.ENDER_EYE, Items.GLOW_INK_SAC, Items.HORN_CORAL, Items.CONDUIT,

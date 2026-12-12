@@ -23,6 +23,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EndPortalBlock;
 import net.minecraft.world.level.block.EndPortalFrameBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
@@ -169,6 +170,13 @@ public class SliderGameTests {
 					}
 					ring.assertPortal(i == 11);
 				}
+				var portal = (EndPortalBlock) Blocks.END_PORTAL;
+				for (var pos : BlockPos.betweenClosed(ring.center.offset(-1, 0, -1), ring.center.offset(1, 0, 1))) {
+					h.assertTrue(portal.getPortalDestination(ring.level, partner, pos) != null, "Закрыт вход " + pos);
+				}
+				team.set("magical_eye", 0);
+				h.assertTrue(portal.getPortalDestination(ring.level, partner, ring.center) == null, "Вход без рейда");
+				team.set("magical_eye", 1);
 				h.assertTrue(savedFlag(level), "После установки исчез флаг мира");
 				h.assertTrue(!savedVictory(level, boss), "На диске осталась использованная награда");
 				// После потери поля и замены одной рамки награда в другом блоке остаётся действительной.
