@@ -34,6 +34,13 @@ class EventCoverageTest {
             }
         }
         assertTrue(subscribed.size() > 30 && posted.size() > 30);
+        for (String name : Set.of("tick.EntityTickEvent$Post", "entity.EntityInvulnerabilityCheckEvent",
+                "entity.living.LivingIncomingDamageEvent", "entity.living.LivingFallEvent", "entity.living.LivingEvent$LivingJumpEvent",
+                "entity.player.PlayerEvent$BreakSpeed", "entity.player.PlayerInteractEvent$RightClickBlock")) {
+            String type = "mekanism.port.neo.event." + name;
+            assertTrue(subscribed.contains(type), "Потеряна подписка " + type);
+            assertTrue(posted.contains(type), "Потерян источник " + type);
+        }
         // IEventBus принимает также экземпляры подклассов (например, ModConfigEvent.Loading).
         for (String event : posted) {
             for (String type = event; type != null; type = parent.get(type)) subscribed.remove(type);
