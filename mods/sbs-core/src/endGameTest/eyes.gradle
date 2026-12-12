@@ -1,0 +1,50 @@
+// Только серверный стенд. В обычной сборке внешние файлы и согласие с EULA не нужны.
+def testServer = providers.gradleProperty('eyesEula').map { it.toBoolean() }.getOrElse(false)
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'sbs_eyes_gametest'
+		enableGameTests = true
+		eula = testServer
+		clearRunDirectory = false
+	}
+}
+
+sourceSets.gametest {
+	java.setSrcDirs(['src/endGameTest/java'])
+	resources.setSrcDirs(['src/endGameTest/resources'])
+}
+
+def eyeMods = providers.gradleProperty('eyesMods').orElse('')
+def original = providers.gradleProperty('eyesOriginal')
+def permissive = providers.gradleProperty('eyesPermissive').map { it.toBoolean() }.getOrElse(false)
+// В одном мире нельзя попеременно запускать варианты с Aether и без него.
+// Каждому запуску нужен новый Slider, в том числе при повторении той же проверки.
+def eyeRun = "build/run/eyes-${UUID.randomUUID()}"
+loom.runs.named('gameTest') {
+	runDir eyeRun
+}
+if (eyeMods.get()) {
+	dependencies {
+		gametestRuntimeOnly files(eyeMods.get().split(File.pathSeparator))
+	}
+}
+
+tasks.named('runGameTest') {
+	onlyIf('Серверные тесты запускаются с -PeyesEula=true') { testServer }
+	systemProperty 'java.awt.headless', 'true'
+	systemProperty 'nitrogen.offline', 'true'
+	if (original.isPresent()) systemProperty 'aether.original', file(original.get()).absolutePath
+	systemProperty 'eyes.expect', providers.gradleProperty('eyesExpect').getOrElse('none')
+	def report = layout.buildDirectory.file('eyes/server.xml').get().asFile
+	systemProperty 'fabric-api.gametest.report-file', report.absolutePath
+	def config = file("${eyeRun}/config/EndRemastered-Fabric/endrem.json")
+	doFirst {
+		report.parentFile.mkdirs()
+		if (permissive) {
+			config.parentFile.mkdirs()
+			config.setText('{"USE_EYE_OF_ENDER":true,"FRAME_HAS_RANDOM_EYE":true,"CAN_REMOVE_EYE":true}', 'UTF-8')
+		}
+	}
+	maxHeapSize = '2g'
+}

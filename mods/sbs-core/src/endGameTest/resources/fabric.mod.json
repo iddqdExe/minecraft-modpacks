@@ -1,0 +1,14 @@
+{
+	"schemaVersion": 1,
+	"id": "sbs_eyes_gametest",
+	"version": "1.0.0",
+	"name": "The Long Road · Проверка глаз Края",
+	"environment": "server",
+	"mixins": ["sbs_eyes_gametest.mixins.json"],
+	"entrypoints": {
+		"fabric-gametest": [
+			"io.github.iddqdexe.sbscore.eyes.test.EyesGameTests",
+			"io.github.iddqdexe.sbscore.eyes.test.SliderGameTests"
+		]
+	}
+}

@@ -96,3 +96,7 @@ if (providers.gradleProperty('portalTests').isPresent()) {
 if (project.hasProperty('trialGameTest')) {
 	apply from: 'src/trialGameTest/trials.gradle'
 }
+
+if (project.hasProperty('endGameTest') || project.hasProperty('eyesEula')) {
+	apply from: 'src/endGameTest/eyes.gradle'
+}
