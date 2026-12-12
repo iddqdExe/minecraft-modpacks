@@ -652,11 +652,11 @@ hash = "730bcd368c4b5088548dca9a3fb4d71db1eec463a70afbf5e54104f464792ae2"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/oil_refinery.json"
-hash = "bd5a67ccd172acd9a856f8c2b5c6149c0a9d0a569415dee6f391d0027c18213b"
+hash = "582500b7d289c7fa7aba9ef45da3d05ccf8a50d7914cb2017ad69d3df91e8419"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/ore_doubling.json"
-hash = "5081d974d790f670eaeba9e2852f786af24ee57d43437fc9e6abd8793c9cf9c7"
+hash = "e3c89876481420b3b6c92944fa6585a147f65839fe3d0628f091633e3903ebd9"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_6/powah_gen.json"

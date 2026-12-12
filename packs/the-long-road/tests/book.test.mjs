@@ -108,9 +108,35 @@ test('джетпак без дронов: дрон-порт — эпоха 7', (
   assert.doesNotMatch(text('era_6/jetpack'), /дрон/i);
 });
 
+test('первая центрифуга доступна после стали без сборщика и Processing Unit', () => {
+  const oil = quest('era_6/oil_refinery');
+  assert.deepEqual(oil.requires, ['sbs_core:era_6/unified_steel']);
+  assert.doesNotMatch(oil.description, /Processing Unit/i);
+  assert.match(oil.description, /3 стеклянные бутылочки.*2 мотора.*2 медных слитка.*2 железных блока/i);
+  assert.match(oil.description, /угольн[а-яё]* пыл[а-яё]*.*углеволокн/i);
+  assert.deepEqual(quest('era_6/addons').requires, ['sbs_core:era_6/assembler', 'sbs_core:era_6/oil_refinery']);
+});
+
+test('НПЗ разделяет нефть по модулям, дизель требует ещё одного прохода', () => {
+  const oil = text('era_6/oil_refinery');
+  assert.match(oil, /без модулей.*тяжёлое масло/i);
+  assert.match(oil, /первый модуль.*нафт.*второй.*серную кислоту/i);
+  assert.match(oil, /по 5 ядер/i);
+  assert.match(oil, /тяжёлое масло.*песком.*дизел/i);
+});
+
+test('пластик в центрифуге — с жидкостным аддоном, из биополимера без печи', () => {
+  const oil = text('era_6/oil_refinery');
+  assert.match(oil, /Machine Fluid Addon/);
+  assert.match(oil, /нафт[а-яё]* с песком.*полимерн[а-яё]* смол[а-яё]*.*печи/i);
+  assert.match(oil, /прессованн[а-яё]* пшениц[а-яё]* с водой.*сырой биополимер.*с водой.*пластик/i);
+});
+
 test('руды ×2: 2 пыли с сырого металла и алмазная пыль', () => {
   assert.match(text('era_6/ore_doubling'), /2 пыл/);
   assert.match(text('era_6/ore_doubling'), /алмазн[а-яё]* пыл/i);
+  assert.match(text('era_6/ore_doubling'), /руды Незера.*измельчител[а-яё]*.*6 малых/i);
+  assert.match(text('era_6/ore_doubling'), /0,6–0,7/);
 });
 
 test('мотор руками — из чугуна и точного механизма', () => {
