@@ -1,9 +1,12 @@
 # Mekanism 10.8.0 alpha · Fabric 26.3
 
-Порт ядра для эпохи 7 The Long Road. В сборку не добавлен. Ветка `codex/mek-combined`
-объединяет шаг 4 и отдельный [модуль Generators](generators/README.md) с исправлением
+Порт ядра для эпохи 7 The Long Road. В сборку не добавлен. Ветка `codex/mek-final`
+включает базу `36700d19` из `codex/mek-combined` — шаг 4 и отдельный [модуль Generators](generators/README.md) с исправлением
 перезагрузки топлива (`49ac6018`), [переработку ×4 и ×5](src/deepGameTest/README.md) (`31534aee`),
 игровые события (`bb47cb56`), [хранилища](src/storageGameTest) (`bb8871b1`) и [JEI](#jei) (`057174bd`).
+В раннюю интеграцию также вошли [механизмы](src/machineryGameTest) (`f2b9bdf5`),
+изменения JEI (`62aae2e0`), [рендер мира](#рендер-мира) (`97f04cdc`)
+и [меню блоков](src/screenGameTest) (`56e8cd9b`).
 Серверные проверки также охватывают [металлургический наполнитель](original/src/main/java/mekanism/common/tile/machine/TileEntityMetallurgicInfuser.java),
 генерацию руд, сети и линию ×3 на исходных машинах и фабриках.
 На шаге 4 в `runClient` на Vulkan проверены открытие 11 экранов и смена рецептов по сети.
@@ -34,7 +37,7 @@
 
 ## Временные исключения из компиляции
 
-Компилируются 372 из 374 файлов API и 1 611 из 1 752 файлов main. Ядро и API оригинала содержат
+Компилируются 372 из 374 файлов API и 1 694 из 1 752 файлов main. Ядро и API оригинала содержат
 ссылки на клиентские типы в общих классах, включая описания категорий рецептов.
 [Список 148 ссылок в 61 классе](tools/client-links.tsv) проверяет `verifyInfuserJar`.
 Добавление ссылки или оставшаяся после удаления запись ломает проверку. Классы клиентских
@@ -46,11 +49,11 @@
 2. Из общего ядра исключён `mekanism/common/registries/MekanismDatapackRegistries.java`.
    Это регистрация ключей генератора данных. Вместо запуска генератора используются готовые данные авторов.
    В `DatapackRegistryUtils` отложены две фабрики ключей biome/structure modifiers NeoForge.
-3. [Точный перечень 140 временно исключённых клиентских файлов](tools/client-exclusions.txt) читает Gradle.
+3. [Точный перечень 57 временно исключённых клиентских файлов](tools/client-exclusions.txt) читает Gradle.
    Основные группы — регистрация клиента NeoForge, заменённые загрузчики моделей, рендер брони и HUD,
-   прочие экраны и кнопки книги рецептов. Помимо оригинального `GuiMetallurgicInfuser` зарегистрированы
-   экраны энергоячейки, двух баков, сортировщика, насоса, сепаратора, четырёх машин обработки и фабрик.
-   Для этих 11 регистраций проверены открытие, связь с меню и отрисовка на Vulkan.
+   экраны предметов и Robit, кнопки книги рецептов. По списку оригинала [сверяются](tools/check-machine-screens.mjs)
+   все 59 регистраций меню блоков, включая мультиблоки, Digital Miner и QIO.
+   Проверка регистраций без окна не подтверждает работу экранов в игре.
    [Клиентский тест Generators](generators/README.md) проверяет питание дробилки от биогенератора,
    44 модели предметов и 126 вариантов блоков. Взаимодействия внутри каждого меню проверены частично.
    [Преобразование ресурсов](tools/client-models.gradle) сохраняет оригиналы в исходном дереве.
@@ -94,7 +97,9 @@
 Оконный тест подключает отдельный наблюдающий плагин в `build/gametest/jei`.
 Он сверяет клиентские рецепты с поиском JEI, создаёт макеты, повторяет сценарий `LateRecipe`
 и открывает страницы категорий. Перенос в меню проверяется через API JEI и инвентари на сервере.
-Без JEI используется прежний `runClient -PscreenGameTest`.
+В снимке `62aae2e0` добавлена проверка рецепта бойлера с перегретым натрием до и после
+`/reload`. Она выявила отсутствие карты теплоносителей на клиенте. Исправление синхронизации
+в этот снимок не входит. Без JEI используется `runClient -PscreenGameTest`.
 
 ## Рендер мира
 
@@ -201,7 +206,7 @@
   подтверждения. Откат восстанавливает состояние блока и бака. Побочные эффекты чужих
   обработчиков изменения мира журнал не отменяет.
 - `BlockBase` регистрирует `AttributeCustomPathType` через Fabric `LandPathTypeRegistry`.
-  Поведение мобов у сформированных многоблочных установок ещё нужно проверить. Остаётся `EntityRobit.onDamageTaken`.
+  Поведение мобов у сформированных многоблочных установок ещё нужно проверить.
 - Временно общие с печью настройки книги рецептов. Состояние кнопок и категории нужно разделить
   перед включением вкладок.
 
@@ -223,6 +228,7 @@
 node tools/import-oritech.mjs
 node tools/test-convert-data.mjs --reference original
 node tools/verify-upstream.mjs
+node tools/check-machine-screens.mjs
 .\gradlew.bat compileMekanismApi validateAccessWidener portTest
 .\gradlew.bat compileJava verifyMekanismData processResources
 .\gradlew.bat runGameTest -PcheckWorldData
@@ -235,6 +241,9 @@ node tools/verify-upstream.mjs
 .\gradlew.bat runGameTest -PstorageGameTest
 .\gradlew.bat runGameTest -PstorageGameTest=save
 .\gradlew.bat runGameTest -PstorageGameTest=resume
+.\gradlew.bat runGameTest -PmachineryGameTest
+.\gradlew.bat runGameTest -PmachineryGameTest=save
+.\gradlew.bat runGameTest -PmachineryGameTest=resume
 .\gradlew.bat test upstreamTest jar verifyInfuserJar
 .\gradlew.bat runGameTest -PupstreamGameTest
 .\gradlew.bat runGameTest
@@ -242,13 +251,15 @@ node tools/verify-upstream.mjs
 .\gradlew.bat runGameTest -Pcheckpoint=resume
 ```
 
-`test` проверяет 16 приёмочных и 9 новых сценариев, `portTest` — 24 проверки адаптеров.
+`test` проверяет 16 приёмочных и 13 дополнительных сценариев, `portTest` — 24 проверки адаптеров.
 Полный `build` включает оба набора, `upstreamTest`, обычные 20 GameTest и проверку содержимого jar
 (7 319 исходных ресурсов, включая преобразованные, два для вёдер и служба JEI, всего 7 322).
 Без JEI серверы используют отдельные миры под `build/gametest`. Для каждой пары `save` и `resume`
 нужны один и тот же чистый HEAD, каталог мира и набор модов. У каждого запуска свой XML в `reports`.
 Клиентские тесты без запуска игры компилируют `gametestClasses -PscreenGameTest`,
-`generatorsClientTestJar -PgeneratorsClientTest` и `jeiGameTestJar -PjeiGameTest` по отдельности.
+`generatorsClientTestJar -PgeneratorsClientTest`, `jeiGameTestJar -PjeiGameTest`
+и `renderGameTestJar -PrenderGameTest` по отдельности. Для варианта с OIT добавьте
+`-PrenderOit` к последней команде. Режим прозрачности проверяется только при запуске клиента.
 
 - `deep` запускает [11 проверок глубокой переработки](src/deepGameTest/README.md) без Generators
   и Powah. В `deep-checkpoint` две JVM проверяют паузу в середине кристаллизации и выход
@@ -262,6 +273,10 @@ node tools/verify-upstream.mjs
   с обработчиками ядра и без дополнительных модов стенда. Тестовый миксин считает реальные вызовы
   `RadiationEntity.update` без подмены выдачи дозы. `ClientUseMixinTest` проверяет только загрузку
   преобразованного класса клиента в JUnit. Оконная проверка экипировки и кликов не проводилась.
+- `machinery` запускает [11 проверок](src/machineryGameTest/java/mekanism/port/machinery/MachineryTests.java)
+  Digital Miner, Robit, телепортов и команд. Охвачены опыт руды и потеря энергии Robit при уроне выше его запаса здоровья.
+  В `machinery-world` две JVM проверяют выгрузку и восстановление механизмов, заряда, частоты и груза.
+  Фазу задаёт `-PmachineryGameTest=save` или `-PmachineryGameTest=resume` без `-Pcheckpoint`.
 - `data` проверяет 1 968 рецептов, отсутствие неполных рецептов, 2 063 достижения, data map,
   holder химиката и индекс синхронизации крафта, переплавки и типов Mekanism до и после `/reload`.
   В пакете `mekanism_gametest` намеренно ошибочны два слоя. При запуске и после перезагрузки
@@ -272,9 +287,11 @@ node tools/verify-upstream.mjs
   груза в пути (`sendsBackToHome*`) и выгрузка чанка (`reloadIntermediary`, `inaccessibleNotUnloaded`).
 - `upstream` запускает 71 тест авторов и 4 регрессии порта. Gradle сверяет имена сценариев в XML.
 - Оконная проверка запускается отдельно командой `.\gradlew.bat runClient -PscreenGameTest`.
-  В `build/gametest/screens` Fabric создаёт выделенный сервер и снимает 11 экранов в `screenshots`.
+  В `build/gametest/screens` Fabric создаёт выделенный сервер. `MachineMenuChecks` проверяет меню блоков
+  до и после перезагрузки. Снимки пишутся в `screenshots`, их можно сверить командой
+  `node tools/check-machine-screens.mjs <путь-к-журналу-Vulkan>`.
   `LateRecipe` намеренно отклоняет первую перезагрузку и проверяет доставку нового рецепта при второй.
-  Затем на том же соединении проверяются модели установленных блоков и их меню.
+  Затем на том же соединении отдельно проверяются модели и 11 экранов шага 4.
   Для воспроизведения прогона на Vulkan в `options.txt` этого каталога нужен `preferredGraphicsBackend:"vulkan"`.
 - `server` использует Powah и Cloth Config с проверкой хешей. В двух запусках save/resume
   к обычным тестам добавляется 21-й. Нужны чистое дерево, тот же рабочий каталог и одинаковый HEAD в обеих JVM.
