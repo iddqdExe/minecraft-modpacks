@@ -11,6 +11,7 @@ import mekanism.common.registration.impl.ContainerTypeRegistryObject;
 import mekanism.common.tile.base.TileEntityMekanism;
 import mekanism.common.tile.component.TileComponentUpgrade;
 import mekanism.common.util.WorldUtils;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
@@ -36,6 +37,7 @@ public class MekanismTileContainer<TILE extends TileEntityMekanism> extends Meka
         tile.addContainerTrackers(this);
     }
 
+    @Override
     public TILE getTileEntity() {
         return tile;
     }
@@ -64,7 +66,8 @@ public class MekanismTileContainer<TILE extends TileEntityMekanism> extends Meka
     @Override
     public boolean stillValid(Player player) {
         //prevent Containers from remaining valid after the chunk has unloaded;
-        return tile.hasGui() && !tile.isRemoved() && WorldUtils.isBlockLoaded(tile.getLevel(), tile.getBlockPos());
+        return tile.hasGui() && !tile.isRemoved() && WorldUtils.isBlockLoaded(tile.getLevel(), tile.getBlockPos())
+              && Container.stillValidBlockEntity(tile, player);
     }
 
     @Override

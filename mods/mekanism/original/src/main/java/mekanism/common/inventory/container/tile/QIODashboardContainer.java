@@ -10,6 +10,7 @@ import mekanism.common.network.to_server.PacketGuiInteract.GuiInteraction;
 import mekanism.common.registries.MekanismContainerTypes;
 import mekanism.common.tile.qio.TileEntityQIODashboard;
 import mekanism.common.util.WorldUtils;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -54,9 +55,11 @@ public class QIODashboardContainer extends QIOItemViewerContainer {
     @Override
     public boolean stillValid(Player player) {
         //prevent Containers from remaining valid after the chunk has unloaded;
-        return tile.hasGui() && !tile.isRemoved() && WorldUtils.isBlockLoaded(tile.getLevel(), tile.getBlockPos());
+        return tile.hasGui() && !tile.isRemoved() && WorldUtils.isBlockLoaded(tile.getLevel(), tile.getBlockPos())
+              && Container.stillValidBlockEntity(tile, player);
     }
 
+    @Override
     public TileEntityQIODashboard getTileEntity() {
         return tile;
     }

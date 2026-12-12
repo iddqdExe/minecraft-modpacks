@@ -49,6 +49,7 @@ import mekanism.common.network.to_server.PacketWindowSelect;
 import mekanism.common.recipe.lookup.IRecipeLookupHandler;
 import mekanism.common.recipe.lookup.IRecipeLookupHandler.RecipeContainers;
 import mekanism.common.registration.impl.ContainerTypeRegistryObject;
+import mekanism.common.tile.base.TileEntityMekanism;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -76,6 +77,11 @@ import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 public abstract class MekanismContainer extends RecipeBookMenu implements ISecurityContainer {
+
+    @Nullable
+    public TileEntityMekanism getTileEntity() {
+        return null;
+    }
 
     public static final int BASE_Y_OFFSET = 84;
     public static final int TRANSPORTER_CONFIG_WINDOW = 0;
