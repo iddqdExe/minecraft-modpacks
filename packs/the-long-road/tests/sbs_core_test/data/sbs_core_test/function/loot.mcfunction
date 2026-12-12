@@ -19,3 +19,8 @@ execute at @e[type=marker,tag=sbs_test,limit=1] run setblock ~5 ~ ~5 minecraft:c
 execute at @e[type=marker,tag=sbs_test,limit=1] run item replace block ~5 ~ ~5 container.0 with sbs_core:diamond_dust
 execute at @e[type=marker,tag=sbs_test,limit=1] if items block ~5 ~ ~5 container.0 sbs_core:diamond_dust run tellraw @a "SBS-TEST PASS dust item"
 execute at @e[type=marker,tag=sbs_test,limit=1] unless items block ~5 ~ ~5 container.0 sbs_core:diamond_dust run tellraw @a "SBS-TEST FAIL dust item"
+# Бур Create не ломает блоки, которые не берёт железная кирка (тег create:non_breakable).
+function sbs_core_test:drill_tag {dx:12,block:"minecraft:obsidian",want:"if",other:"unless",name:"drill tag obsidian"}
+function sbs_core_test:drill_tag {dx:13,block:"minecraft:ancient_debris",want:"if",other:"unless",name:"drill tag ancient_debris"}
+function sbs_core_test:drill_tag {dx:14,block:"minecraft:stone",want:"unless",other:"if",name:"drill tag stone"}
+function sbs_core_test:drill_tag {dx:15,block:"minecraft:iron_ore",want:"unless",other:"if",name:"drill tag iron_ore"}

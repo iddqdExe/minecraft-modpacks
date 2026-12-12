@@ -27,12 +27,52 @@ hash = "44d490da6fb9fcd6f464a6f69b7ee6cfcb3365ab9893dfeb6ac5c6f7771801b6"
 metafile = true
 
 [[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/asurine.json"
+hash = "e40e641cdaa6e3bf29e8b11311e73776df0dd941097e69b7986067527b423ede"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/asurine_recycling.json"
+hash = "9f005cce4a9edee322cb46eef3f64a4f9faff77f19c4fbea43077349d56e2fba"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/crimsite.json"
+hash = "2f5b7a5604d0b9614d1daaee4dd659d33e6c6aeb9e45ac4b027ebcecc9a5f6de"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/crimsite_recycling.json"
+hash = "edff120c55d55fefeb672ca21334dac7e21391afb220af66292747d72d0e5bf4"
+
+[[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/deepslate_diamond_ore.json"
 hash = "8f1eacc2a8145dc8e24f0ca12af86ff15916a9e2c9f283b535973ff55c9cf245"
 
 [[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/diamond_ore.json"
 hash = "7073bc7c44dd6e0412d810ff64048e89b7f6ab2b5172aa31059041f20c504bbf"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/ochrum.json"
+hash = "988d404c1d3ac2047fc2b93f6a51f6694c321b4d8bd5a83fa6213d246fb31120"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/ochrum_recycling.json"
+hash = "cb0d872f63f1f22740c500740daa4e8705209dd0666626fa0808952ca3843390"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/tuff.json"
+hash = "796fe2208ecd76fb3882f990007aef7c5162c022b95d53fb7f7a97bc6c82f649"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/tuff_recycling.json"
+hash = "26b1ec883ad16481c3744ed720b1336d93c3202d19ad5b4fbf33773cb2db54a0"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/veridium.json"
+hash = "8171348a3abef08de673fa896d81afdaf244ff62c478f52a289b0d83197f6648"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/veridium_recycling.json"
+hash = "c4d937919493af3a19d7f2de0b33c2faa26ebc04502418e153d99d69dedd3a22"
 
 [[files]]
 file = "datapacks/sbs-core/data/create/recipe/smelting/gold_ingot_from_crushed.json"
@@ -49,6 +89,18 @@ hash = "2df61b2da8411e60e0b64e375488da1c9cc2e527dea61b2a5c7b96de50e1df5a"
 [[files]]
 file = "datapacks/sbs-core/data/create/recipe/splashing/crushed_raw_iron.json"
 hash = "8c4174a2fbe772059755f90539045f2970bf50b5f6e74721b4ade32f3653c097"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/splashing/gravel.json"
+hash = "7720a5a2b3358dab2d1a4ace79988fc0fcd6c13a1f47f8625cae5853419192bb"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/splashing/red_sand.json"
+hash = "dab50daae80641d9076aae308105d50f15c73f6835fa7e7eaa842865d62a3943"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/tags/block/non_breakable.json"
+hash = "fbd70931b616617ba55dc434fab64e3f7cfc749ce141ec0936df14eb82b1aefe"
 
 [[files]]
 file = "datapacks/sbs-core/data/minecraft/loot_table/blocks/deepslate_diamond_ore.json"
