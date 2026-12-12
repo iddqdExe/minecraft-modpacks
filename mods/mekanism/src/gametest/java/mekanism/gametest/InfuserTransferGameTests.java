@@ -1,14 +1,16 @@
 package mekanism.gametest;
 
-import mekanism.Mekanism;
+import mekanism.api.RelativeSide;
+import mekanism.common.capabilities.Capabilities;
+import mekanism.common.lib.transmitter.TransmissionType;
+import mekanism.common.tile.component.config.DataType;
+import mekanism.common.tile.interfaces.IRedstoneControl.RedstoneControl;
 import mekanism.api.chemical.ChemicalResource;
-import mekanism.transfer.ChemicalStorage;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemVariant;
 import net.fabricmc.fabric.api.transfer.v1.item.base.SingleItemStorage;
-import net.fabricmc.fabric.api.transfer.v1.storage.Storage;
 import net.fabricmc.fabric.api.transfer.v1.storage.StorageUtil;
 import net.fabricmc.fabric.api.transfer.v1.transaction.Transaction;
 import net.minecraft.core.Direction;
@@ -31,12 +33,6 @@ public class InfuserTransferGameTests {
         return Identifier.fromNamespaceAndPath("powah", path);
     }
 
-    private static Storage<ChemicalResource> chemicals(GameTestHelper test, Direction side) {
-        var storage = ChemicalStorage.SIDED.find(test.getLevel(), test.absolutePos(POS), side);
-        test.assertTrue(storage != null, "Нет доступа к химикатам со стороны " + side);
-        return storage;
-    }
-
     @GameTest(maxTicks = 320)
     public void powahCablePowersWorkingInfuser(GameTestHelper test) {
         var be = place(test);
@@ -44,11 +40,11 @@ public class InfuserTransferGameTests {
         test.setBlock(POS.east(2), BuiltInRegistries.BLOCK.getOptional(powah("energy_cell_creative")).orElseThrow());
         test.startSequence()
                 .thenExecuteAfter(10, () -> {
-                    test.assertValueEqual(0L, be.energy(), "Энергия получена через зазор");
-                    test.assertValueEqual(0, be.progress(), "Старт до подсоединения кабеля");
+                    test.assertValueEqual(0L, energy(be), "Энергия получена через зазор");
+                    test.assertValueEqual(0, progress(be), "Старт до подсоединения кабеля");
                     test.setBlock(POS.east(), BuiltInRegistries.BLOCK.getOptional(powah("energy_cable_basic")).orElseThrow());
                 })
-                .thenWaitUntil(() -> test.assertTrue(be.energy() > 0 && be.progress() > 0, "Нет передачи через кабель Powah"))
+                .thenWaitUntil(() -> test.assertTrue(energy(be) > 0 && progress(be) > 0, "Нет передачи через кабель Powah"))
                 .thenWaitUntil(() -> checkOutput(test, "alloy_infused"))
                 .thenSucceed();
     }
@@ -70,10 +66,11 @@ public class InfuserTransferGameTests {
                     test.assertValueEqual(1, top.countItem(Items.STICK), "Воронка передала неподходящий предмет");
                     test.assertValueEqual(0, top.countItem(Items.COPPER_INGOT), "Слиток продублирован");
                     test.assertTrue(bottom.isEmpty(), "Извлечение результата через вход реагента");
-                    for (int i = 0; i < 4; i++) be.handleButton(5); // EXTRA → BATTERY → OFF → INPUT → OUTPUT
+                    test.assertValueEqual(DataType.EXTRA, side(be, TransmissionType.ITEM, RelativeSide.BOTTOM), "Режим нижней стороны");
+                    setSide(be, TransmissionType.ITEM, RelativeSide.BOTTOM, DataType.OUTPUT);
                 })
                 .thenWaitUntil(() -> test.assertValueEqual(1, bottom.countItem(item("alloy_infused")), "Выдача в воронку"))
-                .thenExecute(() -> test.assertTrue(be.isEmpty(), "Сплав остался в машине"))
+                .thenExecute(() -> test.assertTrue(be.getInventorySlots().stream().allMatch(slot -> slot.isEmpty()), "Сплав остался в машине"))
                 .thenSucceed();
     }
 
@@ -101,9 +98,9 @@ public class InfuserTransferGameTests {
             tx.commit();
         }
         test.startSequence()
-                .thenWaitUntil(() -> test.assertValueEqual(supplied, be.energy(), "Батарея отдала неверное количество энергии"))
+                .thenWaitUntil(() -> test.assertValueEqual(supplied, energy(be), "Батарея отдала неверное количество энергии"))
                 .thenExecute(() -> {
-                    ItemStack stack = be.getItem(POWER);
+                    ItemStack stack = getItem(be, POWER);
                     test.assertTrue(stack.getItem() == battery && stack.getCount() == 1, "Потеря батареи");
                     var drained = ContainerItemContext.withConstant(stack).find(EnergyStorage.ITEM);
                     test.assertTrue(drained != null && drained.getAmount() == 0, "Остаток после разрядки");
@@ -113,7 +110,7 @@ public class InfuserTransferGameTests {
                         test.assertValueEqual(0L, rear.insert(slot.variant, 1, tx), "Повторно принята разряженная батарея");
                         tx.commit();
                     }
-                    test.assertTrue(be.getItem(POWER).isEmpty(), "После извлечения батарея осталась в машине");
+                    test.assertTrue(getItem(be, POWER).isEmpty(), "После извлечения батарея осталась в машине");
                     test.assertTrue(slot.amount == 1 && slot.variant.matches(stack), "Изменилась извлечённая батарея");
                 })
                 .thenSucceed();
@@ -125,7 +122,7 @@ public class InfuserTransferGameTests {
         var energy = power(test);
         var input = items(test, Direction.UP);
         var chemical = chemicals(test, Direction.UP);
-        var redstone = ChemicalResource.of(test.getLevel().registryAccess(), Mekanism.id("redstone"));
+        var redstone = chemical(test, "redstone");
         test.assertValueEqual(CAPACITY, energy.getCapacity(), "Ёмкость базовой машины");
         try (var tx = Transaction.openOuter()) {
             test.assertValueEqual(CAPACITY, energy.insert(Long.MAX_VALUE, tx), "Переполнение при запросе long");
@@ -137,9 +134,9 @@ public class InfuserTransferGameTests {
             }
             tx.abort();
         }
-        test.assertValueEqual(0L, be.energy(), "Энергия пережила откат");
-        test.assertValueEqual(0, be.chemicalAmount(), "Химикат пережил откат");
-        test.assertTrue(be.getItem(INPUT).isEmpty(), "Медь пережила откат");
+        test.assertValueEqual(0L, energy(be), "Энергия пережила откат");
+        test.assertValueEqual(0, chemicalAmount(be), "Химикат пережил откат");
+        test.assertTrue(getItem(be, INPUT).isEmpty(), "Медь пережила откат");
         test.succeed();
     }
 
@@ -148,9 +145,8 @@ public class InfuserTransferGameTests {
         var be = place(test);
         var input = chemicals(test, Direction.UP);
         var output = chemicals(test, Direction.WEST);
-        var registries = test.getLevel().registryAccess();
-        var redstone = ChemicalResource.of(registries, Mekanism.id("redstone"));
-        var carbon = ChemicalResource.of(registries, Mekanism.id("carbon"));
+        var redstone = chemical(test, "redstone");
+        var carbon = chemical(test, "carbon");
         try (var tx = Transaction.openOuter()) {
             var copper = ItemVariant.of(Items.COPPER_INGOT);
             test.assertValueEqual(0L, items(test, Direction.WEST).insert(copper, 1, tx), "Вставка в выход");
@@ -164,10 +160,11 @@ public class InfuserTransferGameTests {
             test.assertValueEqual(250L, output.extract(redstone, 250, tx), "Вывод химиката");
             tx.commit();
         }
-        test.assertValueEqual(750, be.chemicalAmount(), "Материальный баланс резервуара");
-        test.assertTrue(be.handleButton(18), "Команда сброса химикатов");
-        test.assertValueEqual(0, be.chemicalAmount(), "Сброс не опустошил резервуар");
-        test.assertValueEqual(-1, be.data().get(3), "Опустошённый резервуар сохранил тип");
+        test.assertValueEqual(750, chemicalAmount(be), "Материальный баланс резервуара");
+        be.dump();
+        test.assertTrue(be.infusionTank.isEmpty(), "Команда сброса химикатов");
+        test.assertValueEqual(0, chemicalAmount(be), "Сброс не опустошил резервуар");
+        test.assertTrue(be.infusionTank.resource() == ChemicalResource.EMPTY, "Опустошённый резервуар сохранил тип");
         test.succeed();
     }
 
@@ -179,14 +176,13 @@ public class InfuserTransferGameTests {
         var input = items(test, Direction.UP);
         var energy = power(test);
         var chemical = chemicals(test, Direction.UP);
-        var redstone = ChemicalResource.of(level.registryAccess(), Mekanism.id("redstone"));
-        // Верхняя грань имеет индекс 4 в каждой из трёх групп настроек.
-        for (int i = 0; i < 5; i++) be.handleButton(4);
-        be.handleButton(10);
-        for (int i = 0; i < 3; i++) be.handleButton(16);
+        var redstone = chemical(test, "redstone");
+        setSide(be, TransmissionType.ITEM, RelativeSide.TOP, DataType.NONE);
+        setSide(be, TransmissionType.ENERGY, RelativeSide.TOP, DataType.NONE);
+        setSide(be, TransmissionType.CHEMICAL, RelativeSide.TOP, DataType.NONE);
         var disabledItems = ItemStorage.SIDED.find(level, pos, Direction.UP);
         test.assertTrue(EnergyStorage.SIDED.find(level, pos, Direction.UP) == null, "На отключённой стороне видно питание");
-        test.assertTrue(ChemicalStorage.SIDED.find(level, pos, Direction.UP) == null, "На отключённой стороне видны химикаты");
+        test.assertTrue(Capabilities.CHEMICAL.block().getCapability(level, pos, Direction.UP) == null, "На отключённой стороне видны химикаты");
         try (var tx = Transaction.openOuter()) {
             // Fabric по умолчанию оборачивает Container даже при возврате null из нашего провайдера.
             var copper = ItemVariant.of(Items.COPPER_INGOT);
@@ -198,9 +194,9 @@ public class InfuserTransferGameTests {
             test.assertValueEqual(0L, chemical.insert(redstone, 1, tx), "Старый доступ к химикатам");
             tx.commit();
         }
-        be.handleButton(4);
-        be.handleButton(10);
-        be.handleButton(16);
+        setSide(be, TransmissionType.ITEM, RelativeSide.TOP, DataType.INPUT);
+        setSide(be, TransmissionType.ENERGY, RelativeSide.TOP, DataType.INPUT);
+        setSide(be, TransmissionType.CHEMICAL, RelativeSide.TOP, DataType.INPUT);
         insert(test, Direction.UP, Items.COPPER_INGOT, 1);
         charge(test, 1);
         try (var tx = Transaction.openOuter()) {
@@ -216,45 +212,43 @@ public class InfuserTransferGameTests {
         var lever = POS.east();
         test.setBlock(lever.below(), Blocks.STONE);
         test.setBlock(lever, Blocks.LEVER.defaultBlockState().setValue(BlockStateProperties.ATTACH_FACE, AttachFace.FLOOR));
-        be.handleButton(20);
-        be.handleButton(20);
-        test.assertValueEqual(2, be.data().get(23), "Выбор режима LOW");
+        setControl(be, RedstoneControl.LOW);
+        test.assertValueEqual(RedstoneControl.LOW, control(be), "Выбор режима LOW");
         prepareAlloy(test);
         charge(test, CAPACITY);
         test.startSequence()
-                .thenWaitUntil(() -> test.assertValueEqual(40, be.progress(), "В режиме LOW нужен старт без сигнала"))
+                .thenWaitUntil(() -> test.assertValueEqual(40, progress(be), "В режиме LOW нужен старт без сигнала"))
                 .thenExecute(() -> test.pullLever(lever))
                 .thenExecuteAfter(12, () -> {
-                    test.assertValueEqual(40, be.progress(), "Рычаг не приостановил операцию");
-                    test.assertValueEqual(CAPACITY - 40 * COST_PER_TICK, be.energy(), "Затраты в паузе LOW");
-                    test.assertValueEqual(10, be.chemicalAmount(), "Потеря реагента в паузе LOW");
+                    test.assertValueEqual(40, progress(be), "Рычаг не приостановил операцию");
+                    test.assertValueEqual(CAPACITY - 40 * COST_PER_TICK, energy(be), "Затраты в паузе LOW");
+                    test.assertValueEqual(10, chemicalAmount(be), "Потеря реагента в паузе LOW");
                     test.pullLever(lever);
                 })
                 .thenWaitUntil(() -> checkOutput(test, "alloy_infused"))
-                .thenExecute(() -> test.assertValueEqual(0L, be.energy(), "Затраты после паузы LOW"))
+                .thenExecute(() -> test.assertValueEqual(0L, energy(be), "Затраты после паузы LOW"))
                 .thenSucceed();
     }
 
     @GameTest(maxTicks = 300)
     public void rotatedOutputEjectsIntoBarrelAfterRedstoneSignal(GameTestHelper test) {
         // При взгляде корпуса на восток правая грань машины обращена к северу.
-        test.setBlock(POS, Mekanism.INFUSER.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.EAST));
-        var be = machine(test);
+        var be = place(test, Direction.EAST);
         test.setBlock(POS.north(), Blocks.BARREL);
-        be.handleButton(19);
-        be.handleButton(20);
+        setEjecting(be, true);
+        setControl(be, RedstoneControl.HIGH);
         prepareAlloy(test);
         charge(test, CAPACITY);
         test.startSequence()
                 .thenExecuteAfter(15, () -> {
-                    test.assertValueEqual(0, be.progress(), "В режиме HIGH началась работа без сигнала");
-                    test.assertValueEqual(CAPACITY, be.energy(), "Потеря энергии при выключенной машине");
+                    test.assertValueEqual(0, progress(be), "В режиме HIGH началась работа без сигнала");
+                    test.assertValueEqual(CAPACITY, energy(be), "Потеря энергии при выключенной машине");
                     test.setBlock(POS.south(), Blocks.REDSTONE_BLOCK);
                 })
                 .thenWaitUntil(() -> {
                     var barrel = test.getBlockEntity(POS.north(), BarrelBlockEntity.class);
                     test.assertValueEqual(1, barrel.countItem(item("alloy_infused")), "Выдача в бочку на повёрнутой машине");
-                    test.assertTrue(be.getItem(OUTPUT).isEmpty(), "Сплав остался в выходе после выдачи");
+                    test.assertTrue(getItem(be, OUTPUT).isEmpty(), "Сплав остался в выходе после выдачи");
                 })
                 .thenSucceed();
     }

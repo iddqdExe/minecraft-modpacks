@@ -52,10 +52,23 @@ class InfuserResourcesTest {
     void infuserControlsAndIngredientsAreTranslatedInBothLanguages() throws IOException {
         var english = json("lang/en_us");
         var russian = json("lang/ru_ru");
-        assertEquals(english.keySet(), russian.keySet());
+        // Те же 133 предмета, химиката и тега. Вместо 33 подписей прежнего экрана
+        // проверяем 33 настоящие подписи управления, предупреждений и состояния.
+        try (var stream = getClass().getResourceAsStream("/infuser-languages.txt")) {
+            assertNotNull(stream);
+            var keys = new String(stream.readAllBytes(), StandardCharsets.UTF_8).lines().toList();
+            assertEquals(166, keys.size());
+            assertEquals(166, keys.stream().distinct().count());
+            for (String key : keys) {
+                for (var language : List.of(english, russian)) {
+                    assertTrue(language.has(key), key);
+                    assertTrue(!language.get(key).getAsString().isBlank(), key);
+                }
+            }
+        }
         for (String key : List.of("block.mekanism.metallurgic_infuser", "chemical.mekanism.redstone",
                 "item.mekanism.ingot_osmium", "item.mekanism.basic_control_circuit", "item.mekanism.alloy_infused",
-                "gui.mekanism.infuser.channel_hint", "gui.mekanism.infuser.dump_hint")) {
+                "button.mekanism.config", "chemical_mode.mekanism.dumping")) {
             assertTrue(english.has(key), key);
             assertTrue(russian.has(key), key);
         }

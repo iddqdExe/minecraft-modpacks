@@ -2,25 +2,36 @@ package mekanism.recipe;
 
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
-import com.mojang.serialization.Lifecycle;
 import io.netty.buffer.Unpooled;
 import java.util.List;
-import mekanism.TestBootstrap;
-import mekanism.api.chemical.Chemical;
 import mekanism.api.chemical.ChemicalResource;
 import mekanism.api.chemical.ChemicalStack;
-import net.minecraft.core.MappedRegistry;
+import mekanism.api.recipes.MekanismRecipeTypes;
+import mekanism.api.recipes.basic.BasicChemicalConversionRecipe;
+import mekanism.api.recipes.basic.BasicItemStackToEnergyRecipe;
+import mekanism.api.recipes.basic.BasicMetallurgicInfuserRecipe;
+import mekanism.api.recipes.book.ChemicalConversionBookCategory.ChemicalConversionBookInfo;
+import mekanism.api.recipes.book.MetallurgicInfusingBookCategory.MetallurgicInfusingBookInfo;
+import mekanism.api.recipes.vanilla_input.SingleItemChemicalRecipeInput;
+import mekanism.common.recipe.lookup.cache.InputRecipeCache;
+import mekanism.common.recipe.serializer.MekanismRecipeSerializer;
 import net.minecraft.core.Registry;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.RegistryOps;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import static mekanism.TestChemicals.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class InfusingRecipeTest {
@@ -29,40 +40,46 @@ class InfusingRecipeTest {
 
     @BeforeAll
     static void setup() {
-        TestBootstrap.init();
-        var chemicals = new MappedRegistry<>(Chemical.KEY, Lifecycle.stable());
-        var id = Identifier.parse("example:charcoal");
-        Registry.register(chemicals, id, new Chemical.Basic(id, -1, -1, 0));
-        access = new RegistryAccess.ImmutableRegistryAccess(List.of(chemicals.freeze(), BuiltInRegistries.ITEM));
-        carbon = ChemicalResource.of(access, id);
+        access = world(-1);
+        carbon = resource(access, CHARCOAL);
+        // Для конструкторов оригинала достаточна идентичность типа в реестре.
+        for (var id : List.of(MekanismRecipeTypes.NAME_ENERGY_CONVERSION, MekanismRecipeTypes.NAME_CHEMICAL_CONVERSION,
+                MekanismRecipeTypes.NAME_METALLURGIC_INFUSING)) {
+            if (!BuiltInRegistries.RECIPE_TYPE.containsKey(id)) {
+                Registry.register(BuiltInRegistries.RECIPE_TYPE, id, new RecipeType<>() {});
+            }
+        }
     }
 
     @Test
     void conversionAmountsRoundTripWithoutConsumingTheProbe() {
         var ops = RegistryOps.create(JsonOps.INSTANCE, access);
-        var energy = EnergyConversion.CODEC.codec().parse(ops, JsonParser.parseString("""
+        var energySerializer = MekanismRecipeSerializer.itemToEnergy(BasicItemStackToEnergyRecipe::new);
+        var chemicalSerializer = MekanismRecipeSerializer.itemToChemical(BasicChemicalConversionRecipe::new,
+                ChemicalConversionBookInfo.MAP_CODEC, ChemicalConversionBookInfo.STREAM_CODEC);
+        var energy = energySerializer.codec().codec().parse(ops, JsonParser.parseString("""
                 {"input":{"count":2,"ingredient":"minecraft:coal"},"output":12345}
                 """)).getOrThrow();
-        var chemical = ChemicalConversion.CODEC.codec().parse(ops, JsonParser.parseString("""
+        var chemical = chemicalSerializer.codec().codec().parse(ops, JsonParser.parseString("""
                 {"input":{"count":2,"ingredient":"minecraft:coal"},
                  "output":{"id":"example:charcoal","amount":42},"group":"example:fuel"}
                 """)).getOrThrow();
         var oneCoal = new ItemStack(Items.COAL);
-        assertTrue(energy.matches(MekInput.probe(oneCoal, ChemicalResource.EMPTY), null));
-        assertFalse(energy.matches(new MekInput(oneCoal, ChemicalStack.EMPTY), null));
-        assertFalse(chemical.matches(new MekInput(oneCoal, ChemicalStack.EMPTY), null));
-        var pair = new MekInput(oneCoal.copyWithCount(2), ChemicalStack.EMPTY);
+        assertTrue(energy.testType(oneCoal));
+        assertFalse(energy.matches(new SingleRecipeInput(oneCoal), null));
+        assertFalse(chemical.matches(new SingleRecipeInput(oneCoal), null));
+        var pair = new SingleRecipeInput(oneCoal.copyWithCount(2));
         var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), access);
         try {
-            EnergyConversion.STREAM_CODEC.encode(buf, energy);
-            ChemicalConversion.STREAM_CODEC.encode(buf, chemical);
-            var energyCopy = EnergyConversion.STREAM_CODEC.decode(buf);
-            var chemicalCopy = ChemicalConversion.STREAM_CODEC.decode(buf);
+            energySerializer.streamCodec().encode(buf, energy);
+            chemicalSerializer.streamCodec().encode(buf, chemical);
+            var energyCopy = energySerializer.streamCodec().decode(buf);
+            var chemicalCopy = chemicalSerializer.streamCodec().decode(buf);
             assertTrue(energyCopy.matches(pair, null));
             assertTrue(chemicalCopy.matches(pair, null));
-            assertEquals(12345, energyCopy.output());
+            assertEquals(12345, energyCopy.getOutput(pair.item()));
             assertEquals("example:fuel", chemicalCopy.group());
-            assertEquals(carbon.toStack(42), chemicalCopy.output());
+            assertEquals(carbon.toStack(42), chemicalCopy.getOutput(pair.item()).create());
             assertFalse(buf.isReadable());
             assertEquals(1, oneCoal.getCount());
             assertEquals(2, pair.item().getCount());
@@ -74,7 +91,9 @@ class InfusingRecipeTest {
     @Test
     void datapackRecipeDistinguishesSlotProbeFromActualAmounts() {
         var ops = RegistryOps.create(JsonOps.INSTANCE, access);
-        var recipe = InfusingRecipe.CODEC.codec().parse(ops, JsonParser.parseString("""
+        var serializer = MekanismRecipeSerializer.itemChemicalToItem(BasicMetallurgicInfuserRecipe::new,
+                MetallurgicInfusingBookInfo.MAP_CODEC, MetallurgicInfusingBookInfo.STREAM_CODEC);
+        var recipe = serializer.codec().codec().parse(ops, JsonParser.parseString("""
                 {
                     "item_input": {"count": 3, "ingredient": "minecraft:iron_ingot"},
                     "chemical_input": {"amount": 20, "ingredient": "example:charcoal"},
@@ -85,23 +104,32 @@ class InfusingRecipeTest {
                 """)).getOrThrow();
 
         var iron = new ItemStack(Items.IRON_INGOT, 3);
-        var full = new MekInput(iron, carbon.toStack(20));
+        var full = new SingleItemChemicalRecipeInput(iron, carbon.toStack(20));
+        // Проверка слота в оригинале идёт через индекс рецептов, без расхода и сравнения количеств.
+        var cache = new InputRecipeCache.ItemChemical<BasicMetallurgicInfuserRecipe>(null,
+                BasicMetallurgicInfuserRecipe::getItemInput, BasicMetallurgicInfuserRecipe::getChemicalInput) {
+            {
+                var id = ResourceKey.create(Registries.RECIPE, Identifier.parse("example:infusing"));
+                initCache(List.of(new RecipeHolder<>(id, recipe)));
+                initialized = true;
+            }
+        };
         assertTrue(recipe.matches(full, null));
-        assertTrue(recipe.matches(MekInput.probe(ItemStack.EMPTY, carbon), null));
-        assertTrue(recipe.matches(MekInput.probe(iron.copyWithCount(1), ChemicalResource.EMPTY), null));
-        assertFalse(recipe.matches(MekInput.probe(ItemStack.EMPTY, ChemicalResource.EMPTY), null));
-        assertFalse(recipe.matches(MekInput.probe(new ItemStack(Items.GOLD_INGOT), carbon), null));
-        assertFalse(recipe.matches(new MekInput(iron, ChemicalStack.EMPTY), null));
-        assertFalse(recipe.matches(new MekInput(iron, carbon.toStack(19)), null));
-        assertFalse(recipe.matches(new MekInput(iron.copyWithCount(2), carbon.toStack(20)), null));
+        assertTrue(cache.containsInputAB(null, ItemStack.EMPTY, carbon));
+        assertTrue(cache.containsInputBA(null, iron.copyWithCount(1), ChemicalResource.EMPTY));
+        assertFalse(cache.containsInputAB(null, ItemStack.EMPTY, ChemicalResource.EMPTY));
+        assertFalse(cache.containsInputAB(null, new ItemStack(Items.GOLD_INGOT), carbon));
+        assertFalse(recipe.matches(new SingleItemChemicalRecipeInput(iron, ChemicalStack.EMPTY), null));
+        assertFalse(recipe.matches(new SingleItemChemicalRecipeInput(iron, carbon.toStack(19)), null));
+        assertFalse(recipe.matches(new SingleItemChemicalRecipeInput(iron.copyWithCount(2), carbon.toStack(20)), null));
 
         var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), access);
         try {
-            InfusingRecipe.STREAM_CODEC.encode(buf, recipe);
-            var copy = InfusingRecipe.STREAM_CODEC.decode(buf);
+            serializer.streamCodec().encode(buf, recipe);
+            var copy = serializer.streamCodec().decode(buf);
             assertTrue(copy.matches(full, null));
-            assertEquals(3, copy.itemCount());
-            assertEquals(20, copy.chemicalAmount());
+            assertEquals(3, copy.getItemInput().ingredient().count());
+            assertEquals(20, copy.getChemicalInput().amount());
             assertEquals(0.3F, copy.experience());
             assertFalse(copy.perTickUsage());
             assertEquals(2, copy.assemble(full).getCount());
