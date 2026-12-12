@@ -10,9 +10,10 @@
 // Запуск: node tools/check-datapack.mjs <датапак> <папка mods> <jar ванили> [доп. jar...]
 // Jar читаются через unzip (есть в Git Bash). Вложенные jar не разбираются.
 import { execFileSync } from 'node:child_process';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { checkItems } from './datapack-items.mjs';
+import { activeOverlays, missingMods, readManifest } from './datapack-overlays.mjs';
 
 const OWN_NAMESPACE = 'sbs_core';
 
@@ -30,8 +31,14 @@ const jars = [
 const upstreamData = new Set();
 const knownItems = new Set();
 const knownChemicals = new Set();
+const mods = new Set(['minecraft']);
 for (const jar of jars) {
 	const entries = execFileSync('unzip', ['-Z1', jar], { encoding: 'utf8', maxBuffer: 1 << 28 }).split(/\r?\n/);
+	if (entries.includes('fabric.mod.json')) {
+		const manifest = readManifest(execFileSync('unzip', ['-p', jar, 'fabric.mod.json'], { encoding: 'utf8' }));
+		mods.add(manifest.id);
+		for (const alias of manifest.provides ?? []) mods.add(alias);
+	}
 	for (const entry of entries) {
 		if (/^data\/[^/]+\/(recipe|loot_table|advancement)\/.+\.json$/.test(entry)) upstreamData.add(entry);
 		const item = /^assets\/([^/]+)\/items\/(.+)\.json$/.exec(entry);
@@ -45,8 +52,17 @@ const errors = [];
 let checked = 0;
 const ownFiles = new Map(); // путь в датапаке → разобранный JSON
 
-for (const file of listJson(join(datapack, 'data'))) {
-	const rel = relative(datapack, file).split('\\').join('/');
+const metadata = join(datapack, 'pack.mcmeta');
+const overlays = existsSync(metadata) ? activeOverlays(JSON.parse(readFileSync(metadata, 'utf8')), mods) : [];
+const resources = new Map();
+for (const layer of ['', ...overlays]) {
+	const root = join(datapack, layer);
+	if (layer && !existsSync(join(root, 'data'))) errors.push(`ERROR ${layer}: missing overlay data`);
+	for (const file of listJson(join(root, 'data'))) {
+		resources.set(relative(root, file).split('\\').join('/'), file);
+	}
+}
+for (const [rel, file] of resources) {
 	checked++;
 	let json;
 	try {
@@ -55,6 +71,7 @@ for (const file of listJson(join(datapack, 'data'))) {
 		errors.push(`ERROR ${rel}: invalid json (${e.message})`);
 		continue;
 	}
+	if (!isRemover(json) && missingMods(json, mods)) continue;
 	ownFiles.set(rel, json);
 	const override = /^data\/([^/]+)\/(recipe|loot_table|advancement)\/.+\.json$/.exec(rel);
 	if (override && override[1] !== OWN_NAMESPACE && !upstreamData.has(rel)) {

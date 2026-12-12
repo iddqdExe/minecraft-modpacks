@@ -1,4 +1,4 @@
-const ITEM_KEYS = new Set(['id', 'name', 'item', 'ingredient', 'ingredients']);
+const ITEM_KEYS = new Set(['id', 'name', 'item', 'ingredient', 'ingredients', 'itemInputs']);
 const ID_PATTERN = /^[a-z0-9_.-]+:[a-z0-9_./-]+$/;
 
 // У Mekanism одинаковые поля id и ingredient встречаются в разных реестрах.
@@ -65,7 +65,8 @@ function referencedItems(node, parent, parentKey, type, chemical = false) {
 			if (/fluid/.test(key)) continue;
 			if (type === 'evaporating' && (key === 'input' || key === 'output')) continue;
 			if (type === 'separating' && key === 'input') continue;
-			found.push(...referencedItems(value, node, key, type, chemical || !!type && isChemical(type, key)));
+			const field = parentKey === 'key' ? 'ingredient' : key;
+			found.push(...referencedItems(value, node, field, type, chemical || (!!type && isChemical(type, key))));
 		}
 	}
 	return found;
