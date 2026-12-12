@@ -1,5 +1,6 @@
 package io.github.iddqdexe.sbscore;
 
+import io.github.iddqdexe.sbscore.item.SbsItems;
 import io.github.iddqdexe.sbscore.loot.ChestLoot;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
@@ -15,7 +16,8 @@ public final class SbsCore implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		SbsItems.register();
 		LootTableEvents.MODIFY_DROPS.register(ChestLoot::modifyDrops);
-		LOGGER.info("Правила The Long Road подключены: лут сундуков, голод по уровню");
+		LOGGER.info("Правила The Long Road подключены: лут сундуков, голод по уровню, алмазная пыль");
 	}
 }
