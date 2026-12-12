@@ -20,7 +20,7 @@ public class LaserParticleGroup extends ParticleGroup<LaserParticle> {
 
     private static final float RADIAN_45 = 45 * Mth.DEG_TO_RAD;
 
-    public static final ParticleRenderType TYPE = new ParticleRenderType("MEKANISM_LASER", "MEK_L");
+    public static final ParticleRenderType TYPE = new ParticleRenderType("mekanism:laser", "MEK_L");
 
     public LaserParticleGroup(ParticleEngine engine) {
         super(engine);
