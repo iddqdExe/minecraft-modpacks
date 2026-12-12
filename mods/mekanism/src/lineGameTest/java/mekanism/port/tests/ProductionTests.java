@@ -166,25 +166,38 @@ public class ProductionTests {
               // Штатный randomizedConsumption не гарантирует ровно 200 единиц расхода.
               long remaining = oxygen(purifier).amountAsLong();
               test.assertTrue(remaining > 0 && left < 500, "Расход кислорода");
+              // Часть кислорода остаётся в единственной трубе перед заполненной камерой.
+              // Сохраняем долю сети тем же путём, что и при записи чанка.
+              var pipe = test.getBlockEntity(A.east(), TileEntityPressurizedTube.class);
+              var savedTube = (TileEntityPressurizedTube) snapshot(test, pipe);
+              var share = savedTube.getTransmitter().getShare();
+              test.assertValueEqual(tube.getTransmitterNetworkNN().getBuffer(), share, "Остаток в газовой сети после загрузки");
               var restored = restore(test, purifier);
               test.assertValueEqual(remaining, oxygen(restored).amountAsLong(), "Остаток кислорода после загрузки");
               test.assertValueEqual(chemical(test, "oxygen"), oxygen(restored).resource(), "Тип остатка");
               var savedSeparator = (TileEntityElectrolyticSeparator) restore(test, separator);
               test.assertValueEqual(1_000L, savedSeparator.leftTank.amountAsLong(), "Остаток водорода после загрузки");
+              test.assertValueEqual(left, oxygen(restored).amountAsLong() + share.amount() + savedSeparator.rightTank.amountAsLong(),
+                      "Баланс кислорода после загрузки");
           }).thenSucceed();
     }
 
-    private static TileEntityConfigurableMachine restore(GameTestHelper test, TileEntityConfigurableMachine tile) {
+    private static BlockEntity snapshot(GameTestHelper test, BlockEntity tile) {
         var level = test.getLevel();
         var pos = tile.getBlockPos();
         var saved = tile.saveWithFullMetadata(level.registryAccess());
         var restored = BlockEntity.loadStatic(pos, level.getBlockState(pos), saved, level.registryAccess());
         test.assertTrue(restored != null && restored != tile, "Загрузка машины из NBT");
-        level.removeBlockEntity(pos);
-        level.setBlockEntity(restored);
-        test.assertValueEqual(tile.getEnergyContainer().getAmountAsLong(),
-                ((TileEntityConfigurableMachine) restored).getEnergyContainer().getAmountAsLong(), "Остаток FE после загрузки");
-        return (TileEntityConfigurableMachine) restored;
+        return restored;
+    }
+
+    private static TileEntityConfigurableMachine restore(GameTestHelper test, TileEntityConfigurableMachine tile) {
+        long energy = tile.getEnergyContainer().getAmountAsLong();
+        var restored = (TileEntityConfigurableMachine) snapshot(test, tile);
+        test.getLevel().removeBlockEntity(tile.getBlockPos());
+        test.getLevel().setBlockEntity(restored);
+        test.assertValueEqual(energy, restored.getEnergyContainer().getAmountAsLong(), "Остаток FE после загрузки");
+        return restored;
     }
 
     private static int count(TileEntityConfigurableMachine machine, Item target) {
