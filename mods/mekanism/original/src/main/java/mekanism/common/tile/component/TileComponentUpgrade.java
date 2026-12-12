@@ -212,7 +212,7 @@ public class TileComponentUpgrade implements ITileComponent, ISpecificContainerT
 
     @Override
     public void applyImplicitComponents(DataComponentGetter input) {
-        UpgradeAware upgradeAware = input.get(MekanismDataComponents.UPGRADES);
+        UpgradeAware upgradeAware = input.get(MekanismDataComponents.UPGRADES.get());
         if (upgradeAware != null) {
             upgrades = new Object2IntOpenHashMap<>(upgradeAware.upgrades());
             upgradeSlot.setContents(upgradeAware.inputSlot(), null);
@@ -224,7 +224,7 @@ public class TileComponentUpgrade implements ITileComponent, ISpecificContainerT
     @Override
     public void collectImplicitComponents(DataComponentMap.Builder builder) {
         //Note: UpgradeAware will copy the stacks
-        builder.set(MekanismDataComponents.UPGRADES, new UpgradeAware(new Object2IntOpenHashMap<>(upgrades), upgradeSlot.asStack(), upgradeOutputSlot.asStack()));
+        builder.set(MekanismDataComponents.UPGRADES.get(), new UpgradeAware(new Object2IntOpenHashMap<>(upgrades), upgradeSlot.asStack(), upgradeOutputSlot.asStack()));
     }
 
     @Override

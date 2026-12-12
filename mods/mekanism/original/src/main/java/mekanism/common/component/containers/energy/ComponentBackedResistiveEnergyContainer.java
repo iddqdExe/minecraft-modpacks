@@ -37,7 +37,7 @@ public class ComponentBackedResistiveEnergyContainer extends ComponentBackedEner
     }
 
     public int getEnergyPerTick() {
-        return attachedAccess.getResource().getOrDefault(MekanismDataComponents.ENERGY_USAGE, attributeEnergy.getUsage());
+        return attachedAccess.getResource().getOrDefault(MekanismDataComponents.ENERGY_USAGE.get(), attributeEnergy.getUsage());
     }
 
     private void updateEnergyUsage(int energyUsage, @Nullable TransactionContext transaction) {

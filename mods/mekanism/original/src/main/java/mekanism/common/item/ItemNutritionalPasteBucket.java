@@ -26,7 +26,7 @@ public class ItemNutritionalPasteBucket extends BucketItem implements ICapabilit
     public ItemNutritionalPasteBucket(Fluid fluid, Properties properties) {
         super(fluid, properties.component(DataComponents.CONSUMABLE, Consumables.defaultDrink().build())
               .usingConvertsTo(Items.BUCKET)
-              .component(MekanismDataComponents.NUTRITIONAL_PASTE_CONSUMPTION, PasteBucketConsumption.INSTANCE)
+              .component(MekanismDataComponents.NUTRITIONAL_PASTE_CONSUMPTION.get(), PasteBucketConsumption.INSTANCE)
         );
     }
 

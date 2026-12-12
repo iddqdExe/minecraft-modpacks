@@ -47,6 +47,11 @@ public class BlockBase<TYPE extends BlockType> extends BlockMekanism implements 
             a.adjustProperties(properties);
         }
         super(properties);
+        AttributeCustomPathType path = type.get(AttributeCustomPathType.class);
+        if (path != null) {
+            net.fabricmc.fabric.api.registry.LandPathTypeRegistry.registerDynamic(this,
+                  (state, level, pos, adjacent) -> adjacent ? null : path.pathCheck().getBlockPathType(state, level, pos, null));
+        }
     }
 
     @Override
@@ -72,9 +77,9 @@ public class BlockBase<TYPE extends BlockType> extends BlockMekanism implements 
     }
 
     @Override
-    public float getExplosionResistance(BlockState state, BlockGetter world, BlockPos pos, Explosion explosion) {
+    public float getExplosionResistance() {
         AttributeCustomResistance customResistance = type.get(AttributeCustomResistance.class);
-        return customResistance == null ? super.getExplosionResistance(state, world, pos, explosion) : customResistance.resistance();
+        return customResistance == null ? super.getExplosionResistance() : customResistance.resistance();
     }
 
     @Override
@@ -82,19 +87,6 @@ public class BlockBase<TYPE extends BlockType> extends BlockMekanism implements 
         //If we have a custom shape which means we are not a full block then mark that movement is not
         // allowed through this block it is not a full block. Otherwise, use the normal handling for if movement is allowed
         return !type.has(AttributeCustomShape.class) && super.isPathfindable(state, pathType);
-    }
-
-    @Nullable
-    @Override
-    public PathType getBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob mob) {
-        AttributeCustomPathType customPathType = type.get(AttributeCustomPathType.class);
-        if (customPathType != null) {
-            PathType pathType = customPathType.pathCheck().getBlockPathType(state, level, pos, mob);
-            if (pathType != null) {
-                return pathType;
-            }
-        }
-        return super.getBlockPathType(state, level, pos, mob);
     }
 
     @Override

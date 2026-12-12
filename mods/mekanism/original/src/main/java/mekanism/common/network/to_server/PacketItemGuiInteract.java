@@ -49,7 +49,7 @@ public record PacketItemGuiInteract(ItemGuiInteraction interaction, InteractionH
     public enum ItemGuiInteraction {
         TARGET_DIRECTION_BUTTON((itemAccess, _, _) -> {
             ItemResource resource = itemAccess.getResource();
-            boolean currentValue = resource.getOrDefault(MekanismDataComponents.INSERT_INTO_FREQUENCY, true);
+            boolean currentValue = resource.getOrDefault(MekanismDataComponents.INSERT_INTO_FREQUENCY.get(), true);
             ItemAccessUtils.exchange(itemAccess, resource.with(MekanismDataComponents.INSERT_INTO_FREQUENCY, !currentValue), null);
         }),
 

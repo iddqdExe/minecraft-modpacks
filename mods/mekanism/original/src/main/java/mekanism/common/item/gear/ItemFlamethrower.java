@@ -62,7 +62,7 @@ public class ItemFlamethrower extends Item implements IItemHUDProvider, IChemica
 
     public ItemFlamethrower(Properties properties) {
         super(properties.stacksTo(1).rarity(Rarity.RARE)
-              .component(MekanismDataComponents.FLAMETHROWER_MODE, FlamethrowerMode.COMBAT)
+              .component(MekanismDataComponents.FLAMETHROWER_MODE.get(), FlamethrowerMode.COMBAT)
         );
     }
 
@@ -197,8 +197,8 @@ public class ItemFlamethrower extends Item implements IItemHUDProvider, IChemica
     }
 
     @Override
-    public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
-        return stack.has(DataComponents.ENCHANTABLE) && super.supportsEnchantment(stack, enchantment);
+    public boolean canBeEnchantedWith(ItemStack stack, Holder<Enchantment> enchantment, net.fabricmc.fabric.api.item.v1.EnchantingContext context) {
+        return stack.has(DataComponents.ENCHANTABLE) && super.canBeEnchantedWith(stack, enchantment, context);
     }
 
     public static boolean isIdleFlamethrower(Player player, InteractionHand hand) {

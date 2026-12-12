@@ -40,7 +40,8 @@ public record ModuleHydrostaticRepulsorUnit(boolean swimBoost) implements ICusto
 
     @Override
     public void tickServer(IModule<ModuleHydrostaticRepulsorUnit> module, ItemAccess itemAccess, Player player, TransactionContext transaction) {
-        if (isSwimBoost(module) && player.getFluidInteraction().isInFluidMatching(player, (entity, type, _) -> entity.canSwimInFluidType(type))) {
+        if (isSwimBoost(module) && mekanism.common.util.MekanismUtils.getFluidsIn(player, 0, (box, _) -> box)
+              .keySet().stream().anyMatch(type -> type.canSwim(player))) {
             //Note: While we let creative players not use energy, we require that enough energy is present when we modify the attributes, as we don't have an entity context
             module.useAllEnergy(null, itemAccess, MekanismConfig.gear.mekaSuitEnergyUsageHydrostaticRepulsion.get(), transaction);
         }

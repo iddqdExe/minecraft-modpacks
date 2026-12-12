@@ -1,5 +1,7 @@
 package mekanism.common.item.block;
 
+import mekanism.port.neo.common.ItemHooks;
+
 import mekanism.api.security.IItemSecurityUtils;
 import mekanism.common.block.attribute.Attribute;
 import mekanism.common.block.attribute.Attributes.AttributeSecurity;
@@ -15,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import mekanism.port.neo.capabilities.RegisterCapabilitiesEvent;
 
-public class MekanismBlockItem extends BlockItem implements ICapabilityAware {
+public class MekanismBlockItem extends BlockItem implements ItemHooks.Destroyed, ICapabilityAware {
 
     public MekanismBlockItem(Block block, Item.Properties properties) {
         super(block, properties);
@@ -28,9 +30,9 @@ public class MekanismBlockItem extends BlockItem implements ICapabilityAware {
     }
 
     @Override
-    public boolean shouldCauseBlockBreakReset(ItemStack oldStack, ItemStack newStack) {
+    public boolean allowContinuingBlockBreaking(net.minecraft.world.entity.player.Player player, ItemStack oldStack, ItemStack newStack) {
         //Ignore NBT for energized items causing block break reset
-        return !ItemStack.matchesIgnoringComponents(oldStack, newStack, DataComponentType::ignoreSwapAnimation);
+        return ItemStack.matchesIgnoringComponents(oldStack, newStack, DataComponentType::ignoreSwapAnimation);
     }
 
     @Override

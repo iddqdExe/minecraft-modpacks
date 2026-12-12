@@ -59,7 +59,7 @@ public class ItemRegistryObject<ITEM extends Item> extends MekanismDeferredHolde
     }
 
     public ItemStackTemplate asTemplate(int count) {
-        return new ItemStackTemplate(this, count);
+        return new ItemStackTemplate(getDelegate(), count, net.minecraft.core.component.DataComponentPatch.EMPTY);
     }
 
     public ItemStack asStack() {

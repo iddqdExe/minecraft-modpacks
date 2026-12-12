@@ -21,7 +21,11 @@ public class ArmorSlot extends TransactionalSlot {
         super(inventory, index, x, y);
         this.slotType = slotType;
         this.owner = inventory.player;
-        setBackground(ARMOR_SLOT_TEXTURES[this.slotType.getIndex()]);
+    }
+
+    @Override
+    public Identifier getNoItemIcon() {
+        return ARMOR_SLOT_TEXTURES[slotType.getIndex()];
     }
 
     @Override
@@ -37,7 +41,7 @@ public class ArmorSlot extends TransactionalSlot {
 
     @Override
     public boolean mayPlace(ItemStack stack) {
-        return stack.canEquip(slotType, ((Inventory) container).player);
+        return owner.isEquippableInSlot(stack, slotType);
     }
 
     @Override

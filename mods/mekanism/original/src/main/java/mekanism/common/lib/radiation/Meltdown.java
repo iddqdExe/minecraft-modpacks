@@ -164,7 +164,7 @@ public class Meltdown {
                 toBlow.add(wallPos);
                 damageCalculator.wallExploded = true;
             }
-            hurtEntities(toBlow);
+            hurtEntities();
             if (interactsWithBlocks()) {
                 ProfilerFiller profiler = Profiler.get();
                 profiler.push("explosion_blocks");

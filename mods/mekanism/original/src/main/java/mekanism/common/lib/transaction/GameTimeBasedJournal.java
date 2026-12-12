@@ -2,7 +2,7 @@ package mekanism.common.lib.transaction;
 
 import java.util.function.LongSupplier;
 import mekanism.port.neo.transfer.transaction.SnapshotJournal;
-import mekanism.port.neo.transfer.transaction.TransactionContext;
+import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
 public abstract class GameTimeBasedJournal<TYPE extends @Nullable Object> extends SnapshotJournal<TYPE> {

@@ -487,13 +487,13 @@ public abstract class TileEntityFactory<RECIPE extends MekanismRecipe<?, ?, ?>> 
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
-        builder.set(MekanismDataComponents.SORTING, isSorting());
+        builder.set(MekanismDataComponents.SORTING.get(), isSorting());
     }
 
     @Override
     protected void applyImplicitComponents(DataComponentGetter input) {
         super.applyImplicitComponents(input);
-        sorting = input.getOrDefault(MekanismDataComponents.SORTING, DEFAULT_SORTING);
+        sorting = input.getOrDefault(MekanismDataComponents.SORTING.get(), DEFAULT_SORTING);
     }
 
     @Override

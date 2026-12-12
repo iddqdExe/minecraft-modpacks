@@ -1,5 +1,6 @@
 package mekanism.common.inventory.container.slot;
 
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -13,7 +14,11 @@ public class OffhandSlot extends TransactionalSlot {
     public OffhandSlot(Container inventory, int index, int x, int y, Player owner) {
         super(inventory, index, x, y);
         this.owner = owner;
-        setBackground(InventoryMenu.EMPTY_ARMOR_SLOT_SHIELD);
+    }
+
+    @Override
+    public Identifier getNoItemIcon() {
+        return InventoryMenu.EMPTY_ARMOR_SLOT_SHIELD;
     }
 
     @Override

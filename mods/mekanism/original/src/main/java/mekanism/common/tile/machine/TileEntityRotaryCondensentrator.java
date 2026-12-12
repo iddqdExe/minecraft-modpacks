@@ -247,13 +247,13 @@ public class TileEntityRotaryCondensentrator extends TileEntityExponentialMachin
     @Override
     protected void applyImplicitComponents(DataComponentGetter input) {
         super.applyImplicitComponents(input);
-        mode = input.getOrDefault(MekanismDataComponents.ROTARY_MODE, DEFAULT_MODE);
+        mode = input.getOrDefault(MekanismDataComponents.ROTARY_MODE.get(), DEFAULT_MODE);
     }
 
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
-        builder.set(MekanismDataComponents.ROTARY_MODE, mode);
+        builder.set(MekanismDataComponents.ROTARY_MODE.get(), mode);
     }
 
     @Override

@@ -204,15 +204,15 @@ public class TileEntityQIOExporter extends TileEntityQIOFilterHandler implements
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
-        builder.set(MekanismDataComponents.AUTO, exportWithoutFilter);
-        builder.set(MekanismDataComponents.ROUND_ROBIN, roundRobin);
+        builder.set(MekanismDataComponents.AUTO.get(), exportWithoutFilter);
+        builder.set(MekanismDataComponents.ROUND_ROBIN.get(), roundRobin);
     }
 
     @Override
     protected void applyImplicitComponents(DataComponentGetter input) {
         super.applyImplicitComponents(input);
-        exportWithoutFilter = input.getOrDefault(MekanismDataComponents.AUTO, DEFAULT_EXPORT_WITHOUT_FILTER);
-        roundRobin = input.getOrDefault(MekanismDataComponents.ROUND_ROBIN, DEFAULT_RR);
+        exportWithoutFilter = input.getOrDefault(MekanismDataComponents.AUTO.get(), DEFAULT_EXPORT_WITHOUT_FILTER);
+        roundRobin = input.getOrDefault(MekanismDataComponents.ROUND_ROBIN.get(), DEFAULT_RR);
     }
 
     @Nullable

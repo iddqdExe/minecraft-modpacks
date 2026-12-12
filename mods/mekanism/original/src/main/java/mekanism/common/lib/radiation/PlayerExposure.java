@@ -52,7 +52,7 @@ public class PlayerExposure {
         if (!RadiationManager.isGlobalRadiationEnabled()) {
             return;
         }
-        IRadiationEntity radiationCap = entity.getCapability(Capabilities.RADIATION_ENTITY);
+        IRadiationEntity radiationCap = Capabilities.RADIATION_ENTITY.getCapability(entity, null);
         // each tick, there is a 1/20 chance we will apply radiation to each player
         // this helps distribute the CPU load across ticks, and makes exposure slightly inconsistent
         if (entity.level().getRandom().nextInt(SharedConstants.TICKS_PER_SECOND) == 0) {

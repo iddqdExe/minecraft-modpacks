@@ -1,5 +1,7 @@
 package mekanism.common.item.gear;
 
+import mekanism.port.neo.common.ItemHooks;
+
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -88,7 +90,7 @@ import mekanism.port.neo.transfer.transaction.Transaction;
 import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
-public class ItemMekaSuitArmor extends ItemSpecialArmor implements IModuleContainerItem, IJetpackItem, ICustomCreativeTabContents, IComponentAware, ICapabilityAware {
+public class ItemMekaSuitArmor extends ItemSpecialArmor implements ItemHooks.Destroyed, ItemHooks.Snow, ItemHooks.PickProtection, ItemHooks.Enchantments, ItemHooks.Glide, ItemHooks.ClientTick, IModuleContainerItem, IJetpackItem, ICustomCreativeTabContents, IComponentAware, ICapabilityAware {
 
     //TODO - 26.3: Expand this system so that modules can maybe define needed tanks?
     // Maybe we can define some of the things via a datapack registry, and then have modules declare what types of tanks they need?
@@ -169,7 +171,7 @@ public class ItemMekaSuitArmor extends ItemSpecialArmor implements IModuleContai
     @Override
     public boolean isNotReplaceableByPickAction(ItemStack stack, Player player, int inventorySlot) {
         //Try to avoid replacing this item if there are any modules currently installed
-        return super.isNotReplaceableByPickAction(stack, player, inventorySlot) || hasInstalledModules(stack);
+        return ItemHooks.PickProtection.super.isNotReplaceableByPickAction(stack, player, inventorySlot) || hasInstalledModules(stack);
     }
 
     @Override
@@ -177,12 +179,12 @@ public class ItemMekaSuitArmor extends ItemSpecialArmor implements IModuleContai
         //Enchantments in our data
         IModuleContainer container = IModuleHelper.INSTANCE.getModuleContainer(instance);
         int moduleLevel = container == null ? 0 : container.getModuleEnchantmentLevel(enchantment);
-        return Math.max(moduleLevel, super.getEnchantmentLevel(instance, enchantment));
+        return Math.max(moduleLevel, ItemHooks.Enchantments.super.getEnchantmentLevel(instance, enchantment));
     }
 
     @Override
     public ItemEnchantments getAllEnchantments(ItemStack stack, RegistryLookup<Enchantment> lookup) {
-        ItemEnchantments enchantments = super.getAllEnchantments(stack, lookup);
+        ItemEnchantments enchantments = ItemHooks.Enchantments.super.getAllEnchantments(stack, lookup);
         IModuleContainer container = IModuleHelper.INSTANCE.getModuleContainer(stack);
         if (container != null) {
             ItemEnchantments moduleEnchantments = container.moduleBasedEnchantments();
@@ -343,9 +345,9 @@ public class ItemMekaSuitArmor extends ItemSpecialArmor implements IModuleContai
     }
 
     @Override
-    public boolean shouldCauseBlockBreakReset(ItemStack oldStack, ItemStack newStack) {
+    public boolean allowContinuingBlockBreaking(net.minecraft.world.entity.player.Player player, ItemStack oldStack, ItemStack newStack) {
         //Ignore NBT for energized items causing block break reset
-        return !ItemStack.matchesIgnoringComponents(oldStack, newStack, DataComponentType::ignoreSwapAnimation);
+        return ItemStack.matchesIgnoringComponents(oldStack, newStack, DataComponentType::ignoreSwapAnimation);
     }
 
     private static float getAbsorption(EquipmentSlot armorType) {

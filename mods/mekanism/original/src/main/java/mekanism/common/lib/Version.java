@@ -1,7 +1,7 @@
 package mekanism.common.lib;
 
 import mekanism.port.fml.ModContainer;
-import org.apache.maven.artifact.versioning.ArtifactVersion;
+import net.fabricmc.loader.api.SemanticVersion;
 import org.jspecify.annotations.Nullable;
 
 /// Version v2.0.0. Simple version handling for Mekanism.
@@ -14,13 +14,13 @@ public record Version(int major, int minor, int build) implements Comparable<Ver
     /// Builds a Version object from an Artifact Version
     ///
     /// @implNote We don't currently include the artifact version's build number as we classify our version by major, minor, build
-    public Version(ArtifactVersion artifactVersion) {
-        this(artifactVersion.getMajorVersion(), artifactVersion.getMinorVersion(), artifactVersion.getIncrementalVersion());
+    public Version(SemanticVersion artifactVersion) {
+        this(artifactVersion.getVersionComponent(0), artifactVersion.getVersionComponent(1), artifactVersion.getVersionComponent(2));
     }
 
     /// Helper to make it so this is the only class with weird errors in IntelliJ (that don't actually exist), instead of having our main class also have "errors"
     public Version(ModContainer container) {
-        this(container.getModInfo().getVersion());
+        this((SemanticVersion) container.getModInfo().getVersion());
     }
 
     /// Gets a version object from a string.

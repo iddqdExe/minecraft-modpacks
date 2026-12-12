@@ -271,13 +271,13 @@ public class TileEntityElectricPump extends TileEntityMekanism implements IConfi
                 return false;
             } else if (pickedUpStack.getItem() instanceof BucketItem bucket) {
                 //This isn't the best validation check given it may not return a bucket, but it is good enough for now
-                if (sourceFluid == bucket.content) {
+                if (sourceFluid == bucket.getContent()) {
                     //Same type as expected, commit the insertion and mark things as having happened
                     subTransaction.commit();
                     suck(level, fluidType, pos, addRecurring);
                     return true;
                 }
-                sourceFluid = bucket.content;
+                sourceFluid = bucket.getContent();
                 pickedUpFluid = true;
             }
         }

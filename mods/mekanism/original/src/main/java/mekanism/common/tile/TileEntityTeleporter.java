@@ -92,7 +92,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import mekanism.port.neo.common.NeoForge;
 import mekanism.port.neo.common.Tags;
-import mekanism.port.neo.entity.PartEntity;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
 import mekanism.port.neo.network.PacketDistributor;
 import mekanism.port.neo.transfer.transaction.Transaction;
 import mekanism.port.neo.transfer.transaction.TransactionContext;
@@ -156,7 +156,7 @@ public class TileEntityTeleporter extends TileEntityMekanism implements IChunkLo
     private boolean canTeleportEntity(Entity entity, @Nullable Level destinationLevel) {
         //TODO - 26.3: Allow spectators to interact with the portal to teleport similar to what they can now do with vanilla portals?
         // The issue is that our teleporter's portal isn't physical blocks that can be interacted with
-        if (entity.isSpectator() || !entity.canUsePortal(false) || entity instanceof PartEntity || entity.typeHolder().is(Tags.EntityTypes.TELEPORTING_NOT_SUPPORTED)) {
+        if (entity.isSpectator() || !entity.canUsePortal(false) || entity instanceof EnderDragonPart || entity.typeHolder().is(Tags.EntityTypes.TELEPORTING_NOT_SUPPORTED)) {
             return false;
         } else if (destinationLevel != null && !entity.canTeleport(entity.level(), destinationLevel)) {
             return false;
@@ -436,7 +436,7 @@ public class TileEntityTeleporter extends TileEntityMekanism implements IChunkLo
                 //Force re-apply any passengers so that players don't get "stuck" outside what they may be riding
                 ((ServerChunkCache) entity.level().getChunkSource()).sendToTrackingPlayers(entity, new ClientboundSetPassengersPacket(entity));
                 Entity controller = entity.getControllingPassenger();
-                if (controller != entity && controller instanceof ServerPlayer player && !player.isFakePlayer()) {
+                if (controller != entity && controller instanceof ServerPlayer player && !(player instanceof net.fabricmc.fabric.api.entity.FakePlayer)) {
                     if (player.connection != null) {
                         //Force sync the fact that the vehicle moved to the client that is controlling it
                         // so that it makes sure to use the correct positions when sending move packets
@@ -445,7 +445,7 @@ public class TileEntityTeleporter extends TileEntityMekanism implements IChunkLo
                     }
                 }
             }
-            if (persistMovement && entity instanceof ServerPlayer player && !player.isFakePlayer()) {
+            if (persistMovement && entity instanceof ServerPlayer player && !(player instanceof net.fabricmc.fabric.api.entity.FakePlayer)) {
                 player.setDeltaMovement(deltaMovement);
                 //Force sync the delta movement to the client so that they don't stop moving due to the teleport and movement being client sided
                 PacketDistributor.sendToPlayer(player, new PacketSetDeltaMovement(deltaMovement));

@@ -117,9 +117,9 @@ public abstract class TileEntityPersonalStorage extends TileEntityMekanism {
     protected void applyImplicitComponents(DataComponentGetter input) {
         super.applyImplicitComponents(input);
         if (level != null && !level.isClientSide()) {
-            UUID owner = input.get(MekanismDataComponents.OWNER);
+            UUID owner = input.get(MekanismDataComponents.OWNER.get());
             if (owner != null) {
-                AbstractPersonalStorageItemInventory storageItemInventory = PersonalStorageManager.getInventoryForUnchecked(input.get(MekanismDataComponents.PERSONAL_STORAGE_ID), owner);
+                AbstractPersonalStorageItemInventory storageItemInventory = PersonalStorageManager.getInventoryForUnchecked(input.get(MekanismDataComponents.PERSONAL_STORAGE_ID.get()), owner);
                 if (storageItemInventory != null) {
                     List<IInventorySlot> inventorySlots = storageItemInventory.getContainers();
                     List<IInventorySlot> tileSlots = getInventorySlots();

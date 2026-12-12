@@ -16,7 +16,7 @@ import org.jspecify.annotations.Nullable;
 
 public class QIODriveSlot extends BasicInventorySlot {
 
-    public static final Predicate<ItemResource> IS_QIO_ITEM = itemType -> itemType.has(MekanismDataComponents.DRIVE_METADATA);
+    public static final Predicate<ItemResource> IS_QIO_ITEM = itemType -> itemType.has(MekanismDataComponents.DRIVE_METADATA.get());
 
     private final Supplier<@Nullable Level> levelSupplier;
     @Nullable

@@ -239,7 +239,7 @@ public class TileEntityDimensionalStabilizer extends TileEntityMekanism implemen
 
     @Override
     protected void applyImplicitComponents(DataComponentGetter input) {
-        StabilizedChunks chunksToLoad = input.getOrDefault(MekanismDataComponents.STABILIZER_CHUNKS, StabilizedChunks.NONE);
+        StabilizedChunks chunksToLoad = input.getOrDefault(MekanismDataComponents.STABILIZER_CHUNKS.get(), StabilizedChunks.NONE);
         if (chunksToLoad != StabilizedChunks.NONE) {
             loadChunkData(chunksToLoad::loaded);
         }
@@ -267,7 +267,7 @@ public class TileEntityDimensionalStabilizer extends TileEntityMekanism implemen
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
-        builder.set(MekanismDataComponents.STABILIZER_CHUNKS, StabilizedChunks.create(this));
+        builder.set(MekanismDataComponents.STABILIZER_CHUNKS.get(), StabilizedChunks.create(this));
     }
 
     public StabilizerEnergyContainer energyContainer() {

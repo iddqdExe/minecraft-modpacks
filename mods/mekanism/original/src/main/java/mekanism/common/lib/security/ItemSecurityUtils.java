@@ -64,10 +64,7 @@ public class ItemSecurityUtils implements IItemSecurityUtils {
         addOwnerTooltip(itemAccess, context, player, builder);
         ISecurityObject security = securityCapability(itemAccess);
         if (security != null) {
-            Level level = context.level();
-            if (level == null && player != null) {
-                level = player.level();
-            }
+            Level level = player == null ? null : player.level();
             //If we can't determine if the tooltip is being gotten on the client side, just assume it is
             SecurityData data = SecurityUtils.get().getFinalData(security, level == null || level.isClientSide());
             builder.accept(MekanismLang.SECURITY.translateColored(EnumColor.GRAY, data.mode()));
@@ -104,7 +101,7 @@ public class ItemSecurityUtils implements IItemSecurityUtils {
         if (ownerObject != null && ownerObject.getOwnerUUID() == null) {
             if (!level.isClientSide()) {
                 ownerObject.setOwnerUUID(player.getUUID(), transaction);
-                PacketDistributor.sendToAllPlayers(new PacketSyncSecurity(player.getUUID()));
+                PacketDistributor.sendToAllPlayers(Objects.requireNonNull(level.getServer()), new PacketSyncSecurity(player.getUUID()));
                 player.sendSystemMessage(MekanismUtils.logFormat(MekanismLang.NOW_OWN));
             }
             return true;

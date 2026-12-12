@@ -32,7 +32,7 @@ public class ModuleDosimeterUnit implements ICustomModule<ModuleDosimeterUnit> {
     public <ITEM extends TypedInstance<Item> & DataComponentGetter> void addHUDElements(IModule<ModuleDosimeterUnit> module, IModuleContainer moduleContainer, ITEM instance,
           Player player, Consumer<IHUDElement> hudElementAdder) {
         if (module.isEnabled()) {
-            double radiation = RadiationManager.isGlobalRadiationEnabled() ? player.getData(MekanismAttachmentTypes.RADIATION) : 0;
+            double radiation = RadiationManager.isGlobalRadiationEnabled() ? MekanismAttachmentTypes.RADIATION.get().getData(player) : 0;
             Component text = UnitDisplayUtils.getRadiationDisplay(radiation, RadiationUnit.SV, 2);
             if (MekanismConfig.local.enableDecayTimers.get() && radiation > IRadiationManager.INSTANCE.minRadiationMagnitude()) {
                 text = MekanismLang.GENERIC_WITH_PARENTHESIS.translate(text, TextUtils.getHoursMinutes(player.level(),

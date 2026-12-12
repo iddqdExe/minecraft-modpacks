@@ -37,6 +37,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biome.Precipitation;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -386,7 +387,7 @@ public class WorldUtils {
             //If the world is null, or it is a world reader and the block is not loaded, return null
             return null;
         }
-        return level.getCapability(cap, pos, state, tile, context);
+        return cap.getCapability(level, pos, state, tile, context);
     }
 
     /// Gets a tile entity if the location is loaded
@@ -659,14 +660,13 @@ public class WorldUtils {
             offset.setWithOffset(pos, dir);
             if (isBlockLoaded(world, offset)) {
                 BlockState offsetState = world.getBlockState(offset);
-                offsetState.onNeighborChange(world, offset, pos);
                 world.neighborChanged(offsetState, offset, state.getBlock(), null, false);
                 if (offsetState.isRedstoneConductor(world, offset)) {
                     //If redstone can be conducted through it, forward the change along an extra spot
                     offset.move(dir);
                     if (isBlockLoaded(world, offset)) {
                         offsetState = world.getBlockState(offset);
-                        if (offsetState.getWeakChanges(world, offset)) {
+                        if (offsetState.is(Blocks.COMPARATOR)) {
                             world.neighborChanged(offsetState, offset, state.getBlock(), null, false);
                         }
                     }
@@ -675,7 +675,7 @@ public class WorldUtils {
         }
     }
 
-    /// Calls BOTH neighbor changed functions because nobody can decide on which one to implement, assuming that the neighboring position is loaded.
+    /// Notifies a neighboring position only if it is loaded.
     ///
     /// @param world   world the change exists in
     /// @param pos     neighbor to notify
@@ -685,7 +685,6 @@ public class WorldUtils {
         if (blockState.isPresent()) {
             assert world != null;
             BlockState state = blockState.get();
-            state.onNeighborChange(world, pos, fromPos);
             world.neighborChanged(state, pos, world.getBlockState(fromPos).getBlock(), null, false);
         }
     }
@@ -714,7 +713,7 @@ public class WorldUtils {
         // As with temperature, we scale it so that it doesn't overwhelm production. Note the signedness
         // on the scaling factor. Also note that we only use rainfall as a proxy if it CAN rain; some dimensions
         // (like the End) have rainfall set, but can't actually support rain.
-        float humidityEff = needsRainCheck ? -0.3F * b.getModifiedClimateSettings().downfall() : 0;
+        float humidityEff = needsRainCheck ? -0.3F * b.climateSettings.downfall() : 0;
         //Validate we are producing anything as for extremely hot biomes solar panels might not work https://github.com/mekanism/Mekanism/issues/8563
         return Math.max(0, 1 + tempEff + humidityEff);
     }

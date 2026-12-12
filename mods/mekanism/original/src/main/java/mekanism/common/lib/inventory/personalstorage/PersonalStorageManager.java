@@ -119,14 +119,14 @@ public class PersonalStorageManager {
     @Nullable
     public static AbstractPersonalStorageItemInventory getInventoryIfPresent(ItemAccess itemAccess, @Nullable TransactionContext transaction) {
         UUID owner = IItemSecurityUtils.INSTANCE.getOwnerUUID(itemAccess);
-        return owner != null && itemAccess.getResource().has(MekanismDataComponents.PERSONAL_STORAGE_ID) ? getInventoryFor(itemAccess, owner, transaction) : null;
+        return owner != null && itemAccess.getResource().has(MekanismDataComponents.PERSONAL_STORAGE_ID.get()) ? getInventoryFor(itemAccess, owner, transaction) : null;
     }
 
     public static void deleteInventory(ItemAccess itemAccess, @Nullable TransactionContext transaction) {
         UUID owner = IItemSecurityUtils.INSTANCE.getOwnerUUID(itemAccess);
         if (owner != null) {
             ItemResource resource = itemAccess.getResource();
-            UUID storageId = resource.get(MekanismDataComponents.PERSONAL_STORAGE_ID);
+            UUID storageId = resource.get(MekanismDataComponents.PERSONAL_STORAGE_ID.get());
             if (storageId != null) {
                 //TODO - 26.3: Do we want this to fail if we couldn't exchange for some reason?
                 ItemAccessUtils.exchange(itemAccess, resource.without(MekanismDataComponents.PERSONAL_STORAGE_ID), transaction);
@@ -141,7 +141,7 @@ public class PersonalStorageManager {
 
     private static UUID getInventoryId(ItemAccess itemAccess, @Nullable TransactionContext transaction) {
         ItemResource resource = itemAccess.getResource();
-        UUID invId = resource.get(MekanismDataComponents.PERSONAL_STORAGE_ID);
+        UUID invId = resource.get(MekanismDataComponents.PERSONAL_STORAGE_ID.get());
         if (invId == null) {
             invId = UUID.randomUUID();
             //TODO - 26.3: Do we want this to fail if we couldn't exchange for some reason?

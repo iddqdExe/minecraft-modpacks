@@ -225,15 +225,19 @@ public class SPSMultiblockData extends MultiblockData implements IValveHandler {
                     if (entity.typeHolder().is(MekanismTags.Entities.VALID_SPS_EXPERIMENT)) {
                         if (lightningBolt == null) {
                             lightningBolt = new LightningBolt(EntityTypes.LIGHTNING_BOLT, world);
-                            //Set the damage to zero so when we call thunderHit we don't actually hurt the entity
-                            lightningBolt.setDamage(0);
                             lightningBolt.setVisualOnly(true);
                         }
                         if (!EventHooks.onEntityStruckByLightning(entity, lightningBolt)) {
                             //Keep track of the remaining fire ticks so that we can skip lighting it on fire as we are not actual lightning
                             int remainingFireTicks = entity.getRemainingFireTicks();
-                            entity.thunderHit(world, lightningBolt);
-                            entity.setRemainingFireTicks(remainingFireTicks);
+                            boolean wasInvulnerable = entity.isPermanentlyInvulnerable();
+                            try {
+                                entity.setPermanentlyInvulnerable(true);
+                                entity.thunderHit(world, lightningBolt);
+                            } finally {
+                                entity.setPermanentlyInvulnerable(wasInvulnerable);
+                                entity.setRemainingFireTicks(remainingFireTicks);
+                            }
                             //Trigger advancements for nearby players
                             if (nearbyPlayers == null) {
                                 nearbyPlayers = new ArrayList<>();

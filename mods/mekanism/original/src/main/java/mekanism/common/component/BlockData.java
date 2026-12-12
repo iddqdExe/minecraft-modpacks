@@ -77,7 +77,7 @@ public record BlockData(BlockState blockState, @Nullable CompoundTag blockEntity
     }
 
     public static boolean hasData(DataComponentGetter stack) {
-        return stack.getOrDefault(MekanismDataComponents.BLOCK_DATA, NONE).hasData();
+        return stack.getOrDefault(MekanismDataComponents.BLOCK_DATA.get(), NONE).hasData();
     }
 
     public boolean hasData() {
@@ -95,7 +95,7 @@ public record BlockData(BlockState blockState, @Nullable CompoundTag blockEntity
         }
 
         FluidState fluidState = adjustedState.getFluidState();
-        FluidType fluidType = fluidState.getFluidType();
+        FluidType fluidType = FluidType.of(fluidState.getType());
         //Note: Doesn't support nbt
         FluidStack fluid = new FluidStack(fluidState.getType(), FluidType.BUCKET_VOLUME);
         BucketPickup tryPickup = null;

@@ -109,7 +109,6 @@ public class InventoryContainerSlot extends StackCopySlot implements ITransactio
         return !slot.isEmpty() && slot.isCurrentValidForExtraction(AutomationType.MANUAL);
     }
 
-    @Override
     public boolean isSameInventory(Slot other) {
         return other instanceof InventoryContainerSlot rhs && rhs.slot == this.slot;
     }

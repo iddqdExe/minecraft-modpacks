@@ -15,7 +15,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.component.TooltipProvider;
-import net.minecraft.world.level.Level;
 import mekanism.port.fml.loading.FMLEnvironment;
 import mekanism.port.neo.common.tooltip.TooltipAppender;
 import org.jspecify.annotations.Nullable;
@@ -41,17 +40,16 @@ public class ItemTooltipUtils {
         if (flag.shouldDisplayAllInformation()) {
             return TooltipDisplayType.ALWAYS;
         }
-        Level level = context.level();
-        if (level == null) {
-            //If we don't have anywhere to see if the tooltip is being retrieved on the client side, fall back to grabbing it from the dist
-            return TooltipDisplayType.of(player == null ? FMLEnvironment.getDist().isClient() : player.level().isClientSide());
-        }
-        return TooltipDisplayType.of(level.isClientSide());
+        return TooltipDisplayType.of(player == null ? FMLEnvironment.getDist().isClient() : player.level().isClientSide());
+    }
+
+    public static boolean hasShiftDown() {
+        return FMLEnvironment.getDist().isClient() && net.minecraft.client.Minecraft.getInstance().hasShiftDown();
     }
 
     private static boolean shouldHideDetails(TooltipHideType hideType, ItemStack stack, Item.TooltipContext context, TooltipDisplay display, @Nullable Player player, TooltipFlag flag) {
         //Treat all information as not hiding details
-        if (hideType.checkDetails() && !flag.shouldDisplayAllInformation() && stack.has(MekanismDataComponents.DESCRIPTION) && display.shows(MekanismDataComponents.DESCRIPTION.get())) {
+        if (hideType.checkDetails() && !flag.shouldDisplayAllInformation() && stack.has(MekanismDataComponents.DESCRIPTION.get()) && display.shows(MekanismDataComponents.DESCRIPTION.get())) {
             //If the stack has a description, and it is being displayed right now, hide other information from it
             return shouldDisplayDescription(context, player, flag);
         }

@@ -225,7 +225,7 @@ public class SearchQueryParser {
             public boolean matches(Player player, String key, ItemStack stack) {
                 //If the player is in creative allow searching creative only tooltips (be it ones that are hidden or ones like the suspicious stew effects)
                 TooltipFlag tooltipFlag = new DisplayAllTooltipFlag(MekanismUtils.tryGetAdvancedTooltips(), player.isCreative());
-                for (Component tooltipLine : stack.getTooltipLines(Item.TooltipContext.of(player.level(), player), player, tooltipFlag)) {
+                for (Component tooltipLine : stack.getTooltipLines(Item.TooltipContext.of(player.level()), player, tooltipFlag)) {
                     String tooltip = tooltipLine.getString().toLowerCase(Locale.ROOT);
                     if (tooltip.contains(key)) {
                         return true;

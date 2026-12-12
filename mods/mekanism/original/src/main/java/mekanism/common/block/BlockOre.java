@@ -4,12 +4,10 @@ import mekanism.common.Mekanism;
 import mekanism.common.block.interfaces.IHasDescription;
 import mekanism.common.resource.ore.OreType;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
+import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
@@ -34,8 +32,10 @@ public class BlockOre extends Block implements IHasDescription {
     }
 
     @Override
-    public int getExpDrop(BlockState state, LevelAccessor level, BlockPos pos, @Nullable BlockEntity blockEntity, @Nullable Entity breaker, ItemStack tool) {
-        //Note: If min exp = max exp = 0, then this will just return zero, similar to what super does
-        return Mth.nextInt(level.getRandom(), ore.getMinExp(), ore.getMaxExp());
+    protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropExperience) {
+        super.spawnAfterBreak(state, level, pos, tool, dropExperience);
+        if (dropExperience && ore.getMaxExp() > 0) {
+            tryDropExperience(level, pos, tool, UniformInt.of(ore.getMinExp(), ore.getMaxExp()));
+        }
     }
 }

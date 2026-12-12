@@ -46,7 +46,7 @@ public class ItemDeferredRegister extends MekanismDeferredRegister<Item> {
             }
         });
 
-        bus.addListener(EventPriority.LOWEST, ModifyDefaultComponentsEvent.class, event -> forEntries(registryObject -> {
+        ModifyDefaultComponentsEvent.register(event -> forEntries(registryObject -> {
             if (ContainerType.anySupports(registryObject)) {
                 event.modify(registryObject, (components, _, item) -> {
                     for (IContainerType<?, ?> type : ContainerType.TYPES) {
@@ -59,7 +59,7 @@ public class ItemDeferredRegister extends MekanismDeferredRegister<Item> {
             if (nameColor != null) {
                 event.modify(registryObject, (components, _, _) -> {
                     DataComponentType<Component> itemName = net.minecraft.core.component.DataComponents.ITEM_NAME;
-                    Component component = components.get(itemName);
+                    Component component = components.build().get(itemName);
                     if (component != null) {
                         components.set(itemName, component.copy().withColor(nameColor));
                     }

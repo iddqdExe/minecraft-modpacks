@@ -394,7 +394,7 @@ public class TileComponentEjector implements ITileComponent, ISpecificContainerT
 
     @Override
     public void applyImplicitComponents(DataComponentGetter input) {
-        AttachedEjector ejector = input.get(MekanismDataComponents.EJECTOR);
+        AttachedEjector ejector = input.get(MekanismDataComponents.EJECTOR.get());
         if (ejector != null) {
             for (int i = 0; i < inputColors.length; i++) {
                 inputColors[i] = ejector.inputColors().get(i).orElse(null);
@@ -406,7 +406,7 @@ public class TileComponentEjector implements ITileComponent, ISpecificContainerT
 
     @Override
     public void collectImplicitComponents(DataComponentMap.Builder builder) {
-        builder.set(MekanismDataComponents.EJECTOR, AttachedEjector.create(inputColors, strictInput, outputColor));
+        builder.set(MekanismDataComponents.EJECTOR.get(), AttachedEjector.create(inputColors, strictInput, outputColor));
     }
 
     @Override

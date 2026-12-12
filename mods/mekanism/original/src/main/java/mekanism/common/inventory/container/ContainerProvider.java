@@ -1,17 +1,18 @@
 package mekanism.common.inventory.container;
 
 import mekanism.api.text.ILangEntry;
+import mekanism.port.neo.common.util.FriendlyByteBufUtil;
+import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuConstructor;
 import org.jspecify.annotations.Nullable;
 
-public class ContainerProvider implements MenuProvider {
+public class ContainerProvider implements ExtendedMenuProvider<byte[]> {
 
     @Nullable
     private final ClientSideData clientSideData;
@@ -31,7 +32,7 @@ public class ContainerProvider implements MenuProvider {
     }
 
     @Override
-    public boolean shouldTriggerClientSideContainerClosingOnOpen() {
+    public boolean shouldCloseCurrentScreen() {
         return resetMousePosition;
     }
 
@@ -47,6 +48,11 @@ public class ContainerProvider implements MenuProvider {
     }
 
     @Override
+    public byte[] getScreenOpeningData(ServerPlayer player) {
+        // Fabric назначает новое меню игроку до запроса данных открытия.
+        return FriendlyByteBufUtil.writeCustomData(buffer -> writeClientSideData(player, player.containerMenu, buffer), player.registryAccess());
+    }
+
     public void writeClientSideData(ServerPlayer player, AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
         if (clientSideData != null) {
             clientSideData.writeData(player, menu, buffer);

@@ -38,17 +38,17 @@ public class QueuedRegenLevelData {
             if (event.isNewChunk()) {
                 //New chunks just get the chunk version set to the current version
                 if (userGenVersion > 0) {
-                    chunk.setData(MekanismAttachmentTypes.CHUNK_VERSION, userGenVersion);
+                    MekanismAttachmentTypes.CHUNK_VERSION.get().setData(chunk, userGenVersion);
                 }
                 return;
             }
             if (MekanismConfig.world.enableRegeneration.get()) {
-                int version = chunk.getData(MekanismAttachmentTypes.CHUNK_VERSION);
+                int version = MekanismAttachmentTypes.CHUNK_VERSION.get().getData(chunk);
                 //When a chunk is loaded, if it has an older version than the latest one and retrogen is enabled
                 if (version < userGenVersion) {
                     //Track what version it has so that when we save it, if we haven't gotten a chance to update
                     // the chunk yet, then we are able to properly save that we still will need to update it
-                    level.getData(MekanismAttachmentTypes.QUEUED_REGEN_LEVEL_DATA).addRegenChunk(chunk.getPos());
+                    MekanismAttachmentTypes.QUEUED_REGEN_LEVEL_DATA.get().getData(level).addRegenChunk(chunk.getPos());
                 }
             }
         }
@@ -57,7 +57,7 @@ public class QueuedRegenLevelData {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void tickLevel(LevelTickEvent.Post event) {
         if (event.getLevel() instanceof ServerLevel level && MekanismConfig.world.enableRegeneration.get()) {
-            QueuedRegenLevelData queuedRegenData = level.getExistingDataOrNull(MekanismAttachmentTypes.QUEUED_REGEN_LEVEL_DATA);
+            QueuedRegenLevelData queuedRegenData = MekanismAttachmentTypes.QUEUED_REGEN_LEVEL_DATA.get().getExistingDataOrNull(level);
             if (queuedRegenData != null) {
                 //Credit to E. Beef
                 int version = MekanismConfig.world.userGenVersion.get();
@@ -76,7 +76,7 @@ public class QueuedRegenLevelData {
                             Mekanism.logger.info("Regenerating ores and salt at chunk {}", nextChunk);
                         }
                         //Regardless of whether we were able to generate anything in the chunk, now that we have handled it, update the chunk version.
-                        chunk.setData(MekanismAttachmentTypes.CHUNK_VERSION, version);
+                        MekanismAttachmentTypes.CHUNK_VERSION.get().setData(chunk, version);
                     }
                 }
             }

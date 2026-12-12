@@ -1,5 +1,7 @@
 package mekanism.common.item.gear;
 
+import mekanism.port.neo.common.ItemHooks;
+
 import it.unimi.dsi.fastutil.objects.Object2IntArrayMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Reference2BooleanArrayMap;
@@ -86,7 +88,7 @@ import mekanism.port.neo.transfer.transaction.Transaction;
 import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jspecify.annotations.Nullable;
 
-public class ItemMekaTool extends ItemEnergized implements IRadialModuleContainerItem, IBlastingItem {
+public class ItemMekaTool extends ItemEnergized implements ItemHooks.Destroyed, ItemHooks.PickProtection, ItemHooks.Enchantments, mekanism.port.neo.common.ItemAbilities.Provider, IRadialModuleContainerItem, IBlastingItem {
 
     private static final Identifier RADIAL_ID = Mekanism.rl("meka_tool");
 
@@ -121,7 +123,7 @@ public class ItemMekaTool extends ItemEnergized implements IRadialModuleContaine
                 return true;
             }
         }
-        return super.canPerformAction(instance, action);
+        return false;
     }
 
     private <ITEM extends TypedInstance<Item> & DataComponentGetter, MODULE extends ICustomModule<MODULE>> boolean canPerformAction(IModule<MODULE> module,
@@ -173,7 +175,7 @@ public class ItemMekaTool extends ItemEnergized implements IRadialModuleContaine
     @Override
     public boolean isNotReplaceableByPickAction(ItemStack stack, Player player, int inventorySlot) {
         //Try to avoid replacing this item if there are any modules currently installed
-        return super.isNotReplaceableByPickAction(stack, player, inventorySlot) || hasInstalledModules(stack);
+        return ItemHooks.PickProtection.super.isNotReplaceableByPickAction(stack, player, inventorySlot) || hasInstalledModules(stack);
     }
 
     @Override
@@ -181,12 +183,12 @@ public class ItemMekaTool extends ItemEnergized implements IRadialModuleContaine
         //Enchantments in our data
         IModuleContainer container = moduleContainer(instance);
         int moduleLevel = container == null ? 0 : container.getModuleEnchantmentLevel(enchantment);
-        return Math.max(moduleLevel, super.getEnchantmentLevel(instance, enchantment));
+        return Math.max(moduleLevel, ItemHooks.Enchantments.super.getEnchantmentLevel(instance, enchantment));
     }
 
     @Override
     public ItemEnchantments getAllEnchantments(ItemStack stack, RegistryLookup<Enchantment> lookup) {
-        ItemEnchantments enchantments = super.getAllEnchantments(stack, lookup);
+        ItemEnchantments enchantments = ItemHooks.Enchantments.super.getAllEnchantments(stack, lookup);
         IModuleContainer container = IModuleHelper.INSTANCE.getModuleContainer(stack);
         if (container != null) {
             ItemEnchantments moduleEnchantments = container.moduleBasedEnchantments();
@@ -482,8 +484,8 @@ public class ItemMekaTool extends ItemEnergized implements IRadialModuleContaine
     }
 
     @Override
-    public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
-        return stack.has(DataComponents.ENCHANTABLE) && super.supportsEnchantment(stack, enchantment);
+    public boolean canBeEnchantedWith(ItemStack stack, Holder<Enchantment> enchantment, net.fabricmc.fabric.api.item.v1.EnchantingContext context) {
+        return stack.has(DataComponents.ENCHANTABLE) && super.canBeEnchantedWith(stack, enchantment, context);
     }
 
     @Override

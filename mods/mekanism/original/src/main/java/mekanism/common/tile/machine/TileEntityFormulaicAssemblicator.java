@@ -281,7 +281,7 @@ public class TileEntityFormulaicAssemblicator extends TileEntityConfigurableMach
 
     private void checkFormula(Level level) {
         ItemResource formulaStack = formulaSlot.resource();
-        FormulaComponent attachment = formulaStack.getOrDefault(MekanismDataComponents.FORMULA_HOLDER, FormulaComponent.EMPTY);
+        FormulaComponent attachment = formulaStack.getOrDefault(MekanismDataComponents.FORMULA_HOLDER.get(), FormulaComponent.EMPTY);
         if (!attachment.isEmpty() && !attachment.invalid()) {
             if (formula.isEmpty() || !lastFormulaStack.equals(formulaStack)) {
                 formula = loadFormula(level, formulaStack, attachment);
@@ -688,7 +688,7 @@ public class TileEntityFormulaicAssemblicator extends TileEntityConfigurableMach
             return;
         }
         ItemResource currentResource = formulaSlot.resource();
-        FormulaComponent formulaAttachment = currentResource.getOrDefault(MekanismDataComponents.FORMULA_HOLDER, FormulaComponent.EMPTY);
+        FormulaComponent formulaAttachment = currentResource.getOrDefault(MekanismDataComponents.FORMULA_HOLDER.get(), FormulaComponent.EMPTY);
         if (formulaAttachment.isEmpty()) {
             RecipeFormula formula = RecipeFormula.create(level, craftingGridSlots);
             if (formula.valid()) {
@@ -800,7 +800,7 @@ public class TileEntityFormulaicAssemblicator extends TileEntityConfigurableMach
     @ComputerMethod(nameOverride = "encodeFormula", requiresPublicSecurity = true, methodDescription = "Requires an unencoded formula in the formula slot and a valid recipe")
     void computerEncodeFormula() throws ComputerException {
         validateSecurityIsPublic();
-        FormulaComponent formulaAttachment = formulaSlot.resource().getOrDefault(MekanismDataComponents.FORMULA_HOLDER, FormulaComponent.EMPTY);
+        FormulaComponent formulaAttachment = formulaSlot.resource().getOrDefault(MekanismDataComponents.FORMULA_HOLDER.get(), FormulaComponent.EMPTY);
         if (formulaAttachment.isEmpty()) {
             throw new ComputerException("No formula found.");
         } else if (hasValidFormula() || formulaAttachment.hasItems()) {

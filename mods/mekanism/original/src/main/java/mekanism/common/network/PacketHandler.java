@@ -62,7 +62,7 @@ import mekanism.common.network.to_server.qio.PacketQIOItemViewerSlotShiftTake;
 import mekanism.common.network.to_server.qio.PacketQIOItemViewerSlotTake;
 import mekanism.common.network.to_server.robit.PacketRobitName;
 import mekanism.common.network.to_server.robit.PacketRobitSkin;
-import net.minecraft.network.protocol.configuration.ServerConfigurationPacketListener;
+import net.minecraft.server.network.ServerConfigurationPacketListenerImpl;
 import net.minecraft.server.level.ServerPlayer;
 import mekanism.port.bus.api.IEventBus;
 import mekanism.port.neo.network.PacketDistributor;
@@ -82,7 +82,7 @@ public class PacketHandler extends BasePacketHandler {
     public PacketHandler(IEventBus modEventBus, Version version) {
         super(modEventBus, version);
         modEventBus.addListener(RegisterConfigurationTasksEvent.class, event -> {
-            ServerConfigurationPacketListener listener = event.getListener();
+            ServerConfigurationPacketListenerImpl listener = event.getListener();
             event.register(new SyncAllSecurityData(listener));
         });
     }

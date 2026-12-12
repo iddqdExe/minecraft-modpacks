@@ -114,7 +114,7 @@ public class MultiblockManager<T extends MultiblockData> implements ValueIOSeria
     //}
 
     public static <T extends MultiblockData> MultiblockManager<T> get(Level level, MultiblockType<T> type) {
-        return level.getData(type.attachment());
+        return type.attachment().getData(level);
     }
 
     /// Bit of a hack, really the multiblock system needs to not have a 'cache' middle-man.
@@ -124,7 +124,7 @@ public class MultiblockManager<T extends MultiblockData> implements ValueIOSeria
     static void endOfTickEvent(ServerTickEvent.Post event) {
         event.getServer().getAllLevels().forEach(level -> {
             for (MultiblockType<?> multiblockType : MekanismMultiblockRegistry.ALL_TYPES) {
-                MultiblockManager<?> manager = level.getExistingDataOrNull(multiblockType.attachment());
+                MultiblockManager<?> manager = multiblockType.attachment().getExistingDataOrNull(level);
                 if (manager != null) {
                     manager.endOfTick();
                 }

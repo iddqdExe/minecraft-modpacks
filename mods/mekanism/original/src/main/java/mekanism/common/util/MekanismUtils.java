@@ -93,8 +93,6 @@ import mekanism.port.fml.loading.FMLEnvironment;
 import mekanism.port.fml.util.thread.EffectiveSide;
 import mekanism.port.neo.common.CommonHooks;
 import mekanism.port.neo.common.Tags;
-import mekanism.port.neo.common.UsernameCache;
-import mekanism.port.neo.common.loot.NeoForgeLootContextParams;
 import mekanism.port.neo.event.level.block.BreakBlockEvent;
 import mekanism.port.neo.fluids.FluidType;
 import mekanism.port.neo.server.ServerLifecycleHooks;
@@ -183,7 +181,7 @@ public final class MekanismUtils {
     /// @implNote While the default implementation of getCreatorModId falls back to the registry name, it is possible someone is overriding this and not falling back.
     public static String getModId(HolderLookup.Provider registries, ItemStack stack) {
         Item item = stack.getItem();
-        String modid = item.getCreatorModId(registries, stack);
+        String modid = item.getCreatorNamespace(stack);
         if (modid == null) {
             Mekanism.logger.error("Unexpected null registry name for item of class type: {}", item.getClass().getSimpleName());
             return "";
@@ -350,14 +348,14 @@ public final class MekanismUtils {
     public static boolean canUseAsWrench(ItemStack stack) {
         if (stack.isEmpty()) {
             return false;
-        } else if (stack.canPerformAction(MekanismItemAbilities.WRENCH_DISMANTLE)) {
+        } else if (mekanism.port.neo.common.ItemAbilities.canPerformAction(stack, MekanismItemAbilities.WRENCH_DISMANTLE)) {
             return true;
         } else if (stack.is(MekanismTags.Items.CONFIGURATORS)) {
             //If it is in the tag, validate it isn't exposing one of the other wrench action types, as then it probably wants to act
             // as only that type instead of as any type
-            return !stack.canPerformAction(MekanismItemAbilities.WRENCH_ROTATE) &&
-                   !stack.canPerformAction(MekanismItemAbilities.WRENCH_EMPTY) &&
-                   !stack.canPerformAction(MekanismItemAbilities.WRENCH_CONFIGURE);
+            return !mekanism.port.neo.common.ItemAbilities.canPerformAction(stack, MekanismItemAbilities.WRENCH_ROTATE) &&
+                   !mekanism.port.neo.common.ItemAbilities.canPerformAction(stack, MekanismItemAbilities.WRENCH_EMPTY) &&
+                   !mekanism.port.neo.common.ItemAbilities.canPerformAction(stack, MekanismItemAbilities.WRENCH_CONFIGURE);
         }
         return false;
     }
@@ -366,7 +364,9 @@ public final class MekanismUtils {
         if (uuid == null) {
             return "<???>";
         }
-        String ret = UsernameCache.getLastKnownUsername(uuid);
+        MinecraftServer current = ServerLifecycleHooks.getCurrentServer();
+        ServerPlayer online = current == null ? null : current.getPlayerList().getPlayer(uuid);
+        String ret = online == null ? null : online.getGameProfile().name();
         if (ret == null && EffectiveSide.get().isServer() && !warnedFails.contains(uuid)) { // see if MC/Yggdrasil knows about it?!
             MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
             if (server != null) {
@@ -435,18 +435,17 @@ public final class MekanismUtils {
     public static int getBurnTime(ServerLevel level, BlockEntity blockEntity, ItemStack fuelItem) {
         //TODO: How important is this context for cooking fuel time in terms of actually returning a container that has similar slot indices to a furnace
         // and potentially even provides the fuel item as a stack that is stored in that slot provider
-        LootContext lootContext = getLootContext(level, blockEntity, fuelItem, getSlotProvider(blockEntity));
+        LootContext lootContext = getLootContext(level, blockEntity, getSlotProvider(blockEntity));
         return ResolvableInt.getFromItem(fuelItem, DataComponents.COOKING_FUEL, CookingFuel::burnTime, lootContext, 0);
     }
 
-    /// Copy of [BaseContainerBlockEntity#getLootContext(ServerLevel, ItemStack)]
-    private static LootContext getLootContext(ServerLevel level, BlockEntity blockEntity, ItemStack queriedStack, SlotProvider slotProvider) {
+    /// Copy of [BaseContainerBlockEntity#getLootContext(ServerLevel)]
+    private static LootContext getLootContext(ServerLevel level, BlockEntity blockEntity, SlotProvider slotProvider) {
         return new LootContext.Builder(new LootParams.Builder(level)
               .withParameter(LootContextParams.BLOCK_STATE, blockEntity.getBlockState())
               .withParameter(LootContextParams.BLOCK_ENTITY, blockEntity)
               .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(blockEntity.getBlockPos()))
               .withParameter(LootContextParams.CONTAINER, slotProvider)
-              .withOptionalParameter(NeoForgeLootContextParams.QUERIED_STACK, queriedStack.isEmpty() ? null : queriedStack)
               .create(LootContextParamSets.CONTAINER_PROCESS)
         ).create(Optional.empty());
     }
@@ -560,7 +559,7 @@ public final class MekanismUtils {
                         double fluidY = y + fluidState.getHeight(player.level(), mutablePos);
                         if (bb.minY <= fluidY) {
                             //The fluid intersects the bounding box
-                            FluidInDetails details = fluidsIn.computeIfAbsent(fluidState.getFluidType(), f -> new FluidInDetails());
+                            FluidInDetails details = fluidsIn.computeIfAbsent(FluidType.of(fluidState.getType()), f -> new FluidInDetails());
                             details.positions.put(mutablePos.immutable(), fluidState);
                             double actualFluidHeight;
                             if (fluidY > bb.maxY) {
@@ -632,7 +631,7 @@ public final class MekanismUtils {
                 targetState = targetState.getBlock().playerWillDestroy(world, foundPos, targetState, player);
                 Block block = targetState.getBlock();
                 //Remove the block
-                if (targetState.onDestroyedByPlayer(world, foundPos, player, stack, true, fluidState)) {
+                if (world.setBlock(foundPos, fluidState.createLegacyBlock(), Block.UPDATE_ALL)) {
                     block.destroy(world, foundPos, targetState);
                     //Harvest the block allowing it to handle block drops, incrementing block mined count, and adding exhaustion
                     block.playerDestroy(world, player, foundPos, targetState, tileEntity, stack);

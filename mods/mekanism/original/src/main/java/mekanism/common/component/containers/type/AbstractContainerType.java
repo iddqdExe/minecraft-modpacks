@@ -88,7 +88,7 @@ public abstract class AbstractContainerType<CONTAINER extends ValueIOSerializabl
             //Supports the type
             ATTACHED attached = containerCreator.initStorage();
             if (shouldAddAttachment(attached)) {
-                components.set(getComponentType(), attached);
+                components.set(getComponentType().get(), attached);
             }
         }
     }

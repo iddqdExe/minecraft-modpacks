@@ -26,14 +26,14 @@ public interface IListContainerType<TYPE, CONTAINER extends ValueIOSerializable,
 
     @Override
     default void copyToTile(TileEntityMekanism tile, DataComponentGetter componentGetter) {
-        ATTACHED attachedData = componentGetter.get(getComponentType());
+        ATTACHED attachedData = componentGetter.get(getComponentType().get());
         if (attachedData != null) {
             copyToContainers(getContainers(tile), attachedData);
         }
     }
 
     default void copyToContainers(List<CONTAINER> containers, DataComponentGetter componentGetter) {
-        ATTACHED attachedData = componentGetter.get(getComponentType());
+        ATTACHED attachedData = componentGetter.get(getComponentType().get());
         if (attachedData != null) {
             copyToContainers(containers, attachedData);
         }
@@ -47,7 +47,7 @@ public interface IListContainerType<TYPE, CONTAINER extends ValueIOSerializable,
         if (!containers.isEmpty()) {
             ATTACHED attachedData = copyFromTile(tile, containers);
             if (attachedData != null) {
-                builder.set(getComponentType(), attachedData);
+                builder.set(getComponentType().get(), attachedData);
             }
         }
     }
@@ -63,7 +63,7 @@ public interface IListContainerType<TYPE, CONTAINER extends ValueIOSerializable,
     default void attachCopyToStack(List<CONTAINER> containers, ItemStack stack) {
         ATTACHED attached = attachedCopyOf(containers);
         if (attached != null) {
-            stack.set(getComponentType(), attached);
+            stack.set(getComponentType().get(), attached);
         }
     }
 

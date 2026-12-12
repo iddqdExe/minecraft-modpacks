@@ -89,7 +89,7 @@ import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Unmodifiable;
 import org.jspecify.annotations.Nullable;
 
-public class ItemAtomicDisassembler extends ItemEnergized implements IItemHUDProvider, IRadialModeItem<DisassemblerMode>, IHasConditionalAttributes {
+public class ItemAtomicDisassembler extends ItemEnergized implements mekanism.port.neo.common.ItemAbilities.Provider, IItemHUDProvider, IRadialModeItem<DisassemblerMode>, IHasConditionalAttributes {
 
     //All basic dig actions except shears
     public static final Set<ItemAbility> ALWAYS_SUPPORTED_ACTIONS = Set.of(ItemAbilities.AXE_DIG, ItemAbilities.HOE_DIG, ItemAbilities.SHOVEL_DIG,
@@ -105,7 +105,7 @@ public class ItemAtomicDisassembler extends ItemEnergized implements IItemHUDPro
 
     public ItemAtomicDisassembler(Properties properties) {
         super(properties.rarity(Rarity.RARE).stacksTo(1)
-              .component(MekanismDataComponents.DISASSEMBLER_MODE, DisassemblerMode.NORMAL)
+              .component(MekanismDataComponents.DISASSEMBLER_MODE.get(), DisassemblerMode.NORMAL)
               //Note: The atomic disassembler does not use vanilla damage, so we just set the item damage per attack to zero
               .component(DataComponents.WEAPON, new Weapon(0, DISABLES_BLOCKING_FOR_SECONDS))
               .delayedHolderComponent(DataComponents.DAMAGE_TYPE, MekanismDamageTypes.DISASSEMBLING.key())
@@ -153,7 +153,7 @@ public class ItemAtomicDisassembler extends ItemEnergized implements IItemHUDPro
                 return energyHandler.extract(energyRequired, simulation) > 0;
             }
         }
-        return super.canPerformAction(instance, action);
+        return false;
     }
 
     @Override
@@ -285,8 +285,8 @@ public class ItemAtomicDisassembler extends ItemEnergized implements IItemHUDPro
     }
 
     @Override
-    public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
-        return stack.has(DataComponents.ENCHANTABLE) && super.supportsEnchantment(stack, enchantment);
+    public boolean canBeEnchantedWith(ItemStack stack, Holder<Enchantment> enchantment, net.fabricmc.fabric.api.item.v1.EnchantingContext context) {
+        return stack.has(DataComponents.ENCHANTABLE) && super.canBeEnchantedWith(stack, enchantment, context);
     }
 
     public enum DisassemblerMode implements IDisableableEnum<DisassemblerMode>, IHasEnumNameTextComponent, IRadialMode, StringRepresentable, TooltipProvider {

@@ -14,7 +14,6 @@ import mekanism.common.util.MekCodecs;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import mekanism.port.neo.network.codec.NeoForgeStreamCodecs;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.Nullable;
 
@@ -22,7 +21,7 @@ public class FrequencyType<FREQ extends Frequency> {
 
     //Note: Currently unused
     public static final Codec<FrequencyType<?>> CODEC = MekCodecs.stringResolver(FrequencyType::getName, FrequencyTypes::byName);
-    public static final StreamCodec<ByteBuf, FrequencyType<?>> STREAM_CODEC = NeoForgeStreamCodecs.lazy(() -> ByteBufCodecs.stringUtf8(255).map(
+    public static final StreamCodec<ByteBuf, FrequencyType<?>> STREAM_CODEC = StreamCodec.recursive(_ -> ByteBufCodecs.stringUtf8(255).map(
           name -> {
               FrequencyType<?> type = FrequencyTypes.byName(name);
               if (type == null) {

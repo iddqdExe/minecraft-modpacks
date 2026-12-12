@@ -1,5 +1,7 @@
 package mekanism.common.item;
 
+import mekanism.port.neo.common.ItemHooks;
+
 import mekanism.api.security.IItemSecurityUtils;
 import mekanism.common.capabilities.ICapabilityAware;
 import mekanism.common.capabilities.security.OwnerObject;
@@ -37,12 +39,12 @@ import mekanism.port.neo.capabilities.RegisterCapabilitiesEvent;
 import mekanism.port.neo.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
 
-public class ItemPortableQIODashboard extends Item implements IFrequencyItem, IGuiItem, IColoredItem, ICapabilityAware {
+public class ItemPortableQIODashboard extends Item implements ItemHooks.Destroyed, IFrequencyItem, IGuiItem, IColoredItem, ICapabilityAware {
 
     public ItemPortableQIODashboard(Properties properties) {
         super(properties.stacksTo(1).rarity(Rarity.RARE)
-              .component(MekanismDataComponents.INSERT_INTO_FREQUENCY, true)
-              .component(MekanismDataComponents.QIO_DASHBOARD, PortableDashboardContents.EMPTY)
+              .component(MekanismDataComponents.INSERT_INTO_FREQUENCY.get(), true)
+              .component(MekanismDataComponents.QIO_DASHBOARD.get(), PortableDashboardContents.EMPTY)
         );
     }
 

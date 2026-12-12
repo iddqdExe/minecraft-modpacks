@@ -1,6 +1,5 @@
 package mekanism.common.lib.collection;
 
-import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import it.unimi.dsi.fastutil.longs.Long2ObjectAVLTreeMap;
 import it.unimi.dsi.fastutil.longs.Long2ObjectSortedMap;
 import it.unimi.dsi.fastutil.longs.LongCollection;
@@ -19,7 +18,6 @@ public class LongMultimap<V> {
         return map.computeIfAbsent(key, k->new ArrayList<>()).add(value);
     }
 
-    @CanIgnoreReturnValue
     public boolean remove(long key, V value) {
         List<V> values = map.get(key);
         boolean removed = false;
@@ -33,7 +31,6 @@ public class LongMultimap<V> {
         return removed;
     }
 
-    @CanIgnoreReturnValue
     public boolean removeAll(long key) {
         return map.remove(key) != null;
     }

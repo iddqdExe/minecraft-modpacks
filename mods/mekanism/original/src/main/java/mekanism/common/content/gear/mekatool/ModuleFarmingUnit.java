@@ -54,7 +54,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import mekanism.port.neo.common.DataMapHooks;
 import mekanism.port.neo.common.ItemAbilities;
 import mekanism.port.neo.common.ItemAbility;
 import mekanism.port.neo.transfer.access.ItemAccess;
@@ -171,7 +170,7 @@ public record ModuleFarmingUnit(FarmingRadius farmingRadius) implements ICustomM
     private static InteractionResult transformAOE(UseOnContext context, BlockState clickedState, EnergyHandler energyHandler, int diameter, TransactionContext transaction,
           ResourceKey<BlockTransformer> transformer, int energyUsage, IToolAOEData toolAOEData) {
         Reference<BlockTransformer> holder = context.getLevel().registryAccess().getOrThrow(transformer);
-        Iterable<BlockTransformData> transforms = DataMapHooks.getAllTransformers(holder);
+        Iterable<BlockTransformData> transforms = holder.value().transforms();
         Player player = context.getPlayer();
         if (player != null && !MekanismUtils.isPlayingMode(player)) {
             energyUsage = 0;

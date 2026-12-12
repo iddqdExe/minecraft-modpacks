@@ -51,7 +51,7 @@ public class ModuleHelper implements IModuleHelper {
 
     @Override
     public Item.Properties applyModuleContainerProperties(Item.Properties properties) {
-        return properties.component(MekanismDataComponents.MODULE_CONTAINER, ModuleContainer.EMPTY);
+        return properties.component(MekanismDataComponents.MODULE_CONTAINER.get(), ModuleContainer.EMPTY);
     }
 
     @Override
@@ -81,7 +81,7 @@ public class ModuleHelper implements IModuleHelper {
     }
 
     public ModuleContainer getModuleContainerUnsafe(DataComponentGetter dataComponentGetter) {
-        return dataComponentGetter.getOrDefault(MekanismDataComponents.MODULE_CONTAINER, ModuleContainer.EMPTY);
+        return dataComponentGetter.getOrDefault(MekanismDataComponents.MODULE_CONTAINER.get(), ModuleContainer.EMPTY);
     }
 
     @Override
@@ -129,7 +129,7 @@ public class ModuleHelper implements IModuleHelper {
         private static final AllModuleData EMPTY = new AllModuleData(ReferenceSets.emptySet(), Reference2ObjectMaps.emptyMap(), Reference2ObjectMaps.emptyMap(), Reference2ObjectMaps.emptyMap());
 
         public static AllModuleData fromDataMaps(Registry<Item> itemRegistry) {
-            Map<ResourceKey<Item>, HolderSet<ModuleData<?>>> dataMap = itemRegistry.getDataMap(IMekanismDataMapTypes.INSTANCE.supportedModules());
+            Map<ResourceKey<Item>, HolderSet<ModuleData<?>>> dataMap = IMekanismDataMapTypes.INSTANCE.supportedModules().getDataMap(itemRegistry);
             if (dataMap.isEmpty()) {
                 return EMPTY;
             }

@@ -24,7 +24,7 @@ public class TransactionalSlot extends Slot implements ITransactionalSlot {
 
     protected void setDirect(ItemStack stack) {
         //Copy of super.set but without the call to setChanged
-        this.container.setItem(getSlotIndex(), stack);
+        this.container.setItem(getContainerSlot(), stack);
     }
 
     @Override

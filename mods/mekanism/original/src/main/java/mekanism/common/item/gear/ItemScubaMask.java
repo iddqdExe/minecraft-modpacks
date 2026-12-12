@@ -19,7 +19,7 @@ public class ItemScubaMask extends ItemSpecialArmor {
     }
 
     @Override
-    public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
-        return enchantment.is(Enchantments.AQUA_AFFINITY) || super.supportsEnchantment(stack, enchantment);
+    public boolean canBeEnchantedWith(ItemStack stack, Holder<Enchantment> enchantment, net.fabricmc.fabric.api.item.v1.EnchantingContext context) {
+        return enchantment.is(Enchantments.AQUA_AFFINITY) || super.canBeEnchantedWith(stack, enchantment, context);
     }
 }

@@ -57,7 +57,6 @@ import net.minecraft.world.phys.HitResult.Type;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import mekanism.port.neo.common.CommonHooks;
-import mekanism.port.neo.common.NeoForge;
 import mekanism.port.neo.common.damagesource.DamageContainer;
 import mekanism.port.neo.event.entity.living.LivingShieldBlockEvent;
 import mekanism.port.neo.event.level.block.BreakBlockEvent;
@@ -193,7 +192,7 @@ public abstract class TileEntityBasicLaser extends TileEntityMekanism {
                     for (int slot = 0, size = armorSlots.size(); slot < size; slot++) {
                         ItemStack stack = ItemUtil.getStack(armorSlots, slot);
                         if (!stack.isEmpty()) {
-                            ILaserDissipation laserDissipation = stack.getCapability(Capabilities.LASER_DISSIPATION);
+                            ILaserDissipation laserDissipation = Capabilities.LASER_DISSIPATION.getCapability(stack, null);
                             if (laserDissipation != null) {
                                 dissipationPercent += laserDissipation.getDissipationPercent();
                                 refractionPercent += laserDissipation.getRefractionPercent();
@@ -352,16 +351,17 @@ public abstract class TileEntityBasicLaser extends TileEntityMekanism {
     private void withFakePlayer(ServerLevel level, double x, double y, double z, BlockPos hitPos, BlockState hitState, Direction hitSide, TransactionContext transaction) {
         MekFakePlayer dummy = MekFakePlayer.setupFakePlayer(level, x, y, z);
         dummy.setEmulatingData(this);//pretend to be the owner
-        BreakBlockEvent event = new BreakBlockEvent(level, hitPos, hitState, dummy);
+        BreakBlockEvent event = CommonHooks.fireBlockBreak(level, dummy.gameMode(), dummy, hitPos, hitState);
         //Note: We only fire this on the server, so it doesn't matter if the client is marked for notification or not, as the client doesn't know the block was even
         // trying to be broken
-        if (!NeoForge.EVENT_BUS.post(event).isCanceled()) {
-            if (hitState.getBlock() instanceof TntBlock && hitState.isFlammable(level, hitPos, hitSide)) {
+        if (!event.isCanceled()) {
+            if (hitState.getBlock() instanceof TntBlock) {
                 //Convert TNT that can be lit on fire into a tnt entity
                 //Note: We don't mark the fake player as the igniter as then when the tnt explodes if it hits a player
                 // there will be a crash as our fake player's level will be null
-                hitState.onCaughtFire(level, hitPos, hitSide, null, ItemStack.EMPTY);
-                level.removeBlock(hitPos, false);
+                if (TntBlock.prime(level, hitPos, null, ItemStack.EMPTY)) {
+                    level.removeBlock(hitPos, false);
+                }
             } else {
                 //Use the disassembler as the item to break the block with as that is marked as being the correct tool for drops
                 handleBreakBlock(hitState, level, hitPos, dummy, ItemAtomicDisassembler.fullyChargedStack(transaction), transaction);
@@ -403,12 +403,8 @@ public abstract class TileEntityBasicLaser extends TileEntityMekanism {
             //Blocking was not allowed, return we didn't block any damage
             return 0;
         }
-        int shieldDamage = event.shieldDamage();
-        if (shieldDamage > 0) {
-            //Only damage the shield if the shield isn't setup to block damage for free
-            blocksAttacks.hurtBlockingItem(level, blockingWith, livingEntity, livingEntity.getUsedItemHand(), damageBlocked, shieldDamage);
-        }
         damageBlocked = event.getBlockedDamage();
+        blocksAttacks.hurtBlockingItem(level, blockingWith, livingEntity, livingEntity.getUsedItemHand(), damageBlocked);
         if (livingEntity instanceof Player player && damageBlocked > 0 && damageBlocked < 3.4028235E37F) {
             player.awardStat(Stats.DAMAGE_BLOCKED_BY_SHIELD, Math.round(damageBlocked * 10F));
         }
@@ -455,7 +451,7 @@ public abstract class TileEntityBasicLaser extends TileEntityMekanism {
         state.spawnAfterBreak(level, hitPos, tool, false);
         level.removeBlock(hitPos, false);
         if (experience > 0) {
-            state.getBlock().popExperience(level, hitPos, experience);
+            net.minecraft.world.entity.ExperienceOrb.award(level, net.minecraft.world.phys.Vec3.atCenterOf(hitPos), experience);
         }
         //TODO: We may want to evaluate at some point doing this with our fake player so that it is fired as the "cause"?
         level.gameEvent(GameEvent.BLOCK_DESTROY, hitPos, GameEvent.Context.of(null, state));

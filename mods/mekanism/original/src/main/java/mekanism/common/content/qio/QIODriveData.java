@@ -25,7 +25,7 @@ public class QIODriveData extends SnapshotJournal<QIODriveData.Snapshot> {
         // load capacity values
         capacity = driveMetadata.capacity();
         // load item map from drive stack
-        driveData.getOrDefault(MekanismDataComponents.DRIVE_CONTENTS, DriveContents.EMPTY).loadItemMap(this::addTypeFromSaved);
+        driveData.getOrDefault(MekanismDataComponents.DRIVE_CONTENTS.get(), DriveContents.EMPTY).loadItemMap(this::addTypeFromSaved);
         //TODO - 26.3: Re-evaluate this, theoretically as we just loaded this the metadata should be correct?
         // or was this to account for when a type is no longer valid?
         //QIODriveSlot slot = key.holder().getDriveSlots().get(key.driveSlot());

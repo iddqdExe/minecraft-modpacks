@@ -28,7 +28,7 @@ import org.jspecify.annotations.Nullable;
 
 /// Extension of TileEntity that adds various helpers we use across the majority of our Tiles even those that are not an instance of TileEntityMekanism. Additionally, we
 /// improve the performance of markDirty by not firing neighbor updates unless the markDirtyComparator method is overridden.
-public abstract class TileEntityUpdateable extends BlockEntity implements ITileWrapper {
+public abstract class TileEntityUpdateable extends BlockEntity implements ITileWrapper, net.fabricmc.fabric.api.blockgetter.v2.RenderDataBlockEntity {
 
     @Nullable
     private GlobalPos cachedCoord;
@@ -125,7 +125,10 @@ public abstract class TileEntityUpdateable extends BlockEntity implements ITileW
     public void writeReducedUpdatedTag(ValueOutput output) {
     }
 
-    @Override
+    public void handleUpdateTag(ValueInput input) {
+        loadAdditional(input);
+    }
+
     public void onDataPacket(Connection net, ValueInput input) {
         //Handle the update tag when we are on the client
         handleUpdateTag(input);
@@ -155,8 +158,20 @@ public abstract class TileEntityUpdateable extends BlockEntity implements ITileW
         }
     }
 
+    public void onLoad() {}
+
+    public void onChunkUnloaded() {}
+
+    public mekanism.port.neo.model.data.ModelData getModelData() {
+        return mekanism.port.neo.model.data.ModelData.EMPTY;
+    }
+
+    @Override
+    public Object getRenderData() {
+        return getModelData();
+    }
+
     protected void updateModelData() {
-        requestModelDataUpdate();
         WorldUtils.updateBlock(level, getBlockPos(), getBlockState());
     }
 

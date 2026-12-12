@@ -96,7 +96,7 @@ public class ContainerTypeDeferredRegister extends MekanismDeferredRegister<Menu
     }
 
     public <CONTAINER extends AbstractContainerMenu> ContainerTypeRegistryObject<CONTAINER> register(String name, IContainerFactory<CONTAINER> factory) {
-        return register(name, (MenuSupplier<CONTAINER>) factory);
+        return registerMenu(name, factory::asMenuType);
     }
 
     public <CONTAINER extends AbstractContainerMenu> ContainerTypeRegistryObject<CONTAINER> register(INamedEntry nameProvider, Supplier<MenuType<CONTAINER>> supplier) {

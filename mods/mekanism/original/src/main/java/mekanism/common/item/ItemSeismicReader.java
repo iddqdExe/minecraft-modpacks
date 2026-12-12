@@ -22,7 +22,7 @@ public class ItemSeismicReader extends Item {
 
     public ItemSeismicReader(Properties properties) {
         super(properties.rarity(Rarity.UNCOMMON).stacksTo(1)
-              .component(MekanismDataComponents.DESCRIPTION, MekanismLang.DESCRIPTION_SEISMIC_READER.translate())
+              .component(MekanismDataComponents.DESCRIPTION.get(), MekanismLang.DESCRIPTION_SEISMIC_READER.translate())
         );
     }
 

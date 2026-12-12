@@ -67,16 +67,16 @@ public class BlockDeferredRegister extends DoubleDeferredRegister<Block, Item> {
             BLOCK block = blockHolder.get();
             Item.Properties properties = new Item.Properties();
             if (Attribute.has(block, AttributeSecurity.class)) {
-                properties.component(MekanismDataComponents.SECURITY, SecurityMode.PUBLIC);
+                properties.component(MekanismDataComponents.SECURITY.get(), SecurityMode.PUBLIC);
             }
             if (Attribute.has(block, AttributeRedstone.class)) {
-                properties.component(MekanismDataComponents.REDSTONE_CONTROL, RedstoneControl.DISABLED);
+                properties.component(MekanismDataComponents.REDSTONE_CONTROL.get(), RedstoneControl.DISABLED);
             }
             if (Attribute.has(block, AttributeUpgradeSupport.class)) {
-                properties.component(MekanismDataComponents.UPGRADES, UpgradeAware.EMPTY);
+                properties.component(MekanismDataComponents.UPGRADES.get(), UpgradeAware.EMPTY);
             }
             if (block instanceof IHasDescription hasDescription) {
-                properties.component(MekanismDataComponents.DESCRIPTION, TextComponentUtil.translate(hasDescription.getDescription()));
+                properties.component(MekanismDataComponents.DESCRIPTION.get(), TextComponentUtil.translate(hasDescription.getDescription()));
             }
             return itemCreator.apply(block, properties.setId(createSecondaryId(key)).useBlockDescriptionPrefix());
         }, BlockRegistryObject::new);

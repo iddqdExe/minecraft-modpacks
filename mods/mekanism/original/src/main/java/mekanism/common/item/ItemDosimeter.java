@@ -51,7 +51,7 @@ public class ItemDosimeter extends Item {
     }
 
     private void sendDosimeterLevel(LivingEntity entity, Player player, ILangEntry doseLangEntry) {
-        double radiation = RadiationManager.isGlobalRadiationEnabled() ? entity.getData(MekanismAttachmentTypes.RADIATION) : 0;
+        double radiation = RadiationManager.isGlobalRadiationEnabled() ? MekanismAttachmentTypes.RADIATION.get().getData(entity) : 0;
         EnumColor severityColor = RadiationScale.getSeverityColor(radiation);
         player.sendSystemMessage(doseLangEntry.translateColored(EnumColor.GRAY, severityColor, UnitDisplayUtils.getRadiationDisplay(radiation, RadiationUnit.SV, 3)));
         if (MekanismConfig.local.enableDecayTimers.get() && radiation > IRadiationManager.INSTANCE.minRadiationMagnitude()) {

@@ -17,13 +17,13 @@ public class SecurityObject extends OwnerObject implements ISecurityObject {
 
     @Override
     public SecurityMode getSecurityMode() {
-        return itemAccess.getResource().getOrDefault(MekanismDataComponents.SECURITY, SecurityMode.PUBLIC);
+        return itemAccess.getResource().getOrDefault(MekanismDataComponents.SECURITY.get(), SecurityMode.PUBLIC);
     }
 
     @Override
     public void setSecurityMode(SecurityMode mode, @Nullable TransactionContext transaction) {
         ItemResource resource = itemAccess.getResource();
-        SecurityMode securityMode = resource.getOrDefault(MekanismDataComponents.SECURITY, SecurityMode.PUBLIC);
+        SecurityMode securityMode = resource.getOrDefault(MekanismDataComponents.SECURITY.get(), SecurityMode.PUBLIC);
         if (securityMode != mode) {
             if (mode == SecurityMode.PUBLIC) {
                 ItemAccessUtils.exchange(itemAccess, resource.without(MekanismDataComponents.SECURITY), transaction);

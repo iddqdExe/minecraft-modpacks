@@ -175,7 +175,7 @@ public class BinInsertRecipe extends BinRecipe {
     public static void onCrafting(ItemCraftedEvent event) {
         ItemStack result = event.getCrafting();
         //Remove the marker that the bin was crafted from a bin recipe
-        if (!result.isEmpty() && result.getItem() instanceof ItemBlockBin && result.count() == 1 && result.remove(MekanismDataComponents.FROM_RECIPE) != null) {
+        if (!result.isEmpty() && result.getItem() instanceof ItemBlockBin && result.count() == 1 && result.remove(MekanismDataComponents.FROM_RECIPE.get()) != null) {
             //And if it was, try to move extra items from the container into it
             ComponentBackedBinInventorySlot slot = convertToSlot(ItemAccess.forStack(result));
             ItemResource storedResource = slot.resource();

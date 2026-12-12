@@ -69,13 +69,13 @@ public interface RecipeUpgradeData<TYPE extends RecipeUpgradeData<TYPE>> {
             // there will be an owner one so given our security upgrade supports owner or security we only have to check for owner
             supportedTypes.add(RecipeUpgradeType.SECURITY);
         }
-        if (itemType.has(MekanismDataComponents.BIN_TIER)) {
+        if (itemType.has(MekanismDataComponents.BIN_TIER.get())) {
             supportedTypes.add(RecipeUpgradeType.LOCK);
         }
-        if (itemType.has(MekanismDataComponents.SORTING)) {
+        if (itemType.has(MekanismDataComponents.SORTING.get())) {
             supportedTypes.add(RecipeUpgradeType.SORTING);
         }
-        if (itemType.has(MekanismDataComponents.DRIVE_METADATA)) {
+        if (itemType.has(MekanismDataComponents.DRIVE_METADATA.get())) {
             supportedTypes.add(RecipeUpgradeType.QIO_DRIVE);
         }
         return supportedTypes;
@@ -112,7 +112,7 @@ public interface RecipeUpgradeData<TYPE extends RecipeUpgradeData<TYPE>> {
                 yield slots.isEmpty() ? null : new ItemRecipeData(slots);
             }
             case LOCK -> {
-                LockData lockData = itemType.getOrDefault(MekanismDataComponents.LOCK, LockData.EMPTY);
+                LockData lockData = itemType.getOrDefault(MekanismDataComponents.LOCK.get(), LockData.EMPTY);
                 yield lockData.lock().isEmpty() ? null : new LockRecipeData(lockData);
             }
             case SECURITY -> {
@@ -126,9 +126,9 @@ public interface RecipeUpgradeData<TYPE extends RecipeUpgradeData<TYPE>> {
                 SecurityMode securityMode = securityObject == null ? SecurityMode.PUBLIC : securityObject.getSecurityMode();
                 yield new SecurityRecipeData(ownerUUID, securityMode);
             }
-            case SORTING -> itemType.getOrDefault(MekanismDataComponents.SORTING, false) ? SortingRecipeData.SORTING : null;
+            case SORTING -> itemType.getOrDefault(MekanismDataComponents.SORTING.get(), false) ? SortingRecipeData.SORTING : null;
             case UPGRADE -> {
-                UpgradeAware upgradeAware = itemType.get(MekanismDataComponents.UPGRADES);
+                UpgradeAware upgradeAware = itemType.get(MekanismDataComponents.UPGRADES.get());
                 if (upgradeAware != null) {
                     Object2IntMap<Holder<Upgrade>> upgrades = upgradeAware.upgrades();
                     List<LargeResourceStack<ItemResource>> slots = upgradeAware.slotContents();
@@ -139,10 +139,10 @@ public interface RecipeUpgradeData<TYPE extends RecipeUpgradeData<TYPE>> {
                 yield null;
             }
             case QIO_DRIVE -> {
-                DriveMetadata data = itemType.get(MekanismDataComponents.DRIVE_METADATA);
+                DriveMetadata data = itemType.get(MekanismDataComponents.DRIVE_METADATA.get());
                 if (data != null && data.count() > 0 && data.types() > 0) {
                     //If we don't have any stored items don't actually grab any recipe data
-                    DriveContents contents = itemType.get(MekanismDataComponents.DRIVE_CONTENTS);
+                    DriveContents contents = itemType.get(MekanismDataComponents.DRIVE_CONTENTS.get());
                     if (contents != null) {
                         yield new QIORecipeData(data, contents);
                     }

@@ -172,19 +172,19 @@ public class TileEntityQIORedstoneAdapter extends TileEntityQIOComponent {
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
-        builder.set(MekanismDataComponents.ITEM_TARGET, itemType);
-        builder.set(MekanismDataComponents.LONG_AMOUNT, count);
-        builder.set(MekanismDataComponents.FUZZY, fuzzy);
-        builder.set(MekanismDataComponents.INVERSE, inverted);
+        builder.set(MekanismDataComponents.ITEM_TARGET.get(), itemType);
+        builder.set(MekanismDataComponents.LONG_AMOUNT.get(), count);
+        builder.set(MekanismDataComponents.FUZZY.get(), fuzzy);
+        builder.set(MekanismDataComponents.INVERSE.get(), inverted);
     }
 
     @Override
     protected void applyImplicitComponents(DataComponentGetter input) {
         super.applyImplicitComponents(input);
-        itemType = input.getOrDefault(MekanismDataComponents.ITEM_TARGET, ItemResource.EMPTY);
-        count = input.getOrDefault(MekanismDataComponents.LONG_AMOUNT, 0L);
-        fuzzy = input.getOrDefault(MekanismDataComponents.FUZZY, false);
-        inverted = input.getOrDefault(MekanismDataComponents.INVERSE, false);
+        itemType = input.getOrDefault(MekanismDataComponents.ITEM_TARGET.get(), ItemResource.EMPTY);
+        count = input.getOrDefault(MekanismDataComponents.LONG_AMOUNT.get(), 0L);
+        fuzzy = input.getOrDefault(MekanismDataComponents.FUZZY.get(), false);
+        inverted = input.getOrDefault(MekanismDataComponents.INVERSE.get(), false);
     }
 
     @ComputerMethod(nameOverride = "getTargetItem")

@@ -62,11 +62,11 @@ public final class RadiationManager implements IRadiationManager {
 
     @Nullable
     private static RadiationLevelData getData(Level level) {
-        return level.getExistingDataOrNull(MekanismAttachmentTypes.RADIATION_LEVEL_DATA);
+        return MekanismAttachmentTypes.RADIATION_LEVEL_DATA.get().getExistingDataOrNull(level);
     }
 
     private static RadiationLevelData getOrCreateData(Level level) {
-        return level.getData(MekanismAttachmentTypes.RADIATION_LEVEL_DATA);
+        return MekanismAttachmentTypes.RADIATION_LEVEL_DATA.get().getData(level);
     }
 
     @Override
@@ -167,7 +167,7 @@ public final class RadiationManager implements IRadiationManager {
             return;
         }
         if (!(entity instanceof Player player) || MekanismUtils.isPlayingMode(player)) {
-            IRadiationEntity radiationEntity = entity.getCapability(Capabilities.RADIATION_ENTITY);
+            IRadiationEntity radiationEntity = Capabilities.RADIATION_ENTITY.getCapability(entity, null);
             if (radiationEntity != null) {
                 radiationEntity.radiate(magnitude * (1 - Math.min(1, RadiationUtil.getRadiationResistance(entity))));
             }

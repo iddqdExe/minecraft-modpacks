@@ -1,5 +1,7 @@
 package mekanism.common.item.gear;
 
+import mekanism.port.neo.common.ItemHooks;
+
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -41,11 +43,11 @@ import mekanism.port.neo.transfer.energy.EnergyHandler;
 import mekanism.port.neo.transfer.transaction.Transaction;
 import mekanism.port.neo.transfer.transaction.TransactionContext;
 
-public class ItemElectricBow extends BowItem implements IItemHUDProvider, ICustomCreativeTabContents, IAttachmentBasedModeItem<Boolean> {
+public class ItemElectricBow extends BowItem implements ItemHooks.Enchantments, IItemHUDProvider, ICustomCreativeTabContents, IAttachmentBasedModeItem<Boolean> {
 
     public ItemElectricBow(Properties properties) {
         super(properties.rarity(Rarity.RARE).stacksTo(1).enchantable(1)
-              .component(MekanismDataComponents.ELECTRIC_BOW_MODE, false)
+              .component(MekanismDataComponents.ELECTRIC_BOW_MODE.get(), false)
         );
     }
 
@@ -72,23 +74,23 @@ public class ItemElectricBow extends BowItem implements IItemHUDProvider, ICusto
     }
 
     @Override
-    public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+    public boolean canBeEnchantedWith(ItemStack stack, Holder<Enchantment> enchantment, net.fabricmc.fabric.api.item.v1.EnchantingContext context) {
         //Note: This stops application of it via enchanted books while in survival. We don't override isBookEnchantable as we don't care
         // if someone enchants it in creative and would rather not stop players from enchanting with books that have flame and power on them
-        return !enchantment.is(Enchantments.FLAME) && super.supportsEnchantment(stack, enchantment);
+        return !enchantment.is(Enchantments.FLAME) && super.canBeEnchantedWith(stack, enchantment, context);
     }
 
     @Override
     public int getEnchantmentLevel(ItemInstance instance, Holder<Enchantment> enchantment) {
         if (enchantment.is(Enchantments.FLAME) && getMode(instance)) {
-            return Math.max(1, super.getEnchantmentLevel(instance, enchantment));
+            return Math.max(1, ItemHooks.Enchantments.super.getEnchantmentLevel(instance, enchantment));
         }
-        return super.getEnchantmentLevel(instance, enchantment);
+        return ItemHooks.Enchantments.super.getEnchantmentLevel(instance, enchantment);
     }
 
     @Override
     public ItemEnchantments getAllEnchantments(ItemStack stack, RegistryLookup<Enchantment> lookup) {
-        ItemEnchantments enchantments = super.getAllEnchantments(stack, lookup);
+        ItemEnchantments enchantments = ItemHooks.Enchantments.super.getAllEnchantments(stack, lookup);
         if (getMode(stack)) {
             Optional<Reference<Enchantment>> enchantment = lookup.get(Enchantments.FLAME);
             if (enchantment.isPresent()) {
@@ -155,8 +157,8 @@ public class ItemElectricBow extends BowItem implements IItemHUDProvider, ICusto
     }
 
     @Override
-    public boolean shouldCauseBlockBreakReset(ItemStack oldStack, ItemStack newStack) {
+    public boolean allowContinuingBlockBreaking(net.minecraft.world.entity.player.Player player, ItemStack oldStack, ItemStack newStack) {
         //Ignore NBT for energized items causing block break reset
-        return !ItemStack.matchesIgnoringComponents(oldStack, newStack, DataComponentType::ignoreSwapAnimation);
+        return ItemStack.matchesIgnoringComponents(oldStack, newStack, DataComponentType::ignoreSwapAnimation);
     }
 }

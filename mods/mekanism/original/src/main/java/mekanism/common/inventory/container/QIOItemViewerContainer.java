@@ -785,8 +785,13 @@ public abstract class QIOItemViewerContainer extends MekanismContainer implement
               Comparator.comparing(IScrollableSlot::getModID).thenComparing(IScrollableSlot::getDisplayName),
               Comparator.comparing(IScrollableSlot::getModID).reversed().thenComparing(IScrollableSlot::getDisplayName)),
         REGISTRY_NAME(MekanismLang.LIST_SORT_REGISTRY_NAME, MekanismLang.LIST_SORT_REGISTRY_NAME_DESC, true,
-              Comparator.comparing(IScrollableSlot::getRegistryName, Identifier::compareNamespaced).thenComparingLong(IScrollableSlot::count),
-              Comparator.comparing(IScrollableSlot::getRegistryName, Identifier::compareNamespaced).reversed().thenComparingLong(IScrollableSlot::count));
+              byRegistryName().thenComparingLong(IScrollableSlot::count),
+              byRegistryName().reversed().thenComparingLong(IScrollableSlot::count));
+
+        private static Comparator<IScrollableSlot> byRegistryName() {
+            return Comparator.comparing(IScrollableSlot::getRegistryName,
+                  Comparator.comparing(Identifier::getNamespace).thenComparing(Identifier::getPath));
+        }
 
         private final ILangEntry name;
         private final ILangEntry tooltip;

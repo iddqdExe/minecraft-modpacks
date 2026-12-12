@@ -4,15 +4,17 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.Optional;
 import mekanism.api.SerializationConstants;
-import mekanism.port.neo.common.conditions.ICondition;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
+import net.minecraft.resources.RegistryOps;
 import org.jspecify.annotations.Nullable;
 
-public record ConditionExistsCondition(@Nullable ICondition condition) implements ICondition {
+public record ConditionExistsCondition(@Nullable ResourceCondition condition) implements ResourceCondition {
 
     private static final ConditionExistsCondition DOES_NOT_EXIST = new ConditionExistsCondition(null);
 
     @Override
-    public boolean test(IContext context) {
+    public boolean test(RegistryOps.@Nullable RegistryInfoLookup context) {
         return condition != null && condition.test(context);
     }
 
@@ -22,8 +24,8 @@ public record ConditionExistsCondition(@Nullable ICondition condition) implement
     }
 
     @Override
-    public MapCodec<? extends ICondition> codec() {
-        return MekanismRecipeConditions.CONDITION_EXISTS.get();
+    public ResourceConditionType<?> getType() {
+        return MekanismRecipeConditions.CONDITION_EXISTS;
     }
 
     public static MapCodec<ConditionExistsCondition> makeCodec() {

@@ -10,7 +10,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
-import net.minecraft.world.item.crafting.RecipeMap;
+import net.fabricmc.fabric.api.recipe.v1.sync.SynchronizedRecipes;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
@@ -39,7 +39,7 @@ public interface IMekanismRecipeTypeProvider<VANILLA_INPUT extends RecipeInput, 
         return getRecipeType().getRecipes(world);
     }
 
-    default List<RecipeHolder<RECIPE>> getRecipes(RecipeMap recipeMap) {
+    default List<RecipeHolder<RECIPE>> getRecipes(SynchronizedRecipes recipeMap) {
         return getRecipeType().getRecipes(recipeMap);
     }
 

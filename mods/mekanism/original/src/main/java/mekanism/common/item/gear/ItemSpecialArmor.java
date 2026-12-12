@@ -13,7 +13,7 @@ public abstract class ItemSpecialArmor extends Item {
     }
 
     @Override
-    public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
-        return stack.has(DataComponents.ENCHANTABLE) && super.supportsEnchantment(stack, enchantment);
+    public boolean canBeEnchantedWith(ItemStack stack, Holder<Enchantment> enchantment, net.fabricmc.fabric.api.item.v1.EnchantingContext context) {
+        return stack.has(DataComponents.ENCHANTABLE) && super.canBeEnchantedWith(stack, enchantment, context);
     }
 }

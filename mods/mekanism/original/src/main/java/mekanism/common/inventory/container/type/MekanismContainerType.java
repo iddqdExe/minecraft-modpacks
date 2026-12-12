@@ -57,7 +57,7 @@ public class MekanismContainerType<T, CONTAINER extends AbstractContainerMenu> e
     }
 
     @Nullable
-    public CONTAINER create(int id, Inventory inv, Object data) {
+    public CONTAINER createServerMenu(int id, Inventory inv, Object data) {
         if (type.isInstance(data)) {
             return mekanismConstructor.create(id, inv, type.cast(data));
         }

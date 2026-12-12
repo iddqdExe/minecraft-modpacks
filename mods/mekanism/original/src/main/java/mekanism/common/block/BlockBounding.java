@@ -51,7 +51,7 @@ import mekanism.port.neo.common.util.BlockRelocability;
 import org.jspecify.annotations.Nullable;
 
 //TODO: Extend MekanismBlock. Not done yet as checking is needed to ensure how drops happen still happens correctly and things in the super class don't mess this up
-public class BlockBounding extends Block implements IHasTileEntity<TileEntityBoundingBlock>, IStateFluidLoggable {
+public class BlockBounding extends Block implements IHasTileEntity<TileEntityBoundingBlock>, IStateFluidLoggable, BlockRelocability.Provider {
 
     @Nullable
     public static BlockPos getMainBlockPos(BlockGetter world, BlockPos thisPos) {
@@ -96,7 +96,7 @@ public class BlockBounding extends Block implements IHasTileEntity<TileEntityBou
             return BlockRelocability.Yes.INSTANCE;
         }
         BlockState mainState = level.getBlockState(mainPos);
-        BlockRelocability relocability = mainState.getRelocability(level, mainPos);
+        BlockRelocability relocability = BlockRelocability.get(level, mainPos, mainState);
         if (relocability instanceof BlockRelocability.Multiblock(Set<BlockPos> requiredPositions) && !requiredPositions.contains(pos)) {
             //If the main position is a relocatable multiblock, but doesn't contain our position. It isn't valid, so return that we can't be relocated
             return BlockRelocability.No.INSTANCE;
@@ -150,32 +150,15 @@ public class BlockBounding extends Block implements IHasTileEntity<TileEntityBou
 
     /// {@inheritDoc}
     ///
-    /// Delegate to main [Block#getCloneItemStack(LevelReader, BlockPos, BlockState, boolean, Player)].
+    /// Delegate to main [Block#getCloneItemStack(LevelReader, BlockPos, BlockState, boolean)].
     @Override
-    public ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state, boolean includeData, Player player) {
+    public ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state, boolean includeData) {
         BlockPos mainPos = getMainBlockPos(world, pos);
         if (mainPos == null) {
             return ItemStack.EMPTY;
         }
         BlockState mainState = world.getBlockState(mainPos);
-        return mainState.getCloneItemStack(mainPos, world, includeData, player);
-    }
-
-    @Override
-    public boolean onDestroyedByPlayer(BlockState state, Level world, BlockPos pos, Player player, ItemStack toolStack, boolean willHarvest,
-          FluidState fluidState) {
-        if (willHarvest) {
-            return true;
-        }
-        BlockPos mainPos = getMainBlockPos(world, pos);
-        if (mainPos != null) {
-            BlockState mainState = world.getBlockState(mainPos);
-            if (!mainState.isAir()) {
-                //Set the main block to air, which will invalidate the rest of the bounding blocks
-                mainState.onDestroyedByPlayer(world, mainPos, player, toolStack, false, mainState.getFluidState());
-            }
-        }
-        return super.onDestroyedByPlayer(state, world, pos, player, toolStack, false, fluidState);
+        return mainState.getCloneItemStack(world, mainPos, includeData);
     }
 
     @Override
@@ -189,6 +172,9 @@ public class BlockBounding extends Block implements IHasTileEntity<TileEntityBou
                 // Note: We don't call super as we don't want to spawn block break particles twice, and it only really makes sense to be firing the
                 // game event for the main block position
                 mainState.getBlock().playerWillDestroy(level, mainPos, mainState, player);
+                if (!level.isClientSide() && (player.hasInfiniteMaterials() || !player.hasCorrectToolForDrops(state))) {
+                    level.removeBlock(mainPos, false);
+                }
                 return state;
             }
         }
@@ -222,10 +208,11 @@ public class BlockBounding extends Block implements IHasTileEntity<TileEntityBou
 
     @Override
     public void playerDestroy(ServerLevel world, ServerPlayer player, BlockPos pos, BlockState state, @Nullable BlockEntity te, ItemStack stack) {
-        BlockPos mainPos = getMainBlockPos(world, pos);
+        BlockPos mainPos = te instanceof TileEntityBoundingBlock bounding ? bounding.getMainPos() : getMainBlockPos(world, pos);
         if (mainPos != null) {
             BlockState mainState = world.getBlockState(mainPos);
             mainState.getBlock().playerDestroy(world, player, mainPos, mainState, WorldUtils.getTileEntity(world, mainPos), stack);
+            world.removeBlock(mainPos, false);
         } else {
             super.playerDestroy(world, player, pos, state, te, stack);
         }
@@ -277,15 +264,6 @@ public class BlockBounding extends Block implements IHasTileEntity<TileEntityBou
             return super.getDestroyProgress(state, player, world, pos);
         }
         return world.getBlockState(mainPos).getDestroyProgress(player, world, mainPos);
-    }
-
-    @Override
-    public float getExplosionResistance(BlockState state, BlockGetter world, BlockPos pos, Explosion explosion) {
-        BlockPos mainPos = getMainBlockPos(world, pos);
-        if (mainPos == null) {
-            return super.getExplosionResistance(state, world, pos, explosion);
-        }
-        return world.getBlockState(mainPos).getExplosionResistance(world, mainPos, explosion);
     }
 
     @Override

@@ -297,7 +297,7 @@ public class CommonPlayerTickHandler {
                         player.playStepSound(posOn, stateOn);
                     } else {
                         //Fallback to default implementation
-                        SoundType soundtype = stateOn.getSoundType(entity.level(), posOn, entity);
+                        SoundType soundtype = stateOn.getSoundType();
                         entity.playSound(soundtype.getStepSound(), soundtype.getVolume() * 0.15F, soundtype.getPitch());
                     }
                 } else {

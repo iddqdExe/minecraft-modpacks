@@ -85,14 +85,14 @@ public class MekanismDataMapTypes implements IMekanismDataMapTypes {
     public <TYPE, DATA> DATA getData(@Nullable RegistryAccess registryAccess, ResourceKey<? extends Registry<? extends TYPE>> registryName, Holder<TYPE> holder, DataMapType<TYPE, DATA> type) {
         if (holder.kind() == Holder.Kind.REFERENCE) {
             //Reference holders can query data map values
-            return holder.getData(type);
+            return type.get(holder);
         } else if (registryAccess == null) {
             return null;
         }
         Optional<Registry<TYPE>> registry = registryAccess.lookup(registryName);
         //noinspection OptionalIsPresent - Capturing lambda
         if (registry.isPresent()) {
-            return registry.get().wrapAsHolder(holder.value()).getData(type);
+            return type.get(registry.get().wrapAsHolder(holder.value()));
         }
         return null;
     }

@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
 import java.util.Optional;
 import java.util.function.Function;
 import mekanism.api.recipes.ChemicalChemicalToChemicalRecipe;
@@ -89,7 +88,6 @@ import mekanism.api.recipes.vanilla_input.SingleChemicalRecipeInput;
 import mekanism.api.recipes.vanilla_input.SingleFluidChemicalRecipeInput;
 import mekanism.api.recipes.vanilla_input.SingleFluidRecipeInput;
 import mekanism.api.recipes.vanilla_input.SingleItemChemicalRecipeInput;
-import mekanism.client.MekanismClient;
 import mekanism.common.Mekanism;
 import mekanism.common.recipe.lookup.cache.IInputRecipeCache;
 import mekanism.common.recipe.lookup.cache.InputRecipeCache.DoubleItem;
@@ -113,18 +111,16 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.inventory.RecipeBookType;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeManager;
-import net.minecraft.world.item.crafting.RecipeMap;
+import net.fabricmc.fabric.api.recipe.v1.sync.SynchronizedRecipes;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
-import mekanism.port.fml.loading.FMLEnvironment;
 import mekanism.port.neo.registries.DeferredRegister;
 import mekanism.port.neo.server.ServerLifecycleHooks;
 import org.jspecify.annotations.Nullable;
@@ -270,8 +266,9 @@ public class MekanismRecipeType<VANILLA_INPUT extends RecipeInput, BOOK_CATEGORY
         this.registryName = name;
         this.inputCache = inputCacheCreator.apply(this);
         this.bookCategories = bookCategories;
-        String bookName = name.getNamespace() + "_" + name.getPath();
-        this.recipeBookType = RecipeBookType.valueOf(bookName.toUpperCase(Locale.ROOT));
+        // Fabric не расширяет enum RecipeBookType. Категории остаются своими,
+        // для состояния кнопок книги временно используется раздел печи.
+        this.recipeBookType = RecipeBookType.FURNACE;
     }
 
     @Override
@@ -301,8 +298,8 @@ public class MekanismRecipeType<VANILLA_INPUT extends RecipeInput, BOOK_CATEGORY
 
     @Override
     public List<RecipeHolder<RECIPE>> getRecipes(@Nullable Level world) {
-        RecipeMap recipeMap = getRecipeMap(world);
-        if (recipeMap == RecipeMap.EMPTY) {
+        SynchronizedRecipes recipeMap = getRecipeMap(world);
+        if (recipeMap == null) {
             //If we failed, then return no recipes
             return Collections.emptyList();
         }
@@ -320,7 +317,7 @@ public class MekanismRecipeType<VANILLA_INPUT extends RecipeInput, BOOK_CATEGORY
     }
 
     @Override
-    public List<RecipeHolder<RECIPE>> getRecipes(RecipeMap recipeMap) {
+    public List<RecipeHolder<RECIPE>> getRecipes(SynchronizedRecipes recipeMap) {
         if (cachedRecipes.isEmpty()) {
             //Note: This is a fresh immutable list that gets returned
             Collection<RecipeHolder<RECIPE>> recipes = getRecipesUncached(recipeMap);
@@ -337,12 +334,12 @@ public class MekanismRecipeType<VANILLA_INPUT extends RecipeInput, BOOK_CATEGORY
     /// Get a list of recipes directly from the manager and adds any extra synthetic recipes to the known recipes
     ///
     /// @param recipeMap The recipes map
-    protected Collection<RecipeHolder<RECIPE>> getRecipesUncached(RecipeMap recipeMap) {
-        Collection<RecipeHolder<RECIPE>> recipes = recipeMap.byType(this);
+    protected Collection<RecipeHolder<RECIPE>> getRecipesUncached(SynchronizedRecipes recipeMap) {
+        Collection<RecipeHolder<RECIPE>> recipes = recipeMap.getAllOfType(this);
         if (this == SMELTING.get()) {
             //Ensure the recipes can be modified
             recipes = new ArrayList<>(recipes);
-            for (RecipeHolder<SmeltingRecipe> recipeHolder : recipeMap.byType(RecipeType.SMELTING)) {
+            for (RecipeHolder<SmeltingRecipe> recipeHolder : recipeMap.getAllOfType(RecipeType.SMELTING)) {
                 SmeltingRecipe smeltingRecipe = recipeHolder.value();
                 if (smeltingRecipe.input().isEmpty()) {
                     continue;
@@ -365,7 +362,7 @@ public class MekanismRecipeType<VANILLA_INPUT extends RecipeInput, BOOK_CATEGORY
 
     private boolean checkMyIncompleteRecipes(RecipeManager recipeManager) {
         boolean incomplete = false;
-        for (RecipeHolder<RECIPE> holder : getRecipesUncached(recipeManager.recipeMap())) {
+        for (RecipeHolder<RECIPE> holder : getRecipesUncached(recipeManager.getSynchronizedRecipes())) {
             if (holder.value().placementInfo().isImpossibleToPlace()) {
                 Mekanism.logger.error("Incomplete recipe detected: {}", holder.id());
                 incomplete = true;
@@ -375,41 +372,24 @@ public class MekanismRecipeType<VANILLA_INPUT extends RecipeInput, BOOK_CATEGORY
         return incomplete;
     }
 
-    private static RecipeMap getRecipeMap(@Nullable Level level) {
-        if (level instanceof ServerLevel serverLevel) {
-            return serverLevel.recipeAccess().recipeMap();
-        } else if (level != null) {
-            if (level.isClientSide()) {
-                return MekanismClient.clientRecipes();
-            }
+    private static @Nullable SynchronizedRecipes getRecipeMap(@Nullable Level level) {
+        // На сервере Fabric отдаёт все рецепты, на клиенте — синхронизированные.
+        if (level != null) {
+            return level.recipeAccess().getSynchronizedRecipes();
         }
-        //No level, try to look it up
-        else if (FMLEnvironment.getDist().isClient()) {
-            return MekanismClient.clientRecipes();
-        } else {
-            MinecraftServer currentServer = ServerLifecycleHooks.getCurrentServer();
-            if (currentServer != null) {
-                return currentServer.getRecipeManager().recipeMap();
-            }
-        }
-        return RecipeMap.EMPTY;
+        MinecraftServer currentServer = ServerLifecycleHooks.getCurrentServer();
+        return currentServer == null ? null : currentServer.getRecipeManager().getSynchronizedRecipes();
     }
 
     /// Helper for getting a recipe from a world's recipe manager.
     public static <I extends RecipeInput, RECIPE_TYPE extends Recipe<I>> Optional<RecipeHolder<RECIPE_TYPE>> getRecipeFor(RecipeType<RECIPE_TYPE> recipeType, I input,
           Level level) {
-        //Only allow looking up complete recipes or special recipes as we only use this method for vanilla recipe types
-        // and special recipes return that they are not complete
-        return getRecipeMap(level).getRecipesFor(recipeType, input, level).findFirst()
-              /*.filter(recipe -> recipe.value().isSpecial() || !recipe.value().isIncomplete())*/;
+        return level.recipeAccess().getSynchronizedRecipes().getFirstMatch(recipeType, input, level);
     }
 
     /// Helper for getting a recipe from a world's recipe manager.
     @Nullable
     public static RecipeHolder<?> byKey(Level level, ResourceKey<Recipe<?>> id) {
-        //Only allow looking up complete recipes or special recipes as we only use this method for vanilla recipe types
-        // and special recipes return that they are not complete
-        return getRecipeMap(level).byKey(id)
-              /*.filter(recipe -> recipe.value().isSpecial() || !recipe.value().isIncomplete())*/;
+        return level.recipeAccess().getSynchronizedRecipes().get(id);
     }
 }

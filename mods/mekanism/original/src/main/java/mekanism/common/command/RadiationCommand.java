@@ -94,7 +94,7 @@ public class RadiationCommand {
                     .executes(ctx -> {
                         CommandSourceStack source = ctx.getSource();
                         double magnitude = DoubleArgumentType.getDouble(ctx, "magnitude");
-                        IRadiationEntity cap = source.getPlayerOrException().getCapability(Capabilities.RADIATION_ENTITY);
+                        IRadiationEntity cap = Capabilities.RADIATION_ENTITY.getCapability(source.getPlayerOrException(), null);
                         if (cap != null) {
                             cap.radiate(magnitude);
                             source.sendSuccess(() -> MekanismLang.COMMAND_RADIATION_ADD_ENTITY.translateColored(EnumColor.GRAY, RadiationScale.getSeverityColor(magnitude),
@@ -111,7 +111,7 @@ public class RadiationCommand {
                               CommandResponseTracker<LivingEntity> tracker = CommandResponseTracker.create();
                               for (Entity entity : EntityArgument.getEntities(ctx, "targets")) {
                                   if (entity instanceof LivingEntity living) {
-                                      IRadiationEntity cap = living.getCapability(Capabilities.RADIATION_ENTITY);
+                                      IRadiationEntity cap = Capabilities.RADIATION_ENTITY.getCapability(living, null);
                                       if (cap != null) {
                                           cap.radiate(magnitude);
                                           tracker.track(living);
@@ -151,7 +151,7 @@ public class RadiationCommand {
               .requires(MekanismPermissions.COMMAND_RADIATION_HEAL)
               .executes(ctx -> {
                   CommandSourceStack source = ctx.getSource();
-                  IRadiationEntity cap = source.getPlayerOrException().getCapability(Capabilities.RADIATION_ENTITY);
+                  IRadiationEntity cap = Capabilities.RADIATION_ENTITY.getCapability(source.getPlayerOrException(), null);
                   if (cap != null) {
                       cap.set(IRadiationManager.INSTANCE.baselineRadiation());
                       source.sendSuccess(() -> MekanismLang.COMMAND_RADIATION_CLEAR.translateColored(EnumColor.GRAY), true);
@@ -163,7 +163,7 @@ public class RadiationCommand {
                         CommandResponseTracker<LivingEntity> tracker = CommandResponseTracker.create();
                         for (Entity entity : EntityArgument.getEntities(ctx, "targets")) {
                             if (entity instanceof LivingEntity living) {
-                                IRadiationEntity cap = living.getCapability(Capabilities.RADIATION_ENTITY);
+                                IRadiationEntity cap = Capabilities.RADIATION_ENTITY.getCapability(living, null);
                                 if (cap != null) {
                                     cap.set(IRadiationManager.INSTANCE.baselineRadiation());
                                     tracker.track(living);
@@ -182,7 +182,7 @@ public class RadiationCommand {
                     .executes(ctx -> {
                         CommandSourceStack source = ctx.getSource();
                         double magnitude = DoubleArgumentType.getDouble(ctx, "magnitude");
-                        IRadiationEntity cap = source.getPlayerOrException().getCapability(Capabilities.RADIATION_ENTITY);
+                        IRadiationEntity cap = Capabilities.RADIATION_ENTITY.getCapability(source.getPlayerOrException(), null);
                         if (cap != null) {
                             double radiation = cap.getRadiation();
                             double newValue = Math.max(IRadiationManager.INSTANCE.baselineRadiation(), radiation - magnitude);
@@ -203,7 +203,7 @@ public class RadiationCommand {
                               CommandResponseTracker<LivingEntity> tracker = CommandResponseTracker.create();
                               for (Entity entity : EntityArgument.getEntities(ctx, "targets")) {
                                   if (entity instanceof LivingEntity living) {
-                                      IRadiationEntity cap = living.getCapability(Capabilities.RADIATION_ENTITY);
+                                      IRadiationEntity cap = Capabilities.RADIATION_ENTITY.getCapability(living, null);
                                       if (cap != null) {
                                           double radiation = cap.getRadiation();
                                           double newValue = Math.max(IRadiationManager.INSTANCE.baselineRadiation(), radiation - magnitude);

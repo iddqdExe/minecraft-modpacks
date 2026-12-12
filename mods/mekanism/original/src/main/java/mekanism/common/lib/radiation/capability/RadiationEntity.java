@@ -26,7 +26,7 @@ public class RadiationEntity implements IRadiationEntity {
 
     @Override
     public double getRadiation() {
-        return entity.getData(MekanismAttachmentTypes.RADIATION);
+        return MekanismAttachmentTypes.RADIATION.get().getData(entity);
     }
 
     @Override
@@ -80,8 +80,7 @@ public class RadiationEntity implements IRadiationEntity {
 
     @Override
     public void set(double magnitude) {
-        entity.setData(MekanismAttachmentTypes.RADIATION, Math.max(IRadiationManager.INSTANCE.baselineRadiation(), magnitude));
-        entity.syncData(MekanismAttachmentTypes.RADIATION);
+        MekanismAttachmentTypes.RADIATION.get().setData(entity, Math.max(IRadiationManager.INSTANCE.baselineRadiation(), magnitude));
     }
 
     @Override

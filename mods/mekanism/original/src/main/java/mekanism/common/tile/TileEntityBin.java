@@ -174,27 +174,27 @@ public class TileEntityBin extends TileEntityMekanism implements IConfigurable {
     @Override
     public void writeReducedUpdatedTag(ValueOutput output) {
         super.writeReducedUpdatedTag(output);
-        output.putChild(SerializationConstants.ITEM, binSlot);
+        binSlot.serialize(output.child(SerializationConstants.ITEM));
     }
 
     @Override
     public void handleUpdateTag(ValueInput input) {
         super.handleUpdateTag(input);
-        input.readChild(SerializationConstants.ITEM, binSlot);
+        input.child(SerializationConstants.ITEM).ifPresent(binSlot::deserialize);
     }
 
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         //Note: In theory doing this before super doesn't matter, but we want to make sure that the lock is set before
         // setting the data on the item just for good measure
-        builder.set(MekanismDataComponents.LOCK, LockData.create(binSlot.getLockType()));
+        builder.set(MekanismDataComponents.LOCK.get(), LockData.create(binSlot.getLockType()));
         super.collectImplicitComponents(builder);
     }
 
     @Override
     protected void applyImplicitComponents(DataComponentGetter input) {
         //Apply the lock before processing the stored data
-        binSlot.setLockType(input.getOrDefault(MekanismDataComponents.LOCK, LockData.EMPTY).lock(), null);
+        binSlot.setLockType(input.getOrDefault(MekanismDataComponents.LOCK.get(), LockData.EMPTY).lock(), null);
         super.applyImplicitComponents(input);
     }
 

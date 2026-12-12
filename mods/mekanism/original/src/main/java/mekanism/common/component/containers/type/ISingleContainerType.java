@@ -16,7 +16,7 @@ public interface ISingleContainerType<CONTAINER extends ValueIOSerializable, ATT
 
     @Override
     default void copyToTile(TileEntityMekanism tile, DataComponentGetter componentGetter) {
-        ATTACHED attachedData = componentGetter.get(getComponentType());
+        ATTACHED attachedData = componentGetter.get(getComponentType().get());
         if (attachedData != null) {
             CONTAINER container = getContainer(tile);
             if (container != null) {
@@ -26,7 +26,7 @@ public interface ISingleContainerType<CONTAINER extends ValueIOSerializable, ATT
     }
 
     default void copyToContainer(CONTAINER container, DataComponentGetter componentGetter) {
-        ATTACHED attachedData = componentGetter.get(getComponentType());
+        ATTACHED attachedData = componentGetter.get(getComponentType().get());
         if (attachedData != null) {
             copyToContainer(container, attachedData);
         }
@@ -40,7 +40,7 @@ public interface ISingleContainerType<CONTAINER extends ValueIOSerializable, ATT
         if (container != null) {
             ATTACHED attachedData = copyFromTile(tile, container);
             if (attachedData != null) {
-                builder.set(getComponentType(), attachedData);
+                builder.set(getComponentType().get(), attachedData);
             }
         }
     }
@@ -56,7 +56,7 @@ public interface ISingleContainerType<CONTAINER extends ValueIOSerializable, ATT
     default void attachCopyToStack(CONTAINER container, ItemStack stack) {
         ATTACHED attached = attachedCopyOf(container);
         if (attached != null) {
-            stack.set(getComponentType(), attached);
+            stack.set(getComponentType().get(), attached);
         }
     }
 

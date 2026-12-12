@@ -383,12 +383,9 @@ public class MekanismDataComponents {
             //TODO - 26.3: Re-evaluate this and how we bypass the capabilities for it
             boolean override = false;
             if (MekanismConfig.general.allowProtection.get()) {
-                UUID owner = stack.get(OWNER);
+                UUID owner = stack.get(OWNER.get());
                 if (owner != null) {
-                    Level level = context.level();
-                    if (level == null && player != null) {
-                        level = player.level();
-                    }
+                    Level level = player == null ? null : player.level();
                     //If we can't determine if the tooltip is being gotten on the client side, just assume it is
                     SecurityData data = SecurityUtils.get().getData(owner, level == null || level.isClientSide());
                     if (data.override() && ISecurityUtils.INSTANCE.moreRestrictive(security, data.mode())) {
@@ -489,7 +486,8 @@ public class MekanismDataComponents {
         event.registerComponentAppenderAfter(INDUCTION_CELL_TIER, INDUCTION_PROVIDER_TIER.get(), ItemTooltipUtils.createComponentAppender(INDUCTION_CELL_TIER));
         event.registerComponentAppenderAfter(ATTACHED_ENERGY, INDUCTION_CELL_TIER.get(), ItemTooltipUtils.createSimpleAppender(ATTACHED_ENERGY, (stack, energy, _, _, _, flag, builder) -> {
             EnergyHandler energyHandler = ContainerType.ENERGY.getCapOrUnexposed(ItemAccessUtils.sideEffectFreeAccess(stack, 1));
-            EnergyDisplay display = energyHandler == null ? EnergyDisplay.of(energy, flag.hasShiftDown()) : EnergyDisplay.of(energyHandler, flag.hasShiftDown());
+            boolean shift = mekanism.port.TooltipInput.shiftDown();
+            EnergyDisplay display = energyHandler == null ? EnergyDisplay.of(energy, shift) : EnergyDisplay.of(energyHandler, shift);
             builder.accept(MekanismLang.STORED_ENERGY.translateColored(EnumColor.BRIGHT_GREEN, EnumColor.GRAY, display));
         }));
         event.registerComponentAppenderAfter(ENERGY_CUBE_TIER, ATTACHED_ENERGY.get(), ItemTooltipUtils.createComponentAppender(ENERGY_CUBE_TIER));
@@ -516,7 +514,7 @@ public class MekanismDataComponents {
                 boolean isGaugeDropper = stack.is(MekanismItems.GAUGE_DROPPER);
                 if (isGaugeDropper && !chemicals.hasNonEmptyContents()) {
                     //builder.accept(MekanismLang.EMPTY.translateColored(EnumColor.DARK_RED));
-                    AttachedResources<FluidResource> fluids = stack.get(ATTACHED_FLUIDS);
+                    AttachedResources<FluidResource> fluids = stack.get(ATTACHED_FLUIDS.get());
                     if (fluids != null && !fluids.hasNonEmptyContents()) {
                         //If there is no chemical nor fluid, render that the gauge dropper is empty
                         builder.accept(MekanismLang.EMPTY.translateColored(EnumColor.DARK_RED));
@@ -524,8 +522,8 @@ public class MekanismDataComponents {
                     //If the chemicals are empty, but the fluids aren't, let the fluid component handle rendering what is stored
                 } else {
                     //TODO: Improve the check for here and in attached fluids for merged tanks?
-                    ContainerType.CHEMICAL.addStoredResource(chemicals, builder, MekanismLang.NO_CHEMICAL, EnumColor.ORANGE, stack.get(CHEMICAL_TANK_TIER),
-                          isGaugeDropper ? MekanismLang.CHEMICAL : null, !isGaugeDropper && stack.has(ATTACHED_FLUIDS), MekanismLang.STORED_CHEMICALS);
+                    ContainerType.CHEMICAL.addStoredResource(chemicals, builder, MekanismLang.NO_CHEMICAL, EnumColor.ORANGE, stack.get(CHEMICAL_TANK_TIER.get()),
+                          isGaugeDropper ? MekanismLang.CHEMICAL : null, !isGaugeDropper && stack.has(ATTACHED_FLUIDS.get()), MekanismLang.STORED_CHEMICALS);
                 }
             }
         }));
@@ -540,8 +538,8 @@ public class MekanismDataComponents {
                 if (isGaugeDropper && !fluids.hasNonEmptyContents()) {
                     //Let the chemical rendering handle displaying the empty gauge dropper tooltip if there is no fluid
                 } else {
-                    ContainerType.FLUID.addStoredResource(fluids, builder, MekanismLang.NO_FLUID_TOOLTIP, EnumColor.PINK, stack.get(FLUID_TANK_TIER),
-                          isGaugeDropper ? MekanismLang.LIQUID : null, !isGaugeDropper && stack.has(ATTACHED_CHEMICALS), MekanismLang.STORED_FLUID);
+                    ContainerType.FLUID.addStoredResource(fluids, builder, MekanismLang.NO_FLUID_TOOLTIP, EnumColor.PINK, stack.get(FLUID_TANK_TIER.get()),
+                          isGaugeDropper ? MekanismLang.LIQUID : null, !isGaugeDropper && stack.has(ATTACHED_CHEMICALS.get()), MekanismLang.STORED_FLUID);
                 }
             }
         }));
@@ -549,7 +547,7 @@ public class MekanismDataComponents {
 
         event.registerComponentAppenderAfter(LOCK, FLUID_TANK_TIER.get(), ItemTooltipUtils.createComponentAppender(LOCK));
         event.registerComponentAppenderAfter(ATTACHED_ITEMS, LOCK.get(), ItemTooltipUtils.createSimpleAppender(ATTACHED_ITEMS, (stack, items, _, _, _, _, builder) -> {
-            BinTier binTier = stack.get(BIN_TIER);
+            BinTier binTier = stack.get(BIN_TIER.get());
             if (binTier == null) {
                 builder.accept(MekanismLang.HAS_INVENTORY.translateColored(EnumColor.AQUA, EnumColor.GRAY, YesNo.of(items.hasNonEmptyContents(), true)));
             } else {

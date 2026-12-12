@@ -79,7 +79,7 @@ public final class InventoryUtils {
             } else if (ContainerType.ITEM.supports(itemType)) {
                 dropItemContents(level, blockPos, ContainerType.ITEM.getAttachedContents(itemType), scalar, dropper);
             }
-            UpgradeAware upgradeAware = itemType.get(MekanismDataComponents.UPGRADES);
+            UpgradeAware upgradeAware = itemType.get(MekanismDataComponents.UPGRADES.get());
             if (upgradeAware != null) {
                 dropItemContents(level, blockPos, List.of(upgradeAware.inputSlot(), upgradeAware.outputSlot()), scalar, dropper, LargeResourceStack::resource, LargeResourceStack::amount);
                 dropItemContents(level, blockPos, upgradeAware.upgrades().object2IntEntrySet(), scalar, dropper, entry -> IUpgradeHelper.INSTANCE.asResource(entry.getKey()),

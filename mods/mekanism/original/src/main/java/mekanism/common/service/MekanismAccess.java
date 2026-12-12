@@ -2,7 +2,6 @@ package mekanism.common.service;
 
 import mekanism.api.IMekanismAccess;
 import mekanism.api.MekanismAPI;
-import mekanism.api.integration.emi.IMekanismEmiHelper;
 import mekanism.api.integration.jei.IMekanismJEIHelper;
 import mekanism.api.recipes.ingredients.creator.IChemicalIngredientCreator;
 import mekanism.api.recipes.ingredients.creator.IChemicalStackIngredientCreator;
@@ -19,8 +18,6 @@ import org.jspecify.annotations.Nullable;
 public class MekanismAccess implements IMekanismAccess {
 
     @Nullable
-    private IMekanismEmiHelper emiHelper;
-    @Nullable
     private IMekanismJEIHelper jeiHelper;
 
     @Override
@@ -34,19 +31,6 @@ public class MekanismAccess implements IMekanismAccess {
             }
         }
         return jeiHelper;
-    }
-
-    @Override
-    public IMekanismEmiHelper emiHelper() {
-        Mekanism.hooks.emi.assertLoaded();
-        if (emiHelper == null) {
-            //Lazily get the service, and don't throw if we fail as we want to be able to provide a better error message
-            emiHelper = MekanismAPI.getOptionalService(IMekanismEmiHelper.class);
-            if (emiHelper == null) {
-                throw new UnsupportedOperationException("EMI Integration has not been updated");
-            }
-        }
-        return emiHelper;
     }
 
     @Override

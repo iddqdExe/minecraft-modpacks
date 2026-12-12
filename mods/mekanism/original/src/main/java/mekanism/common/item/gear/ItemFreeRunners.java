@@ -1,5 +1,7 @@
 package mekanism.common.item.gear;
 
+import mekanism.port.neo.common.ItemHooks;
+
 import java.util.List;
 import java.util.function.Consumer;
 import mekanism.api.text.EnumColor;
@@ -41,14 +43,14 @@ import mekanism.port.neo.transfer.access.ItemAccess;
 import mekanism.port.neo.transfer.energy.EnergyHandler;
 import mekanism.port.neo.transfer.transaction.TransactionContext;
 
-public class ItemFreeRunners extends ItemSpecialArmor implements IItemHUDProvider, ICustomCreativeTabContents, IAttachmentBasedModeItem<FreeRunnerMode>,
+public class ItemFreeRunners extends ItemSpecialArmor implements ItemHooks.Snow, IItemHUDProvider, ICustomCreativeTabContents, IAttachmentBasedModeItem<FreeRunnerMode>,
       IHasConditionalAttributes, IFreeRunnerItem {
 
     private static final AttributeModifier MOVEMENT_EFFICIENCY = new AttributeModifier(Mekanism.rl("free_runners"), 1, Operation.ADD_VALUE);
 
     public ItemFreeRunners(Item.Properties properties, ResourceKey<EquipmentAsset> markerAsset) {
         super(properties.stacksTo(1).rarity(Rarity.RARE)
-              .component(MekanismDataComponents.FREE_RUNNER_MODE, FreeRunnerMode.NORMAL)
+              .component(MekanismDataComponents.FREE_RUNNER_MODE.get(), FreeRunnerMode.NORMAL)
               .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.FEET).setAsset(markerAsset).build())
         );
     }

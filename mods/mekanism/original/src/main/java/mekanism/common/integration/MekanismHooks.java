@@ -100,7 +100,7 @@ public final class MekanismHooks {
 
     @Nullable
     public ResourceHandler<ItemResource> getCuriosInventory(LivingEntity entity) {
-        return entity.getCapability(curiosItemHandler);
+        return curiosItemHandler.getCapability(entity, null);
     }
 
     public void hookCommonSetup() {

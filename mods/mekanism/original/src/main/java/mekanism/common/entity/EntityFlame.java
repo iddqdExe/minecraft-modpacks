@@ -13,7 +13,6 @@ import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -29,8 +28,6 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
@@ -50,14 +47,12 @@ import net.minecraft.world.phys.Vec3;
 import mekanism.port.neo.common.CommonHooks;
 import mekanism.port.neo.common.ItemAbilities;
 import mekanism.port.neo.common.ItemAbility;
-import mekanism.port.neo.common.util.BlockSnapshot;
-import mekanism.port.neo.entity.IEntityWithComplexSpawn;
 import mekanism.port.neo.event.EventHooks;
 import org.jetbrains.annotations.ApiStatus.Internal;
 import org.jetbrains.annotations.VisibleForTesting;
 import org.jspecify.annotations.Nullable;
 
-public class EntityFlame extends Projectile implements IEntityWithComplexSpawn {
+public class EntityFlame extends Projectile {
 
     public static final int LIFESPAN = 4 * SharedConstants.TICKS_PER_SECOND;
     private static final int DAMAGE = 10;
@@ -87,7 +82,7 @@ public class EntityFlame extends Projectile implements IEntityWithComplexSpawn {
         Vec3 mergedVec = ownerPos.add(flameVec);
         flame.setPos(mergedVec);
         flame.setOwner(owner);
-        flame.setData(MekanismAttachmentTypes.FLAMETHROWER_MODE, mode);
+        MekanismAttachmentTypes.FLAMETHROWER_MODE.get().setData(flame, mode);
         flame.shootFromRotation(owner, owner.getXRot(), owner.getYRot(), 0, 0.5F, 1);
         //Attempt to ray trace the area between the owner and where the flame would actually start
         // if it hits a block instead just have the flame hit the block directly to avoid being able
@@ -142,7 +137,7 @@ public class EntityFlame extends Projectile implements IEntityWithComplexSpawn {
             }
         }
         if (!entity.fireImmune()) {
-            if (entity instanceof ItemEntity item && getData(MekanismAttachmentTypes.FLAMETHROWER_MODE) == FlamethrowerMode.HEAT) {
+            if (entity instanceof ItemEntity item && MekanismAttachmentTypes.FLAMETHROWER_MODE.get().getData(this) == FlamethrowerMode.HEAT) {
                 if (entity.tickCount > 5 * SharedConstants.TICKS_PER_SECOND && !smeltItem(item)) {
                     burn(entity);
                 }
@@ -161,7 +156,7 @@ public class EntityFlame extends Projectile implements IEntityWithComplexSpawn {
         BlockState hitState = level().getBlockState(hitPos);
         boolean hitFluid = !hitState.getFluidState().isEmpty();
         if (MekanismConfig.general.aestheticWorldDamage.get() && !hitFluid) {
-            FlamethrowerMode mode = getData(MekanismAttachmentTypes.FLAMETHROWER_MODE);
+            FlamethrowerMode mode = MekanismAttachmentTypes.FLAMETHROWER_MODE.get().getData(this);
             if (mode == FlamethrowerMode.HEAT) {
                 Entity owner = getOwner();
                 if (owner instanceof Player player) {
@@ -170,18 +165,12 @@ public class EntityFlame extends Projectile implements IEntityWithComplexSpawn {
             } else if (mode == FlamethrowerMode.INFERNO && !level().isClientSide()) {
                 Entity owner = getOwner();
                 BlockPos sidePos = hitPos.relative(hitSide);
-                UseOnContext igniterContext = new UseOnContext(level(), owner instanceof Player player ? player : null,
-                      InteractionHand.MAIN_HAND, new ItemStack(Items.FIRE_CHARGE), blockRayTrace);
-                if (!tryModify(owner, hitPos, hitSide, hitState, igniterContext, ItemAbilities.FIRESTARTER_LIGHT)) {
+                if (!tryModify(owner, hitPos, hitSide, hitState, ItemAbilities.FIRESTARTER_LIGHT)) {
                     if (BaseFireBlock.canBePlacedAt(level(), sidePos, hitSide)) {
                         tryPlace(owner, sidePos, hitSide, BaseFireBlock.getState(level(), sidePos));
-                    } else if (hitState.isFlammable(level(), hitPos, hitSide)) {
-                        //TODO: Is there some event we should/can be firing here?
-                        //TODO - 26.3: Should we pass the flamethrower as the igniting stack?
-                        hitState.onCaughtFire(level(), hitPos, hitSide, owner instanceof LivingEntity livingEntity ? livingEntity : null, ItemStack.EMPTY);
-                        if (hitState.getBlock() instanceof TntBlock) {
-                            level().removeBlock(hitPos, false);
-                        }
+                    } else if (hitState.getBlock() instanceof TntBlock && (owner == null || level().mayInteract(owner, hitPos))
+                          && TntBlock.prime(level(), hitPos, owner instanceof LivingEntity livingEntity ? livingEntity : null, ItemStack.EMPTY)) {
+                        level().removeBlock(hitPos, false);
                     }
                 }
             }
@@ -193,31 +182,14 @@ public class EntityFlame extends Projectile implements IEntityWithComplexSpawn {
         discard();
     }
 
-    private boolean tryModify(@Nullable Entity shooter, BlockPos pos, Direction hitSide, BlockState state, UseOnContext context, ItemAbility ability) {
-        BlockSnapshot blockSnapshot = BlockSnapshot.create(level().dimension(), level(), pos);
-        BlockState modifiedState = state.getToolModifiedState(context, ability, false);
-        if (modifiedState != null) {
-            level().setBlockAndUpdate(pos, modifiedState);
-        }
-        if (modifiedState == null || EventHooks.onBlockPlace(shooter, blockSnapshot, hitSide)) {
-            level().restoringBlockSnapshots = true;
-            blockSnapshot.restore(blockSnapshot.getFlags() | Block.UPDATE_CLIENTS);
-            level().restoringBlockSnapshots = false;
-            return false;
-        }
-        return true;
+    private boolean tryModify(@Nullable Entity shooter, BlockPos pos, Direction hitSide, BlockState state, ItemAbility ability) {
+        BlockState modifiedState = CommonHooks.getToolModifiedState(state, ability);
+        return modifiedState != null && tryPlace(shooter, pos, hitSide, modifiedState);
     }
 
     private boolean tryPlace(@Nullable Entity shooter, BlockPos pos, Direction hitSide, BlockState newState) {
-        BlockSnapshot blockSnapshot = BlockSnapshot.create(level().dimension(), level(), pos);
-        level().setBlockAndUpdate(pos, newState);
-        if (EventHooks.onBlockPlace(shooter, blockSnapshot, hitSide)) {
-            level().restoringBlockSnapshots = true;
-            blockSnapshot.restore(blockSnapshot.getFlags() | Block.UPDATE_CLIENTS);
-            level().restoringBlockSnapshots = false;
-            return false;
-        }
-        return true;
+        // Fabric: проверяем до изменения мира, чтобы отмена не затрагивала соседей и содержимое блока.
+        return !EventHooks.onBlockPlace(level(), shooter, pos, hitSide, newState) && level().setBlockAndUpdate(pos, newState);
     }
 
     private boolean smeltItem(ItemEntity item) {
@@ -307,13 +279,4 @@ public class EntityFlame extends Projectile implements IEntityWithComplexSpawn {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
     }
 
-    @Override
-    public void writeSpawnData(RegistryFriendlyByteBuf buffer) {
-        FlamethrowerMode.STREAM_CODEC.encode(buffer, getData(MekanismAttachmentTypes.FLAMETHROWER_MODE));
-    }
-
-    @Override
-    public void readSpawnData(RegistryFriendlyByteBuf buffer) {
-        setData(MekanismAttachmentTypes.FLAMETHROWER_MODE, FlamethrowerMode.STREAM_CODEC.decode(buffer));
-    }
 }

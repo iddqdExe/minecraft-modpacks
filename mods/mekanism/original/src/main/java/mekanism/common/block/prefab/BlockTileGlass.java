@@ -23,7 +23,6 @@ public class BlockTileGlass<TILE extends TileEntityMekanism, TYPE extends BlockT
               .isSuffocating(BlockStateHelper.NEVER_PREDICATE).isViewBlocking(BlockStateHelper.NEVER_VIEW_BLOCKING).instrument(NoteBlockInstrument.HAT));
     }
 
-    @Override
     public boolean shouldDisplayFluidOverlay(BlockState state, BlockAndLightGetter world, BlockPos pos, FluidState fluidState) {
         return true;
     }

@@ -19,7 +19,7 @@ public class ComponentBackedChemicalTankTank extends ComponentBackedChemicalTank
     private final boolean isCreative;
 
     public static ComponentBackedChemicalTankTank create(ItemAccess attachedAccess, int tankIndex) {
-        ChemicalTankTier tier = attachedAccess.getResource().get(MekanismDataComponents.CHEMICAL_TANK_TIER);
+        ChemicalTankTier tier = attachedAccess.getResource().get(MekanismDataComponents.CHEMICAL_TANK_TIER.get());
         Objects.requireNonNull(tier, "Attached to should always have a chemical tank tier defined");
         return new ComponentBackedChemicalTankTank(attachedAccess, tankIndex, tier);
     }

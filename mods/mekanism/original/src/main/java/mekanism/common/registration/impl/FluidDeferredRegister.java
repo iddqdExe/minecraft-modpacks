@@ -61,7 +61,7 @@ public class FluidDeferredRegister {
             Level world = source.level();
             DispensibleContainerItem bucket = (DispensibleContainerItem) stack.getItem();
             BlockPos pos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
-            if (bucket.emptyContents(null, world, pos, null, stack)) {
+            if (bucket.emptyContents(null, world, pos, null)) {
                 bucket.checkExtraContent(null, world, stack, pos);
                 return new ItemStack(Items.BUCKET);
             }
@@ -73,7 +73,7 @@ public class FluidDeferredRegister {
         //TODO - 1.19: Decide on if we should have any of our fluids vaporize on placement
         return FluidType.Properties.create()
               //Just mirror slow lava as most of our movement logic is based on it/water
-              .motionScale(LivingEntity.LAVA_SLOW_FLOW_SCALE)
+              .motionScale(FluidType.LAVA.motionScale(null))
               //TODO - 26.3: Should we set the path type, and also re-evaluate the motion scale
               //.pathType(null)
               //.adjacentPathType(null)
@@ -296,7 +296,8 @@ public class FluidDeferredRegister {
             if (getViscosity() <= NeoForgeMod.WATER_TYPE.value().getViscosity()) {
                 super.setItemMovement(entity);
             } else {
-                entity.setFluidMovement(.95F);
+                Vec3 velocity = entity.getDeltaMovement();
+                entity.setDeltaMovement(velocity.x * .95F, velocity.y + (velocity.y < .06F ? .0005F : 0F), velocity.z * .95F);
             }
         }
 
@@ -320,7 +321,8 @@ public class FluidDeferredRegister {
 
 
             Vec3 movement = entity.getDeltaMovement();
-            if (viscosity <= water.getViscosity() || entity.getFluidHeight(this) <= entity.getFluidJumpThreshold()) {
+            if (viscosity <= water.getViscosity() ||
+                mekanism.port.neo.fluids.EntityFluidPhysics.typeAt(entity, entity.getFluidJumpThreshold()) != this) {
                 movement = movement.multiply(slowDown, 0.8, slowDown);
                 entity.setDeltaMovement(entity.getFluidFallingAdjustedMovement(gravity, isFalling, movement));
             } else {

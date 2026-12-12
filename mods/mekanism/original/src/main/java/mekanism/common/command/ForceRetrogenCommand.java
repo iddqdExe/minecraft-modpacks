@@ -58,7 +58,7 @@ public class ForceRetrogenCommand {
         int chunkZStart = SectionPos.blockToSectionCoord(zStart);
         int chunkZEnd = SectionPos.blockToSectionCoord(zEnd);
         ServerLevel world = source.getLevel();
-        QueuedRegenLevelData regenData = world.getData(MekanismAttachmentTypes.QUEUED_REGEN_LEVEL_DATA);
+        QueuedRegenLevelData regenData = MekanismAttachmentTypes.QUEUED_REGEN_LEVEL_DATA.get().getData(world);
         int chunks = 0;
         for (int chunkX = chunkXStart; chunkX <= chunkXEnd; chunkX++) {
             for (int chunkZ = chunkZStart; chunkZ <= chunkZEnd; chunkZ++) {

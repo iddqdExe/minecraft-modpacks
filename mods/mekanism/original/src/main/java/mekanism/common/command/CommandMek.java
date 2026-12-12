@@ -83,7 +83,7 @@ public class CommandMek {
                       rules.set(GameRules.ADVANCE_TIME, false, server);
                       rules.set(GameRules.ADVANCE_WEATHER, false, server);
                       rules.set(GameRules.MOB_GRIEFING, false, server);
-                      level.clockManager().moveToTimeMarker(context.holderOrThrow(WorldClocks.OVERWORLD), ClockTimeMarkers.NOON);
+                      level.clockManager().moveToTimeMarker(context.getOrThrow(WorldClocks.OVERWORLD), ClockTimeMarkers.NOON);
                       //Act as if /weather clear was ran
                       level.getWeatherData().setRaining(false);
                       level.getWeatherData().setThundering(false);

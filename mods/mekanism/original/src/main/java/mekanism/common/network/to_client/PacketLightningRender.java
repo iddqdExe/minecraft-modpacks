@@ -3,7 +3,7 @@ package mekanism.common.network.to_client;
 import io.netty.buffer.ByteBuf;
 import java.util.function.BooleanSupplier;
 import java.util.function.IntFunction;
-import mekanism.client.render.RenderTickHandler;
+import mekanism.port.core.client.Lightning;
 import mekanism.common.Mekanism;
 import mekanism.common.config.MekanismConfig;
 import mekanism.common.lib.effect.BoltEffect;
@@ -42,7 +42,7 @@ public record PacketLightningRender(LightningPreset preset, int renderer, Vector
     @Override
     public void handle(IPayloadContext context) {
         if (preset.shouldAdd.getAsBoolean()) {
-            RenderTickHandler.renderBolt(renderer, preset.boltCreator.create(start, end, segments), context.player().level().getGameTime());
+            Lightning.renderBolt(renderer, preset.boltCreator.create(start, end, segments), context.player().level().getGameTime());
         }
     }
 

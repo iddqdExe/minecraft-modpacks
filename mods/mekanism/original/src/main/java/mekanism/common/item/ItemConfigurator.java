@@ -1,5 +1,7 @@
 package mekanism.common.item;
 
+import mekanism.port.neo.common.ItemHooks;
+
 import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
 import java.util.List;
@@ -69,14 +71,14 @@ import mekanism.port.neo.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Unmodifiable;
 import org.jspecify.annotations.Nullable;
 
-public class ItemConfigurator extends Item implements IRadialModeItem<ConfiguratorMode>, IItemHUDProvider {
+public class ItemConfigurator extends Item implements ItemHooks.SneakBypass, mekanism.port.neo.common.ItemAbilities.Provider, IRadialModeItem<ConfiguratorMode>, IItemHUDProvider {
 
     private static final Lazy<RadialData<ConfiguratorMode>> LAZY_RADIAL_DATA = Lazy.of(() ->
           IRadialDataHelper.INSTANCE.dataForEnum(Mekanism.rl("configurator_mode"), ConfiguratorMode.class));
 
     public ItemConfigurator(Properties properties) {
         super(properties.rarity(Rarity.UNCOMMON).stacksTo(1)
-              .component(MekanismDataComponents.CONFIGURATOR_MODE, ConfiguratorMode.CONFIGURATE_ITEMS)
+              .component(MekanismDataComponents.CONFIGURATOR_MODE.get(), ConfiguratorMode.CONFIGURATE_ITEMS)
         );
     }
 
@@ -101,7 +103,7 @@ public class ItemConfigurator extends Item implements IRadialModeItem<Configurat
         } else if (action == MekanismItemAbilities.WRENCH_ROTATE) {
             return getMode(instance) == ConfiguratorMode.ROTATE;
         }
-        return super.canPerformAction(instance, action);
+        return false;
     }
 
     @Override

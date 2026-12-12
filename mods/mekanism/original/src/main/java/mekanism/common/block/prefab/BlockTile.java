@@ -40,7 +40,7 @@ public class BlockTile<TILE extends TileEntityMekanism, TYPE extends BlockTypeTi
     }
 
     public BlockTile(TYPE type, BlockBehaviour.Properties properties) {
-        super(type, properties);
+        super(type, properties.pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE));
     }
 
     @Override

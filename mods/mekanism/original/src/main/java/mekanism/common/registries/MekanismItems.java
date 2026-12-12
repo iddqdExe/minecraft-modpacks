@@ -310,8 +310,8 @@ public class MekanismItems {
 
     private static ItemRegistryObject<Item> registerQIODrive(String name, BaseTier baseTier, long count, int types) {
         return ITEMS.register("qio_drive_" + name, baseTier, properties -> properties.stacksTo(1)
-              .component(MekanismDataComponents.DRIVE_METADATA, new DriveMetadata(0, 0, new DriveCapacity(count, types)))
-              .component(MekanismDataComponents.DRIVE_CONTENTS, DriveContents.EMPTY)
+              .component(MekanismDataComponents.DRIVE_METADATA.get(), new DriveMetadata(0, 0, new DriveCapacity(count, types)))
+              .component(MekanismDataComponents.DRIVE_CONTENTS.get(), DriveContents.EMPTY)
         );
     }
 }

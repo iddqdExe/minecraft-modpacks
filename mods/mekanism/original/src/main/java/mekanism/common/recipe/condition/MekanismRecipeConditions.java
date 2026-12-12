@@ -1,15 +1,19 @@
 package mekanism.common.recipe.condition;
 
-import mekanism.common.Mekanism;
-import mekanism.common.registration.DeferredMapCodecHolder;
-import mekanism.common.registration.DeferredMapCodecRegister;
-import mekanism.port.neo.common.conditions.ICondition;
-import mekanism.port.neo.registries.NeoForgeRegistries;
+import mekanism.api.MekanismAPI;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
+import net.minecraft.resources.Identifier;
 
 public class MekanismRecipeConditions {
 
-    public static final DeferredMapCodecRegister<ICondition> CONDITION_CODECS = new DeferredMapCodecRegister<>(NeoForgeRegistries.Keys.CONDITION_CODECS, Mekanism.MODID);
+    public static final ResourceConditionType<ConditionExistsCondition> CONDITION_EXISTS = ResourceConditionType.create(
+          Identifier.fromNamespaceAndPath(MekanismAPI.MEKANISM_MODID, "condition_exists"), ConditionExistsCondition.makeCodec());
+    public static final ResourceConditionType<ModVersionLoadedCondition> MOD_VERSION_LOADED = ResourceConditionType.create(
+          Identifier.fromNamespaceAndPath(MekanismAPI.MEKANISM_MODID, "mod_version_loaded"), ModVersionLoadedCondition.makeCodec());
 
-    public static final DeferredMapCodecHolder<ICondition, ConditionExistsCondition> CONDITION_EXISTS = CONDITION_CODECS.registerCodec("condition_exists", ConditionExistsCondition::makeCodec);
-    public static final DeferredMapCodecHolder<ICondition, ModVersionLoadedCondition> MOD_VERSION_LOADED = CONDITION_CODECS.registerCodec("mod_version_loaded", ModVersionLoadedCondition::makeCodec);
+    public static void register() {
+        ResourceConditions.register(CONDITION_EXISTS);
+        ResourceConditions.register(MOD_VERSION_LOADED);
+    }
 }

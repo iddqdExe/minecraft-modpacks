@@ -68,7 +68,7 @@ public class ItemBlockPersonalStorage extends MekanismBlockItem implements IDrop
     protected boolean canPlace(BlockPlaceContext context, BlockState state) {
         Player player = context.getPlayer();
         //Only allow placing if there is no player, it is a fake player, or the player is sneaking
-        return (player == null || player.isFakePlayer() || player.isShiftKeyDown()) && super.canPlace(context, state);
+        return (player == null || player instanceof net.fabricmc.fabric.api.entity.FakePlayer || player.isShiftKeyDown()) && super.canPlace(context, state);
     }
 
     @Override

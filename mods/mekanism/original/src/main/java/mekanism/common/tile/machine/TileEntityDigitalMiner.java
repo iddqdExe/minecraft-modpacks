@@ -119,8 +119,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import mekanism.port.neo.capabilities.BlockCapability;
 import mekanism.port.neo.capabilities.BlockCapabilityCache;
-import mekanism.port.neo.common.NeoForge;
-import mekanism.port.neo.event.level.block.BreakBlockEvent;
+import mekanism.port.neo.common.CommonHooks;
 import mekanism.port.neo.transfer.ResourceHandler;
 import mekanism.port.neo.transfer.ResourceHandlerUtil;
 import mekanism.port.neo.transfer.access.ItemAccess;
@@ -646,7 +645,7 @@ public class TileEntityDigitalMiner extends TileEntityMekanism implements IChunk
         dummy.setEmulatingData(this);//pretend to be the owner
         //Note: We only fire this on the server, so it doesn't matter if the client is marked for notification or not, as the client doesn't know the block was even
         // trying to be broken
-        boolean canMine = !NeoForge.EVENT_BUS.post(new BreakBlockEvent(level, pos, state, dummy)).isCanceled();
+        boolean canMine = !CommonHooks.fireBlockBreak(level, dummy.gameMode(), dummy, pos, state).isCanceled();
         if (MekanismAPI.debug && !canMine) {
             Mekanism.logger.debug("Denied mining block: {} @ {} {}", state, level.dimension().identifier(), pos);
         }
@@ -819,11 +818,11 @@ public class TileEntityDigitalMiner extends TileEntityMekanism implements IChunk
             return false;
         }
         //This method is here to make it easier to maintain parity if we change the logic of isReplaceTarget
-        if (itemType.getOrDefault(MekanismDataComponents.INVERSE, false)) {
-            Item inverseReplaceTarget = itemType.getOrDefault(MekanismDataComponents.REPLACE_STACK, Items.AIR);
+        if (itemType.getOrDefault(MekanismDataComponents.INVERSE.get(), false)) {
+            Item inverseReplaceTarget = itemType.getOrDefault(MekanismDataComponents.REPLACE_STACK.get(), Items.AIR);
             return inverseReplaceTarget != Items.AIR && target.is(inverseReplaceTarget);
         }
-        FilterAware filterAware = itemType.get(MekanismDataComponents.FILTER_AWARE);
+        FilterAware filterAware = itemType.get(MekanismDataComponents.FILTER_AWARE.get());
         return filterAware != null && filterAware.anyEnabledMatch(MinerFilter.class, filter -> filter.replaceTargetMatches(target));
     }
 
@@ -1065,23 +1064,23 @@ public class TileEntityDigitalMiner extends TileEntityMekanism implements IChunk
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
-        builder.set(MekanismDataComponents.RADIUS, getRadius());
-        builder.set(MekanismDataComponents.MIN_Y, getMinY());
-        builder.set(MekanismDataComponents.MAX_Y, getMaxY());
-        builder.set(MekanismDataComponents.EJECT, doEject);
-        builder.set(MekanismDataComponents.PULL, doPull);
-        builder.set(MekanismDataComponents.SILK_TOUCH, getSilkTouch());
-        builder.set(MekanismDataComponents.INVERSE, inverse);
-        builder.set(MekanismDataComponents.REPLACE_STACK, inverseReplaceTarget);
-        builder.set(MekanismDataComponents.INVERSE_REQUIRES_REPLACE, inverseRequiresReplacement);
-        builder.set(MekanismDataComponents.OVERFLOW_AWARE, new OverflowAware(new Object2IntLinkedOpenHashMap<>(overflow)));
+        builder.set(MekanismDataComponents.RADIUS.get(), getRadius());
+        builder.set(MekanismDataComponents.MIN_Y.get(), getMinY());
+        builder.set(MekanismDataComponents.MAX_Y.get(), getMaxY());
+        builder.set(MekanismDataComponents.EJECT.get(), doEject);
+        builder.set(MekanismDataComponents.PULL.get(), doPull);
+        builder.set(MekanismDataComponents.SILK_TOUCH.get(), getSilkTouch());
+        builder.set(MekanismDataComponents.INVERSE.get(), inverse);
+        builder.set(MekanismDataComponents.REPLACE_STACK.get(), inverseReplaceTarget);
+        builder.set(MekanismDataComponents.INVERSE_REQUIRES_REPLACE.get(), inverseRequiresReplacement);
+        builder.set(MekanismDataComponents.OVERFLOW_AWARE.get(), new OverflowAware(new Object2IntLinkedOpenHashMap<>(overflow)));
     }
 
     @Override
     protected void applyImplicitComponents(DataComponentGetter input) {
-        setRadius(Math.min(input.getOrDefault(MekanismDataComponents.RADIUS, DEFAULT_RADIUS), MekanismConfig.general.minerMaxRadius.get()));
-        int newMinY = input.getOrDefault(MekanismDataComponents.MIN_Y, DEFAULT_MIN_Y);
-        int newMaxY = input.getOrDefault(MekanismDataComponents.MAX_Y, DEFAULT_MAX_Y);
+        setRadius(Math.min(input.getOrDefault(MekanismDataComponents.RADIUS.get(), DEFAULT_RADIUS), MekanismConfig.general.minerMaxRadius.get()));
+        int newMinY = input.getOrDefault(MekanismDataComponents.MIN_Y.get(), DEFAULT_MIN_Y);
+        int newMaxY = input.getOrDefault(MekanismDataComponents.MAX_Y.get(), DEFAULT_MAX_Y);
         if (level != null && !level.isClientSide()) {
             setMinY(Math.max(newMinY, level.getMinY()));
             setMaxY(Math.min(newMaxY, level.getMaxY()));
@@ -1089,15 +1088,15 @@ public class TileEntityDigitalMiner extends TileEntityMekanism implements IChunk
             setMinY(newMinY);
             setMaxY(newMaxY);
         }
-        doEject = input.getOrDefault(MekanismDataComponents.EJECT, DEFAULT_DO_EJECT);
-        doPull = input.getOrDefault(MekanismDataComponents.PULL, DEFAULT_DO_PULL);
-        setSilkTouch(input.getOrDefault(MekanismDataComponents.SILK_TOUCH, DEFAULT_SILK_TOUCH));
-        inverse = input.getOrDefault(MekanismDataComponents.INVERSE, DEFAULT_INVERSE);
-        inverseReplaceTarget = input.getOrDefault(MekanismDataComponents.REPLACE_STACK, DEFAULT_INVERSE_REPLACE_TARGET);
-        inverseRequiresReplacement = input.getOrDefault(MekanismDataComponents.INVERSE_REQUIRES_REPLACE, DEFAULT_INVERSE_REQUIRES_REPLACEMENT);
+        doEject = input.getOrDefault(MekanismDataComponents.EJECT.get(), DEFAULT_DO_EJECT);
+        doPull = input.getOrDefault(MekanismDataComponents.PULL.get(), DEFAULT_DO_PULL);
+        setSilkTouch(input.getOrDefault(MekanismDataComponents.SILK_TOUCH.get(), DEFAULT_SILK_TOUCH));
+        inverse = input.getOrDefault(MekanismDataComponents.INVERSE.get(), DEFAULT_INVERSE);
+        inverseReplaceTarget = input.getOrDefault(MekanismDataComponents.REPLACE_STACK.get(), DEFAULT_INVERSE_REPLACE_TARGET);
+        inverseRequiresReplacement = input.getOrDefault(MekanismDataComponents.INVERSE_REQUIRES_REPLACE.get(), DEFAULT_INVERSE_REQUIRES_REPLACEMENT);
         //Clear any existing overflow and read what is the actual overflow from the stack
         overflow.clear();
-        overflow.putAll(input.getOrDefault(MekanismDataComponents.OVERFLOW_AWARE, OverflowAware.EMPTY).overflow());
+        overflow.putAll(input.getOrDefault(MekanismDataComponents.OVERFLOW_AWARE.get(), OverflowAware.EMPTY).overflow());
         hasOverflow = !overflow.isEmpty();
         //Note: Marking rechecking if any of the overflow can fit probably isn't strictly necessary here as in theory it already tried
         // to insert anything before when it was saving, but it doesn't really hurt and then if the last tick had it get overflow or
@@ -1295,7 +1294,7 @@ public class TileEntityDigitalMiner extends TileEntityMekanism implements IChunk
         }
         ItemStack stack = ItemAtomicDisassembler.fullyChargedStack(transaction);
         if (getSilkTouch()) {
-            Optional<Reference<Enchantment>> silkTouch = level.holder(Enchantments.SILK_TOUCH);
+            Optional<Reference<Enchantment>> silkTouch = level.registryAccess().get(Enchantments.SILK_TOUCH);
             //noinspection OptionalIsPresent - Capturing lambda
             if (silkTouch.isPresent()) {
                 stack.enchant(silkTouch.get(), 1);

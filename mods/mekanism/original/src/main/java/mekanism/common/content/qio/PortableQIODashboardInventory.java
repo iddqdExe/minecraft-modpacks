@@ -27,7 +27,7 @@ public class PortableQIODashboardInventory implements IQIOCraftingWindowHolder {
         this.level = level;
         List<IInventorySlot> slots = new ArrayList<>();
         craftingWindows = new QIOCraftingWindow[MAX_CRAFTING_WINDOWS];
-        List<LargeResourceStack<ItemResource>> contents = itemAccess.getResource().getOrDefault(MekanismDataComponents.QIO_DASHBOARD, PortableDashboardContents.EMPTY).contents();
+        List<LargeResourceStack<ItemResource>> contents = itemAccess.getResource().getOrDefault(MekanismDataComponents.QIO_DASHBOARD.get(), PortableDashboardContents.EMPTY).contents();
         initializing = true;
         for (int tableIndex = 0; tableIndex < craftingWindows.length; tableIndex++) {
             int finalTableIndex = tableIndex;
@@ -36,7 +36,7 @@ public class PortableQIODashboardInventory implements IQIOCraftingWindowHolder {
                 if (!initializing) {
                     IInventorySlot inputSlot = craftingWindows[finalTableIndex].getInputSlot(slot);
                     ItemResource resource = this.itemAccess.getResource();
-                    PortableDashboardContents content = resource.getOrDefault(MekanismDataComponents.QIO_DASHBOARD, PortableDashboardContents.EMPTY);
+                    PortableDashboardContents content = resource.getOrDefault(MekanismDataComponents.QIO_DASHBOARD.get(), PortableDashboardContents.EMPTY);
                     //Note: This save listener is called from within `SnapshotJournal#onRootCommit`, but it is safe to open a new transaction
                     // from here thanks to https://github.com/neoforged/NeoForge/pull/2714
                     ItemAccessUtils.exchange(this.itemAccess, resource.with(MekanismDataComponents.QIO_DASHBOARD, content.with(finalTableIndex, slot, inputSlot.asStack())), null);
@@ -75,7 +75,7 @@ public class PortableQIODashboardInventory implements IQIOCraftingWindowHolder {
         if (level != null && !level.isClientSide()) {
             ItemResource resource = itemAccess.getResource();
             if (!resource.isEmpty()) {
-                FrequencyAware<QIOFrequency> frequencyAware = resource.get(MekanismDataComponents.QIO_FREQUENCY);
+                FrequencyAware<QIOFrequency> frequencyAware = resource.get(MekanismDataComponents.QIO_FREQUENCY.get());
                 if (frequencyAware != null) {
                     return frequencyAware.frequency().orElse(null);
                 }

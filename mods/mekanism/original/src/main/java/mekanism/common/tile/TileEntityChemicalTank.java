@@ -192,13 +192,13 @@ public class TileEntityChemicalTank extends TileEntityConfigurableMachine implem
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
-        builder.set(MekanismDataComponents.DUMP_MODE, dumping);
+        builder.set(MekanismDataComponents.DUMP_MODE.get(), dumping);
     }
 
     @Override
     protected void applyImplicitComponents(DataComponentGetter input) {
         super.applyImplicitComponents(input);
-        dumping = input.getOrDefault(MekanismDataComponents.DUMP_MODE, GasMode.IDLE);
+        dumping = input.getOrDefault(MekanismDataComponents.DUMP_MODE.get(), GasMode.IDLE);
     }
 
     @Override

@@ -137,7 +137,17 @@ public class TileEntityFluidTank extends TileEntityMekanism implements IConfigur
         if (lightUpdateDelay > 0) {
             lightUpdateDelay--;
             if (lightUpdateDelay == 0) {
-                int lightLevel = getBlockState().getLightEmission(level, worldPosition);
+                // Ваниль кэширует освещение в состоянии блока, без доступа к содержимому бака.
+                var property = net.minecraft.world.level.block.state.properties.BlockStateProperties.LEVEL;
+                var state = getBlockState();
+                if (!level.isClientSide() && state.hasProperty(property)) {
+                    int luminosity = fluidTank.isEmpty() ? 0 : fluidTank.resource().getFluidType().getLightLevel();
+                    if (state.getValue(property) != luminosity) {
+                        state = state.setValue(property, luminosity);
+                        level.setBlock(worldPosition, state, Block.UPDATE_CLIENTS);
+                    }
+                }
+                int lightLevel = state.getLightEmission();
                 if (lightLevel != lastLightLevel) {
                     lastLightLevel = lightLevel;
                     level.getLightEngine().checkBlock(worldPosition);
@@ -211,13 +221,13 @@ public class TileEntityFluidTank extends TileEntityMekanism implements IConfigur
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
-        builder.set(MekanismDataComponents.EDIT_MODE, editMode);
+        builder.set(MekanismDataComponents.EDIT_MODE.get(), editMode);
     }
 
     @Override
     protected void applyImplicitComponents(DataComponentGetter input) {
         super.applyImplicitComponents(input);
-        editMode = input.getOrDefault(MekanismDataComponents.EDIT_MODE, DEFAULT_EDIT_MODE);
+        editMode = input.getOrDefault(MekanismDataComponents.EDIT_MODE.get(), DEFAULT_EDIT_MODE);
     }
 
     @Override

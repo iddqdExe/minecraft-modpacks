@@ -146,7 +146,7 @@ public final class EnergyContainerType extends CapableContainerType<IEnergyConta
     }
 
     public long getOrZero(DataComponentGetter componentGetter) {
-        return componentGetter.getOrDefault(getComponentType(), 0L);
+        return componentGetter.getOrDefault(getComponentType().get(), 0L);
     }
 
     public void mergeContainers(@Nullable IEnergyContainer container, @Nullable IEnergyContainer mergeContainer, TransactionContext transaction) {

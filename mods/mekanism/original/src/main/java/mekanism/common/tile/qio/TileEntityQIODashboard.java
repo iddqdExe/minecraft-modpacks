@@ -105,13 +105,13 @@ public class TileEntityQIODashboard extends TileEntityQIOComponent implements IQ
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
-        builder.set(MekanismDataComponents.INSERT_INTO_FREQUENCY, insertIntoFrequency);
+        builder.set(MekanismDataComponents.INSERT_INTO_FREQUENCY.get(), insertIntoFrequency);
     }
 
     @Override
     protected void applyImplicitComponents(DataComponentGetter input) {
         super.applyImplicitComponents(input);
-        insertIntoFrequency = input.getOrDefault(MekanismDataComponents.INSERT_INTO_FREQUENCY, DEFAULT_INSERT_INTO_FREQUENCY);
+        insertIntoFrequency = input.getOrDefault(MekanismDataComponents.INSERT_INTO_FREQUENCY.get(), DEFAULT_INSERT_INTO_FREQUENCY);
     }
 
     public boolean shiftClickIntoFrequency() {

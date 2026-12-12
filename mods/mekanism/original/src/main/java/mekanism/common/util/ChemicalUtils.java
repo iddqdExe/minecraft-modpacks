@@ -16,7 +16,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.Level;
 import mekanism.port.fml.loading.FMLEnvironment;
-import mekanism.port.neo.data.loading.DatagenModLoader;
 import mekanism.port.neo.server.ServerLifecycleHooks;
 import mekanism.port.neo.transfer.ResourceHandler;
 import mekanism.port.neo.transfer.ResourceHandlerUtil;
@@ -55,7 +54,7 @@ public class ChemicalUtils {
     @Deprecated
     public static int hydrogenEnergyDensity() {
         RegistryAccess registryAccess;
-        if (DatagenModLoader.isRunningDataGen()) {
+        if (Boolean.getBoolean("fabric-api.datagen")) {
             return DEFAULT_HYDROGEN_ENERGY_DENSITY;
         } else if (FMLEnvironment.getDist().isClient()) {
             Level level = MekanismClient.tryGetClientWorld();

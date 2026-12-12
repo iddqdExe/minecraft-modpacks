@@ -1,6 +1,5 @@
 package mekanism.common.lib.inventory.personalstorage;
 
-import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import com.mojang.serialization.Codec;
 import java.util.HashMap;
 import java.util.List;
@@ -41,7 +40,6 @@ class PersonalStorageData extends SavedData {
         return inventoriesById.computeIfAbsent(id, unused -> createInventory());
     }
 
-    @CanIgnoreReturnValue
     PersonalStorageItemInventory addInventory(UUID id, List<IInventorySlot> contents, TransactionContext transaction) {
         PersonalStorageItemInventory inventory = inventoriesById.get(id);
         if (inventory == null) {
@@ -68,6 +66,6 @@ class PersonalStorageData extends SavedData {
 
 
     public static SavedDataType<PersonalStorageData> createType(UUID id) {
-        return new SavedDataType<>(Mekanism.rl("personal_storage/" + id), PersonalStorageData::new, CODEC);
+        return new SavedDataType<>(Mekanism.rl("personal_storage/" + id), PersonalStorageData::new, CODEC, null);
     }
 }

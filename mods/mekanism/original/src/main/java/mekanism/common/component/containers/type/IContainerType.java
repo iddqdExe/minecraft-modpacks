@@ -40,7 +40,7 @@ public interface IContainerType<CONTAINER extends ValueIOSerializable, ATTACHED>
     void addDefault(Item item, DataComponentMap.Builder components);
 
     default <ITEM extends TypedInstance<Item> & DataComponentGetter> boolean supports(ITEM instance) {
-        return instance.has(getComponentType()) || supports(instance.typeHolder());
+        return instance.get(getComponentType().get()) != null || supports(instance.typeHolder());
     }
 
     default boolean supports(Holder<Item> item) {
@@ -51,7 +51,7 @@ public interface IContainerType<CONTAINER extends ValueIOSerializable, ATTACHED>
 
     @Nullable
     default ATTACHED get(DataComponentGetter componentGetter) {
-        return componentGetter.get(getComponentType());
+        return componentGetter.get(getComponentType().get());
     }
 
     //TODO: Add some sort of note about how the returned containers entirely ignore the size of the item access

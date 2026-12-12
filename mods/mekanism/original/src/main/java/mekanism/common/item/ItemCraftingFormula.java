@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 public class ItemCraftingFormula extends Item {
 
     public ItemCraftingFormula(Properties properties) {
-        super(properties.component(MekanismDataComponents.FORMULA_HOLDER, FormulaComponent.EMPTY));
+        super(properties.component(MekanismDataComponents.FORMULA_HOLDER.get(), FormulaComponent.EMPTY));
     }
 
     @Override
@@ -25,13 +25,13 @@ public class ItemCraftingFormula extends Item {
             return InteractionResult.PASS;
         }
         ItemStack stack = player.getItemInHand(hand);
-        stack.set(MekanismDataComponents.FORMULA_HOLDER, FormulaComponent.EMPTY);
+        stack.set(MekanismDataComponents.FORMULA_HOLDER.get(), FormulaComponent.EMPTY);
         return InteractionResult.SUCCESS_SERVER.heldItemTransformedTo(stack);
     }
 
     @Override
     public Component getName(ItemStack stack) {
-        FormulaComponent attachment = stack.getOrDefault(MekanismDataComponents.FORMULA_HOLDER, FormulaComponent.EMPTY);
+        FormulaComponent attachment = stack.getOrDefault(MekanismDataComponents.FORMULA_HOLDER.get(), FormulaComponent.EMPTY);
         if (attachment.hasItems()) {
             if (attachment.invalid()) {
                 return TextComponentUtil.build(super.getName(stack), " ", EnumColor.DARK_RED, MekanismLang.INVALID);

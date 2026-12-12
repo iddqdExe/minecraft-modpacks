@@ -357,15 +357,15 @@ public class TileEntityElectrolyticSeparator extends TileEntityExponentialMachin
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
-        builder.set(MekanismDataComponents.DUMP_MODE, dumpLeft);
-        builder.set(MekanismDataComponents.SECONDARY_DUMP_MODE, dumpRight);
+        builder.set(MekanismDataComponents.DUMP_MODE.get(), dumpLeft);
+        builder.set(MekanismDataComponents.SECONDARY_DUMP_MODE.get(), dumpRight);
     }
 
     @Override
     protected void applyImplicitComponents(DataComponentGetter input) {
         super.applyImplicitComponents(input);
-        dumpLeft = input.getOrDefault(MekanismDataComponents.DUMP_MODE, GasMode.IDLE);
-        dumpRight = input.getOrDefault(MekanismDataComponents.SECONDARY_DUMP_MODE, GasMode.IDLE);
+        dumpLeft = input.getOrDefault(MekanismDataComponents.DUMP_MODE.get(), GasMode.IDLE);
+        dumpRight = input.getOrDefault(MekanismDataComponents.SECONDARY_DUMP_MODE.get(), GasMode.IDLE);
         checkHydrogenOnLoad();
     }
 

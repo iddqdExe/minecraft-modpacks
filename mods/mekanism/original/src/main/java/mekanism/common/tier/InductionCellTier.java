@@ -11,6 +11,7 @@ import mekanism.api.tier.BaseTier;
 import mekanism.api.tier.ITier;
 import mekanism.common.MekanismLang;
 import mekanism.common.config.value.CachedLongValue;
+import mekanism.common.util.ItemTooltipUtils;
 import mekanism.common.util.text.EnergyDisplay;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
@@ -69,7 +70,7 @@ public enum InductionCellTier implements ITier, TooltipProvider {
 
     @Override
     public void addToTooltip(TooltipContext context, Consumer<Component> builder, TooltipFlag flag, DataComponentGetter components) {
-        builder.accept(MekanismLang.CAPACITY.translateColored(getBaseTier().getTextColor(), EnumColor.GRAY, EnergyDisplay.of(getMaxEnergy(), flag.hasShiftDown())));
+        builder.accept(MekanismLang.CAPACITY.translateColored(getBaseTier().getTextColor(), EnumColor.GRAY, EnergyDisplay.of(getMaxEnergy(), ItemTooltipUtils.hasShiftDown())));
     }
 
     /// ONLY CALL THIS FROM TierConfig. It is used to give the InductionCellTier a reference to the actual config value object

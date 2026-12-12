@@ -95,7 +95,7 @@ public class LookingAtUtils {
 
     private static void addInfo(LookingAtHelper info, Level level, BlockPos pos, BlockState state, @Nullable BlockEntity tile, boolean displayTanks, boolean displayFluidTanks) {
         if (tile != null) {
-            BlockData blockData = tile.components().getOrDefault(MekanismDataComponents.BLOCK_DATA, BlockData.NONE);
+            BlockData blockData = tile.components().getOrDefault(MekanismDataComponents.BLOCK_DATA.get(), BlockData.NONE);
             if (blockData.hasData()) {
                 blockData.addDataToTooltip(TooltipContext.of(level), info::addText, TooltipFlag.NORMAL);
             }

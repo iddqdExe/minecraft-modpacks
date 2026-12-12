@@ -7,7 +7,6 @@ import java.util.function.Supplier;
 import mekanism.api.functions.ConstantPredicates;
 import mekanism.common.Mekanism;
 import mekanism.common.MekanismLang;
-import mekanism.common.inventory.container.ContainerProvider;
 import mekanism.common.inventory.container.ModuleTweakerContainer;
 import mekanism.common.network.IMekanismPacket;
 import mekanism.common.registries.MekanismContainerTypes;
@@ -16,6 +15,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.util.ByIdMap;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import mekanism.port.neo.network.handling.IPayloadContext;
 
@@ -40,7 +40,7 @@ public record PacketOpenGui(GuiType guiType) implements IMekanismPacket {
     }
 
     public enum GuiType {
-        MODULE_TWEAKER(() -> new ContainerProvider(MekanismLang.MODULE_TWEAKER, (id, inv, _) -> MekanismContainerTypes.MODULE_TWEAKER.get().create(id, inv)),
+        MODULE_TWEAKER(() -> new SimpleMenuProvider((id, inv, _) -> MekanismContainerTypes.MODULE_TWEAKER.get().create(id, inv), MekanismLang.MODULE_TWEAKER.translate()),
               ModuleTweakerContainer::hasTweakableItem);
 
         public static final IntFunction<GuiType> BY_ID = ByIdMap.continuous(GuiType::ordinal, values(), ByIdMap.OutOfBoundsStrategy.WRAP);

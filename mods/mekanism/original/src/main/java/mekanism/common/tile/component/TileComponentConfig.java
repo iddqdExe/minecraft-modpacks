@@ -243,7 +243,7 @@ public class TileComponentConfig implements ITileComponent, ISpecificContainerTr
 
     @Override
     public void applyImplicitComponents(DataComponentGetter input) {
-        AttachedSideConfig sideConfig = input.get(MekanismDataComponents.SIDE_CONFIG);
+        AttachedSideConfig sideConfig = input.get(MekanismDataComponents.SIDE_CONFIG.get());
         if (sideConfig != null) {
             for (Entry<TransmissionType, LightConfigInfo> entry : sideConfig.configInfo().entrySet()) {
                 TransmissionType type = entry.getKey();
@@ -267,7 +267,7 @@ public class TileComponentConfig implements ITileComponent, ISpecificContainerTr
 
     @Override
     public void collectImplicitComponents(DataComponentMap.Builder builder) {
-        builder.set(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.create(configInfo));
+        builder.set(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.create(configInfo));
     }
 
     @Override

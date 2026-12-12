@@ -7,7 +7,7 @@ import java.util.function.UnaryOperator;
 import mekanism.api.MekanismRegistries;
 import mekanism.api.gear.IModuleHelper;
 import mekanism.api.text.ILangEntry;
-import mekanism.client.SpecialColors;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import mekanism.common.registration.MekanismDeferredHolder;
 import mekanism.common.registration.MekanismDeferredRegister;
 import mekanism.common.registries.MekanismItems;
@@ -37,7 +37,7 @@ public class CreativeTabDeferredRegister extends MekanismDeferredRegister<Creati
     @Override
     public void register(IEventBus bus) {
         super.register(bus);
-        bus.addListener(BuildCreativeModeTabContentsEvent.class, addToExistingTabs);
+        BuildCreativeModeTabContentsEvent.register(addToExistingTabs);
     }
 
     /// @apiNote We manually require the title and icon to be passed so that we ensure all tabs have one.
@@ -48,10 +48,9 @@ public class CreativeTabDeferredRegister extends MekanismDeferredRegister<Creati
     /// @apiNote We manually require the title and icon to be passed so that we ensure all tabs have one.
     public MekanismDeferredHolder<CreativeModeTab, CreativeModeTab> register(String name, ILangEntry title, Holder<Item> icon, UnaryOperator<CreativeModeTab.Builder> operator) {
         return register(name, () -> {
-            CreativeModeTab.Builder builder = CreativeModeTab.builder()
+            CreativeModeTab.Builder builder = FabricCreativeModeTab.builder()
                   .title(title.translate())
-                  .icon(() -> new ItemStack(icon))
-                  .withTabFactory(MekanismCreativeTab::new);
+                  .icon(() -> new ItemStack(icon));
             return operator.apply(builder).build();
         });
     }
@@ -138,15 +137,4 @@ public class CreativeTabDeferredRegister extends MekanismDeferredRegister<Creati
         }
     }
 
-    public static class MekanismCreativeTab extends CreativeModeTab {
-
-        protected MekanismCreativeTab(CreativeModeTab.Builder builder) {
-            super(builder);
-        }
-
-        @Override
-        public int getLabelColor() {
-            return SpecialColors.TEXT_TITLE.argb();
-        }
-    }
 }

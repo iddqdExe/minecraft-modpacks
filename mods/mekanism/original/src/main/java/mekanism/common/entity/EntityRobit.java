@@ -127,7 +127,6 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import mekanism.port.neo.common.NeoForge;
-import mekanism.port.neo.common.damagesource.DamageContainer;
 import mekanism.port.neo.transfer.access.ItemAccess;
 import mekanism.port.neo.transfer.item.ItemResource;
 import mekanism.port.neo.transfer.transaction.Transaction;
@@ -282,14 +281,14 @@ public class EntityRobit extends PathfinderMob implements IRobit, ItemRecipeLook
     }
 
     @Override
-    public void onRemovedFromLevel() {
+    public void onRemoval(RemovalReason reason) {
         if (!level().isClientSide() && getFollowing() && getOwner() != null) {
             //If this robit is currently following its owner and is being removed from the world (due to chunk unloading)
             // register a ticket that loads the chunk for a second, so that it has time to have its following check run again
             // (as it runs every 10 ticks, half a second), and then teleport to the owner.
             ((ServerLevel) level()).getChunkSource().addTicketWithRadius(MekanismTicketTypes.ROBIT_CHUNK_UNLOAD.value(), ChunkPos.containing(blockPosition()), 2);
         }
-        super.onRemovedFromLevel();
+        super.onRemoval(reason);
     }
 
     @Override
@@ -433,10 +432,10 @@ public class EntityRobit extends PathfinderMob implements IRobit, ItemRecipeLook
         ContainerType.ENERGY.attachCopyToStack(energyContainer, stack);
         ContainerType.ITEM.attachCopyToStack(inventorySlots, stack);
         if (hasCustomName()) {
-            stack.set(MekanismDataComponents.ROBIT_NAME, getName());
+            stack.set(MekanismDataComponents.ROBIT_NAME.get(), getName());
         }
-        stack.set(MekanismDataComponents.DEFAULT_MANUALLY_SELECTED, isDefaultSkinManuallySelected());
-        stack.set(MekanismDataComponents.ROBIT_SKIN, getSkinId());
+        stack.set(MekanismDataComponents.DEFAULT_MANUALLY_SELECTED.get(), isDefaultSkinManuallySelected());
+        stack.set(MekanismDataComponents.ROBIT_SKIN.get(), getSkinId());
         ISecurityObject security = IItemSecurityUtils.INSTANCE.securityCapability(ItemAccess.forStack(stack));
         if (security != null) {
             security.setOwnerUUID(getOwnerUUID(), null);
@@ -499,18 +498,21 @@ public class EntityRobit extends PathfinderMob implements IRobit, ItemRecipeLook
 
     @Override
     protected void actuallyHurt(ServerLevel level, DamageSource source, float dmg) {
+        float previousHealth = getHealth();
         super.actuallyHurt(level, source, dmg);
+        if (previousHealth > getHealth()) {
+            onDamageTaken(previousHealth - getHealth());
+        }
         if (!source.is(DamageTypes.GENERIC_KILL)) {
             //If the damage type is not from the kill command, reset the robit's health back to maximum
             setHealth(getMaxHealth());
         }
     }
 
-    @Override
-    public void onDamageTaken(DamageContainer damageContainer) {
+    private void onDamageTaken(float damage) {
         //Protect against any mods that might be doing transactional logic, such as if an auto clicker validates it has enough energy before hitting a robit
         try (Transaction transaction = TransactionHelper.openTransactionSafe()) {
-            energyContainer.extract(MathUtils.clampToInt(1_000 * damageContainer.getNewDamage()), transaction, AutomationType.INTERNAL);
+            energyContainer.extract(MathUtils.clampToInt(1_000 * damage), transaction, AutomationType.INTERNAL);
             transaction.commit();
         }
     }

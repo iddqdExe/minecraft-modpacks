@@ -32,7 +32,7 @@ public class ItemScubaTank extends ItemChemicalArmor implements IItemHUDProvider
     public ItemScubaTank(Item.Properties properties) {
         super(properties
               .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.CHEST).setAsset(MekanismEquipmentAssets.SCUBA_GEAR).build())
-              .component(MekanismDataComponents.SCUBA_TANK_MODE, false)
+              .component(MekanismDataComponents.SCUBA_TANK_MODE.get(), false)
         );
     }
 

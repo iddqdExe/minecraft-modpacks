@@ -52,6 +52,6 @@ public class LocalConfig extends BaseMekanismConfig {
 
     @Override
     public Type getConfigType() {
-        return Type.LOCAL;
+        return Type.COMMON;
     }
 }

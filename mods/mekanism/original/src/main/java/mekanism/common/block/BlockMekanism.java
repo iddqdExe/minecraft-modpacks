@@ -55,7 +55,7 @@ import mekanism.port.neo.common.util.BlockRelocability;
 import mekanism.port.neo.network.PacketDistributor;
 import org.jspecify.annotations.Nullable;
 
-public abstract class BlockMekanism extends Block {
+public abstract class BlockMekanism extends Block implements BlockRelocability.Provider {
 
     protected BlockMekanism(BlockBehaviour.Properties properties) {
         super(BlockStateHelper.applyLightLevelAdjustments(properties));
@@ -64,24 +64,13 @@ public abstract class BlockMekanism extends Block {
 
     @Nullable
     @Override
-    public PushReaction getPistonPushReaction(BlockState state) {
-        if (state.hasBlockEntity()) {
-            //Protect against mods like Quark that allow blocks with TEs to be moved
-            //TODO: Eventually it would be nice to go through this and maybe even allow some TEs to be moved if they don't strongly
-            // care about the world, but for now it is safer to just block them from being moved
-            return PushReaction.IMMOVEABLE;
-        }
-        return super.getPistonPushReaction(state);
-    }
-
-    @Override
     protected boolean canBeReplaced(BlockState state, Fluid fluid) {
         return false;
     }
 
     @Override
-    public ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state, boolean includeData, Player player) {
-        ItemStack stack = super.getCloneItemStack(world, pos, state, includeData, player);
+    public ItemStack getCloneItemStack(LevelReader world, BlockPos pos, BlockState state, boolean includeData) {
+        ItemStack stack = super.getCloneItemStack(world, pos, state, includeData);
         if (includeData || MekanismConfig.local.copyBlockData.get()) {
             TileEntityUpdateable tile = WorldUtils.getTileEntity(TileEntityUpdateable.class, world, pos);
             if (tile != null) {
@@ -199,7 +188,8 @@ public abstract class BlockMekanism extends Block {
     }
 
     @Override
-    public void onBlockExploded(BlockState state, ServerLevel world, BlockPos pos, Explosion explosion) {
+    protected void onExplosionHit(BlockState state, ServerLevel world, BlockPos pos, Explosion explosion,
+          java.util.function.BiConsumer<ItemStack, BlockPos> drops) {
         AttributeMultiblock multiblockAttribute = Attribute.get(state, AttributeMultiblock.class);
         if (multiblockAttribute != null && explosion instanceof MeltdownExplosion meltdown) {
             MultiblockData multiblock = multiblockAttribute.getMultiblock(world, pos, meltdown.getMultiblockID());
@@ -207,10 +197,9 @@ public abstract class BlockMekanism extends Block {
                 multiblock.meltdownHappened(world);
             }
         }
-        super.onBlockExploded(state, world, pos, explosion);
+        super.onExplosionHit(state, world, pos, explosion, drops);
     }
 
-    @Override
     public BlockState rotate(BlockState state, LevelAccessor world, BlockPos pos, Rotation rotation) {
         return AttributeStateFacing.rotate(state, world, pos, rotation);
     }

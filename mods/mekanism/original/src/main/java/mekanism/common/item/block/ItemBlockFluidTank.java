@@ -65,9 +65,9 @@ public class ItemBlockFluidTank extends MekanismBlockItem implements IAttachment
 
     public ItemBlockFluidTank(BlockFluidTank block, Item.Properties properties) {
         super(block, properties
-              .component(MekanismDataComponents.FLUID_TANK_TIER, Attribute.getTierNN(block, FluidTankTier.class))
-              .component(MekanismDataComponents.BUCKET_MODE, false)
-              .component(MekanismDataComponents.EDIT_MODE, ContainerEditMode.BOTH)
+              .component(MekanismDataComponents.FLUID_TANK_TIER.get(), Attribute.getTierNN(block, FluidTankTier.class))
+              .component(MekanismDataComponents.BUCKET_MODE.get(), false)
+              .component(MekanismDataComponents.EDIT_MODE.get(), ContainerEditMode.BOTH)
         );
     }
 

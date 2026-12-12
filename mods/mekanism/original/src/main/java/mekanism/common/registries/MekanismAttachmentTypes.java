@@ -26,7 +26,6 @@ public class MekanismAttachmentTypes {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Double>> RADIATION = ATTACHMENT_TYPES.register("radiation",
           () -> AttachmentType.builder(IRadiationManager.INSTANCE::baselineRadiation)
                 .serialize(Codec.doubleRange(IRadiationManager.INSTANCE.baselineRadiation(), Double.MAX_VALUE).fieldOf(SerializationConstants.RADIATION), radiation -> radiation > IRadiationManager.INSTANCE.baselineRadiation())
-                .copyHandler((radiation, _, _) -> radiation > IRadiationManager.INSTANCE.baselineRadiation() ? radiation : null)
                 .sync((holder, player) -> player == holder, ByteBufCodecs.DOUBLE)
                 .build()
     );
@@ -34,6 +33,7 @@ public class MekanismAttachmentTypes {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<FlamethrowerMode>> FLAMETHROWER_MODE = ATTACHMENT_TYPES.register("flamethrower_mode", () ->
           AttachmentType.builder(() -> FlamethrowerMode.COMBAT)
                 .serialize(FlamethrowerMode.CODEC.fieldOf(SerializationConstants.MODE), mode -> mode != FlamethrowerMode.COMBAT)
+                .sync(net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate.all(), FlamethrowerMode.STREAM_CODEC)
                 .build());
 
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<MeltdownLevelData>> MELTDOWN_DATA = ATTACHMENT_TYPES.register("meltdown_data", () -> AttachmentType.serializable(MeltdownLevelData::new).build());
@@ -45,7 +45,6 @@ public class MekanismAttachmentTypes {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> CHUNK_VERSION = ATTACHMENT_TYPES.register("chunk_version",
           () -> AttachmentType.builder(() -> 0)
                 .serialize(ExtraCodecs.NON_NEGATIVE_INT.fieldOf(SerializationConstants.VERSION), version -> version > 0)
-                .copyHandler((version, _, _) -> version > 0 ? version : null)
                 .build()
     );
 

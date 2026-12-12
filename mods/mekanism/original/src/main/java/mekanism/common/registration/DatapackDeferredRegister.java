@@ -10,9 +10,6 @@ import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import mekanism.port.bus.api.IEventBus;
-import mekanism.port.neo.common.world.BiomeModifier;
-import mekanism.port.neo.common.world.StructureModifier;
-import mekanism.port.neo.registries.NeoForgeRegistries;
 import mekanism.port.neo.registries.NewDatapackRegistryEvent;
 import mekanism.port.neo.registries.RegistryBuilder;
 
@@ -20,14 +17,6 @@ public class DatapackDeferredRegister<T> extends DeferredMapCodecRegister<T> {
 
     public static DatapackDeferredRegister<RobitSkin> robitSkins(String modid) {
         return new DatapackDeferredRegister<>(modid, MekanismRegistries.Keys.ROBIT_SKIN_SERIALIZERS, MekanismRegistries.Keys.ROBIT_SKINS);
-    }
-
-    public static DatapackDeferredRegister<BiomeModifier> biomeModifiers(String modid) {
-        return new DatapackDeferredRegister<>(modid, NeoForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, NeoForgeRegistries.Keys.BIOME_MODIFIERS);
-    }
-
-    public static DatapackDeferredRegister<StructureModifier> structureModifiers(String modid) {
-        return new DatapackDeferredRegister<>(modid, NeoForgeRegistries.Keys.STRUCTURE_MODIFIER_SERIALIZERS, NeoForgeRegistries.Keys.STRUCTURE_MODIFIERS);
     }
 
     private final ResourceKey<Registry<T>> datapackRegistryName;

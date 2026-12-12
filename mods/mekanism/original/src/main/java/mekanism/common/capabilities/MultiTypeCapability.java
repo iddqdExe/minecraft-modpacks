@@ -49,7 +49,7 @@ public record MultiTypeCapability<HANDLER>(BlockCapability<HANDLER, @Nullable Di
 
     @Nullable
     public HANDLER getCapability(@Nullable Entity entity) {
-        return entity == null ? null : entity.getCapability(entity(), null);
+        return entity == null ? null : entity().getCapability(entity, null);
     }
 
     @Nullable

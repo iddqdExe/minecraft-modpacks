@@ -275,15 +275,15 @@ public class MekanismBlocks {
                 .build()
           ));
     public static final BlockRegistryObject<BlockRadioactiveWasteBarrel, BlockItem> RADIOACTIVE_WASTE_BARREL = BLOCKS.registerSimpleItem("radioactive_waste_barrel", BlockRadioactiveWasteBarrel::new,
-          properties -> properties.component(MekanismDataComponents.WASTE_DECAY, Unit.INSTANCE));
+          properties -> properties.component(MekanismDataComponents.WASTE_DECAY.get(), Unit.INSTANCE));
     public static final BlockRegistryObject<BlockIndustrialAlarm, BlockItem> INDUSTRIAL_ALARM = BLOCKS.register("industrial_alarm", BlockIndustrialAlarm::new);
 
     public static final BlockRegistryObject<BlockFactoryMachine<TileEntityEnrichmentChamber, FactoryMachine<TileEntityEnrichmentChamber>>, MekanismBlockItem> ENRICHMENT_CHAMBER =
           BLOCKS.register("enrichment_chamber", properties -> new BlockFactoryMachine<>(MekanismBlockTypes.ENRICHMENT_CHAMBER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.FACTORY_TYPE, FactoryType.ENRICHING)
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.ELECTRIC_MACHINE)
+                      .component(MekanismDataComponents.FACTORY_TYPE.get(), FactoryType.ENRICHING)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.ELECTRIC_MACHINE)
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
@@ -296,9 +296,9 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockFactoryMachine<TileEntityOsmiumCompressor, FactoryMachine<TileEntityOsmiumCompressor>>, MekanismBlockItem> OSMIUM_COMPRESSOR =
           BLOCKS.register("osmium_compressor", properties -> new BlockFactoryMachine<>(MekanismBlockTypes.OSMIUM_COMPRESSOR, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.FACTORY_TYPE, FactoryType.COMPRESSING)
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.ADVANCED_MACHINE)
+                      .component(MekanismDataComponents.FACTORY_TYPE.get(), FactoryType.COMPRESSING)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.ADVANCED_MACHINE)
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
@@ -315,9 +315,9 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockFactoryMachine<TileEntityCombiner, FactoryMachine<TileEntityCombiner>>, MekanismBlockItem> COMBINER =
           BLOCKS.register("combiner", properties -> new BlockFactoryMachine<>(MekanismBlockTypes.COMBINER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.FACTORY_TYPE, FactoryType.COMBINING)
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.EXTRA_MACHINE)
+                      .component(MekanismDataComponents.FACTORY_TYPE.get(), FactoryType.COMBINING)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.EXTRA_MACHINE)
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
@@ -331,9 +331,9 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockFactoryMachine<TileEntityCrusher, FactoryMachine<TileEntityCrusher>>, MekanismBlockItem> CRUSHER =
           BLOCKS.register("crusher", properties -> new BlockFactoryMachine<>(MekanismBlockTypes.CRUSHER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.FACTORY_TYPE, FactoryType.CRUSHING)
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.ELECTRIC_MACHINE)
+                      .component(MekanismDataComponents.FACTORY_TYPE.get(), FactoryType.CRUSHING)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.ELECTRIC_MACHINE)
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
@@ -346,17 +346,17 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockTileModel<TileEntityDigitalMiner, Machine<TileEntityDigitalMiner>>, MekanismBlockItem> DIGITAL_MINER =
           BLOCKS.register("digital_miner", properties -> new BlockTileModel<>(MekanismBlockTypes.DIGITAL_MINER,
                 BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())), (block, properties) -> new MekanismBlockItem(block, properties
-                .component(MekanismDataComponents.EJECT, false)
-                .component(MekanismDataComponents.PULL, false)
-                .component(MekanismDataComponents.SILK_TOUCH, false)
-                .component(MekanismDataComponents.INVERSE, false)
-                .component(MekanismDataComponents.INVERSE_REQUIRES_REPLACE, false)
-                .component(MekanismDataComponents.RADIUS, TileEntityDigitalMiner.DEFAULT_RADIUS)
-                .component(MekanismDataComponents.MIN_Y, 0)
-                .component(MekanismDataComponents.MAX_Y, TileEntityDigitalMiner.DEFAULT_HEIGHT_RANGE)
-                .component(MekanismDataComponents.REPLACE_STACK, Items.AIR)
-                .component(MekanismDataComponents.OVERFLOW_AWARE, OverflowAware.EMPTY)
-                .component(MekanismDataComponents.FILTER_AWARE, FilterAware.EMPTY)
+                .component(MekanismDataComponents.EJECT.get(), false)
+                .component(MekanismDataComponents.PULL.get(), false)
+                .component(MekanismDataComponents.SILK_TOUCH.get(), false)
+                .component(MekanismDataComponents.INVERSE.get(), false)
+                .component(MekanismDataComponents.INVERSE_REQUIRES_REPLACE.get(), false)
+                .component(MekanismDataComponents.RADIUS.get(), TileEntityDigitalMiner.DEFAULT_RADIUS)
+                .component(MekanismDataComponents.MIN_Y.get(), 0)
+                .component(MekanismDataComponents.MAX_Y.get(), TileEntityDigitalMiner.DEFAULT_HEIGHT_RANGE)
+                .component(MekanismDataComponents.REPLACE_STACK.get(), Items.AIR)
+                .component(MekanismDataComponents.OVERFLOW_AWARE.get(), OverflowAware.EMPTY)
+                .component(MekanismDataComponents.FILTER_AWARE.get(), FilterAware.EMPTY)
           )).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
                       .addMinerSlots(3 * 9)
@@ -368,9 +368,9 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockFactoryMachineModel<TileEntityMetallurgicInfuser, FactoryMachine<TileEntityMetallurgicInfuser>>, MekanismBlockItem> METALLURGIC_INFUSER =
           BLOCKS.register("metallurgic_infuser", properties -> new BlockFactoryMachineModel<>(MekanismBlockTypes.METALLURGIC_INFUSER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.FACTORY_TYPE, FactoryType.INFUSING)
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.ADVANCED_MACHINE)
+                      .component(MekanismDataComponents.FACTORY_TYPE.get(), FactoryType.INFUSING)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.ADVANCED_MACHINE)
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
@@ -387,9 +387,9 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockFactoryMachine<TileEntityPurificationChamber, FactoryMachine<TileEntityPurificationChamber>>, MekanismBlockItem> PURIFICATION_CHAMBER =
           BLOCKS.register("purification_chamber", properties -> new BlockFactoryMachine<>(MekanismBlockTypes.PURIFICATION_CHAMBER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.FACTORY_TYPE, FactoryType.PURIFYING)
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.ADVANCED_MACHINE_INPUT_ONLY)
+                      .component(MekanismDataComponents.FACTORY_TYPE.get(), FactoryType.PURIFYING)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.ADVANCED_MACHINE_INPUT_ONLY)
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
@@ -406,9 +406,9 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockFactoryMachine<TileEntityEnergizedSmelter, FactoryMachine<TileEntityEnergizedSmelter>>, MekanismBlockItem> ENERGIZED_SMELTER =
           BLOCKS.register("energized_smelter", properties -> new BlockFactoryMachine<>(MekanismBlockTypes.ENERGIZED_SMELTER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.FACTORY_TYPE, FactoryType.SMELTING)
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.ELECTRIC_MACHINE)
+                      .component(MekanismDataComponents.FACTORY_TYPE.get(), FactoryType.SMELTING)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.ELECTRIC_MACHINE)
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
@@ -446,17 +446,17 @@ public class MekanismBlocks {
           );
     public static final BlockRegistryObject<BlockLogisticalSorter, MekanismBlockItem> LOGISTICAL_SORTER = BLOCKS.register("logistical_sorter", BlockLogisticalSorter::new,
           (block, properties) -> new MekanismBlockItem(block, properties
-                .component(MekanismDataComponents.EJECT, false)
-                .component(MekanismDataComponents.ROUND_ROBIN, false)
-                .component(MekanismDataComponents.SINGLE_ITEM, false)
-                .component(MekanismDataComponents.FILTER_AWARE, FilterAware.EMPTY)
+                .component(MekanismDataComponents.EJECT.get(), false)
+                .component(MekanismDataComponents.ROUND_ROBIN.get(), false)
+                .component(MekanismDataComponents.SINGLE_ITEM.get(), false)
+                .component(MekanismDataComponents.FILTER_AWARE.get(), FilterAware.EMPTY)
           ));
     public static final BlockRegistryObject<BlockTileModel<TileEntityRotaryCondensentrator, Machine<TileEntityRotaryCondensentrator>>, MekanismBlockItem> ROTARY_CONDENSENTRATOR =
           BLOCKS.register("rotary_condensentrator", properties -> new BlockTileModel<>(MekanismBlockTypes.ROTARY_CONDENSENTRATOR,
                 BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())), (block, properties) -> new MekanismBlockItem(block, properties
-                .component(MekanismDataComponents.ROTARY_MODE, false)
-                .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.ROTARY)
+                .component(MekanismDataComponents.ROTARY_MODE.get(), false)
+                .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.ROTARY)
           )).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.FLUID, () -> FluidTanksBuilder.builder()
                       .addBasic(TileEntityRotaryCondensentrator.CAPACITY, MekanismRecipeType.ROTARY, RotaryInputRecipeCache::containsInputFluid)
@@ -476,8 +476,8 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockTileModel<TileEntityChemicalOxidizer, Machine<TileEntityChemicalOxidizer>>, MekanismBlockItem> CHEMICAL_OXIDIZER =
           BLOCKS.register("chemical_oxidizer", properties -> new BlockTileModel<>(MekanismBlockTypes.CHEMICAL_OXIDIZER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.CHEMICAL_OUT_MACHINE)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.CHEMICAL_OUT_MACHINE)
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
@@ -493,8 +493,8 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockTileModel<TileEntityChemicalInfuser, Machine<TileEntityChemicalInfuser>>, MekanismBlockItem> CHEMICAL_INFUSER =
           BLOCKS.register("chemical_infuser", properties -> new BlockTileModel<>(MekanismBlockTypes.CHEMICAL_INFUSER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.CHEMICAL_INFUSING)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.CHEMICAL_INFUSING)
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
@@ -513,9 +513,9 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockFactoryMachine<TileEntityChemicalInjectionChamber, FactoryMachine<TileEntityChemicalInjectionChamber>>, MekanismBlockItem> CHEMICAL_INJECTION_CHAMBER =
           BLOCKS.register("chemical_injection_chamber", properties -> new BlockFactoryMachine<>(MekanismBlockTypes.CHEMICAL_INJECTION_CHAMBER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.FACTORY_TYPE, FactoryType.INJECTING)
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.ADVANCED_MACHINE_INPUT_ONLY)
+                      .component(MekanismDataComponents.FACTORY_TYPE.get(), FactoryType.INJECTING)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.ADVANCED_MACHINE_INPUT_ONLY)
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
@@ -532,10 +532,10 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockTileModel<TileEntityElectrolyticSeparator, Machine<TileEntityElectrolyticSeparator>>, MekanismBlockItem> ELECTROLYTIC_SEPARATOR =
           BLOCKS.register("electrolytic_separator", properties -> new BlockTileModel<>(MekanismBlockTypes.ELECTROLYTIC_SEPARATOR, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.DUMP_MODE, GasMode.IDLE)
-                      .component(MekanismDataComponents.SECONDARY_DUMP_MODE, GasMode.IDLE)
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.SEPARATOR)
+                      .component(MekanismDataComponents.DUMP_MODE.get(), GasMode.IDLE)
+                      .component(MekanismDataComponents.SECONDARY_DUMP_MODE.get(), GasMode.IDLE)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.SEPARATOR)
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.FLUID, () -> FluidTanksBuilder.builder()
@@ -556,9 +556,9 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockFactoryMachine<TileEntityPrecisionSawmill, FactoryMachine<TileEntityPrecisionSawmill>>, MekanismBlockItem> PRECISION_SAWMILL =
           BLOCKS.register("precision_sawmill", properties -> new BlockFactoryMachine<>(MekanismBlockTypes.PRECISION_SAWMILL, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.FACTORY_TYPE, FactoryType.SAWING)
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.ELECTRIC_MACHINE)
+                      .component(MekanismDataComponents.FACTORY_TYPE.get(), FactoryType.SAWING)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.ELECTRIC_MACHINE)
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
@@ -572,8 +572,8 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockTileModel<TileEntityChemicalDissolutionChamber, Machine<TileEntityChemicalDissolutionChamber>>, MekanismBlockItem> CHEMICAL_DISSOLUTION_CHAMBER =
           BLOCKS.register("chemical_dissolution_chamber", properties -> new BlockTileModel<>(MekanismBlockTypes.CHEMICAL_DISSOLUTION_CHAMBER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.DISSOLUTION)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.DISSOLUTION)
                 )
           ).forItemHolder(holder -> holder.addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
                       .addBasic(TileEntityChemicalDissolutionChamber.MAX_CHEMICAL, MekanismRecipeType.DISSOLUTION, ItemChemical::containsInputB)
@@ -590,8 +590,8 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockTileModel<TileEntityChemicalWasher, Machine<TileEntityChemicalWasher>>, MekanismBlockItem> CHEMICAL_WASHER =
           BLOCKS.register("chemical_washer", properties -> new BlockTileModel<>(MekanismBlockTypes.CHEMICAL_WASHER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.WASHER)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.WASHER)
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.FLUID, () -> FluidTanksBuilder.builder()
@@ -612,8 +612,8 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockTileModel<TileEntityChemicalCrystallizer, Machine<TileEntityChemicalCrystallizer>>, MekanismBlockItem> CHEMICAL_CRYSTALLIZER =
           BLOCKS.register("chemical_crystallizer", properties -> new BlockTileModel<>(MekanismBlockTypes.CHEMICAL_CRYSTALLIZER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.CRYSTALLIZER)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.CRYSTALLIZER)
                 )
           ).forItemHolder(holder -> holder.addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
                       .addBasic(TileEntityChemicalCrystallizer.MAX_CHEMICAL, MekanismRecipeType.CRYSTALLIZING, SingleChemical::containsInput)
@@ -634,8 +634,8 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockTileModel<TileEntityPressurizedReactionChamber, Machine<TileEntityPressurizedReactionChamber>>, MekanismBlockItem> PRESSURIZED_REACTION_CHAMBER =
           BLOCKS.register("pressurized_reaction_chamber", properties -> new BlockTileModel<>(MekanismBlockTypes.PRESSURIZED_REACTION_CHAMBER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.REACTION)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.REACTION)
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.FLUID, () -> FluidTanksBuilder.builder()
@@ -655,8 +655,8 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockTileModel<TileEntityIsotopicCentrifuge, Machine<TileEntityIsotopicCentrifuge>>, MekanismBlockItem> ISOTOPIC_CENTRIFUGE =
           BLOCKS.register("isotopic_centrifuge", properties -> new BlockTileModel<>(MekanismBlockTypes.ISOTOPIC_CENTRIFUGE, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.CENTRIFUGE)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.CENTRIFUGE)
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
@@ -673,8 +673,8 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockTile<TileEntityNutritionalLiquifier, Machine<TileEntityNutritionalLiquifier>>, MekanismBlockItem> NUTRITIONAL_LIQUIFIER =
           BLOCKS.register("nutritional_liquifier", properties -> new BlockTile<>(MekanismBlockTypes.NUTRITIONAL_LIQUIFIER, BlockTile.defaultProperties(properties).noOcclusion().mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.LIQUIFIER)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.LIQUIFIER)
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.FLUID, () -> FluidTanksBuilder.builder()
@@ -718,9 +718,9 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockTileModel<TileEntityLaserAmplifier, BlockTypeTile<TileEntityLaserAmplifier>>, MekanismBlockItem> LASER_AMPLIFIER =
           BLOCKS.register("laser_amplifier", properties -> new BlockTileModel<>(MekanismBlockTypes.LASER_AMPLIFIER,
                 BlockTile.defaultProperties(properties).mapColor(MapColor.COLOR_GRAY)), (block, properties) -> new MekanismBlockItem(block, properties
-                .component(MekanismDataComponents.REDSTONE_OUTPUT, RedstoneOutput.OFF)
-                .component(MekanismDataComponents.DELAY, 0)
-                .component(MekanismDataComponents.MIN_THRESHOLD, 0)
+                .component(MekanismDataComponents.REDSTONE_OUTPUT.get(), RedstoneOutput.OFF)
+                .component(MekanismDataComponents.DELAY.get(), 0)
+                .component(MekanismDataComponents.MIN_THRESHOLD.get(), 0)
           )).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.ENERGY, () -> EnergyContainerBuilder.manualStorageCreator(MekanismBlockTypes.LASER_AMPLIFIER))
           );
@@ -735,14 +735,14 @@ public class MekanismBlocks {
           BLOCKS.register("quantum_entangloporter", properties -> new BlockTileModel<>(MekanismBlockTypes.QUANTUM_ENTANGLOPORTER,
                 BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())), (block, properties) ->
                 new FrequencyBlockItem(block, FrequencyTypes.INVENTORY, properties
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.ENTANGLOPORTER)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.ENTANGLOPORTER)
                 ));
     public static final BlockRegistryObject<BlockTileModel<TileEntitySolarNeutronActivator, Machine<TileEntitySolarNeutronActivator>>, MekanismBlockItem> SOLAR_NEUTRON_ACTIVATOR =
           BLOCKS.register("solar_neutron_activator", properties -> new BlockTileModel<>(MekanismBlockTypes.SOLAR_NEUTRON_ACTIVATOR, BlockTile.defaultProperties(properties).mapColor(MapColor.COLOR_BLUE)),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.SNA)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.SNA)
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
@@ -758,9 +758,9 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockTile<TileEntityOredictionificator, BlockTypeTile<TileEntityOredictionificator>>, MekanismBlockItem> OREDICTIONIFICATOR =
           BLOCKS.register("oredictionificator", properties -> new BlockTile<>(MekanismBlockTypes.OREDICTIONIFICATOR, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.FILTER_AWARE, FilterAware.EMPTY)
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, new AttachedSideConfig(Map.of(TransmissionType.ITEM, LightConfigInfo.OUT_NO_EJECT)))
+                      .component(MekanismDataComponents.FILTER_AWARE.get(), FilterAware.EMPTY)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), new AttachedSideConfig(Map.of(TransmissionType.ITEM, LightConfigInfo.OUT_NO_EJECT)))
                 )
           ).forItemHolder(holder -> holder.addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
                 .addOredictionificatorInput()
@@ -770,7 +770,7 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockTileModel<TileEntityResistiveHeater, Machine<TileEntityResistiveHeater>>, MekanismBlockItem> RESISTIVE_HEATER =
           BLOCKS.register("resistive_heater", properties -> new BlockTileModel<>(MekanismBlockTypes.RESISTIVE_HEATER,
                 BlockTile.defaultProperties(properties).mapColor(MapColor.METAL)), (block, properties) -> new MekanismBlockItem(block, properties
-                .component(MekanismDataComponents.ENERGY_USAGE, TileEntityResistiveHeater.BASE_USAGE)
+                .component(MekanismDataComponents.ENERGY_USAGE.get(), TileEntityResistiveHeater.BASE_USAGE)
           )).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.HEAT, () -> HeatCapacitorBuilder.basicCreator(
                       TileEntityResistiveHeater.HEAT_CAPACITY, TileEntityResistiveHeater.INVERSE_CONDUCTION_COEFFICIENT, TileEntityResistiveHeater.INVERSE_INSULATION_COEFFICIENT
@@ -780,8 +780,8 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockTile<TileEntityFormulaicAssemblicator, Machine<TileEntityFormulaicAssemblicator>>, MekanismBlockItem> FORMULAIC_ASSEMBLICATOR =
           BLOCKS.register("formulaic_assemblicator", properties -> new BlockTile<>(MekanismBlockTypes.FORMULAIC_ASSEMBLICATOR, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.EXTRA_MACHINE)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.EXTRA_MACHINE)
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder()
@@ -813,8 +813,8 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockTileModel<TileEntityAntiprotonicNucleosynthesizer, Machine<TileEntityAntiprotonicNucleosynthesizer>>, MekanismBlockItem> ANTIPROTONIC_NUCLEOSYNTHESIZER =
           BLOCKS.register("antiprotonic_nucleosynthesizer", properties -> new BlockTileModel<>(MekanismBlockTypes.ANTIPROTONIC_NUCLEOSYNTHESIZER, BlockTile.defaultProperties(properties).mapColor(MapColor.METAL)),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.ADVANCED_MACHINE_INPUT_ONLY)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.ADVANCED_MACHINE_INPUT_ONLY)
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
@@ -831,8 +831,8 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockTile<TileEntityPigmentExtractor, Machine<TileEntityPigmentExtractor>>, MekanismBlockItem> PIGMENT_EXTRACTOR =
           BLOCKS.register("pigment_extractor", properties -> new BlockTile<>(MekanismBlockTypes.PIGMENT_EXTRACTOR, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.CHEMICAL_OUT_MACHINE)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.CHEMICAL_OUT_MACHINE)
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
@@ -849,8 +849,8 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockTile<TileEntityPigmentMixer, Machine<TileEntityPigmentMixer>>, MekanismBlockItem> PIGMENT_MIXER =
           BLOCKS.register("pigment_mixer", properties -> new BlockTile<>(MekanismBlockTypes.PIGMENT_MIXER, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.PIGMENT_MIXER)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.PIGMENT_MIXER)
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
@@ -869,8 +869,8 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockTile<TileEntityPaintingMachine, Machine<TileEntityPaintingMachine>>, MekanismBlockItem> PAINTING_MACHINE =
           BLOCKS.register("painting_machine", properties -> new BlockTile<>(MekanismBlockTypes.PAINTING_MACHINE, BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                      .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.PAINTING)
+                      .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                      .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.PAINTING)
                 )
           ).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
@@ -902,7 +902,7 @@ public class MekanismBlocks {
           BLOCKS.register("dimensional_stabilizer", properties -> new BlockTile<>(MekanismBlockTypes.DIMENSIONAL_STABILIZER,
                       BlockTile.defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())),
                 (block, properties) -> new MekanismBlockItem(block, properties
-                      .component(MekanismDataComponents.STABILIZER_CHUNKS, StabilizedChunks.NONE)
+                      .component(MekanismDataComponents.STABILIZER_CHUNKS.get(), StabilizedChunks.NONE)
                 )).forItemHolder(holder -> holder
                 .addAttachmentOnlyContainers(ContainerType.ITEM, () -> ItemSlotsBuilder.builder().addEnergy().build())
                 .addAttachedContainerCapabilities(ContainerType.ENERGY, () -> EnergyContainerBuilder.DIMENSIONAL_STABILIZER, MekanismConfig.usage, MekanismConfig.gear)
@@ -918,7 +918,7 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockQIOComponent<TileEntityQIODashboard, BlockTypeTile<TileEntityQIODashboard>>, ItemBlockQIOComponent> QIO_DASHBOARD =
           BLOCKS.register("qio_dashboard", properties -> new BlockQIOComponent<>(MekanismBlockTypes.QIO_DASHBOARD,
                       BlockTile.defaultProperties(properties).mapColor(MapColor.COLOR_GRAY)), (block, properties) -> new ItemBlockQIOComponent(block, properties
-                      .component(MekanismDataComponents.INSERT_INTO_FREQUENCY, true)
+                      .component(MekanismDataComponents.INSERT_INTO_FREQUENCY.get(), true)
                 ))
                 //Note: While the attachment is mainly used for the portable dashboard, it is a convenient way to also handle window construction
                 // and setting up the proper predicates for the actual dashboard block
@@ -926,23 +926,23 @@ public class MekanismBlocks {
     public static final BlockRegistryObject<BlockQIOComponent<TileEntityQIOImporter, BlockTypeTile<TileEntityQIOImporter>>, ItemBlockQIOComponent> QIO_IMPORTER =
           BLOCKS.register("qio_importer", properties -> new BlockQIOComponent<>(MekanismBlockTypes.QIO_IMPORTER, BlockTile.defaultProperties(properties).mapColor(MapColor.COLOR_GRAY)),
                 (block, properties) -> new ItemBlockQIOComponent(block, properties
-                      .component(MekanismDataComponents.AUTO, false)
-                      .component(MekanismDataComponents.FILTER_AWARE, FilterAware.EMPTY)
+                      .component(MekanismDataComponents.AUTO.get(), false)
+                      .component(MekanismDataComponents.FILTER_AWARE.get(), FilterAware.EMPTY)
                 ));
     public static final BlockRegistryObject<BlockQIOComponent<TileEntityQIOExporter, BlockTypeTile<TileEntityQIOExporter>>, ItemBlockQIOComponent> QIO_EXPORTER =
           BLOCKS.register("qio_exporter", properties -> new BlockQIOComponent<>(MekanismBlockTypes.QIO_EXPORTER, BlockTile.defaultProperties(properties).mapColor(MapColor.COLOR_GRAY)),
                 (block, properties) -> new ItemBlockQIOComponent(block, properties
-                      .component(MekanismDataComponents.AUTO, false)
-                      .component(MekanismDataComponents.ROUND_ROBIN, false)
-                      .component(MekanismDataComponents.FILTER_AWARE, FilterAware.EMPTY)
+                      .component(MekanismDataComponents.AUTO.get(), false)
+                      .component(MekanismDataComponents.ROUND_ROBIN.get(), false)
+                      .component(MekanismDataComponents.FILTER_AWARE.get(), FilterAware.EMPTY)
                 ));
     public static final BlockRegistryObject<BlockQIOComponent<TileEntityQIORedstoneAdapter, BlockTypeTile<TileEntityQIORedstoneAdapter>>, ItemBlockQIOComponent> QIO_REDSTONE_ADAPTER =
           BLOCKS.register("qio_redstone_adapter", properties -> new BlockQIOComponent<>(MekanismBlockTypes.QIO_REDSTONE_ADAPTER,
                 BlockTile.defaultProperties(properties).mapColor(MapColor.COLOR_GRAY)), (block, properties) -> new ItemBlockQIOComponent(block, properties
-                .component(MekanismDataComponents.FUZZY, false)
-                .component(MekanismDataComponents.INVERSE, false)
-                .component(MekanismDataComponents.LONG_AMOUNT, 0L)
-                .component(MekanismDataComponents.ITEM_TARGET, ItemResource.EMPTY)
+                .component(MekanismDataComponents.FUZZY.get(), false)
+                .component(MekanismDataComponents.INVERSE.get(), false)
+                .component(MekanismDataComponents.LONG_AMOUNT.get(), 0L)
+                .component(MekanismDataComponents.ITEM_TARGET.get(), ItemResource.EMPTY)
           ));
 
     public static final BlockRegistryObject<BlockEnergyCube, ItemBlockEnergyCube> BASIC_ENERGY_CUBE = registerEnergyCube(MekanismBlockTypes.BASIC_ENERGY_CUBE);
@@ -973,11 +973,11 @@ public class MekanismBlocks {
 
     public static final BlockRegistryObject<BlockLargeTransmitter<TileEntityRestrictiveTransporter>, BlockItem> RESTRICTIVE_TRANSPORTER = BLOCKS.registerSimpleItem("restrictive_transporter",
           properties -> new BlockLargeTransmitter<>(MekanismBlockTypes.RESTRICTIVE_TRANSPORTER, properties, BlockResourceInfo.STEEL.getMapColor()),
-          properties -> properties.component(MekanismDataComponents.SPECIALIZED_TRANSPORTER, new SpecializedTransporter(MekanismLang.DESCRIPTION_RESTRICTIVE))
+          properties -> properties.component(MekanismDataComponents.SPECIALIZED_TRANSPORTER.get(), new SpecializedTransporter(MekanismLang.DESCRIPTION_RESTRICTIVE))
     );
     public static final BlockRegistryObject<BlockLargeTransmitter<TileEntityDiversionTransporter>, BlockItem> DIVERSION_TRANSPORTER = BLOCKS.registerSimpleItem("diversion_transporter",
           properties -> new BlockLargeTransmitter<>(MekanismBlockTypes.DIVERSION_TRANSPORTER, properties, MapColor.COLOR_ORANGE),
-          properties -> properties.component(MekanismDataComponents.SPECIALIZED_TRANSPORTER, new SpecializedTransporter(MekanismLang.DESCRIPTION_DIVERSION))
+          properties -> properties.component(MekanismDataComponents.SPECIALIZED_TRANSPORTER.get(), new SpecializedTransporter(MekanismLang.DESCRIPTION_DIVERSION))
     );
 
     public static final BlockRegistryObject<BlockSmallTransmitter<TileEntityThermodynamicConductor>, BlockItem> BASIC_THERMODYNAMIC_CONDUCTOR = registerThermodynamicConductor(MekanismBlockTypes.BASIC_THERMODYNAMIC_CONDUCTOR);
@@ -1014,7 +1014,7 @@ public class MekanismBlocks {
         InductionCellTier tier = (InductionCellTier) type.getOrThrow(AttributeTier.class).tier();
         return registerTieredBlock(type, "_induction_cell", (properties, color) -> new BlockTile<>(type, BlockTile.defaultProperties(properties).mapColor(color)),
               (block, properties) -> new BlockItem(block, properties
-                    .component(MekanismDataComponents.INDUCTION_CELL_TIER, Attribute.getTierNN(block, InductionCellTier.class))
+                    .component(MekanismDataComponents.INDUCTION_CELL_TIER.get(), Attribute.getTierNN(block, InductionCellTier.class))
               )
         ).forItemHolder(holder -> holder
               .addAttachmentOnlyContainers(ContainerType.ENERGY, () -> EnergyContainerBuilder.basicCreator(tier::getMaxEnergy))
@@ -1025,7 +1025,7 @@ public class MekanismBlocks {
     registerInductionProvider(BlockTypeTile<TileEntityInductionProvider> type) {
         return registerTieredBlock(type, "_induction_provider", (properties, color) -> new BlockTile<>(type, BlockTile.defaultProperties(properties).mapColor(color)),
               (block, properties) -> new BlockItem(block, properties
-                    .component(MekanismDataComponents.INDUCTION_PROVIDER_TIER, Attribute.getTierNN(block, InductionProviderTier.class))
+                    .component(MekanismDataComponents.INDUCTION_PROVIDER_TIER.get(), Attribute.getTierNN(block, InductionProviderTier.class))
               )
         );
     }
@@ -1059,7 +1059,7 @@ public class MekanismBlocks {
           BlockTypeTile<TileEntityUniversalCable> type) {
         return registerTieredBlock(type, "_universal_cable", properties -> new BlockSmallTransmitter<>(type, properties),
               (block, properties) -> new BlockItem(block, properties
-                    .component(MekanismDataComponents.CABLE_TIER, Attribute.getTierNN(block, CableTier.class))
+                    .component(MekanismDataComponents.CABLE_TIER.get(), Attribute.getTierNN(block, CableTier.class))
               ));
     }
 
@@ -1067,7 +1067,7 @@ public class MekanismBlocks {
           BlockTypeTile<TileEntityMechanicalPipe> type) {
         return registerTieredBlock(type, "_mechanical_pipe", properties -> new BlockLargeTransmitter<>(type, properties),
               (block, properties) -> new BlockItem(block, properties
-                    .component(MekanismDataComponents.PIPE_TIER, Attribute.getTierNN(block, PipeTier.class))
+                    .component(MekanismDataComponents.PIPE_TIER.get(), Attribute.getTierNN(block, PipeTier.class))
               ));
     }
 
@@ -1075,7 +1075,7 @@ public class MekanismBlocks {
           BlockTypeTile<TileEntityPressurizedTube> type) {
         return registerTieredBlock(type, "_pressurized_tube", properties -> new BlockSmallTransmitter<>(type, properties),
               (block, properties) -> new BlockItem(block, properties
-                    .component(MekanismDataComponents.TUBE_TIER, Attribute.getTierNN(block, TubeTier.class))
+                    .component(MekanismDataComponents.TUBE_TIER.get(), Attribute.getTierNN(block, TubeTier.class))
               ));
     }
 
@@ -1083,7 +1083,7 @@ public class MekanismBlocks {
           BlockTypeTile<TileEntityLogisticalTransporter> type) {
         return registerTieredBlock(type, "_logistical_transporter", properties -> new BlockLargeTransmitter<>(type, properties),
               (block, properties) -> new BlockItem(block, properties
-                    .component(MekanismDataComponents.TRANSPORTER_TIER, Attribute.getTierNN(block, TransporterTier.class))
+                    .component(MekanismDataComponents.TRANSPORTER_TIER.get(), Attribute.getTierNN(block, TransporterTier.class))
               ));
     }
 
@@ -1091,7 +1091,7 @@ public class MekanismBlocks {
           BlockTypeTile<TileEntityThermodynamicConductor> type) {
         return registerTieredBlock(type, "_thermodynamic_conductor", properties -> new BlockSmallTransmitter<>(type, properties),
               (block, properties) -> new BlockItem(block, properties
-                    .component(MekanismDataComponents.CONDUCTOR_TIER, Attribute.getTierNN(block, ConductorTier.class))
+                    .component(MekanismDataComponents.CONDUCTOR_TIER.get(), Attribute.getTierNN(block, ConductorTier.class))
               ));
     }
 
@@ -1099,10 +1099,10 @@ public class MekanismBlocks {
           Machine<TileEntityChemicalTank> type) {
         return registerTieredBlock(type, "_chemical_tank", (properties, color) -> new BlockTileModel<>(type, BlockTile.defaultProperties(properties).mapColor(color)),
               (block, properties) -> new MekanismBlockItem(block, properties
-                    .component(MekanismDataComponents.CHEMICAL_TANK_TIER, Attribute.getTierNN(block, ChemicalTankTier.class))
-                    .component(MekanismDataComponents.DUMP_MODE, GasMode.IDLE)
-                    .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                    .component(MekanismDataComponents.SIDE_CONFIG, AttachedSideConfig.CHEMICAL_TANK)
+                    .component(MekanismDataComponents.CHEMICAL_TANK_TIER.get(), Attribute.getTierNN(block, ChemicalTankTier.class))
+                    .component(MekanismDataComponents.DUMP_MODE.get(), GasMode.IDLE)
+                    .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                    .component(MekanismDataComponents.SIDE_CONFIG.get(), AttachedSideConfig.CHEMICAL_TANK)
               )).forItemHolder(holder -> holder
               .addAttachedContainerCapabilities(ContainerType.CHEMICAL, () -> ChemicalTanksBuilder.builder()
                     .addContainer(ComponentBackedChemicalTankTank::create)
@@ -1126,11 +1126,11 @@ public class MekanismBlocks {
         };
         BlockRegistryObject<BlockFactory<?>, MekanismBlockItem> factory = registerTieredBlock(tier, "_" + factoryType.getSerializedName() + "_factory", properties -> new BlockFactory<>(type, properties),
               (block, properties) -> new MekanismBlockItem(block, properties
-                    .component(MekanismDataComponents.FACTORY_TIER, tier)
-                    .component(MekanismDataComponents.FACTORY_TYPE, factoryType)
-                    .component(MekanismDataComponents.SORTING, false)
-                    .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-                    .component(MekanismDataComponents.SIDE_CONFIG, sideConfig)
+                    .component(MekanismDataComponents.FACTORY_TIER.get(), tier)
+                    .component(MekanismDataComponents.FACTORY_TYPE.get(), factoryType)
+                    .component(MekanismDataComponents.SORTING.get(), false)
+                    .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+                    .component(MekanismDataComponents.SIDE_CONFIG.get(), sideConfig)
               ));
         factory.forItemHolder(holder -> {
             int processes = tier.processes;

@@ -38,7 +38,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import mekanism.port.neo.client.network.ClientPacketDistributor;
 import mekanism.port.neo.network.PacketDistributor;
-import mekanism.port.neo.network.connection.ConnectionType;
 import mekanism.port.neo.network.handling.IPayloadContext;
 import mekanism.port.neo.server.ServerLifecycleHooks;
 import org.jspecify.annotations.Nullable;
@@ -76,7 +75,7 @@ public class PacketUtils {
     }
 
     public static <OBJ extends @Nullable Object> OBJ read(RegistryAccess registryAccess, byte[] rawData, Function<RegistryFriendlyByteBuf, OBJ> deserializer) {
-        RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.wrappedBuffer(rawData), registryAccess, ConnectionType.NEOFORGE);
+        RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.wrappedBuffer(rawData), registryAccess);
         try {
             return deserializer.apply(buffer);
         } finally {

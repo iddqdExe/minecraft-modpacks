@@ -17,7 +17,7 @@ public class ComponentBackedFluidTankFluidTank extends ComponentBackedFluidTank 
     private final boolean isCreative;
 
     public static ComponentBackedFluidTankFluidTank create(ItemAccess attachedAccess, int tankIndex) {
-        FluidTankTier tier = attachedAccess.getResource().get(MekanismDataComponents.FLUID_TANK_TIER);
+        FluidTankTier tier = attachedAccess.getResource().get(MekanismDataComponents.FLUID_TANK_TIER.get());
         Objects.requireNonNull(tier, "Attached to should always have a fluid tank tier defined");
         return new ComponentBackedFluidTankFluidTank(attachedAccess, tankIndex, tier);
     }

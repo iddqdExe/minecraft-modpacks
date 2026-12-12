@@ -25,7 +25,7 @@ public class FluidInputCache<RECIPE extends MekanismRecipe<?, ?, ?>> extends Com
     }
 
     private boolean mapIngredient(RecipeHolder<RECIPE> recipeHolder, FluidIngredient input) {
-        if (input.isSimple() && input instanceof SimpleFluidIngredient simpleFluidIngredient) {
+        if (input instanceof SimpleFluidIngredient simpleFluidIngredient) {
             //Simple ingredients don't actually check anything related to NBT,
             // so we can add the items to our base/raw input cache directly
             mapPlainFluidSet(recipeHolder, simpleFluidIngredient.fluidSet());

@@ -186,7 +186,7 @@ public class ItemSlotsBuilder {
 
     public ItemSlotsBuilder addFormulaCraftingSlot(int count) {
         return addSlots(count, (attachedAccess, containerIndex) -> new ComponentBackedInventorySlot(attachedAccess, containerIndex, ConstantPredicates.alwaysTrueBi(),
-              (_, automationType) -> automationType.isInternal() || !attachedAccess.getResource().getOrDefault(MekanismDataComponents.AUTO, false), ConstantPredicates.alwaysFalse()));
+              (_, automationType) -> automationType.isInternal() || !attachedAccess.getResource().getOrDefault(MekanismDataComponents.AUTO.get(), false), ConstantPredicates.alwaysFalse()));
     }
 
     public ItemSlotsBuilder addLockSlot() {
@@ -212,7 +212,7 @@ public class ItemSlotsBuilder {
 
     public ItemSlotsBuilder addOredictionificatorInput() {
         return addSlot((attachedAccess, containerIndex) -> new ComponentBackedInventorySlot(attachedAccess, containerIndex, ConstantPredicates.notExternal(), ConstantPredicates.alwaysTrueBi(),
-              itemType -> TileEntityOredictionificator.hasResult(attachedAccess.getResource().getOrDefault(MekanismDataComponents.FILTER_AWARE, FilterAware.EMPTY).getEnabled(OredictionificatorItemFilter.class), itemType)));
+              itemType -> TileEntityOredictionificator.hasResult(attachedAccess.getResource().getOrDefault(MekanismDataComponents.FILTER_AWARE.get(), FilterAware.EMPTY).getEnabled(OredictionificatorItemFilter.class), itemType)));
     }
 
     public ItemSlotsBuilder addOutput() {
@@ -309,7 +309,7 @@ public class ItemSlotsBuilder {
     }
 
     private static boolean getRotaryMode(ItemAccess attachedAccess) {
-        return attachedAccess.getResource().getOrDefault(MekanismDataComponents.ROTARY_MODE, false);
+        return attachedAccess.getResource().getOrDefault(MekanismDataComponents.ROTARY_MODE.get(), false);
     }
 
     private <RESOURCE extends Resource> ItemSlotsBuilder addRotarySlot(ResourceContainerType<RESOURCE, ?> containerType, int tankIndex, boolean rotaryMode) {

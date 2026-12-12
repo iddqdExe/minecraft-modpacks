@@ -23,7 +23,7 @@ public class OwnerObject implements IOwnerObject {
     @Nullable
     @Override
     public UUID getOwnerUUID() {
-        return itemAccess.getResource().get(MekanismDataComponents.OWNER);
+        return itemAccess.getResource().get(MekanismDataComponents.OWNER.get());
     }
 
     @Nullable
@@ -40,7 +40,7 @@ public class OwnerObject implements IOwnerObject {
     @Override
     public void setOwnerUUID(@Nullable UUID owner, @Nullable TransactionContext transaction) {
         ItemResource resource = itemAccess.getResource();
-        UUID ownerUUID = resource.get(MekanismDataComponents.OWNER);
+        UUID ownerUUID = resource.get(MekanismDataComponents.OWNER.get());
         if (!Objects.equals(ownerUUID, owner)) {
             if (ownerUUID != null) {
                 //If the object happens to be a frequency aware object reset the frequency when the owner changes

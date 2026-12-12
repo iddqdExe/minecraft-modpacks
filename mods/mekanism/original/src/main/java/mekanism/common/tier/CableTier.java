@@ -11,6 +11,7 @@ import mekanism.api.tier.BaseTier;
 import mekanism.api.tier.ITier;
 import mekanism.common.MekanismLang;
 import mekanism.common.config.value.CachedLongValue;
+import mekanism.common.util.ItemTooltipUtils;
 import mekanism.common.util.text.EnergyDisplay;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.CommonComponents;
@@ -70,7 +71,7 @@ public enum CableTier implements ITier, TooltipProvider {
 
     @Override
     public void addToTooltip(TooltipContext context, Consumer<Component> builder, TooltipFlag flag, DataComponentGetter components) {
-        builder.accept(MekanismLang.CAPACITY_PER_TICK.translateColored(EnumColor.INDIGO, EnumColor.GRAY, EnergyDisplay.of(getCableCapacity(), flag.hasShiftDown())));
+        builder.accept(MekanismLang.CAPACITY_PER_TICK.translateColored(EnumColor.INDIGO, EnumColor.GRAY, EnergyDisplay.of(getCableCapacity(), ItemTooltipUtils.hasShiftDown())));
         builder.accept(CommonComponents.EMPTY);
         builder.accept(MekanismLang.CAPABLE_OF_TRANSFERRING.translateColored(EnumColor.DARK_GRAY));
         builder.accept(MekanismLang.GENERIC_TRANSFER.translateColored(EnumColor.GRAY, MekanismLang.ENERGY_FORGE, EnumColor.PURPLE, MekanismLang.FORGE));

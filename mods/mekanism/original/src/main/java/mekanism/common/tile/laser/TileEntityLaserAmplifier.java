@@ -207,19 +207,19 @@ public class TileEntityLaserAmplifier extends TileEntityLaserReceptor implements
     @Override
     protected void applyImplicitComponents(DataComponentGetter input) {
         super.applyImplicitComponents(input);
-        updateMinThreshold(input.getOrDefault(MekanismDataComponents.MIN_THRESHOLD, DEFAULT_MIN_THRESHOLD));
-        updateMaxThreshold(input.getOrDefault(MekanismDataComponents.MAX_THRESHOLD, getDefaultMaxThreshold()));
-        setDelay(input.getOrDefault(MekanismDataComponents.DELAY, DEFAULT_DELAY));
-        outputMode = input.getOrDefault(MekanismDataComponents.REDSTONE_OUTPUT, RedstoneOutput.OFF);
+        updateMinThreshold(input.getOrDefault(MekanismDataComponents.MIN_THRESHOLD.get(), DEFAULT_MIN_THRESHOLD));
+        updateMaxThreshold(input.getOrDefault(MekanismDataComponents.MAX_THRESHOLD.get(), getDefaultMaxThreshold()));
+        setDelay(input.getOrDefault(MekanismDataComponents.DELAY.get(), DEFAULT_DELAY));
+        outputMode = input.getOrDefault(MekanismDataComponents.REDSTONE_OUTPUT.get(), RedstoneOutput.OFF);
     }
 
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
-        builder.set(MekanismDataComponents.MIN_THRESHOLD, minThreshold);
-        builder.set(MekanismDataComponents.MAX_THRESHOLD, maxThreshold);
-        builder.set(MekanismDataComponents.DELAY, delay);
-        builder.set(MekanismDataComponents.REDSTONE_OUTPUT, outputMode);
+        builder.set(MekanismDataComponents.MIN_THRESHOLD.get(), minThreshold);
+        builder.set(MekanismDataComponents.MAX_THRESHOLD.get(), maxThreshold);
+        builder.set(MekanismDataComponents.DELAY.get(), delay);
+        builder.set(MekanismDataComponents.REDSTONE_OUTPUT.get(), outputMode);
     }
 
     @Override

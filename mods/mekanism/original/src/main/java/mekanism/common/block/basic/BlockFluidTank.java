@@ -14,7 +14,9 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -26,21 +28,14 @@ import mekanism.port.neo.transfer.transaction.Transaction;
 public class BlockFluidTank extends BlockTileModel<TileEntityFluidTank, Machine<TileEntityFluidTank>> {
 
     public BlockFluidTank(Machine<TileEntityFluidTank> type, BlockBehaviour.Properties properties) {
-        super(type, defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor()));
+        super(type, defaultProperties(properties).mapColor(BlockResourceInfo.STEEL.getMapColor())
+              .lightLevel(state -> state.getValue(BlockStateProperties.LEVEL)));
     }
 
     @Override
-    public int getLightEmission(BlockState state, BlockGetter world, BlockPos pos) {
-        int ambientLight = super.getLightEmission(state, world, pos);
-        if (ambientLight == Level.MAX_BRIGHTNESS) {
-            //If we are already at the max light value don't bother looking up the tile to see if it has a fluid that gives off light
-            return ambientLight;
-        }
-        TileEntityFluidTank tile = WorldUtils.getTileEntity(TileEntityFluidTank.class, world, pos);
-        if (tile != null && !tile.fluidTank.isEmpty()) {
-            ambientLight = Math.max(ambientLight, tile.fluidTank.resource().getFluidType().getLightLevel());
-        }
-        return ambientLight;
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(BlockStateProperties.LEVEL);
     }
 
     @Override

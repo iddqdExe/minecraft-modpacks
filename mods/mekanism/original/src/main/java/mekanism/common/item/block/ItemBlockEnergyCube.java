@@ -50,9 +50,9 @@ public class ItemBlockEnergyCube extends MekanismBlockItem implements ICustomCre
 
     public ItemBlockEnergyCube(BlockEnergyCube block, Item.Properties properties) {
         super(block, properties
-              .component(MekanismDataComponents.ENERGY_CUBE_TIER, Attribute.getTierNN(block, EnergyCubeTier.class))
-              .component(MekanismDataComponents.EJECTOR, AttachedEjector.DEFAULT)
-              .component(MekanismDataComponents.SIDE_CONFIG, SIDE_CONFIG)
+              .component(MekanismDataComponents.ENERGY_CUBE_TIER.get(), Attribute.getTierNN(block, EnergyCubeTier.class))
+              .component(MekanismDataComponents.EJECTOR.get(), AttachedEjector.DEFAULT)
+              .component(MekanismDataComponents.SIDE_CONFIG.get(), SIDE_CONFIG)
         );
     }
 

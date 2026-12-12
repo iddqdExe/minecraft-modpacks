@@ -17,9 +17,6 @@ import net.minecraft.world.level.storage.loot.predicates.LootPredicates;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ConditionalValue;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
-import mekanism.port.neo.common.world.BiomeModifier;
-import mekanism.port.neo.common.world.StructureModifier;
-import mekanism.port.neo.registries.NeoForgeRegistries;
 
 public class DatapackRegistryUtils {
 
@@ -32,14 +29,6 @@ public class DatapackRegistryUtils {
               id.withPrefix("trim/" + id.getNamespace() + "_"),
               TextComponentUtil.build(TextColor.fromRgb(hoverTextColor), TextComponentUtil.translate(MekanismTrimMaterials.getTranslationKey(registryKey)))
         ));
-    }
-
-    public static ResourceKey<BiomeModifier> biomeModifier(Identifier name) {
-        return ResourceKey.create(NeoForgeRegistries.Keys.BIOME_MODIFIERS, name);
-    }
-
-    public static ResourceKey<StructureModifier> structureModifier(Identifier name) {
-        return ResourceKey.create(NeoForgeRegistries.Keys.STRUCTURE_MODIFIERS, name);
     }
 
     public static void registerConstant(BootstrapContext<Chemical> context, IChemicalConstant constant) {

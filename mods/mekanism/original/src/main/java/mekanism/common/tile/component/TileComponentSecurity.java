@@ -91,8 +91,8 @@ public class TileComponentSecurity implements ITileComponent {
 
     @Override
     public void applyImplicitComponents(DataComponentGetter input) {
-        securityMode = input.getOrDefault(MekanismDataComponents.SECURITY, securityMode);
-        UUID owner = input.get(MekanismDataComponents.OWNER);
+        securityMode = input.getOrDefault(MekanismDataComponents.SECURITY.get(), securityMode);
+        UUID owner = input.get(MekanismDataComponents.OWNER.get());
         if (owner != null) {
             setOwnerUUID(owner);
         }
@@ -107,9 +107,9 @@ public class TileComponentSecurity implements ITileComponent {
 
     @Override
     public void collectImplicitComponents(DataComponentMap.Builder builder) {
-        builder.set(MekanismDataComponents.SECURITY, securityMode);
+        builder.set(MekanismDataComponents.SECURITY.get(), securityMode);
         if (ownerUUID != null) {
-            builder.set(MekanismDataComponents.OWNER, ownerUUID);
+            builder.set(MekanismDataComponents.OWNER.get(), ownerUUID);
         }
     }
 

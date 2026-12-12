@@ -47,7 +47,7 @@ public abstract class ComponentSensitiveInputCache<KEY, INPUT extends TypedInsta
         if (componentInputCache.isEmpty()) {
             return false;
         }
-        ResourceKey<KEY> key = input.typeHolder().keyOrNull();
+        ResourceKey<KEY> key = input.typeHolder().unwrapKey().orElse(null);
         if (key == null) {
             Mekanism.logger.warn("Component Input cache contains check received a direct holder or an unbound intrusive holder");
             return false;
@@ -75,7 +75,7 @@ public abstract class ComponentSensitiveInputCache<KEY, INPUT extends TypedInsta
 
     @Nullable
     private List<RecipeHolder<RECIPE>> getComponentMatches(TypedInstance<KEY> input, DataComponentHolder asDCHolder) {
-        ResourceKey<KEY> key = input.typeHolder().keyOrNull();
+        ResourceKey<KEY> key = input.typeHolder().unwrapKey().orElse(null);
         if (key == null) {
             Mekanism.logger.warn("Component Input matches check received a direct holder or an unbound intrusive holder");
             return null;
@@ -93,7 +93,7 @@ public abstract class ComponentSensitiveInputCache<KEY, INPUT extends TypedInsta
     /// @param patch       The component patch to apply against inputHolder for storing in the index
     /// @param recipeHolder      Recipe to add.
     protected void addComponentInputCache(Holder<KEY> inputHolder, DataComponentPatch patch, RecipeHolder<RECIPE> recipeHolder) {
-        ResourceKey<KEY> key = inputHolder.keyOrNull();
+        ResourceKey<KEY> key = inputHolder.unwrapKey().orElse(null);
         if (key == null) {
             Mekanism.logger.warn("Component Input Cache received a direct holder or an unbound intrusive holder");
             return;
@@ -107,6 +107,7 @@ public abstract class ComponentSensitiveInputCache<KEY, INPUT extends TypedInsta
                 Map<DataComponentMap, List<RecipeHolder<RECIPE>>> newMap = new Object2ObjectOpenCustomHashMap<>(1, Hash.VERY_FAST_LOAD_FACTOR, BasicStrategy.BASIC);
                 newMap.putAll(holderMatch);
                 holderMatch = newMap;
+                componentInputCache.put(key, holderMatch);
             }
             List<RecipeHolder<RECIPE>> existing = holderMatch.get(components);
             if (existing == null) {

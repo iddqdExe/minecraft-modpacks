@@ -22,7 +22,7 @@ import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.chunk.ChunkAccess;
 import mekanism.port.bus.api.SubscribeEvent;
 import mekanism.port.neo.common.NeoForge;
 import mekanism.port.neo.event.level.ChunkEvent;
@@ -146,12 +146,12 @@ public class ChunkCommand {
 
     @SubscribeEvent
     public static void onChunkLoad(ChunkEvent.Load event) {
-        handleChunkEvent(event, LOADED);
+        handleChunkEvent(event.getLevel(), event.getChunk(), LOADED);
     }
 
     @SubscribeEvent
     public static void onChunkUnload(ChunkEvent.Unload event) {
-        handleChunkEvent(event, UNLOADED);
+        handleChunkEvent(event.getLevel(), event.getChunk(), UNLOADED);
     }
 
     @SubscribeEvent
@@ -168,13 +168,12 @@ public class ChunkCommand {
         }
     }
 
-    private static void handleChunkEvent(ChunkEvent<LevelChunk> event, LangData direction) {
-        LevelAccessor level = event.getLevel();
+    private static void handleChunkEvent(LevelAccessor level, ChunkAccess chunk, LangData direction) {
         if (!level.isClientSide()) {
             if (chunkWatchers.isEmpty() || level.players().isEmpty()) {
                 return;
             }
-            ChunkWatchSettings settings = chunkWatchers.get(event.getChunk().getPos().pack());
+            ChunkWatchSettings settings = chunkWatchers.get(chunk.getPos().pack());
             if (settings != null) {
                 Component message = settings.translate(direction);
                 for (Player player : level.players()) {

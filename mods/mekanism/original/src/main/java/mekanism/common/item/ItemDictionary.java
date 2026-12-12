@@ -34,7 +34,7 @@ public class ItemDictionary extends Item {
 
     public ItemDictionary(Properties properties) {
         super(properties.stacksTo(1).rarity(Rarity.UNCOMMON)
-              .component(MekanismDataComponents.DESCRIPTION, MekanismLang.DESCRIPTION_DICTIONARY.translate())
+              .component(MekanismDataComponents.DESCRIPTION.get(), MekanismLang.DESCRIPTION_DICTIONARY.translate())
         );
     }
 
@@ -71,7 +71,7 @@ public class ItemDictionary extends Item {
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity entity, InteractionHand hand) {
         if (!player.isShiftKeyDown()) {
             if (!player.level().isClientSide()) {
-                sendTagsOrEmptyToPlayer(player, MekanismLang.DICTIONARY_ENTITY_TYPE_TAGS_FOUND, entity.getType().getTags());
+                sendTagsOrEmptyToPlayer(player, MekanismLang.DICTIONARY_ENTITY_TYPE_TAGS_FOUND, entity.getType().builtInRegistryHolder().tags());
             }
             return InteractionResult.SUCCESS;
         }

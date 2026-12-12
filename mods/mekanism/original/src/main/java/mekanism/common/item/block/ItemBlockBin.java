@@ -1,5 +1,7 @@
 package mekanism.common.item.block;
 
+import mekanism.port.neo.common.ItemHooks;
+
 import mekanism.common.block.attribute.Attribute;
 import mekanism.common.block.basic.BlockBin;
 import mekanism.common.component.LockData;
@@ -13,12 +15,12 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import mekanism.port.neo.transfer.item.ItemResource;
 
-public class ItemBlockBin extends BlockItem implements IDroppableAttachmentContents {
+public class ItemBlockBin extends BlockItem implements ItemHooks.Destroyed, IDroppableAttachmentContents {
 
     public ItemBlockBin(BlockBin block, Item.Properties properties) {
         super(block, properties
-              .component(MekanismDataComponents.BIN_TIER, Attribute.getTierNN(block, BinTier.class))
-              .component(MekanismDataComponents.LOCK, LockData.EMPTY)
+              .component(MekanismDataComponents.BIN_TIER.get(), Attribute.getTierNN(block, BinTier.class))
+              .component(MekanismDataComponents.LOCK.get(), LockData.EMPTY)
         );
     }
 
@@ -30,7 +32,7 @@ public class ItemBlockBin extends BlockItem implements IDroppableAttachmentConte
 
     @Override
     public boolean canContentsDrop(ItemResource itemType) {
-        BinTier tier = itemType.get(MekanismDataComponents.BIN_TIER);
+            BinTier tier = itemType.get(MekanismDataComponents.BIN_TIER.get());
         return tier == null || !tier.isCreative();
     }
 }

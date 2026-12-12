@@ -29,7 +29,7 @@ public class MeltdownLevelData implements ValueIOSerializable {
     @SubscribeEvent
     public static void tickWorld(LevelTickEvent.Post event) {
         if (event.getLevel() instanceof ServerLevel level) {
-            MeltdownLevelData existingData = level.getExistingDataOrNull(MekanismAttachmentTypes.MELTDOWN_DATA);
+            MeltdownLevelData existingData = MekanismAttachmentTypes.MELTDOWN_DATA.get().getExistingDataOrNull(level);
             if (existingData != null) {
                 existingData.tick(level);
             }

@@ -47,7 +47,7 @@ public class RegistryUtils {
     }
 
     public static <TYPE> Identifier getName(Holder<TYPE> element, DefaultedRegistry<TYPE> registry) {
-        ResourceKey<?> key = element.keyOrNull();
+        ResourceKey<?> key = element.unwrapKey().orElse(null);
         if (key == null) {
             return registry.getKey(element.value());
         }
@@ -56,7 +56,7 @@ public class RegistryUtils {
 
     @Nullable
     public static Identifier getName(Holder<?> element) {
-        ResourceKey<?> key = element.keyOrNull();
+        ResourceKey<?> key = element.unwrapKey().orElse(null);
         return key == null ? null : key.identifier();
     }
 
@@ -69,9 +69,9 @@ public class RegistryUtils {
             return getName(holder);
         }
         for (Registry<?> registry : BuiltInRegistries.REGISTRY) {
-            Identifier name = ((Registry) registry).getKeyOrNull(element);
-            if (name != null) {
-                return name;
+            ResourceKey<?> key = (ResourceKey<?>) ((Registry) registry).getResourceKey(element).orElse(null);
+            if (key != null) {
+                return key.identifier();
             }
         }
         return null;

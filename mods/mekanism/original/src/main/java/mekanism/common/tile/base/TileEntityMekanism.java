@@ -542,10 +542,10 @@ public abstract class TileEntityMekanism extends CapabilityTileEntity implements
             return WrenchResult.PASS;
         }
         WrenchResult result = WrenchResult.PASS;
-        boolean canRotate = stack.canPerformAction(MekanismItemAbilities.WRENCH_ROTATE);
-        boolean canDismantle = stack.canPerformAction(MekanismItemAbilities.WRENCH_DISMANTLE);
+        boolean canRotate = mekanism.port.neo.common.ItemAbilities.canPerformAction(stack, MekanismItemAbilities.WRENCH_ROTATE);
+        boolean canDismantle = mekanism.port.neo.common.ItemAbilities.canPerformAction(stack, MekanismItemAbilities.WRENCH_DISMANTLE);
         if (!canRotate && !canDismantle) {
-            if (stack.canPerformAction(MekanismItemAbilities.WRENCH_EMPTY) || stack.canPerformAction(MekanismItemAbilities.WRENCH_CONFIGURE)) {
+            if (mekanism.port.neo.common.ItemAbilities.canPerformAction(stack, MekanismItemAbilities.WRENCH_EMPTY) || mekanism.port.neo.common.ItemAbilities.canPerformAction(stack, MekanismItemAbilities.WRENCH_CONFIGURE)) {
                 //The stack provides some wrench actions, it is likely intentional that it can't rotate or dismantle blocks
                 return result;
             }
@@ -845,14 +845,14 @@ public abstract class TileEntityMekanism extends CapabilityTileEntity implements
             }
         }
         if (this instanceof ITileFilterHolder<?> filterHolder) {
-            FilterAware filterAware = input.get(MekanismDataComponents.FILTER_AWARE);
+            FilterAware filterAware = input.get(MekanismDataComponents.FILTER_AWARE.get());
             if (filterAware != null) {
                 //TODO - 1.20.4: Do we need to copy these or can we just pass the raw instance?
                 filterHolder.getFilterManager().trySetFilters(filterAware.filters());
             }
         }
         if (supportsRedstone()) {
-            setControlType(input.getOrDefault(MekanismDataComponents.REDSTONE_CONTROL, RedstoneControl.DISABLED));
+            setControlType(input.getOrDefault(MekanismDataComponents.REDSTONE_CONTROL.get(), RedstoneControl.DISABLED));
         }
     }
 
@@ -913,11 +913,11 @@ public abstract class TileEntityMekanism extends CapabilityTileEntity implements
         if (this instanceof ITileFilterHolder<?> filterHolder) {
             FilterManager<?> filterManager = filterHolder.getFilterManager();
             if (!filterManager.getFilters().isEmpty()) {
-                builder.set(MekanismDataComponents.FILTER_AWARE, new FilterAware(List.copyOf(filterManager.getFilters())));
+                builder.set(MekanismDataComponents.FILTER_AWARE.get(), new FilterAware(List.copyOf(filterManager.getFilters())));
             }
         }
         if (supportsRedstone()) {
-            builder.set(MekanismDataComponents.REDSTONE_CONTROL, controlType);
+            builder.set(MekanismDataComponents.REDSTONE_CONTROL.get(), controlType);
         }
     }
 

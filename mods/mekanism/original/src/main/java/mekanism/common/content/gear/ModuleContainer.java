@@ -223,7 +223,7 @@ public record ModuleContainer(SequencedMap<ModuleData<?>, Module<?>> typedModule
 
     private ItemEnchantments.@Nullable Mutable updateEnchantment(HolderLookup.Provider provider, Module<?> module, ItemEnchantments.@Nullable Mutable adjustedEnchantments) {
         if (module.getCustomInstance() instanceof EnchantmentAwareModule<?> enchantmentBased) {
-            Optional<Reference<Enchantment>> enchantment = provider.holder(enchantmentBased.enchantment());
+            Optional<Reference<Enchantment>> enchantment = provider.get(enchantmentBased.enchantment());
             int level = getEnchantmentLevel(module);
             if (enchantment.isPresent() && enchantments.getLevel(enchantment.get()) != level) {
                 if (adjustedEnchantments == null) {
@@ -333,7 +333,7 @@ public record ModuleContainer(SequencedMap<ModuleData<?>, Module<?>> typedModule
                 copiedModules.remove(type);
                 //Remove any corresponding enchantment
                 if (module.getCustomInstance() instanceof EnchantmentAwareModule<?> enchantmentBased) {
-                    Optional<Reference<Enchantment>> enchantment = provider.holder(enchantmentBased.enchantment());
+                    Optional<Reference<Enchantment>> enchantment = provider.get(enchantmentBased.enchantment());
                     if (enchantment.isPresent() && enchantments.getLevel(enchantment.get()) != 0) {
                         adjustedEnchantments = new ItemEnchantments.Mutable(enchantments);
                         adjustedEnchantments.set(enchantment.get(), 0);

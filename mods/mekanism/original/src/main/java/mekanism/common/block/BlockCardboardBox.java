@@ -42,7 +42,7 @@ public class BlockCardboardBox extends BlockMekanism implements IStateStorage, I
         }
         if (!world.isClientSide()) {
             Optional<BlockData> blockData = Optional.ofNullable(WorldUtils.getTileEntity(TileEntityCardboardBox.class, world, pos))
-                  .map(box -> box.components().getOrDefault(MekanismDataComponents.BLOCK_DATA, BlockData.NONE))
+                  .map(box -> box.components().getOrDefault(MekanismDataComponents.BLOCK_DATA.get(), BlockData.NONE))
                   .filter(BlockData::hasData);
             if (blockData.isPresent()) {
                 if (!blockData.get().tryPlaceIntoWorld(world, pos, player)) {

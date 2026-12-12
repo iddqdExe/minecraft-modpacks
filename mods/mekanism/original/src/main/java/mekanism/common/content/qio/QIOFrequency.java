@@ -580,7 +580,7 @@ public class QIOFrequency extends Frequency implements IColorableFrequency, IQIO
 
     //TODO: Do we need to make drive adding and removal transactional?
     public void addDrive(QIODriveKey key, ItemResource driveData) {
-        DriveMetadata driveMetadata = driveData.get(MekanismDataComponents.DRIVE_METADATA);
+        DriveMetadata driveMetadata = driveData.get(MekanismDataComponents.DRIVE_METADATA.get());
         if (driveMetadata != null) {
             // if a drive in this position is already in the system, we remove it before adding this one
             if (driveMap.containsKey(key)) {

@@ -27,7 +27,7 @@ public class ComponentBackedBinInventorySlot extends ComponentBackedInventorySlo
     private final boolean isCreative;
 
     public static ComponentBackedBinInventorySlot create(ItemAccess attachedAccess, int tankIndex) {
-        BinTier tier = attachedAccess.getResource().get(MekanismDataComponents.BIN_TIER);
+        BinTier tier = attachedAccess.getResource().get(MekanismDataComponents.BIN_TIER.get());
         Objects.requireNonNull(tier, "Attached to should always have a bin tier defined");
         return new ComponentBackedBinInventorySlot(attachedAccess, tankIndex, tier);
     }
@@ -100,7 +100,7 @@ public class ComponentBackedBinInventorySlot extends ComponentBackedInventorySlo
     }
 
     public ItemResource getLockType() {
-        return attachedAccess.getResource().getOrDefault(MekanismDataComponents.LOCK, LockData.EMPTY).lock();
+        return attachedAccess.getResource().getOrDefault(MekanismDataComponents.LOCK.get(), LockData.EMPTY).lock();
     }
 
     @Override

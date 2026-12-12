@@ -14,7 +14,7 @@ public interface ITileComponent extends ValueIOSerializable {
     String getComponentKey();
 
     default void read(ValueInput input) {
-        input.readChild(getComponentKey(), this);
+        input.child(getComponentKey()).ifPresent(this::deserialize);
     }
 
     default void write(ValueOutput output) {

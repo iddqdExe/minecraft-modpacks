@@ -1,5 +1,7 @@
 package mekanism.common.item.block;
 
+import mekanism.port.neo.common.ItemHooks;
+
 import java.util.Set;
 import mekanism.api.security.IBlockSecurityUtils;
 import mekanism.common.Mekanism;
@@ -30,10 +32,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import mekanism.port.neo.common.CommonHooks;
 import mekanism.port.neo.common.util.BlockRelocability;
 
-public class ItemBlockCardboardBox extends BlockItem {
+public class ItemBlockCardboardBox extends BlockItem implements ItemHooks.FirstUse {
 
     public ItemBlockCardboardBox(BlockCardboardBox block, Item.Properties properties) {
-        super(block, properties.stacksTo(16).component(MekanismDataComponents.BLOCK_DATA, BlockData.NONE));
+        super(block, properties.stacksTo(16).component(MekanismDataComponents.BLOCK_DATA.get(), BlockData.NONE));
     }
 
     private static boolean canReplace(Level world, Player player, BlockPos pos, Direction sideClicked, BlockState state, ItemStack stack) {
@@ -63,7 +65,7 @@ public class ItemBlockCardboardBox extends BlockItem {
                 // as for balance reasons we don't allow moving spawners by default
                 return InteractionResult.FAIL;
             } else if (!state.isAir() && state.getDestroySpeed(world, pos) != Block.INDESTRUCTIBLE) {
-                BlockRelocability relocability = state.getRelocability(world, pos);
+                BlockRelocability relocability = BlockRelocability.get(world, pos, state);
                 if (!relocability.isRelocatable(Set.of(pos))) {
                     return InteractionResult.FAIL;
                 }
@@ -91,7 +93,7 @@ public class ItemBlockCardboardBox extends BlockItem {
                     if (box != null) {
                         box.setComponents(DataComponentMap.builder()
                               .addAll(box.components())
-                              .set(MekanismDataComponents.BLOCK_DATA, data)
+                              .set(MekanismDataComponents.BLOCK_DATA.get(), data)
                               .build());
                     }
                 }

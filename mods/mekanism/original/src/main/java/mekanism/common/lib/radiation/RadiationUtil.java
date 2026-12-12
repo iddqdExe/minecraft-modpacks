@@ -37,7 +37,7 @@ public class RadiationUtil {
         for (EquipmentSlot type : EquipmentSlotGroup.ARMOR) {
             ItemStack stack = entity.getItemBySlot(type);
             if (!stack.isEmpty()) {
-                IRadiationShielding shielding = stack.getCapability(Capabilities.RADIATION_SHIELDING);
+                IRadiationShielding shielding = Capabilities.RADIATION_SHIELDING.getCapability(stack, null);
                 if (shielding != null) {
                     resistance += shielding.getRadiationShielding();
                 }
@@ -48,7 +48,7 @@ public class RadiationUtil {
             if (curiosInventory != null) {
                 for (int i = 0, slots = curiosInventory.size(); i < slots; i++) {
                     ItemStack stack = curiosInventory.getResource(i).toStack();
-                    IRadiationShielding shielding = stack.getCapability(Capabilities.RADIATION_SHIELDING);
+                    IRadiationShielding shielding = Capabilities.RADIATION_SHIELDING.getCapability(stack, null);
                     if (shielding != null) {
                         resistance += shielding.getRadiationShielding();
                         if (resistance >= 1) {

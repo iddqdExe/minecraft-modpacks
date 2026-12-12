@@ -158,7 +158,7 @@ public class EnergyContainerBuilder {
         @Override
         public long getAsLong() {
             ItemResource resource = attachedAccess.getResource();
-            UpgradeAware upgradeAware = resource.getOrDefault(MekanismDataComponents.UPGRADES, UpgradeAware.EMPTY);
+            UpgradeAware upgradeAware = resource.getOrDefault(MekanismDataComponents.UPGRADES.get(), UpgradeAware.EMPTY);
             UpgradeAmount installedSpeed = upgradeAware.getUpgradeCount(UpgradeIds.SPEED);
             UpgradeAmount installedEnergy = upgradeAware.getUpgradeCount(UpgradeIds.ENERGY);
             if (checkOutdated(resource) || !installedSpeed.equals(lastInstalledSpeed) || !installedEnergy.equals(lastInstalledEnergy)) {
@@ -201,18 +201,18 @@ public class EnergyContainerBuilder {
         private LazyMinerStorage(ItemAccess attachedAccess) {
             super(attachedAccess, MekanismBlockTypes.DIGITAL_MINER.getOrThrow(AttributeEnergy.class), false);
             ItemResource resource = attachedAccess.getResource();
-            wasSilkTouch = resource.getOrDefault(MekanismDataComponents.SILK_TOUCH, false);
-            lastRadius = resource.getOrDefault(MekanismDataComponents.RADIUS, TileEntityDigitalMiner.DEFAULT_RADIUS);
-            lastMinY = resource.getOrDefault(MekanismDataComponents.MIN_Y, 0);
-            lastMaxY = resource.getOrDefault(MekanismDataComponents.MAX_Y, TileEntityDigitalMiner.DEFAULT_HEIGHT_RANGE);
+            wasSilkTouch = resource.getOrDefault(MekanismDataComponents.SILK_TOUCH.get(), false);
+            lastRadius = resource.getOrDefault(MekanismDataComponents.RADIUS.get(), TileEntityDigitalMiner.DEFAULT_RADIUS);
+            lastMinY = resource.getOrDefault(MekanismDataComponents.MIN_Y.get(), 0);
+            lastMaxY = resource.getOrDefault(MekanismDataComponents.MAX_Y.get(), TileEntityDigitalMiner.DEFAULT_HEIGHT_RANGE);
         }
 
         @Override
         protected boolean checkOutdated(ItemResource resource) {
-            boolean silkTouch = resource.getOrDefault(MekanismDataComponents.SILK_TOUCH, false);
-            int radius = resource.getOrDefault(MekanismDataComponents.RADIUS, TileEntityDigitalMiner.DEFAULT_RADIUS);
-            int minY = resource.getOrDefault(MekanismDataComponents.MIN_Y, 0);
-            int maxY = resource.getOrDefault(MekanismDataComponents.MAX_Y, TileEntityDigitalMiner.DEFAULT_HEIGHT_RANGE);
+            boolean silkTouch = resource.getOrDefault(MekanismDataComponents.SILK_TOUCH.get(), false);
+            int radius = resource.getOrDefault(MekanismDataComponents.RADIUS.get(), TileEntityDigitalMiner.DEFAULT_RADIUS);
+            int minY = resource.getOrDefault(MekanismDataComponents.MIN_Y.get(), 0);
+            int maxY = resource.getOrDefault(MekanismDataComponents.MAX_Y.get(), TileEntityDigitalMiner.DEFAULT_HEIGHT_RANGE);
             if (silkTouch != wasSilkTouch || radius != lastRadius || minY != lastMinY || maxY != lastMaxY) {
                 wasSilkTouch = silkTouch;
                 lastRadius = radius;
@@ -242,7 +242,7 @@ public class EnergyContainerBuilder {
         public long getAsLong() {
             boolean isMakingHydrogen = ContainerType.CHEMICAL.createContainer(attachedAccess, 0).resource().is(ChemicalIds.HYDROGEN) ||
                                        ContainerType.CHEMICAL.createContainer(attachedAccess, 1).resource().is(ChemicalIds.HYDROGEN);
-            UpgradeAware upgradeAware = attachedAccess.getResource().getOrDefault(MekanismDataComponents.UPGRADES, UpgradeAware.EMPTY);
+            UpgradeAware upgradeAware = attachedAccess.getResource().getOrDefault(MekanismDataComponents.UPGRADES.get(), UpgradeAware.EMPTY);
             UpgradeAmount installedSpeed = upgradeAware.getUpgradeCount(UpgradeIds.SPEED);
             boolean outDated = false;
             if (wasMakingHydrogen != isMakingHydrogen || !installedSpeed.equals(lastInstalledSpeed)) {
@@ -283,7 +283,7 @@ public class EnergyContainerBuilder {
         @Override
         public long getAsLong() {
             ItemResource resource = attachedAccess.getResource();
-            UpgradeAware upgradeAware = resource.getOrDefault(MekanismDataComponents.UPGRADES, UpgradeAware.EMPTY);
+            UpgradeAware upgradeAware = resource.getOrDefault(MekanismDataComponents.UPGRADES.get(), UpgradeAware.EMPTY);
             UpgradeAmount installedEnergy = upgradeAware.getUpgradeCount(UpgradeIds.ENERGY);
             if (!installedEnergy.equals(lastInstalledEnergy)) {
                 lastInstalledEnergy = installedEnergy;

@@ -13,7 +13,7 @@ import org.jetbrains.annotations.Range;
 public class ComponentBackedEnergyCubeContainer extends ComponentBackedEnergyContainer {
 
     public static ComponentBackedEnergyCubeContainer create(ItemAccess attachedAccess) {
-        EnergyCubeTier tier = attachedAccess.getResource().get(MekanismDataComponents.ENERGY_CUBE_TIER);
+        EnergyCubeTier tier = attachedAccess.getResource().get(MekanismDataComponents.ENERGY_CUBE_TIER.get());
         Objects.requireNonNull(tier, "Attached to should always have an energy cube tier defined");
         return new ComponentBackedEnergyCubeContainer(attachedAccess, tier);
     }

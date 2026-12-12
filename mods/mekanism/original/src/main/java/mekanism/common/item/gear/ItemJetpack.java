@@ -38,7 +38,7 @@ public class ItemJetpack extends ItemChemicalArmor implements IItemHUDProvider, 
     public ItemJetpack(Item.Properties properties, ResourceKey<EquipmentAsset> markerAsset) {
         super(properties
               .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.CHEST).setAsset(markerAsset).build())
-              .component(MekanismDataComponents.JETPACK_MODE, JetpackMode.NORMAL)
+              .component(MekanismDataComponents.JETPACK_MODE.get(), JetpackMode.NORMAL)
         );
     }
 

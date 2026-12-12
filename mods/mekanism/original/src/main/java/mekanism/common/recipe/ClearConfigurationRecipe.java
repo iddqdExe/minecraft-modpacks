@@ -1,5 +1,6 @@
 package mekanism.common.recipe;
 
+import com.google.common.collect.Sets;
 import mekanism.common.registries.MekanismRecipeSerializersInternal;
 import mekanism.common.tags.MekanismTags;
 import net.minecraft.core.Holder;
@@ -28,7 +29,8 @@ public class ClearConfigurationRecipe extends CustomRecipe {
             return false;
         }
         //Only match the recipe if it has at least one data component that we can clear
-        for (DataComponentType<?> key : target.getComponentsPatch().keySet()) {
+        var changes = target.getComponentsPatch().split();
+        for (DataComponentType<?> key : Sets.union(changes.added().keySet(), changes.removed())) {
             if (BuiltInRegistries.DATA_COMPONENT_TYPE.wrapAsHolder(key).is(MekanismTags.DataComponents.CLEARABLE_CONFIG)) {
                 return true;
             }
@@ -45,7 +47,8 @@ public class ClearConfigurationRecipe extends CustomRecipe {
         }
         ItemStack output = target.copyWithCount(1);
         DataComponentMap prototype = output.getPrototype();
-        for (DataComponentType<?> component : output.getComponentsPatch().keySet()) {
+        var changes = output.getComponentsPatch().split();
+        for (DataComponentType<?> component : Sets.union(changes.added().keySet(), changes.removed())) {
             Holder<DataComponentType<?>> componentHolder = BuiltInRegistries.DATA_COMPONENT_TYPE.wrapAsHolder(component);
             if (componentHolder.is(MekanismTags.DataComponents.CLEARABLE_CONFIG)) {
                 resetComponent(output, prototype, component);
@@ -71,7 +74,7 @@ public class ClearConfigurationRecipe extends CustomRecipe {
         for (int i = 0, slots = input.size(); i < slots; ++i) {
             ItemStack stackInSlot = input.getItem(i);
             if (!stackInSlot.isEmpty()) {
-                if (stackInSlot.isComponentsPatchEmpty()) {
+                if (stackInSlot.getComponentsPatch().isEmpty()) {
                     //We currently only want to target block items that have at least one component
                     return ItemStack.EMPTY;
                 }

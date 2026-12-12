@@ -1,5 +1,7 @@
 package mekanism.common.item;
 
+import mekanism.port.neo.common.ItemHooks;
+
 import java.util.UUID;
 import mekanism.api.robit.RobitSkin;
 import mekanism.api.security.IItemSecurityUtils;
@@ -44,14 +46,14 @@ import mekanism.port.neo.transfer.access.ItemAccess;
 import mekanism.port.neo.transfer.item.ItemResource;
 import org.jspecify.annotations.Nullable;
 
-public class ItemRobit extends ItemEnergized implements ICapabilityAware {
+public class ItemRobit extends ItemEnergized implements ItemHooks.Destroyed, ICapabilityAware {
 
     public ItemRobit(Properties properties) {
         super(properties.rarity(Rarity.RARE).stacksTo(1)
-              .component(MekanismDataComponents.ROBIT_NAME, MekanismLang.ROBIT.translate())
-              .component(MekanismDataComponents.ROBIT_SKIN, MekanismRobitSkins.BASE)
-              .component(MekanismDataComponents.SECURITY, SecurityMode.PUBLIC)
-              .component(MekanismDataComponents.DEFAULT_MANUALLY_SELECTED, false)
+              .component(MekanismDataComponents.ROBIT_NAME.get(), MekanismLang.ROBIT.translate())
+              .component(MekanismDataComponents.ROBIT_SKIN.get(), MekanismRobitSkins.BASE)
+              .component(MekanismDataComponents.SECURITY.get(), SecurityMode.PUBLIC)
+              .component(MekanismDataComponents.DEFAULT_MANUALLY_SELECTED.get(), false)
         );
     }
 
@@ -86,7 +88,7 @@ public class ItemRobit extends ItemEnergized implements ICapabilityAware {
                     }
                     ContainerType.ENERGY.copyToContainer(robit.getEnergyContainer(), itemType);
                     ContainerType.ITEM.copyToContainers(robit.getInventorySlots(), itemType);
-                    Component name = itemType.get(MekanismDataComponents.ROBIT_NAME);
+                    Component name = itemType.get(MekanismDataComponents.ROBIT_NAME.get());
                     if (name != null) {
                         robit.setCustomName(name);
                     }
@@ -94,8 +96,8 @@ public class ItemRobit extends ItemEnergized implements ICapabilityAware {
                     if (securityObject != null) {
                         robit.setSecurityMode(securityObject.getSecurityMode(), null);
                     }
-                    robit.setSkin(itemType.getOrDefault(MekanismDataComponents.ROBIT_SKIN, MekanismRobitSkins.BASE), player);
-                    robit.setDefaultSkinManuallySelected(itemType.getOrDefault(MekanismDataComponents.DEFAULT_MANUALLY_SELECTED, false));
+                    robit.setSkin(itemType.getOrDefault(MekanismDataComponents.ROBIT_SKIN.get(), MekanismRobitSkins.BASE), player);
+                    robit.setDefaultSkinManuallySelected(itemType.getOrDefault(MekanismDataComponents.DEFAULT_MANUALLY_SELECTED.get(), false));
                 }, pos, EntitySpawnReason.SPAWN_ITEM_USE, true, false);
                 if (spawnedRobit == null) {
                     return InteractionResult.FAIL;
@@ -117,11 +119,11 @@ public class ItemRobit extends ItemEnergized implements ICapabilityAware {
 
     @Override
     public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity, @Nullable EquipmentSlot slot) {
-        if (HolidayManager.hasRobitSkinsToday() && !stack.getOrDefault(MekanismDataComponents.DEFAULT_MANUALLY_SELECTED, false)) {
-            ResourceKey<RobitSkin> skin = stack.get(MekanismDataComponents.ROBIT_SKIN);
+        if (HolidayManager.hasRobitSkinsToday() && !stack.getOrDefault(MekanismDataComponents.DEFAULT_MANUALLY_SELECTED.get(), false)) {
+            ResourceKey<RobitSkin> skin = stack.get(MekanismDataComponents.ROBIT_SKIN.get());
             if (skin == null || skin == MekanismRobitSkins.BASE) {
                 //Randomize the robit's skin
-                stack.set(MekanismDataComponents.ROBIT_SKIN, HolidayManager.getRandomBaseSkin(level.getRandom()));
+                stack.set(MekanismDataComponents.ROBIT_SKIN.get(), HolidayManager.getRandomBaseSkin(level.getRandom()));
             }
         }
     }

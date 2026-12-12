@@ -31,7 +31,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import mekanism.port.neo.common.CommonHooks;
-import mekanism.port.neo.common.IShearable;
+import net.minecraft.world.entity.Shearable;
+import net.minecraft.sounds.SoundSource;
 import mekanism.port.neo.common.ItemAbilities;
 import mekanism.port.neo.common.ItemAbility;
 import mekanism.port.neo.transfer.access.ItemAccess;
@@ -69,11 +70,11 @@ public class ModuleShearingUnit implements ICustomModule<ModuleShearingUnit> {
     @Override
     public InteractionResult onInteract(IModule<ModuleShearingUnit> module, Player player, LivingEntity entity, InteractionHand hand, ItemAccess itemAccess,
           TransactionContext transaction) {
-        if (entity instanceof IShearable shearable) {
+        if (entity instanceof Shearable shearable) {
             try (Transaction subTransaction = Transaction.open(transaction)) {
                 Level level = entity.level();
                 int cost = MekanismConfig.gear.mekaToolEnergyUsageShearEntity.get();
-                if (module.useAllEnergy(player, itemAccess, cost, subTransaction) && shearEntity(shearable, player, ItemAccessUtils.asStack(itemAccess), level, entity.blockPosition())) {
+                if (module.useAllEnergy(player, itemAccess, cost, subTransaction) && shearEntity(shearable, player, ItemAccessUtils.asStack(itemAccess), level)) {
                     //Fire the game event on both sides
                     entity.gameEvent(GameEvent.SHEAR, player);
                     if (!level.isClientSide()) {
@@ -97,7 +98,7 @@ public class ModuleShearingUnit implements ICustomModule<ModuleShearingUnit> {
                 Level level = context.getLevel();
                 BlockPos blockpos = context.getClickedPos();
                 BlockState state = level.getBlockState(blockpos);
-                BlockState trimmedState = state.getToolModifiedState(context, ItemAbilities.SHEARS_TRIM, false);
+                BlockState trimmedState = CommonHooks.getToolModifiedState(state, ItemAbilities.SHEARS_TRIM);
                 if (trimmedState != null) {
                     if (player instanceof ServerPlayer serverPlayer) {
                         CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayer, blockpos, stack);
@@ -120,8 +121,7 @@ public class ModuleShearingUnit implements ICustomModule<ModuleShearingUnit> {
         Direction facing = source.state().getValue(DispenserBlock.FACING);
         BlockPos pos = source.pos().relative(facing);
         ItemStack accessAsStack = ItemAccessUtils.asStack(itemAccess);
-        if (CommonHooks.tryDispenseShearsHarvestBlock(source, accessAsStack, world, pos) || ShearsDispenseItemBehavior.tryShearBeehive(world, accessAsStack, pos)) {
-            //Handle shearing via tool modified state or on a beehive as tool modified state doesn't get it
+        if (ShearsDispenseItemBehavior.tryShearBeehive(world, accessAsStack, pos)) {
             return ModuleDispenseResult.HANDLED;
         }
         //Modified copy of ShearsDispenseItemBehavior#tryShearEntity to handle energy usage when shearing
@@ -133,7 +133,7 @@ public class ModuleShearingUnit implements ICustomModule<ModuleShearingUnit> {
                     //Note: We don't commit energy usage here (or even check for it), as shearing leashes is normally handled by
                     // the entity and the SHEARS_HARVEST item ability. We just need to implement it here for dispenser usage
                     return ModuleDispenseResult.HANDLED;
-                } else if (usedEnergy && entity instanceof IShearable target && shearEntity(target, null, accessAsStack, world, pos)) {
+                } else if (usedEnergy && entity instanceof Shearable target && shearEntity(target, null, accessAsStack, world)) {
                     if (!world.isClientSide()) {
                         subTransaction.commit();
                     }
@@ -145,12 +145,10 @@ public class ModuleShearingUnit implements ICustomModule<ModuleShearingUnit> {
         return ModuleDispenseResult.FAIL_PREVENT_DROP;
     }
 
-    private boolean shearEntity(IShearable target, @Nullable Player player, ItemStack stack, Level world, BlockPos pos) {
-        if (target.isShearable(player, stack, world, pos)) {
-            if (!world.isClientSide() && world instanceof ServerLevel level) {
-                for (ItemStack drop : target.onSheared(player, stack, level, pos)) {
-                    target.spawnShearedDrop(level, pos, drop);
-                }
+    private boolean shearEntity(Shearable target, @Nullable Player player, ItemStack stack, Level world) {
+        if (target.readyForShearing()) {
+            if (world instanceof ServerLevel level) {
+                target.shear(level, player == null ? SoundSource.BLOCKS : SoundSource.PLAYERS, stack);
             }
             return true;
         }

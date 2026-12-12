@@ -152,13 +152,13 @@ public class TileEntityQIOImporter extends TileEntityQIOFilterHandler {
     @Override
     protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
-        builder.set(MekanismDataComponents.AUTO, importWithoutFilter);
+        builder.set(MekanismDataComponents.AUTO.get(), importWithoutFilter);
     }
 
     @Override
     protected void applyImplicitComponents(DataComponentGetter input) {
         super.applyImplicitComponents(input);
-        importWithoutFilter = input.getOrDefault(MekanismDataComponents.AUTO, DEFAULT_IMPORT_WITHOUT_FILTER);
+        importWithoutFilter = input.getOrDefault(MekanismDataComponents.AUTO.get(), DEFAULT_IMPORT_WITHOUT_FILTER);
     }
 
     //Methods relating to IComputerTile

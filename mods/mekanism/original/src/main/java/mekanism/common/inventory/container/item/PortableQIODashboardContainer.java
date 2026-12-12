@@ -142,7 +142,7 @@ public class PortableQIODashboardContainer extends QIOItemViewerContainer {
     public boolean shiftClickIntoFrequency() {
         ItemResource resource = itemAccess.getResource();
         //Shouldn't be empty, as otherwise stillValid would fail, but validate it just in case
-        return !resource.isEmpty() && resource.getOrDefault(MekanismDataComponents.INSERT_INTO_FREQUENCY, true);
+        return !resource.isEmpty() && resource.getOrDefault(MekanismDataComponents.INSERT_INTO_FREQUENCY.get(), true);
     }
 
     @Override

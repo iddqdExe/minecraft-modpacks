@@ -77,7 +77,7 @@ public class ItemConfigurationCard extends Item {
                     if (configOutput.isEmpty()) {
                         configOutput.discard(SerializationConstants.CONFIG);
                     }
-                    stack.set(MekanismDataComponents.CONFIGURATION_DATA, new ConfigurationData(output.buildResult()));
+                    stack.set(MekanismDataComponents.CONFIGURATION_DATA.get(), new ConfigurationData(output.buildResult()));
                 }
                 player.sendOverlayMessage(MekanismLang.CONFIG_CARD_GOT.translate(EnumColor.INDIGO, TextComponentUtil.translate(translationKey)));
                 MekanismCriteriaTriggers.CONFIGURATION_CARD.value().trigger((ServerPlayer) player, true);
@@ -120,14 +120,14 @@ public class ItemConfigurationCard extends Item {
             player.sendOverlayMessage(MekanismLang.CONFIG_CARD_CLEARED.translate());
         }
         ItemStack configCard = player.getItemInHand(usedHand);
-        configCard.set(MekanismDataComponents.CONFIGURATION_DATA, ConfigurationData.NONE);
+        configCard.set(MekanismDataComponents.CONFIGURATION_DATA.get(), ConfigurationData.NONE);
         //TODO - 26.3: Does this need to use a copy of the stack rather than directly removing the component above? Check other implementations of use as well
         return InteractionResult.SUCCESS_SERVER.heldItemTransformedTo(configCard);
     }
 
     @Nullable
     private CompoundTag getData(ItemStack stack) {
-        return stack.getOrDefault(MekanismDataComponents.CONFIGURATION_DATA, ConfigurationData.NONE).configuration();
+        return stack.getOrDefault(MekanismDataComponents.CONFIGURATION_DATA.get(), ConfigurationData.NONE).configuration();
     }
 
     private Component getConfigCardName(ValueInput input) {

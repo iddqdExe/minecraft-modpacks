@@ -66,7 +66,7 @@ public class QIORecipeData implements RecipeUpgradeData<QIORecipeData> {
             return itemCount == 0;
         }
         ItemResource itemType = itemAccess.getResource();
-        DriveMetadata driveMetadata = itemType.get(MekanismDataComponents.DRIVE_METADATA);
+        DriveMetadata driveMetadata = itemType.get(MekanismDataComponents.DRIVE_METADATA.get());
         if (driveMetadata == null) {
             //No metadata defined on output item to know what capacity it has
             return false;

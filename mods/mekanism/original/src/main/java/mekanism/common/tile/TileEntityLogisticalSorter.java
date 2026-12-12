@@ -334,20 +334,20 @@ public class TileEntityLogisticalSorter extends TileEntityMekanism implements IT
     protected void collectImplicitComponents(DataComponentMap.Builder builder) {
         super.collectImplicitComponents(builder);
         if (color != null) {
-            builder.set(MekanismDataComponents.COLOR, color);
+            builder.set(MekanismDataComponents.COLOR.get(), color);
         }
-        builder.set(MekanismDataComponents.EJECT, autoEject);
-        builder.set(MekanismDataComponents.ROUND_ROBIN, roundRobin);
-        builder.set(MekanismDataComponents.SINGLE_ITEM, singleItem);
+        builder.set(MekanismDataComponents.EJECT.get(), autoEject);
+        builder.set(MekanismDataComponents.ROUND_ROBIN.get(), roundRobin);
+        builder.set(MekanismDataComponents.SINGLE_ITEM.get(), singleItem);
     }
 
     @Override
     protected void applyImplicitComponents(DataComponentGetter input) {
         super.applyImplicitComponents(input);
-        color = input.get(MekanismDataComponents.COLOR);
-        autoEject = input.getOrDefault(MekanismDataComponents.EJECT, DEFAULT_AUTO_EJECT);
-        roundRobin = input.getOrDefault(MekanismDataComponents.ROUND_ROBIN, DEFAULT_RR);
-        singleItem = input.getOrDefault(MekanismDataComponents.SINGLE_ITEM, DEFAULT_SINGLE_ITEM);
+        color = input.get(MekanismDataComponents.COLOR.get());
+        autoEject = input.getOrDefault(MekanismDataComponents.EJECT.get(), DEFAULT_AUTO_EJECT);
+        roundRobin = input.getOrDefault(MekanismDataComponents.ROUND_ROBIN.get(), DEFAULT_RR);
+        singleItem = input.getOrDefault(MekanismDataComponents.SINGLE_ITEM.get(), DEFAULT_SINGLE_ITEM);
     }
 
     @Override

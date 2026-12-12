@@ -7,14 +7,14 @@ import mekanism.port.fml.ModContainer;
 import net.neoforged.fml.config.IConfigSpec;
 import net.neoforged.fml.config.ModConfig;
 import mekanism.port.fml.event.config.ModConfigEvent;
-import mekanism.port.fml.loading.FMLPaths;
+import net.fabricmc.loader.api.FabricLoader;
 
 public class MekanismConfigHelper {
 
     private MekanismConfigHelper() {
     }
 
-    public static final Path CONFIG_DIR = FMLPaths.getOrCreateGameRelativePath(FMLPaths.CONFIGDIR.get().resolve(Mekanism.MOD_NAME));
+    public static final Path CONFIG_DIR = FabricLoader.getInstance().getConfigDir().resolve(Mekanism.MOD_NAME);
 
     /// Creates and register a mod config, and track it so that we can properly clear cached values.
     public static void registerConfig(Map<IConfigSpec, IMekanismConfig> knownConfigs, ModContainer modContainer, IMekanismConfig config) {

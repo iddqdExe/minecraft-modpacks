@@ -74,7 +74,6 @@ import mekanism.common.registries.MekanismDataComponentPredicates;
 import mekanism.common.registries.MekanismDataComponents;
 import mekanism.common.registries.MekanismDataMapTypes;
 import mekanism.common.registries.MekanismDataSerializers;
-import mekanism.common.registries.MekanismDatapackRegistries;
 import mekanism.common.registries.MekanismEntityTypes;
 import mekanism.common.registries.MekanismFeatureTypes;
 import mekanism.common.registries.MekanismFluids;
@@ -103,7 +102,7 @@ import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.crafting.RecipeType;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DispenserBlock;
 import mekanism.port.bus.api.EventPriority;
@@ -117,10 +116,7 @@ import mekanism.port.neo.capabilities.RegisterCapabilitiesEvent;
 import mekanism.port.neo.common.NeoForge;
 import mekanism.port.neo.common.NeoForgeMod;
 import mekanism.port.neo.common.world.chunk.RegisterTicketControllersEvent;
-import mekanism.port.neo.data.event.GatherDataRegistryEntriesEvent;
-import mekanism.port.neo.event.AddServerReloadListenersEvent;
 import mekanism.port.neo.event.ItemAttributeModifierEvent;
-import mekanism.port.neo.event.OnDatapackSyncEvent;
 import mekanism.port.neo.event.RegisterCauldronInteractionEvent;
 import mekanism.port.neo.event.RegisterCommandsEvent;
 import mekanism.port.neo.event.TagsUpdatedEvent;
@@ -182,23 +178,17 @@ public class Mekanism {
         NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, this::registerCommands);
         NeoForge.EVENT_BUS.addListener(ServerStartedEvent.class, this::serverStarted);
         NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, this::serverStopped);
-        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, AddServerReloadListenersEvent.class, this::addReloadListenersLowest);
+        ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resources, success) -> {
+            if (success) {
+                getRecipeCacheManager().onResourceManagerReload(resources);
+                IncompleteRecipeScanner.recipes(new mekanism.port.neo.event.OnDatapackSyncEvent(server.getPlayerList(), null));
+            }
+        });
         NeoForge.EVENT_BUS.addListener(TagsUpdatedEvent.class, this::onTagsReload);
         NeoForge.EVENT_BUS.addListener(DataMapsUpdatedEvent.class, this::onDataMapsUpdated);
         NeoForge.EVENT_BUS.addListener(PermissionGatherEvent.Nodes.class, MekanismPermissions::registerPermissionNodes);
-        NeoForge.EVENT_BUS.register(ChemicalResource.EMPTY);
+        mekanism.port.ChemicalLifecycle.register();
         NeoForge.EVENT_BUS.register(IncompleteRecipeScanner.class);
-        NeoForge.EVENT_BUS.addListener(OnDatapackSyncEvent.class, event -> {
-            //Sync all Mekanism Recipes
-            //TODO: Evaluate if there is a way we want to do this that doesn't require syncing everything
-            for (Holder<RecipeType<?>> entry : MekanismRecipeType.RECIPE_TYPES.getEntries()) {
-                event.sendRecipes(entry.value());
-            }
-            //In case JEI isn't present, also sync the smelting recipes so that we can wrap them for testing the input
-            event.sendRecipes(RecipeType.SMELTING);
-            //TODO - 26.3: Re-evaluate this. If we rewrite how the formulaic assemblicator handles recipes on the client side, then this might not be necessary?
-            event.sendRecipes(RecipeType.CRAFTING);
-        });
         modEventBus.addListener(EventPriority.HIGH, RegisterCapabilitiesEvent.class, Capabilities::registerProxyableCapabilities);
         modEventBus.addListener(RegisterCapabilitiesEvent.class, Capabilities::registerCapabilities);
         modEventBus.addListener(RegisterCauldronInteractionEvent.Interaction.class, this::registerCauldronInteractions);
@@ -223,7 +213,6 @@ public class Mekanism {
     private void addRegistrationListeners(IEventBus modEventBus) {
         modEventBus.addListener(NewRegistryEvent.class, this::registerRegistries);
         modEventBus.addListener(NewDatapackRegistryEvent.class, this::registerSimpleDPRegistries);
-        modEventBus.addListener(GatherDataRegistryEntriesEvent.class, MekanismDatapackRegistries::register);
         modEventBus.addListener(ChemicalAttributeTypeRegistrationEvent.class, this::registerChemicalAttributeTypes);
 
         MekanismItems.ITEMS.register(modEventBus);
@@ -253,7 +242,7 @@ public class Mekanism {
         MekanismChemicalIngredientTypes.INGREDIENT_TYPES.register(modEventBus);
         MekanismRobitSkins.createAndRegisterDatapack(modEventBus);
         MekanismModules.MODULES.register(modEventBus);
-        MekanismRecipeConditions.CONDITION_CODECS.register(modEventBus);
+        MekanismRecipeConditions.register();
         MekanismItemPredicates.PREDICATES.register(modEventBus);
         MekanismDataMapTypes.REGISTER.register(modEventBus);
         MekanismRecipeBookCategories.RECIPE_BOOK_CATEGORIES.register(modEventBus);
@@ -304,11 +293,6 @@ public class Mekanism {
         //TODO: Re-evaluate the performance impact of looking up the data map values for elements from the holders themselves rather than caching the values somewhere
     }
 
-    private void addReloadListenersLowest(AddServerReloadListenersEvent event) {
-        //Note: We register reload listeners here which we want to make sure run after CraftTweaker or any other mods that may modify recipes or loot tables
-        event.addListener(rl("recipe_cache_manager"), getRecipeCacheManager());
-    }
-
     private void registerCommands(RegisterCommandsEvent event) {
         BuildCommand.register("boiler", MekanismLang.BOILER, new BoilerBuilder());
         BuildCommand.register("matrix", MekanismLang.MATRIX, new MatrixBuilder());
@@ -330,6 +314,7 @@ public class Mekanism {
         BoilerMultiblockData.hotMap.clear();
 
         //Reset consistent managers
+        MekanismRecipeType.clearCache();
         QIOGlobalItemLookup.reset();
         PlayerExposure.clear();
         FrequencyControllerManager.reset();

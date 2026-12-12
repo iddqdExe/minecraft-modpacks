@@ -10,7 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.players.NameAndId;
 import net.minecraft.world.effect.MobEffectInstance;
-import mekanism.port.neo.common.util.FakePlayer;
+import net.fabricmc.fabric.api.entity.FakePlayer;
 import org.jspecify.annotations.Nullable;
 
 /// Global, shared FakePlayer for Mekanism-specific uses

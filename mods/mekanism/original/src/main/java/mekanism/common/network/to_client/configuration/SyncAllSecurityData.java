@@ -4,19 +4,19 @@ import java.util.function.Consumer;
 import mekanism.common.Mekanism;
 import mekanism.common.network.to_client.security.PacketBatchSecurityUpdate;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.network.protocol.configuration.ServerConfigurationPacketListener;
+import net.minecraft.server.network.ServerConfigurationPacketListenerImpl;
 import net.minecraft.resources.Identifier;
 import mekanism.port.neo.network.configuration.ICustomConfigurationTask;
 
-public record SyncAllSecurityData(ServerConfigurationPacketListener listener) implements ICustomConfigurationTask {
+public record SyncAllSecurityData(ServerConfigurationPacketListenerImpl listener) implements ICustomConfigurationTask {
 
     private static final Identifier ID = Mekanism.rl("sync_security");
-    private static final Type TYPE = new Type(ID);
+    private static final Type TYPE = new Type(ID.toString());
 
     @Override
     public void run(Consumer<CustomPacketPayload> sender) {
         sender.accept(new PacketBatchSecurityUpdate());
-        listener().finishCurrentTask(type());
+        listener().completeTask(type());
     }
 
     @Override
