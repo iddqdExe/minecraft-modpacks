@@ -4,7 +4,13 @@ import com.google.gson.JsonParser;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.TreeSet;
+import java.util.regex.Pattern;
 import org.junit.jupiter.api.Test;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.FieldInsnNode;
+import org.objectweb.asm.tree.MethodInsnNode;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -23,6 +29,33 @@ class WorldRenderTest {
                 assertEquals("mekanism:special/transmitter", variant.get("fabric:type").getAsString(), file.toString());
             }
         }
+    }
+
+    @Test
+    void everyOriginalBlockEntityRendererHasAFabricRegistration() throws Exception {
+        var original = Files.readString(Path.of("original/src/main/java/mekanism/client/ClientRegistration.java"));
+        var expected = new TreeSet<String>();
+        Pattern.compile("MekanismTileEntityTypes[.]([A-Z_]+)").matcher(original).results().forEach(match -> expected.add(match.group(1)));
+        assertEquals(52, expected.size());
+
+        var registered = new TreeSet<String>();
+        int calls = 0;
+        var client = Path.of(System.getProperty("mekanism.test.classes"), "mekanism/port/core/client");
+        for (String file : List.of("MachineModels.class", "WorldRenderers.class")) {
+            var node = new ClassNode();
+            new ClassReader(Files.readAllBytes(client.resolve(file))).accept(node, ClassReader.SKIP_DEBUG);
+            for (var method : node.methods) {
+                for (var insn : method.instructions) {
+                    if (insn instanceof FieldInsnNode field && field.owner.equals("mekanism/common/registries/MekanismTileEntityTypes")) {
+                        registered.add(field.name);
+                    }
+                    if (insn instanceof MethodInsnNode call && call.owner.equals("net/fabricmc/fabric/api/client/rendering/v1/BlockEntityRendererRegistry")
+                          && call.name.equals("register")) calls++;
+                }
+            }
+        }
+        assertEquals(expected, registered);
+        assertEquals(expected.size(), calls);
     }
 
     @Test
