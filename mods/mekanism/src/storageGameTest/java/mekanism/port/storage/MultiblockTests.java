@@ -34,11 +34,11 @@ public class MultiblockTests {
     private static final BlockPos PORT = POS.offset(2, 2, 0);
     private static final BlockPos CORNER = POS.offset(4, 4, 4);
 
-    private static void shell(GameTestHelper test, Block wall, Block port) {
-        for (var pos : BlockPos.betweenClosed(POS, CORNER)) {
-            if (pos.getX() == 1 || pos.getX() == 5 || pos.getY() == 1 || pos.getY() == 5 ||
-                    pos.getZ() == 1 || pos.getZ() == 5) {
-                test.setBlock(pos.immutable(), pos.equals(PORT) ? port : wall);
+    static void shell(GameTestHelper test, BlockPos start, Block wall, Block port) {
+        for (var pos : BlockPos.betweenClosed(BlockPos.ZERO, new BlockPos(4, 4, 4))) {
+            if (pos.getX() == 0 || pos.getX() == 4 || pos.getY() == 0 || pos.getY() == 4 ||
+                    pos.getZ() == 0 || pos.getZ() == 4) {
+                test.setBlock(start.offset(pos), pos.getX() == 2 && pos.getY() == 2 && pos.getZ() == 0 ? port : wall);
             }
         }
     }
@@ -49,7 +49,7 @@ public class MultiblockTests {
         var valve = test.absolutePos(PORT);
         var water = FluidVariant.of(Fluids.WATER);
         var oxygen = ChemicalResource.of(world.registryAccess().getOrThrow(ChemicalIds.OXYGEN));
-        shell(test, DYNAMIC_TANK.value(), DYNAMIC_VALVE.value());
+        shell(test, POS, DYNAMIC_TANK.value(), DYNAMIC_VALVE.value());
         var casing = test.getBlockEntity(POS, TileEntityDynamicTank.class);
         test.startSequence()
             .thenWaitUntil(() -> test.assertTrue(casing.getMultiblock().isFormed(), "Сборка бака"))
@@ -109,7 +109,7 @@ public class MultiblockTests {
         test.setBlock(cellPos.east(), BASIC_INDUCTION_PROVIDER.value());
         var cell = test.getBlockEntity(cellPos, TileEntityInductionCell.class);
         cell.energyContainer().setEnergy(3_000_000_000L, null);
-        shell(test, INDUCTION_CASING.value(), INDUCTION_PORT.value());
+        shell(test, POS, INDUCTION_CASING.value(), INDUCTION_PORT.value());
         var casing = test.getBlockEntity(POS, TileEntityInductionCasing.class);
         test.startSequence()
             .thenWaitUntil(() -> test.assertTrue(casing.getMultiblock().isFormed(), "Сборка матрицы"))

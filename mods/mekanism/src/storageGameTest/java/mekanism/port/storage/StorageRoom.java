@@ -15,7 +15,7 @@ public final class StorageRoom implements ModInitializer {
         ServerLifecycleEvents.SERVER_STARTING.register(server -> {
             var nbt = new CompoundTag();
             var size = new ListTag();
-            for (int n : new int[]{10, 8, 10}) size.add(IntTag.valueOf(n));
+            for (int n : new int[]{13, 8, 10}) size.add(IntTag.valueOf(n));
             nbt.put("size", size);
             nbt.put("palette", new ListTag());
             nbt.put("entities", new ListTag());

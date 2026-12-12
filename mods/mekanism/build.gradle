@@ -246,12 +246,12 @@ def generatorsSuite = providers.gradleProperty('generatorsGameTest').orNull
 def checkScreens = providers.gradleProperty('screenGameTest').isPresent()
 def storageSuite = providers.gradleProperty('storageGameTest').orNull
 if (storageSuite != null) {
-    if (storageSuite || checkScreens || checkLine || checkData || checkUpstream ||
+    if (!(storageSuite in ['', 'save', 'resume']) || checkScreens || checkLine || checkData || checkUpstream ||
             checkWorldgen || checkpoint != null || generatorsSuite != null || providers.gradleProperty('generatorsClientTest').isPresent()) {
-        throw new GradleException('Хранилища проверяются отдельно, -PstorageGameTest без значения')
+        throw new GradleException('Отдельно -PstorageGameTest без значения или с save/resume')
     }
     sourceSets.gametest.java.setSrcDirs(['src/storageGameTest/java'])
-    sourceSets.gametest.resources.setSrcDirs(['src/storageGameTest/resources'])
+    sourceSets.gametest.resources.setSrcDirs([storageSuite ? 'src/storageGameTest/world' : 'src/storageGameTest/resources'])
 }
 if (checkScreens) {
     if (checkLine || checkData || checkUpstream || checkWorldgen || checkpoint != null ||
@@ -301,7 +301,12 @@ if (generatorsSuite != null && (!generatorsTests.containsKey(generatorsSuite) ||
 def testRoot = generatorsSuite ? "gametest/generators-${generatorsSuite}" : checkLine ? 'gametest/line' : checkWorldgen ? "gametest/worldgen/${UUID.randomUUID()}" : checkUpstream ? 'gametest/upstream' : checkData ? 'gametest/data' : 'gametest/server'
 def report = "reports/${checkpoint ?: 'results'}.xml"
 if (storageSuite != null) {
-    testRoot = 'gametest/storage'
+    testRoot = storageSuite ? 'gametest/storage-world' : 'gametest/storage'
+    if (storageSuite) {
+        // Используем ту же проверку чистого HEAD и отчёты save/resume, что у наполнителя.
+        checkpoint = storageSuite
+        report = "reports/${checkpoint}.xml"
+    }
 }
 loom.runs.named('gameTest') {
     runDir "build/${testRoot}"
@@ -340,7 +345,7 @@ tasks.named('runGameTest') {
                 throw new GradleException("Не все сценарии авторов и регрессии порта запущены. См. ${xml}")
             }
         }
-        if (count != (storageSuite != null ? 14 : generatorsSuite ? generatorsTests[generatorsSuite] : checkLine ? 19 : checkUpstream ? 75 : (checkData || checkWorldgen) ? 1 : checkpoint != null ? 21 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
+        if (count != (storageSuite != null ? (storageSuite ? 1 : 14) : generatorsSuite ? generatorsTests[generatorsSuite] : checkLine ? 19 : checkUpstream ? 75 : (checkData || checkWorldgen) ? 1 : checkpoint != null ? 21 : 20) || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
             throw new GradleException("Неполный прогон GameTest. См. ${xml}")
         }
         logger.lifecycle("Mekanism GameTest — ${count} пройдено (${xml})")
