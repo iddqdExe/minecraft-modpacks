@@ -24,6 +24,7 @@
     "BatchConfigurationMixin",
     "MachinePushReactionMixin",
     "BoundingResistanceMixin",
+    "RobitDamageMixin",
     "BucketSoundMixin",
     "QIODriveCommitMixin",
     "QIOTransferMixin",

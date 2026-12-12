@@ -332,17 +332,45 @@ if (storageSuite != null) {
         checkpoint = storageSuite
     }
 }
+def report = "reports/${checkpoint ?: 'results'}.xml"
+
+// Отдельный сервер механизмов. Для повторного открытия мира используются две JVM.
+def machinery = providers.gradleProperty('machineryGameTest').orNull
+def machineryWorld = machinery in ['save', 'resume']
+def machineryIds = machineryWorld ? ['machinery_world_persistent_machines'] : [
+    'filtered_mining', 'miner_cargo', 'miner_experience', 'miner_ports', 'miner_silk_touch', 'robit_cycle', 'robit_damage',
+    'framed_teleport', 'portable_access', 'cross_dimension', 'server_commands'
+].collect { "machinery_tests_${it}" }
+def machineryCount = machineryIds.size()
+if (machinery != null) {
+    if (!(machinery in ['', 'save', 'resume']) || checkUpstream || checkData || checkLine || checkWorldgen ||
+            checkDeep || checkEvents || storageSuite != null || checkScreens || checkpoint != null ||
+            generatorsSuite != null || providers.gradleProperty('generatorsClientTest').isPresent()) {
+        throw new GradleException('Механизмы проверяются отдельно, -PmachineryGameTest или режим save/resume')
+    }
+    testRoot = machineryWorld ? 'gametest/machinery-world' : 'gametest/machinery'
+    report = "reports/${machinery ?: 'results'}.xml"
+    sourceSets.gametest.java.setSrcDirs(['src/machineryGameTest/java'])
+    sourceSets.gametest.resources.setSrcDirs(['src/machineryGameTest/resources'])
+    tasks.named('processGametestResources') {
+        inputs.property('machineryWorld', machineryWorld)
+        filesMatching('fabric.mod.json') {
+            filter { String line -> line.replace('MachineryTests', machineryWorld ? 'MachineryWorld' : 'MachineryTests') }
+        }
+    }
+}
 // У стенда с JEI свой мир и XML. Для save/resume сохраняем проверяемый суффикс build/gametest/<набор>.
 if (providers.gradleProperty('jeiGameTest').isPresent()) testRoot = "jei/build/${testRoot}"
-def report = "reports/${checkpoint ?: 'results'}.xml"
 loom.runs.named('gameTest') {
     runDir "build/${testRoot}"
     if (checkData) vmArg "-Dmekanism.test.resources=${inventory.asFile.absolutePath}"
     vmArg '-Djava.awt.headless=true'
     vmArg "-Dfabric-api.gametest.report-file=${report}"
     if (checkpoint != null) vmArg "-Dmekanism.test.checkpoint=${checkpoint}"
+    if (machineryWorld) vmArg "-Dmekanism.test.machinery=${machinery}"
 }
-if (!checkUpstream && !checkWorldgen && !checkScreens && !generatorsSuite && !checkDeep && !checkEvents && storageSuite == null) {
+if (!checkUpstream && !checkWorldgen && !checkScreens && !generatorsSuite && !checkDeep && !checkEvents &&
+        storageSuite == null && machinery == null) {
     dependencies { gametestRuntimeOnly files(prepareFixtures) }
 }
 
@@ -353,14 +381,20 @@ tasks.named('runGameTest') {
         def head = providers.exec { commandLine 'git', 'rev-parse', 'HEAD' }.standardOutput.asText.get().trim()
         def dirty = !providers.exec { commandLine 'git', 'status', '--porcelain', '--untracked-files=normal' }.standardOutput.asText.get().trim().isEmpty()
         logger.lifecycle("Mekanism GameTest HEAD=${head} dirty=${dirty} mode=${checkpoint ?: testRoot}")
-        if (checkpoint != null && dirty) throw new GradleException('Для save/resume нужно чистое рабочее дерево')
+        if ((checkpoint != null || machineryWorld) && dirty) throw new GradleException('Для save/resume нужно чистое рабочее дерево')
         xml.delete()
-        if (checkpoint != null) systemProperty 'mekanism.test.head', head
+        if (checkpoint != null || machineryWorld) systemProperty 'mekanism.test.head', head
     }
     doLast {
         def result = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(xml)
         def tests = result.getElementsByTagName('testcase')
         def count = (0..<tests.length).count { tests.item(it).getAttribute('name').startsWith('mekanism_gametest:') }
+        if (machinery != null) {
+            def names = (0..<tests.length).collect { tests.item(it).getAttribute('name') } as Set
+            if (!names.containsAll(machineryIds.collect { "mekanism_gametest:${it}".toString() })) {
+                throw new GradleException("Не все сценарии механизмов запущены. См. ${xml}")
+            }
+        }
         if (checkUpstream) {
             def names = (0..<tests.length).collect { tests.item(it).getAttribute('name') } as Set
             def expected = layout.buildDirectory.file('generated/upstreamGames/ids.txt').get().asFile.readLines('UTF-8') as Set
@@ -377,6 +411,7 @@ tasks.named('runGameTest') {
         if (checkDeep) expectedCount = checkpoint ? 1 : 11
         if (checkEvents) expectedCount = 8
         if (storageSuite != null) expectedCount = storageSuite ? 1 : 14
+        if (machinery != null) expectedCount = machineryCount
         if (count != expectedCount || ['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length }) {
             throw new GradleException("Неполный прогон GameTest. См. ${xml}")
         }

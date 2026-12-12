@@ -1,0 +1,13 @@
+{
+    "schemaVersion": 1,
+    "id": "mekanism_gametest",
+    "version": "1.0.0",
+    "name": "Mekanism machinery tests",
+    "license": "MIT",
+    "environment": "server",
+    "entrypoints": {
+        "main": ["mekanism.port.machinery.MachineryRig"],
+        "fabric-gametest": ["mekanism.port.machinery.MachineryTests"]
+    },
+    "depends": { "mekanism": "*" }
+}
