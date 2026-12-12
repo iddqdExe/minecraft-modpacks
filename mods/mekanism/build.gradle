@@ -113,7 +113,12 @@ def verifyJar = tasks.register('verifyInfuserJar') {
     group = 'verification'
     inputs.file(artifact)
     inputs.file(inventory)
+    inputs.file('tools/client-links.tsv')
     doLast {
+        // В оригинале есть общие классы с клиентскими ветками. Зафиксированы только их текущие связи.
+        def allowed = file('tools/client-links.tsv').readLines('UTF-8').drop(1) as Set
+        def clientMixins = new groovy.json.JsonSlurper().parse(file('src/port/resources/mekanism.mixins.json')).client
+                .collect { "mekanism/port/mixin/${it}.class".toString() } as Set
         def hashes = inventory.asFile.readLines('UTF-8').drop(1).collectEntries { line ->
             def row = line.split('\\t')
             row[5] == '-' ? [:] : [(row[5]): row[2]]
@@ -134,9 +139,19 @@ def verifyJar = tasks.register('verifyInfuserJar') {
                     if (hashes.remove(name) != hash) throw new GradleException("Изменён ресурс ${name}")
                 } else if (name.startsWith('mekanism/') && name.endsWith('.class') && !name.startsWith('mekanism/gametest/')) {
                     def bytecode = new String(jar.getInputStream(entry).bytes, 'ISO-8859-1')
-                    if (!name.startsWith('mekanism/client/') && ['net/minecraft/client/', 'mekanism/client/',
-                            'net/fabricmc/fabric/api/client/'].any { bytecode.contains(it) }) {
-                        throw new GradleException("Клиентская ссылка в общем классе ${name}")
+                    if (name.startsWith('mekanism/machine/') || name.startsWith('mekanism/menu/') ||
+                            name.startsWith('mekanism/recipe/') || name.startsWith('mekanism/transfer/') ||
+                            name in ['mekanism/Mekanism.class', 'mekanism/client/InfuserScreen.class']) {
+                        throw new GradleException("В jar попал класс прототипа ${name}")
+                    }
+                    if (!name.startsWith('mekanism/client/') && !name.startsWith('mekanism/port/core/client/') &&
+                            !name.startsWith('mekanism/port/neo/client/') && !clientMixins.contains(name)) {
+                        def targets = bytecode.findAll(~/(?:net\/minecraft\/client\/|mekanism\/client\/|net\/fabricmc\/fabric\/api\/client\/)[\w$\/]+/) as Set
+                        targets.each { target ->
+                            if (!allowed.remove(name + '\t' + target)) {
+                                throw new GradleException("Новая клиентская ссылка ${name} → ${target}")
+                            }
+                        }
                     }
                     if (bytecode.contains('org/lwjgl/opengl/')) throw new GradleException("Прямой OpenGL в ${name}")
                 } else if (!expected) {
@@ -144,6 +159,7 @@ def verifyJar = tasks.register('verifyInfuserJar') {
                 }
             }
         }
+        if (allowed) throw new GradleException("Удалите устаревшие клиентские ссылки из tools/client-links.tsv — ${allowed}")
         if (hashes || required) throw new GradleException("Неполный jar — ${hashes.keySet()} ${required}")
     }
 }
