@@ -42,12 +42,36 @@ test('приветствие не приписывает другу все кв�
 // Глава 6 «Энергия» (эпоха 6): квесты друга по Oritech и Powah под эту сборку.
 const era6 = () => fs.readdirSync(path.join(quests, 'era_6')).map((f) => `era_6/${f.replace(/\.json$/, '')}`);
 
+// Проверяем предметы целиком. Например, ядра 4–7 не должны попадать даже в цели и значки.
+const have = (item, count = 1) => ({ type: 'justquests:have_item', item, count });
+const goals = {
+  nickel_coil: [have('oritech:nickel_ingot', 16), have('oritech:magnetic_coil', 4)],
+  motor: [have('oritech:motor', 4)],
+  cores: [have('oritech:machine_core_2', 4), have('oritech:machine_core_3', 2)],
+  dielectric: [have('powah:dielectric_paste', 16), have('powah:dielectric_casing', 2)],
+  powah_gen: [have('powah:furnator_basic'), have('powah:energy_cell_basic')],
+  powah_orb: [have('powah:energizing_orb'), have('powah:energizing_rod_basic', 2)],
+  powah_tiers: [have('powah:steel_energized', 16), have('powah:crystal_blazing', 8), have('powah:energy_cell_hardened')],
+  pulverizer_foundry: [have('oritech:pulverizer'), have('oritech:foundry')],
+  ore_doubling: [have('oritech:iron_dust', 16), have('oritech:gold_dust', 8)],
+  unified_steel: [have('oritech:steel_ingot', 16)],
+  assembler: [have('oritech:assembler')],
+  oil_refinery: [have('oritech:centrifuge'), have('oritech:refinery'), have('oritech:plastic_sheet', 8)],
+  addons: [have('oritech:machine_extender', 2), have('oritech:machine_speed_addon'), have('oritech:machine_efficiency_addon')],
+  jetpack: [have('oritech:jetpack')],
+  gate: [have('oritech:motor', 4), have('oritech:machine_core_3', 4), have('powah:dielectric_casing', 4)],
+};
+
+test('цели и значки главы 6 не требуют предметов следующей эпохи', () => {
+  for (const [name, expected] of Object.entries(goals)) {
+    const q = quest(`era_6/${name}`);
+    assert.deepEqual(q.objectives, expected, name);
+    assert.ok(expected.some(o => o.item === q.icon), name);
+  }
+});
+
 test('все 15 квестов энергии достижимы от врат 5 без циклов', () => {
-  const names = [
-    'nickel_coil', 'motor', 'cores', 'dielectric', 'powah_gen', 'powah_orb', 'powah_tiers',
-    'pulverizer_foundry', 'ore_doubling', 'unified_steel', 'assembler', 'oil_refinery', 'addons', 'jetpack', 'gate',
-  ];
-  assert.deepEqual(era6().sort(), names.map(n => `era_6/${n}`).sort());
+  assert.deepEqual(era6().sort(), Object.keys(goals).map(n => `era_6/${n}`).sort());
   const done = new Set(['sbs_core:era_5/gate']);
   const pending = new Map(era6().map(id => [`sbs_core:${id}`, quest(id).requires]));
   while (pending.size) {
@@ -60,14 +84,9 @@ test('все 15 квестов энергии достижимы от врат 5
   }
 });
 
-const have = (item, count) => ({ type: 'justquests:have_item', item, count });
-
-test('командные врата 6 требуют три четвёрки и открывают индустрию', () => {
+test('командные врата 6 открывают индустрию', () => {
   const gate = quest('era_6/gate');
   assert.equal(gate.team, true);
-  assert.deepEqual(gate.objectives, [
-    have('oritech:motor', 4), have('oritech:machine_core_3', 4), have('powah:dielectric_casing', 4),
-  ]);
   assert.deepEqual(gate.requires, ['sbs_core:era_6/assembler', 'sbs_core:era_6/powah_tiers', 'sbs_core:era_6/ore_doubling']);
   assert.deepEqual(gate.rewards.filter(r => r.type === 'justquests:command'), [
     { type: 'justquests:command', command: 'function sbs_core:era/open_7' },
@@ -170,11 +189,9 @@ test('при layeredExtenders = false лимит расширителей общ
 
 test('Powah требует Furnator и ячейку Basic, затем сферу и два стержня Basic', () => {
   const gen = quest('era_6/powah_gen');
-  assert.deepEqual(gen.objectives, [have('powah:furnator_basic', 1), have('powah:energy_cell_basic', 1)]);
   assert.match(gen.description, /задания.*Furnator \(Basic\).*Energy Cell \(Basic\)/i);
   assert.match(gen.description, /термогенератор.*не засчит/i);
   const orb = quest('era_6/powah_orb');
-  assert.deepEqual(orb.objectives, [have('powah:energizing_orb', 1), have('powah:energizing_rod_basic', 2)]);
   assert.match(orb.description, /два стержня.*Energizing Rod \(Basic\)/i);
 });
 
