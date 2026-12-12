@@ -69,11 +69,7 @@ public class MachineryWorld {
         miner.getInventorySlots().getFirst().setContents(ItemResource.of(Items.DIRT), 2, null);
         miner.start();
         world.setBlockAndUpdate(pad, MekanismBlocks.CHARGEPAD.get().defaultBlockState());
-        var robot = deploy(test, user, pad, MekanismItems.ROBIT.asStack());
-        robot.getEnergyContainer().setEnergy(731, null);
-        robot.getInventorySlots().getFirst().setContents(ItemResource.of(Items.DIAMOND), 11, null);
-        robot.setSecurityMode(SecurityMode.PRIVATE, null);
-        robot.setDropPickup(true);
+        var robotId = new java.util.concurrent.atomic.AtomicReference<UUID>();
         var id = new FrequencyIdentity("save", SecurityMode.PRIVATE, owner);
         var gate = gate(test, target, id);
         gate.getEnergyContainer().setEnergy(4321, null);
@@ -83,6 +79,14 @@ public class MachineryWorld {
         test.startSequence().thenWaitUntil(() -> {
             test.assertValueEqual(1, miner.getToMine(), "Поиск перед выгрузкой");
             test.assertTrue(source.status.isReady(), "Связь перед выгрузкой");
+            test.assertTrue(world.areEntitiesActuallyLoadedAndTicking(chunk), "Чанк ещё не обрабатывает сущности");
+        }).thenExecute(() -> {
+            var robot = deploy(test, user, pad, MekanismItems.ROBIT.asStack());
+            robotId.set(robot.getUUID());
+            robot.getEnergyContainer().setEnergy(731, null);
+            robot.getInventorySlots().getFirst().setContents(ItemResource.of(Items.DIAMOND), 11, null);
+            robot.setSecurityMode(SecurityMode.PRIVATE, null);
+            robot.setDropPickup(true);
         }).thenIdle(5).thenExecute(() -> {
             miner.stop();
             miner.getEnergyContainer().setEnergy(5_000, null);
@@ -94,15 +98,15 @@ public class MachineryWorld {
                   test.assertFalse(source.status.isReady(), "Осталась связь с выгруженным пунктом");
                   test.assertValueEqual(1, freq.getActiveCoords().size(), "Адрес выгруженного пункта");
                   test.assertTrue(world.getChunkSource().getChunkNow(chunk.x(), chunk.z()) == null, "Чанк загружен повторно");
-                  test.assertTrue(world.getEntity(robot.getUUID()) == null, "Robit не выгружен");
+                  test.assertTrue(world.getEntity(robotId.get()) == null, "Robit не выгружен");
                   world.removeBlock(source.getBlockPos(), false);
                   world.getServer().saveEverything(true, true, true);
                   try {
-                      Files.write(MARKER, List.of(head, Long.toString(pos.asLong()), owner.toString(), robot.getUUID().toString()));
+                      Files.write(MARKER, List.of(head, Long.toString(pos.asLong()), owner.toString(), robotId.get().toString()));
                   } catch (IOException e) {
                       throw test.assertionException(e.toString());
                   }
-                  System.out.println("Mekanism machinery save " + chunk + " unload=true, Robit=" + robot.getUUID());
+                  System.out.println("Mekanism machinery save " + chunk + " unload=true, Robit=" + robotId.get());
               }).thenSucceed();
     }
 
