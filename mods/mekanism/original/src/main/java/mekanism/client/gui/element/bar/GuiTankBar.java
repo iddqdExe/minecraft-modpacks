@@ -33,7 +33,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item.TooltipContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import mekanism.port.neo.client.ClientTooltipFlag;
 import mekanism.port.neo.transfer.resource.Resource;
 import org.jspecify.annotations.Nullable;
 
@@ -57,8 +56,8 @@ public abstract class GuiTankBar<RESOURCE extends Resource, CONTAINER extends IR
     @Override
     public void updateTooltip(int mouseX, int mouseY) {
         CONTAINER container = getContainer();
-        TooltipFlag tooltipFlag = ClientTooltipFlag.of(minecraft.options.advancedItemTooltips ? TooltipFlag.Default.ADVANCED : TooltipFlag.Default.NORMAL);
-        List<Component> info = getContentsTooltips(container.resource(), container.amountAsLong(), TooltipContext.of(minecraft.level, minecraft.player), minecraft.player, tooltipFlag);
+        TooltipFlag tooltipFlag = minecraft.options.advancedItemTooltips ? TooltipFlag.Default.ADVANCED : TooltipFlag.Default.NORMAL;
+        List<Component> info = getContentsTooltips(container.resource(), container.amountAsLong(), TooltipContext.of(minecraft.level), minecraft.player, tooltipFlag);
         if (!info.equals(lastInfo)) {
             lastInfo = info;
             lastTooltip = TooltipUtils.create(info);

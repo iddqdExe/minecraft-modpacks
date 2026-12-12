@@ -32,7 +32,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
-import mekanism.port.neo.data.loading.DatagenModLoader;
 
 public final class MekanismAliasMapping implements IAliasMapping {
 
@@ -330,7 +329,7 @@ public final class MekanismAliasMapping implements IAliasMapping {
         Optional<Reference<Upgrade>> upgradeReference = upgrades.get(upgrade);
         if (upgradeReference.isPresent()) {
             rv.addAliases(IUpgradeHelper.INSTANCE.asStack(upgradeReference.get()), aliases);
-        } else if (DatagenModLoader.isRunningDataGen()) {
+        } else if (Boolean.getBoolean("fabric-api.datagen")) {
             throw new IllegalStateException("Missing element " + upgrade);
         }
     }

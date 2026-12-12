@@ -60,11 +60,11 @@ public class GuiSeismicReader extends GuiMekanism<SeismicReaderContainer> {
             Block block = state.getBlock();
             blockFrequencies.addTo(block, 1);
             //Try to get the clone item stack as maybe it has one, though it might not have a corresponding block
-            ItemStack stack = state.getCloneItemStack(p, level, false, player);
+            ItemStack stack = state.getCloneItemStack(level, p, false);
             if (stack.isEmpty()) {
                 Fluid fluid = Fluids.EMPTY;
-                if (block instanceof LiquidBlock liquidBlock) {
-                    fluid = liquidBlock.fluid;
+                if (block instanceof LiquidBlock) {
+                    fluid = state.getFluidState().getType();
                 } else if (block instanceof BubbleColumnBlock) {
                     fluid = level.getFluidState(p).getType();
                 }

@@ -77,7 +77,7 @@ public record BoilerRecipeViewerRecipe(Identifier id, @Nullable ChemicalStackIng
               HeatUtils.BASE_BOIL_TEMP + waterToSteamHeatNecessary / (BoilerMultiblockData.CASING_HEAT_CAPACITY * MekanismConfig.general.boilerWaterConductivity.get())
         ));
         //Add recipes for all heated coolants
-        for (Map.Entry<ResourceKey<Chemical>, HeatedCoolant> entry : chemicals.getDataMap(IMekanismDataMapTypes.INSTANCE.heatedChemicalCoolant()).entrySet()) {
+        for (Map.Entry<ResourceKey<Chemical>, HeatedCoolant> entry : IMekanismDataMapTypes.INSTANCE.heatedChemicalCoolant().getDataMap(chemicals).entrySet()) {
             ResourceKey<Chemical> key = entry.getKey();
             Optional<Reference<Chemical>> reference = chemicals.get(key);
             if (reference.isPresent()) {

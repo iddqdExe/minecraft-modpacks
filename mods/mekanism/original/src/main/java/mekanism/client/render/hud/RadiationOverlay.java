@@ -31,7 +31,7 @@ public class RadiationOverlay implements GuiLayer {
         Minecraft minecraft = Minecraft.getInstance();
         Player player = minecraft.player;
         if (player != null && RadiationManager.isGlobalRadiationEnabled() && MekanismUtils.isPlayingMode(player)) {
-            double radiation = player.getData(MekanismAttachmentTypes.RADIATION);
+            double radiation = MekanismAttachmentTypes.RADIATION.get().getData(player);
             double severity = RadiationScale.getScaledDoseSeverity(radiation) * 0.8;
             //Only update the previous radiation level at most once a tick
             if (lastTick != minecraft.gui.hud.getGuiTicks()) {

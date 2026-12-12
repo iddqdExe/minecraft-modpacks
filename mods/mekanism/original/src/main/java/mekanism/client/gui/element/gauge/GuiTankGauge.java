@@ -29,7 +29,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item.TooltipContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import mekanism.port.neo.client.ClientTooltipFlag;
 import mekanism.port.neo.transfer.resource.Resource;
 import org.jspecify.annotations.Nullable;
 
@@ -159,7 +158,7 @@ public abstract class GuiTankGauge<RESOURCE extends Resource, CONTAINER extends 
             type = container.resource();
             amount = container.amountAsLong();
         }
-        TooltipFlag tooltipFlag = ClientTooltipFlag.of(minecraft.options.advancedItemTooltips ? TooltipFlag.Default.ADVANCED : TooltipFlag.Default.NORMAL);
+        TooltipFlag tooltipFlag = minecraft.options.advancedItemTooltips ? TooltipFlag.Default.ADVANCED : TooltipFlag.Default.NORMAL;
         return getContentsTooltips(type, amount, TooltipContext.of(minecraft.level), minecraft.player, tooltipFlag);
     }
 

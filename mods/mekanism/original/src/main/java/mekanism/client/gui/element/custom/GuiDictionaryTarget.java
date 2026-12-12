@@ -29,7 +29,6 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -144,10 +143,10 @@ public class GuiDictionaryTarget extends GuiElement implements IRecipeViewerGhos
                     //Entity type tags
                     EntityType<?> type = SpawnEggItem.getType(stack);
                     if (type != null) {
-                        tags.put(DictionaryTagType.ENTITY_TYPE, TagCache.getTagsAsStrings(type.getTags()));
+                        tags.put(DictionaryTagType.ENTITY_TYPE, TagCache.getTagsAsStrings(type.builtInRegistryHolder().tags()));
                     }
                     //Enchantment tags
-                    ItemEnchantments enchantments = stack.getAllEnchantments(gui().registryAccess().lookupOrThrow(Registries.ENCHANTMENT));
+                    ItemEnchantments enchantments = stack.getEnchantments();
                     if (!enchantments.isEmpty()) {
                         tags.put(DictionaryTagType.ENCHANTMENT, TagCache.getTagsAsStrings(enchantments.keySet().stream().flatMap(Holder::tags).distinct()));
                     }

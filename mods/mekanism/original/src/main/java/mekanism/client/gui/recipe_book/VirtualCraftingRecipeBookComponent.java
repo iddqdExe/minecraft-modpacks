@@ -23,7 +23,7 @@ import net.minecraft.world.item.crafting.display.ShapelessCraftingRecipeDisplay;
 public class VirtualCraftingRecipeBookComponent extends VirtualRecipeBookComponent<AbstractCraftingMenu> {
 
     public VirtualCraftingRecipeBookComponent(AbstractCraftingMenu menu, Supplier<Font> fontSupplier) {
-        super(menu, fontSupplier, CraftingRecipeBookComponent.TABS, null);
+        super(menu, fontSupplier, CraftingRecipeBookComponent.TABS);
     }
 
     @Override

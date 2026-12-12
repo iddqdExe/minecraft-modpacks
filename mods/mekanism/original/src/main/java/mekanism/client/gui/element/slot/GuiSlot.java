@@ -277,7 +277,7 @@ public class GuiSlot extends GuiElement implements IRecipeViewerGhostTarget, IGh
     public void renderToolTip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         if (ghostRecipeData != null) {
             ItemStack currentGhost = ghostRecipeData.getCurrent();
-            graphics.setComponentTooltipForNextFrame(minecraft.font, Screen.getTooltipFromItem(minecraft, currentGhost), mouseX, mouseY, currentGhost,
+            graphics.setComponentTooltipForNextFrame(minecraft.font, Screen.getTooltipFromItem(minecraft, currentGhost), mouseX, mouseY,
                   currentGhost.get(DataComponents.TOOLTIP_STYLE));
         }
         super.renderToolTip(graphics, mouseX, mouseY);

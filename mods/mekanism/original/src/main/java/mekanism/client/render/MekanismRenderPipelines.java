@@ -12,9 +12,7 @@ import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.oit.OitPipelineSet;
 import mekanism.port.api.distmarker.Dist;
-import mekanism.port.bus.api.SubscribeEvent;
 import mekanism.port.fml.common.EventBusSubscriber;
-import mekanism.port.neo.client.event.RegisterRenderPipelinesEvent;
 
 @EventBusSubscriber(modid = Mekanism.MODID, value = Dist.CLIENT)
 public class MekanismRenderPipelines {
@@ -61,7 +59,7 @@ public class MekanismRenderPipelines {
           .withColorTargetState(ColorTargetState.DEFAULT)
           .build();
     //TODO: Is there a vanilla OitPipelineSet we can use in place of this?
-    public static final OitPipelineSet OIT_ARMOR_TRANSLUCENT_GLINT = OitPipelineSet.builder(Mekanism.rl("pipeline/armor_translucent_glint"), RenderPipeline.builder(RenderPipelines.OIT_ENTITY_SNIPPET))
+    public static final OitPipelineSet OIT_ARMOR_TRANSLUCENT_GLINT = OitPipelineSet.builder("mekanism:pipeline/armor_translucent_glint", RenderPipeline.builder(RenderPipelines.OIT_ENTITY_SNIPPET))
           .withAccumulateModifier(accumulate -> accumulate
                 .withShaderDefine("PER_FACE_LIGHTING")
                 .withBindGroupLayout(BindGroupLayouts.GLOBALS)
@@ -86,23 +84,22 @@ public class MekanismRenderPipelines {
           .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
           .build();
 
-    public static final OitPipelineSet OIT_SPS = OitPipelineSet.builder(Mekanism.rl("pipeline/sps"), RenderPipeline.builder(SPS_SNIPPET)
+    public static final OitPipelineSet OIT_SPS = OitPipelineSet.builder("mekanism:pipeline/sps", RenderPipeline.builder(SPS_SNIPPET)
                 .withShaderDefine("OIT_ADDITIVE")
           ).withAccumulateModifier(accumulate -> accumulate.withBindGroupLayout(BindGroupLayouts.SAMPLER0))
           .build();
 
 
-    @SubscribeEvent
-    public static void registerPipelines(RegisterRenderPipelinesEvent event) {
-        event.registerPipeline(GUI_DST_COLOR);
-        event.registerPipeline(GUI_TEXTURED_DST_COLOR);
-        event.registerPipeline(GUI_TRIANGLE_STRIP);
-        event.registerPipeline(MEKASUIT);
-        event.registerPipeline(MEKASUIT_GLINT);
+    public static void registerPipelines() {
+        RenderPipelines.register(GUI_DST_COLOR);
+        RenderPipelines.register(GUI_TEXTURED_DST_COLOR);
+        RenderPipelines.register(GUI_TRIANGLE_STRIP);
+        RenderPipelines.register(MEKASUIT);
+        RenderPipelines.register(MEKASUIT_GLINT);
 
-        event.registerOitPipelineSet(OIT_ARMOR_TRANSLUCENT_GLINT);
+        RenderPipelines.register(OIT_ARMOR_TRANSLUCENT_GLINT);
 
-        event.registerPipeline(SPS);
-        event.registerOitPipelineSet(OIT_SPS);
+        RenderPipelines.register(SPS);
+        RenderPipelines.register(OIT_SPS);
     }
 }

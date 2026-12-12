@@ -25,6 +25,12 @@ public abstract class VirtualSlotContainerScreen<T extends AbstractContainerMenu
         super(container, inv, titleIn, imageWidth, imageHeight);
     }
 
+    public int getLeftPos() { return leftPos; }
+    public int getTopPos() { return topPos; }
+    public int getImageWidth() { return imageWidth; }
+    public int getImageHeight() { return imageHeight; }
+    public @Nullable Slot getHoveredSlot() { return hoveredSlot; }
+
     protected abstract boolean isMouseOverSlot(Slot slot, double mouseX, double mouseY);
 
     @Nullable
@@ -113,22 +119,9 @@ public abstract class VirtualSlotContainerScreen<T extends AbstractContainerMenu
         virtualSlot.updateRenderInfo(itemStack, slot == this.hoveredSlot, quickCraftStack, itemCount);
     }
 
-    @Override
-    protected void renderSlotContents(GuiGraphicsExtractor graphics, ItemStack itemStack, Slot slot, @Nullable String itemCount) {
-        //Note: Technically we don't need to override this as we override the one caller in extractSlot to not call it for virtual slots,
-        // but having it here in case we end up calling it from somewhere else doesn't hurt
-        if (slot instanceof IVirtualSlot virtualSlot) {
-            virtualSlot.updateRenderInfo(itemStack, slot == this.hoveredSlot, false, itemCount);
-        } else {
-            //If we are not a virtual slot, the super method is good enough
-            super.renderSlotContents(graphics, itemStack, slot, itemCount);
-        }
-    }
-
     public boolean slotClicked(Slot slot, MouseButtonEvent event, boolean doubleClick) {
         //Copy of super.mouseClicked, minus the call to all the sub elements as we know how we are interacting with it
-        InputConstants.Key mouseKey = InputConstants.Type.MOUSE.getOrCreate(event.button());
-        boolean cloning = this.minecraft.options.keyPickItem.isActiveAndMatches(mouseKey) && this.minecraft.player.hasInfiniteMaterials();
+        boolean cloning = this.minecraft.options.keyPickItem.matchesMouse(event) && this.minecraft.player.hasInfiniteMaterials();
         this.doubleclick = this.lastClickSlot == slot && doubleClick;
         this.skipNextRelease = false;
         if (event.button() != InputConstants.MOUSE_BUTTON_LEFT && event.button() != InputConstants.MOUSE_BUTTON_RIGHT && !cloning) {

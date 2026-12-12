@@ -82,7 +82,7 @@ public class RenderEnergyCubeItem implements SpecialModelRenderer<RenderEnergyCu
     @Nullable
     @Override
     public CubeState extractArgument(ItemStack stack) {
-        EnergyCubeTier tier = stack.get(MekanismDataComponents.ENERGY_CUBE_TIER);
+        EnergyCubeTier tier = stack.get(MekanismDataComponents.ENERGY_CUBE_TIER.get());
         if (tier == null) {
             return null;
         }

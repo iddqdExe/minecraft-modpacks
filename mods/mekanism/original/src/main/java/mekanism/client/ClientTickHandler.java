@@ -50,9 +50,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.FogType;
 import mekanism.port.bus.api.SubscribeEvent;
-import mekanism.port.neo.client.event.ClientTickEvent;
-import mekanism.port.neo.client.event.InputEvent.MouseScrollingEvent;
-import mekanism.port.neo.client.event.ViewportEvent;
+import mekanism.port.core.client.ViewportEvent;
 import mekanism.port.neo.event.entity.EntityJoinLevelEvent;
 import mekanism.port.neo.transfer.access.ItemAccess;
 import mekanism.port.neo.transfer.item.ItemResource;
@@ -141,8 +139,7 @@ public class ClientTickHandler {
         }
     }
 
-    @SubscribeEvent
-    public void onTick(ClientTickEvent.Pre event) {
+    public void onTick() {
         if (minecraft.level == null || minecraft.player == null) {
             return;
         }
@@ -260,19 +257,18 @@ public class ClientTickHandler {
         return false;
     }
 
-    @SubscribeEvent
-    public void onMouseEvent(MouseScrollingEvent event) {
+    public static boolean onMouseEvent(double delta) {
         if (MekanismConfig.client.allowModeScroll.get() && minecraft.player != null && minecraft.player.isShiftKeyDown()) {
-            double delta = event.getScrollDeltaY();
             if (delta != 0 && IModeItem.isModeItem(minecraft.player, EquipmentSlot.MAINHAND)) {
                 int shift = scrollIncrementer.scroll(delta);
                 if (shift != 0) {
                     MekanismStatusOverlay.INSTANCE.setTimer();
                     PacketUtils.sendToServer(new PacketModeChange(EquipmentSlot.MAINHAND, shift));
                 }
-                event.setCanceled(true);
+                return true;
             }
         }
+        return false;
     }
 
     @SubscribeEvent

@@ -310,8 +310,8 @@ public class GuiColorWindow extends GuiWindow {
                           bl = Color.hsv(hue, minS, minV).argb(), br = Color.hsv(hue, maxS, minV).argb();
                     int startX = x + j * tileWidth;
                     int startY = y + (V_TILES - i - 1) * tileHeight;
-                    guiGraphics.submitGuiElementRenderState(new ColorGradientRenderState(startX, startY, startX + tileWidth, startY + tileHeight, tl, tr, bl, br,
-                          new Matrix3x2f(guiGraphics.pose()), guiGraphics.peekScissorStack()));
+                    guiGraphics.guiRenderState.addGuiElement(new ColorGradientRenderState(startX, startY, startX + tileWidth, startY + tileHeight, tl, tr, bl, br,
+                          new Matrix3x2f(guiGraphics.pose()), guiGraphics.scissorStack.peek()));
                 }
             }
         }

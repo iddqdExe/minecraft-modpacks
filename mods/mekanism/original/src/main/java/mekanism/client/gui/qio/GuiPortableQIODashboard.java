@@ -34,6 +34,6 @@ public class GuiPortableQIODashboard extends GuiQIOItemViewer<PortableQIODashboa
         if (itemType.isEmpty()) {//Note: This shouldn't be empty, but we validate it just in case
             return null;
         }
-        return itemType.getOrDefault(MekanismDataComponents.QIO_FREQUENCY, FrequencyAware.none()).identity().orElse(null);
+        return itemType.getOrDefault(MekanismDataComponents.QIO_FREQUENCY.get(), FrequencyAware.none()).identity().orElse(null);
     }
 }

@@ -36,9 +36,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import mekanism.port.api.distmarker.Dist;
 import mekanism.port.bus.api.SubscribeEvent;
 import mekanism.port.fml.common.EventBusSubscriber;
-import mekanism.port.neo.client.ClientHooks;
-import mekanism.port.neo.client.event.sound.PlaySoundEvent;
-import mekanism.port.neo.client.event.sound.SoundEngineLoadEvent;
+import mekanism.port.core.client.PlaySoundEvent;
 import org.jspecify.annotations.NullUnmarked;
 import org.jspecify.annotations.Nullable;
 
@@ -250,16 +248,16 @@ public class SoundHandler {
         return player.position().distanceToSqr(sound.getX(), sound.getY(), sound.getZ()) < scaledDistance * scaledDistance;
     }
 
-    @SubscribeEvent
-    public static void onSoundEngineSetup(SoundEngineLoadEvent event) {
+    public static void onSoundEngineSetup(SoundEngine engine) {
         //Grab the sound engine, so that we are able to play sounds. We use this event rather than requiring the use of an AT
         if (soundEngine == null) {
             //Note: We include a null check as the constructor for SoundEngine is public and calls this event
             // And we do not want to end up grabbing a modders variant of this
-            soundEngine = event.getEngine();
+            soundEngine = engine;
         }
     }
 
+    @SubscribeEvent
     public static void onTilePlaySound(PlaySoundEvent event) {
         // Ignore any sound event which is null or is happening in a muffled check
         SoundInstance resultSound = event.getSound();
@@ -339,7 +337,7 @@ public class SoundHandler {
                 //Make sure we set our volume back to what it actually would be for purposes of letting other mods know
                 // what volume to use
                 volume = originalVolume;
-                SoundInstance s = soundEngine == null ? null : ClientHooks.playSound(soundEngine, this);
+                SoundInstance s = soundEngine == null ? null : PlaySoundEvent.filter(this);
                 IN_MUFFLED_CHECK = false;
 
                 if (s == this) {

@@ -3,13 +3,11 @@ package mekanism.client.gui.recipe_book;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Supplier;
-import mekanism.api.chemical.ChemicalStack;
 import mekanism.client.recipe_viewer.interfaces.IRecipeViewerIngredientHelper;
 import mekanism.common.inventory.container.slot.InventoryContainerSlot;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.navigation.ScreenPosition;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
@@ -26,9 +24,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.ExtendedRecipeBookCategory;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.RecipeDisplayId;
-import mekanism.port.neo.client.RecipeBookManager;
-import mekanism.port.neo.client.recipebook.RecipeOverlayButtonCreator;
-import mekanism.port.neo.fluids.FluidStack;
+import mekanism.common.registration.impl.RecipeBookCategoryDeferredRegister.MekanismRecipeBookTypes;
 import org.jspecify.annotations.Nullable;
 
 //TODO - 26.4: Double check nothing changed that might have broken this, the overlay, or the ghost slots
@@ -38,9 +34,10 @@ public abstract class VirtualRecipeBookComponent<MENU extends RecipeBookMenu> ex
     private int x;
     private int y;
 
-    public VirtualRecipeBookComponent(MENU menu, Supplier<Font> fontSupplier, List<RecipeBookComponent.TabInfo> tabInfos, @Nullable RecipeOverlayButtonCreator overlayButtonCreator) {
+    public VirtualRecipeBookComponent(MENU menu, Supplier<Font> fontSupplier, List<RecipeBookComponent.TabInfo> tabInfos) {
         this.fontSupplier = fontSupplier;
-        super(menu, tabInfos, MekanismRecipeButton::new, overlayButtonCreator);
+        // В vanilla нет фабрик кнопок NeoForge. Расширенная книга машин отключена в клиентской точке входа.
+        super(menu, tabInfos);
     }
 
     @Override
@@ -49,28 +46,14 @@ public abstract class VirtualRecipeBookComponent<MENU extends RecipeBookMenu> ex
     }
 
     @Override
-    protected MekanismRecipeBookTabButton createTabButton(int x, int y, RecipeBookComponent.TabInfo tabInfo, Button.OnPress onPress) {
-        return new MekanismRecipeBookTabButton(x, y, tabInfo, onPress);
-    }
-
-    @Override
     public void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY, @Nullable Slot hoveredSlot) {
         if (isVisible()) {
             //Reimplementation of relevant recipe book page tooltip rendering
-            if (this.minecraft.gui.screen() != null && this.recipeBookPage.hoveredButton instanceof MekanismRecipeButton recipeButton && !this.recipeBookPage.overlay.isVisible()) {
-                switch (recipeButton.getGeneralDisplayStack()) {
-                    case ItemStack stack -> {
-                        Identifier tooltipStyle = stack.get(DataComponents.TOOLTIP_STYLE);
-                        graphics.setComponentTooltipForNextFrame(fontSupplier.get(), recipeButton.getTooltipText(stack), mouseX, mouseY, stack, tooltipStyle);
-                    }
-                    case FluidStack stack -> {
-                        Identifier tooltipStyle = stack.get(DataComponents.TOOLTIP_STYLE);
-                        graphics.setComponentTooltipForNextFrame(fontSupplier.get(), recipeButton.getTooltipText(stack), mouseX, mouseY, tooltipStyle);
-                    }
-                    case ChemicalStack stack -> graphics.setComponentTooltipForNextFrame(fontSupplier.get(), recipeButton.getTooltipText(stack), mouseX, mouseY);
-                    default -> {
-                    }
-                }
+            var recipeButton = this.recipeBookPage.hoveredButton;
+            if (this.minecraft.gui.screen() != null && recipeButton != null && !this.recipeBookPage.overlay.isVisible()) {
+                ItemStack stack = recipeButton.getDisplayStack();
+                Identifier tooltipStyle = stack.get(DataComponents.TOOLTIP_STYLE);
+                graphics.setComponentTooltipForNextFrame(fontSupplier.get(), recipeButton.getTooltipText(stack), mouseX, mouseY, tooltipStyle);
             }
         }
     }
@@ -114,16 +97,18 @@ public abstract class VirtualRecipeBookComponent<MENU extends RecipeBookMenu> ex
 
     @Override
     public Optional<?> getIngredient(double mouseX, double mouseY) {
-        if (this.minecraft.gui.screen() != null && this.recipeBookPage.hoveredButton instanceof MekanismRecipeButton recipeButton && !this.recipeBookPage.overlay.isVisible()) {
-            return recipeButton.getIngredient(mouseX, mouseY);
+        var recipeButton = this.recipeBookPage.hoveredButton;
+        if (this.minecraft.gui.screen() != null && recipeButton != null && !this.recipeBookPage.overlay.isVisible()) {
+            return Optional.of(recipeButton.getDisplayStack());
         }
         return Optional.empty();
     }
 
     @Override
     public Rect2i getIngredientBounds(double mouseX, double mouseY) {
-        if (this.minecraft.gui.screen() != null && this.recipeBookPage.hoveredButton instanceof MekanismRecipeButton recipeButton && !this.recipeBookPage.overlay.isVisible()) {
-            return recipeButton.getIngredientBounds(mouseX, mouseY);
+        var recipeButton = this.recipeBookPage.hoveredButton;
+        if (this.minecraft.gui.screen() != null && recipeButton != null && !this.recipeBookPage.overlay.isVisible()) {
+            return new Rect2i(recipeButton.getX(), recipeButton.getY(), recipeButton.getWidth(), recipeButton.getHeight());
         }
         //Note: This should never be the case as we validated we had an ingredient but if it is just return the entire gui portion
         return new Rect2i(x, y, IMAGE_WIDTH, IMAGE_HEIGHT);
@@ -182,7 +167,7 @@ public abstract class VirtualRecipeBookComponent<MENU extends RecipeBookMenu> ex
 
         for (RecipeBookTabButton tabButton : this.tabButtons) {
             ExtendedRecipeBookCategory category = tabButton.getCategory();
-            if (category instanceof SearchRecipeBookCategory || RecipeBookManager.getSearchCategories().containsKey(category)) {
+            if (category instanceof SearchRecipeBookCategory || category instanceof MekanismRecipeBookTypes) {
                 tabButton.visible = true;
                 tabButton.setPosition(xPosTab, yPosTab + yOffset * index++);
             } else if (tabButton.updateVisibility(this.book)) {

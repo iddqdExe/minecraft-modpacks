@@ -89,10 +89,10 @@ public class GuiRobitSkinSelectScroll extends GuiElement {
                     List<Identifier> textures = skinLookup.textures();
                     //Translate to the proper position and do our best job at centering it
                     Identifier texture = MathUtils.getByIndexMod(textures, index);
-                    guiGraphics.submitPictureInPictureRenderState(new RobitSkinPreviewPiP.State(
+                    guiGraphics.guiRenderState.addPicturesInPictureState(new RobitSkinPreviewPiP.State(
                           getX() + slotX, getY() + slotY,
                           SLOT_DIMENSIONS,
-                          guiGraphics.peekScissorStack(),
+                          guiGraphics.scissorStack.peek(),
                           rotation,
                           RobitSkinManager.get().getBaked(skinLookup.skin(), texture)
                     ));

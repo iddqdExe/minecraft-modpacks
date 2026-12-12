@@ -67,7 +67,7 @@ public class HUDRenderer {
             //Pin the compass above the bottom of the screen and also above the text hud that may render below it
             int posY = Math.min(screenHeight - 20, maxTextHeight) - 80;
             matrix.translate(posX - 125, posY - 125);
-            guiGraphics.submitPictureInPictureRenderState(new CompassPiP.State(new Matrix3x2f(matrix), guiGraphics.peekScissorStack(),
+            guiGraphics.guiRenderState.addPicturesInPictureState(new CompassPiP.State(new Matrix3x2f(matrix), guiGraphics.scissorStack.peek(),
                   MekanismLang.GENERIC_BLOCK_POS.translate(player.getBlockX(), player.getBlockY(), player.getBlockZ()),
                   Mth.PI - Mth.DEG_TO_RAD * player.getViewYRot(delta.getGameTimeDeltaPartialTick(true))
             ));

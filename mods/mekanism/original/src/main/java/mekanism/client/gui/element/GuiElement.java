@@ -590,11 +590,7 @@ public abstract class GuiElement extends AbstractWidget implements IFancyFontRen
     public void renderWidget(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
     }
 
-    @Override
     public int getLabelTextColor() {
-        if (labelTextColor != null) {
-            return labelTextColor;
-        }
         return this.active ? activeButtonTextColor() : inactiveButtonTextColor();
     }
 

@@ -38,10 +38,8 @@ import net.minecraft.util.ARGB;
 import net.minecraft.util.CommonColors;
 import net.minecraft.world.level.material.Fluid;
 import mekanism.port.api.distmarker.Dist;
-import mekanism.port.bus.api.SubscribeEvent;
 import mekanism.port.fml.common.EventBusSubscriber;
-import mekanism.port.neo.client.event.TextureAtlasStitchedEvent;
-import mekanism.port.neo.client.fluid.FluidTintSource;
+import net.minecraft.client.color.block.BlockTintSource;
 import mekanism.port.neo.transfer.fluid.FluidResource;
 import org.jspecify.annotations.Nullable;
 
@@ -119,11 +117,11 @@ public class MekanismRenderer {
 
     public static int getColorARGB(TypedInstance<Fluid> typedInstance) {
         FluidModel fluidModel = getFluidModel(typedInstance);
-        FluidTintSource tintSource = fluidModel.fluidTintSource();
+        BlockTintSource tintSource = fluidModel.tintSource();
         if (tintSource == null) {
             return CommonColors.WHITE;
         }
-        return tintSource.color(typedInstance.typeHolder().value().defaultFluidState());
+        return tintSource.color(typedInstance.typeHolder().value().defaultFluidState().createLegacyBlock());
     }
 
     public static int getColorARGB(FluidResource fluidType, float fluidScale) {
@@ -195,9 +193,7 @@ public class MekanismRenderer {
         }
     }
 
-    @SubscribeEvent
-    public static void onStitch(TextureAtlasStitchedEvent event) {
-        TextureAtlas atlas = event.getAtlas();
+    public static void onStitch(TextureAtlas atlas) {
         if (atlas.location().equals(TextureAtlas.LOCATION_ITEMS)) {
             GUNPOWDER_SPRITE = atlas.getSprite(Identifier.withDefaultNamespace("item/gunpowder"));
         } else if (atlas.location().equals(TextureAtlas.LOCATION_BLOCKS)) {

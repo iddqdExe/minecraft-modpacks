@@ -1,27 +1,30 @@
 package mekanism.client.key;
 
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingContext;
 import mekanism.client.gui.GuiRadialSelector;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
-import mekanism.port.neo.client.settings.IKeyConflictContext;
-import mekanism.port.neo.client.settings.KeyConflictContext;
 
-public class RadialConflictContext implements IKeyConflictContext {
+public class RadialConflictContext implements KeyMappingContext {
 
     public static final RadialConflictContext INSTANCE = new RadialConflictContext();
 
     private RadialConflictContext() {
     }
 
-    @Override
     public boolean isActive() {
-        Screen screen = Minecraft.getInstance().gui.screen();
+        return isActive(Minecraft.getInstance());
+    }
+
+    @Override
+    public boolean isActive(Minecraft client) {
+        Screen screen = client.gui.screen();
         return screen == null || screen instanceof GuiRadialSelector;
     }
 
     @Override
-    public boolean conflicts(IKeyConflictContext other) {
-        return other == KeyConflictContext.IN_GAME || other == KeyConflictContext.GUI || /*other == KeyConflictContext.GUI_AND_IN_GAME ||*/ other == this;
+    public boolean conflicts(KeyMappingContext other) {
+        return other == KeyMappingContext.IN_GAME || other == KeyMappingContext.IN_SCREEN || /*other == KeyMappingContext.IN_SCREEN_AND_IN_GAME ||*/ other == this;
     }
 
     //TODO: https://github.com/neoforged/NeoForge/pull/3331 ??

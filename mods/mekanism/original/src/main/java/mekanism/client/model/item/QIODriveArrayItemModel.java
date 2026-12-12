@@ -117,7 +117,7 @@ public record QIODriveArrayItemModel(
                 if (driveData.isEmpty()) {
                     continue;
                 }
-                DriveMetadata metadata = driveData.get(MekanismDataComponents.DRIVE_METADATA);
+                DriveMetadata metadata = driveData.get(MekanismDataComponents.DRIVE_METADATA.get());
                 if (metadata == null) {//Not actually a QIO Drive
                     continue;
                 }
@@ -145,7 +145,7 @@ public record QIODriveArrayItemModel(
 
     private static boolean hasFrequency(ItemStack stack) {
         if (stack.getItem() instanceof IFrequencyItem frequencyItem && frequencyItem.getFrequencyType() == FrequencyTypes.QIO) {
-            FrequencyAware<QIOFrequency> frequencyAware = stack.getOrDefault(MekanismDataComponents.QIO_FREQUENCY, FrequencyAware.none());
+            FrequencyAware<QIOFrequency> frequencyAware = stack.getOrDefault(MekanismDataComponents.QIO_FREQUENCY.get(), FrequencyAware.none());
             return frequencyAware.identity().isPresent() && frequencyAware.getOwner() != null;
         }
         return false;

@@ -54,7 +54,7 @@ public class RenderRobitItem implements SpecialModelRenderer<BakeResult> {
             return null;
         }
         try {
-            ResourceKey<RobitSkin> skinKey = stack.getOrDefault(MekanismDataComponents.ROBIT_SKIN, MekanismRobitSkins.BASE);
+            ResourceKey<RobitSkin> skinKey = stack.getOrDefault(MekanismDataComponents.ROBIT_SKIN.get(), MekanismRobitSkins.BASE);
             RobitSkin skin = MekanismRobitSkins.get(level.registryAccess(), skinKey);
 
             List<Identifier> textures = skin.textures();

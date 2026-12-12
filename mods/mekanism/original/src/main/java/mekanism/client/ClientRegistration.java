@@ -374,8 +374,8 @@ public class ClientRegistration {
                         if (entity instanceof Player) {
                             //If the entity is a player, then transition the wings gradually to their target position
                             float yRot = scale * MekaSuitArmor.ModelPos.EXPANDED_WING_Y_ROT;
-                            float targetYRot = Mth.lerp(0.01F, entity.getData(MekanismAttachmentTypes.MEKASUIT_WING_YROT), yRot);
-                            entity.setData(MekanismAttachmentTypes.MEKASUIT_WING_YROT, targetYRot);
+                            float targetYRot = Mth.lerp(0.01F, MekanismAttachmentTypes.MEKASUIT_WING_YROT.get().getData(entity), yRot);
+                            MekanismAttachmentTypes.MEKASUIT_WING_YROT.get().setData(entity, targetYRot);
                             scale = targetYRot / MekaSuitArmor.ModelPos.EXPANDED_WING_Y_ROT;
                         }
                         state.setRenderData(MekaSuitArmor.WING_SCALE, scale);

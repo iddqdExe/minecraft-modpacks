@@ -2,7 +2,7 @@ package mekanism.client.key;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.Optional;
-import mekanism.client.ClientRegistrationUtil;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import mekanism.client.MekanismClient;
 import mekanism.client.sound.SoundHandler;
 import mekanism.common.Mekanism;
@@ -24,11 +24,10 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
-import mekanism.port.neo.client.event.RegisterKeyMappingsEvent;
 
 public class MekanismKeyHandler {
 
-    public static final KeyMapping.Category CATEGORY = new KeyMapping.Category(Mekanism.rl("main"));
+    public static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(Mekanism.rl("main"));
 
     public static final KeyMapping handModeSwitchKey = new MekKeyBindingBuilder()
           .description(MekanismLang.KEY_HAND_MODE)
@@ -106,10 +105,11 @@ public class MekanismKeyHandler {
               MekanismConfig.client.save();
           }).build();
 
-    public static void registerKeybindings(RegisterKeyMappingsEvent event) {
-        event.registerCategory(CATEGORY);
-        ClientRegistrationUtil.registerKeyBindings(event, handModeSwitchKey, headModeSwitchKey, chestModeSwitchKey, legsModeSwitchKey, feetModeSwitchKey,
-              detailsKey, descriptionKey, moduleTweakerKey, boostKey, hudKey);
+    public static void registerKeybindings() {
+        for (KeyMapping key : java.util.List.of(handModeSwitchKey, headModeSwitchKey, chestModeSwitchKey, legsModeSwitchKey, feetModeSwitchKey,
+              detailsKey, descriptionKey, moduleTweakerKey, boostKey, hudKey)) {
+            KeyMappingHelper.registerKeyMapping(key, ((MekKeyBinding) key).context);
+        }
     }
 
     private static void handlePotentialModeItem(EquipmentSlot slot) {
@@ -120,7 +120,7 @@ public class MekanismKeyHandler {
                 SoundHandler.playSound(MekanismSounds.HYDRAULIC);
             } else if (Mekanism.hooks.curios.isLoaded() && ICuriosHelper.INSTANCE != null) {
                 Optional<CuriosSlotTarget> curiosResult = ICuriosHelper.INSTANCE.findFirstCurioSlotTarget(player, stack -> {
-                    if (stack.canEquip(slot, player) && IModeItem.isModeItem(stack, slot)) {
+                    if (player.getEquipmentSlotForItem(stack) == slot && IModeItem.isModeItem(stack, slot)) {
                         return !(stack.getItem() instanceof IChemicalItem item) || item.hasChemical(stack);
                     }
                     return false;

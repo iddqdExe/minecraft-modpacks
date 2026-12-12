@@ -35,7 +35,7 @@ public record ColoredBlitRenderState(int x0, int y0, int x1, int y1, float u0, f
         float v0 = sprite.getV((float) vOffset / spriteHeight);
         float v1 = sprite.getV((float) (vOffset + height) / spriteHeight);
         this(x, y, x + width, y + height, u0, u1, v0, v1, colorFrom, colorTo, vertical, new Matrix3x2f(graphics.pose()),
-              Minecraft.getInstance().getTextureManager().getTexture(sprite.atlasLocation()), graphics.peekScissorStack());
+              Minecraft.getInstance().getTextureManager().getTexture(sprite.atlasLocation()), graphics.scissorStack.peek());
     }
 
     @Override

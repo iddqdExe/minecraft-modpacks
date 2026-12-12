@@ -11,10 +11,10 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
-import mekanism.port.neo.client.gui.GuiLayer;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import org.joml.Matrix3x2fStack;
 
-public class MekanismStatusOverlay implements GuiLayer {
+public class MekanismStatusOverlay implements HudElement {
 
     public static final MekanismStatusOverlay INSTANCE = new MekanismStatusOverlay();
     private static final int BASE_TIMER = 5 * SharedConstants.TICKS_PER_SECOND;
@@ -30,7 +30,7 @@ public class MekanismStatusOverlay implements GuiLayer {
     }
 
     @Override
-    public void render(GuiGraphicsExtractor graphics, DeltaTracker delta) {
+    public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker delta) {
         Minecraft minecraft = Minecraft.getInstance();
         if (modeSwitchTimer > 1 && minecraft.player != null && !minecraft.player.isSpectator() && !minecraft.gui.hud.isHidden()) {
             ItemStack stack = minecraft.player.getMainHandItem();
@@ -40,7 +40,7 @@ public class MekanismStatusOverlay implements GuiLayer {
                     Color color = Color.rgbad(1, 1, 1, modeSwitchTimer / (float) BASE_TIMER);
                     Font font = minecraft.gui.hud.getFont();
                     int componentWidth = font.width(scrollTextComponent);
-                    int targetShift = Math.max(59, Math.max(minecraft.gui.hud.leftHeight, minecraft.gui.hud.rightHeight));
+                    int targetShift = 59;
                     if (minecraft.gameMode != null && !minecraft.gameMode.canHurtPlayer()) {
                         //Same shift as done in Gui#renderSelectedItemName
                         targetShift -= 14;

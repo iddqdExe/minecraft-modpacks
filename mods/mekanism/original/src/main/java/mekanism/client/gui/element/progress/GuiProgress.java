@@ -124,7 +124,7 @@ public class GuiProgress extends GuiTexturedElement implements ISupportsWarning<
                     from = colorFrom;
                     to = ARGB.srgbLerp(progress, colorFrom, colorTo);
                 }
-                guiGraphics.submitGuiElementRenderState(new ColoredBlitRenderState(guiGraphics, texture, x, y, uOffset, vOffset, width, height, type.getWidth(), type.getHeight(), from, to, type.isVertical()));
+                guiGraphics.guiRenderState.addGuiElement(new ColoredBlitRenderState(guiGraphics, texture, x, y, uOffset, vOffset, width, height, type.getWidth(), type.getHeight(), from, to, type.isVertical()));
                 return;
             }//No coloring needed, just use the normal blit method
         }//If we are drawing a warning or don't have any color details just draw it normally

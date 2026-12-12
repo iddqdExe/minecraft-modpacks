@@ -1,12 +1,11 @@
 package mekanism.client.key;
 
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingContext;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.function.BiConsumer;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import net.minecraft.client.KeyMapping;
-import mekanism.port.neo.client.settings.IKeyConflictContext;
-import mekanism.port.neo.client.settings.KeyModifier;
 import org.jspecify.annotations.Nullable;
 
 public class MekKeyBinding extends KeyMapping {
@@ -20,13 +19,20 @@ public class MekKeyBinding extends KeyMapping {
     private final boolean repeating;
     private boolean lastState;
 
-    MekKeyBinding(String description, IKeyConflictContext keyConflictContext, KeyModifier keyModifier, InputConstants.Key key, KeyMapping.Category category,
+    MekKeyBinding(String description, KeyMappingContext keyConflictContext, InputConstants.Key key, KeyMapping.Category category,
           @Nullable BiConsumer<KeyMapping, Boolean> onKeyDown, @Nullable Consumer<KeyMapping> onKeyUp, @Nullable BooleanSupplier toggleable, boolean repeating) {
-        super(description, keyConflictContext, keyModifier, key, category);
+        super(description, key.getType(), key.getValue(), category);
+        this.context = keyConflictContext;
         this.onKeyDown = onKeyDown;
         this.onKeyUp = onKeyUp;
         this.toggleable = toggleable;
         this.repeating = repeating;
+    }
+
+    final KeyMappingContext context;
+
+    private boolean isConflictContextAndModifierActive() {
+        return context.isActive(net.minecraft.client.Minecraft.getInstance());
     }
 
     private boolean isToggleable() {
@@ -59,6 +65,6 @@ public class MekKeyBinding extends KeyMapping {
 
     @Override
     public boolean isDown() {
-        return isDown && (isConflictContextAndModifierActive() || isToggleable());
+        return super.isDown() && (isConflictContextAndModifierActive() || isToggleable());
     }
 }

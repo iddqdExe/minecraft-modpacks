@@ -5,8 +5,7 @@ import mekanism.api.gear.IClientModuleHelper;
 import mekanism.api.gear.IHUDElement;
 import mekanism.api.gear.IHUDElement.HUDColor;
 import mekanism.api.gear.ModuleData;
-import mekanism.client.model.MekanismModelCache;
-import mekanism.client.render.armor.MekaSuitArmor;
+import mekanism.port.core.client.ModuleModels;
 import mekanism.common.content.gear.HUDElement;
 import mekanism.common.util.text.BooleanStateDisplay.OnOff;
 import mekanism.common.util.text.TextUtils;
@@ -35,11 +34,11 @@ public class ClientModuleHelper implements IClientModuleHelper {
 
     @Override
     public synchronized void addMekaSuitModuleModels(Identifier location) {
-        MekanismModelCache.INSTANCE.registerMekaSuitModuleModel(location);
+        ModuleModels.add(location);
     }
 
     @Override
     public synchronized void addMekaSuitModuleModelSpec(String name, Holder<ModuleData<?>> moduleData, EquipmentSlot slotType, Predicate<HumanoidRenderState> isActive) {
-        MekaSuitArmor.registerModule(name, moduleData, slotType, isActive);
+        ModuleModels.add(name, moduleData, slotType, isActive);
     }
 }

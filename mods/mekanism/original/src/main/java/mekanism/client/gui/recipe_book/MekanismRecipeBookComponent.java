@@ -11,7 +11,6 @@ import java.util.stream.Stream;
 import mekanism.api.recipes.display.recipe.MekanismRecipeDisplay;
 import mekanism.common.Mekanism;
 import mekanism.common.recipe.lookup.IRecipeLookupHandler;
-import mekanism.common.recipe.lookup.IRecipeLookupHandler.RecipeContainers;
 import mekanism.common.registration.impl.RecipeBookCategoryDeferredRegister.MekanismRecipeBookTypes;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -34,7 +33,6 @@ import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.RecipeDisplayEntry;
 import net.minecraft.world.item.crafting.display.SlotDisplay;
 import net.minecraft.world.item.crafting.display.SlotDisplayContext;
-import mekanism.port.neo.client.recipebook.RecipeOverlayButtonCreator;
 
 public class MekanismRecipeBookComponent<MENU extends RecipeBookMenu> extends VirtualRecipeBookComponent<MENU> {
 
@@ -53,10 +51,6 @@ public class MekanismRecipeBookComponent<MENU extends RecipeBookMenu> extends Vi
               Identifier.withDefaultNamespace("recipe_book/furnace_filter_enabled_highlighted"),
               Identifier.withDefaultNamespace("recipe_book/furnace_filter_disabled_highlighted")
         );
-        //Note: Cache index doesn't matter here as the point is to just figure out how many inputs there are
-        RecipeContainers recipeContainers = recipeLookup.getRecipeContainers(0);
-        RecipeOverlayButtonCreator buttonCreator = (parent, x, y, id, recipe, context, isCraftable) ->
-              MekanismOverlayRecipeButton.construct(parent, x, y, id, recipe, context, isCraftable, fontSupplier, recipeContainers.inputs());
         super(menu, fontSupplier, Stream.concat(
               //Append the category as the first tab in the same way TabInfo(SearchRecipeBookCategory category) would construct it
               Stream.of(new RecipeBookComponent.TabInfo(new ItemStack(Items.COMPASS), Optional.empty(), bookCategories)),
@@ -65,7 +59,7 @@ public class MekanismRecipeBookComponent<MENU extends RecipeBookMenu> extends Vi
                     category.getSecondaryIcon(holderLookup).map(MekanismRecipeBookComponent::convertIconToPlaceholder),
                     category.toRecipeBookCategory()
               ))
-        ).toList(), buttonCreator);
+        ).toList());
     }
 
     private static ItemStack convertIconToPlaceholder(Object object) {

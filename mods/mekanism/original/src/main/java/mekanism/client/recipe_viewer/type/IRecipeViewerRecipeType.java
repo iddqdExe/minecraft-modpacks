@@ -50,7 +50,7 @@ public interface IRecipeViewerRecipeType<RECIPE> extends IHasTextComponent {
         for (ItemLike itemLike : items) {
             Item item = itemLike.asItem();
             List<SlotDisplay> displays = new ArrayList<>();
-            FactoryType factoryType = item.components().get(MekanismDataComponents.FACTORY_TYPE);
+            FactoryType factoryType = item.components().get(MekanismDataComponents.FACTORY_TYPE.get());
             if (factoryType != null) {
                 Optional<Named<Item>> tag = Optional.ofNullable(BlockItems.FACTORY_SUPPORTED.get(factoryType))
                       .map(BlockItemTagId::item)

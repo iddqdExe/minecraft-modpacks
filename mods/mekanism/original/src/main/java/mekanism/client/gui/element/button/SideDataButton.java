@@ -62,7 +62,7 @@ public class SideDataButton extends BasicColorButton {
             BlockPos otherBlockPos = tile.getBlockPos().relative(globalSide);
             BlockState blockOnSide = tileWorld.getBlockState(otherBlockPos);
             if (!blockOnSide.isAir()) {
-                otherBlockItem = blockOnSide.getCloneItemStack(otherBlockPos, tileWorld, false, Minecraft.getInstance().player);
+                otherBlockItem = blockOnSide.getCloneItemStack(tileWorld, otherBlockPos, false);
             } else {
                 otherBlockItem = ItemStack.EMPTY;
             }

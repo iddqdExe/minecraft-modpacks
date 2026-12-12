@@ -22,7 +22,7 @@ public class ColorComponent implements ItemTintSource {
     public int calculate(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity owner) {
         Item item = stack.getItem();
         if (item instanceof IColoredItem) {
-            EnumColor color = stack.get(MekanismDataComponents.COLOR);
+            EnumColor color = stack.get(MekanismDataComponents.COLOR.get());
             if (color == null) {
                 return 0xFF555555;
             }

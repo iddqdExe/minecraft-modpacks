@@ -21,7 +21,7 @@ public record CraftingFormulaStatus() implements SelectItemModelProperty<Craftin
     @Nullable
     @Override
     public CraftingCardStatus get(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity owner, int seed, ItemDisplayContext displayContext) {
-        FormulaComponent attachment = stack.get(MekanismDataComponents.FORMULA_HOLDER);
+        FormulaComponent attachment = stack.get(MekanismDataComponents.FORMULA_HOLDER.get());
         if (attachment == null) {
             return null;
         }

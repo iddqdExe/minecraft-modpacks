@@ -1,5 +1,6 @@
 package mekanism.client.key;
 
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingContext;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.Objects;
 import java.util.function.BiConsumer;
@@ -8,17 +9,13 @@ import java.util.function.Consumer;
 import mekanism.api.functions.ConstantPredicates;
 import mekanism.api.text.IHasTranslationKey;
 import net.minecraft.client.KeyMapping;
-import mekanism.port.neo.client.settings.IKeyConflictContext;
-import mekanism.port.neo.client.settings.KeyConflictContext;
-import mekanism.port.neo.client.settings.KeyModifier;
 import org.jspecify.annotations.Nullable;
 
 public class MekKeyBindingBuilder {
 
     @Nullable
     private String description;
-    private IKeyConflictContext keyConflictContext = KeyConflictContext.UNIVERSAL;
-    private KeyModifier keyModifier = KeyModifier.NONE;
+    private KeyMappingContext keyConflictContext = KeyMappingContext.ALL;
     private InputConstants.@Nullable Key key;
     private KeyMapping.Category category = MekanismKeyHandler.CATEGORY;
     @Nullable
@@ -39,20 +36,15 @@ public class MekKeyBindingBuilder {
     }
 
     public MekKeyBindingBuilder conflictInGame() {
-        return conflictContext(KeyConflictContext.IN_GAME);
+        return conflictContext(KeyMappingContext.IN_GAME);
     }
 
     public MekKeyBindingBuilder conflictInGui() {
-        return conflictContext(KeyConflictContext.GUI);
+        return conflictContext(KeyMappingContext.IN_SCREEN);
     }
 
-    public MekKeyBindingBuilder conflictContext(IKeyConflictContext keyConflictContext) {
+    public MekKeyBindingBuilder conflictContext(KeyMappingContext keyConflictContext) {
         this.keyConflictContext = Objects.requireNonNull(keyConflictContext, "Key conflict context cannot be null.");
-        return this;
-    }
-
-    public MekKeyBindingBuilder modifier(KeyModifier keyModifier) {
-        this.keyModifier = Objects.requireNonNull(keyModifier, "Key modifier cannot be null.");
         return this;
     }
 
@@ -103,7 +95,6 @@ public class MekKeyBindingBuilder {
         return new MekKeyBinding(
               Objects.requireNonNull(description, "Description has not been set."),
               keyConflictContext,
-              keyModifier,
               Objects.requireNonNull(key, "Key has not been set"),
               Objects.requireNonNull(category, "Category has not been set"),
               onKeyDown,

@@ -60,7 +60,7 @@ public class GuiFormulaicAssemblicator extends GuiConfigurableTile<TileEntityFor
                       //Validate if we can encode it
                       ItemResource resource = tile.getFormulaSlot().resource();
                       if (!resource.isEmpty() && MekanismItems.CRAFTING_FORMULA.is(resource)) {
-                          return resource.getOrDefault(MekanismDataComponents.FORMULA_HOLDER, FormulaComponent.EMPTY).isEmpty();
+                          return resource.getOrDefault(MekanismDataComponents.FORMULA_HOLDER.get(), FormulaComponent.EMPTY).isEmpty();
                       }
                   }
                   return false;
