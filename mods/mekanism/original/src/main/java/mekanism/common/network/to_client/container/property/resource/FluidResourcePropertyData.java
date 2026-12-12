@@ -11,7 +11,7 @@ public class FluidResourcePropertyData extends ResourcePropertyData<FluidResourc
 
     public static final StreamCodec<RegistryFriendlyByteBuf, FluidResourcePropertyData> STREAM_CODEC = StreamCodec.composite(
           ByteBufCodecs.SHORT, PropertyData::getProperty,
-          FluidResource.STREAM_CODEC, ResourcePropertyData::getValue,
+          FluidResource.OPTIONAL_STREAM_CODEC, ResourcePropertyData::getValue,
           FluidResourcePropertyData::new
     );
 
