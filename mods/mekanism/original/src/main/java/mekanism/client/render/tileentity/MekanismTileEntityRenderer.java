@@ -2,7 +2,7 @@ package mekanism.client.render.tileentity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.List;
-import mekanism.client.model.BaseModelCache.BlockStateModelPartHelper;
+import mekanism.port.core.client.BlockStateModelPartHelper;
 import mekanism.common.config.MekanismConfig;
 import mekanism.common.util.MekanismUtils;
 import net.minecraft.client.Minecraft;
@@ -23,6 +23,10 @@ import org.jspecify.annotations.Nullable;
 public abstract class MekanismTileEntityRenderer<TILE extends BlockEntity, STATE extends BlockEntityRenderState> implements BlockEntityRenderer<TILE, STATE> {
 
     protected MekanismTileEntityRenderer() {
+    }
+
+    public net.minecraft.world.phys.AABB getRenderBoundingBox(TILE tile) {
+        return new net.minecraft.world.phys.AABB(tile.getBlockPos());
     }
 
     @Override

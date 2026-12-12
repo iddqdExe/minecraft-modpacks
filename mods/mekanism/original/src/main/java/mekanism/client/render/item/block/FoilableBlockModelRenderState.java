@@ -41,13 +41,13 @@ public class FoilableBlockModelRenderState extends BlockModelRenderState {
             if (this.transformation != null) {
                 poseStack.pushPose();
                 poseStack.mulPose(this.transformation);
-                submitNodeCollector.submitMultiLayerBlockModel(poseStack, modelPartsCopy, hasTranslucency, tints, externalLightCoords, overlayCoords, outlineColor);
+                submitNodeCollector.submitBlockModel(poseStack, this.renderType, modelPartsCopy, tints, lightCoords, overlayCoords, outlineColor);
                 if (hasFoil) {
                     submitNodeCollector.order(1).submitBlockModel(poseStack, glintRenderType(), modelPartsCopy, tints, lightCoords, overlayCoords, outlineColor);
                 }
                 poseStack.popPose();
             } else {
-                submitNodeCollector.submitMultiLayerBlockModel(poseStack, modelPartsCopy, hasTranslucency, tints, externalLightCoords, overlayCoords, outlineColor);
+                submitNodeCollector.submitBlockModel(poseStack, this.renderType, modelPartsCopy, tints, lightCoords, overlayCoords, outlineColor);
                 if (hasFoil) {
                     submitNodeCollector.order(1).submitBlockModel(poseStack, glintRenderType(), modelPartsCopy, tints, lightCoords, overlayCoords, outlineColor);
                 }
