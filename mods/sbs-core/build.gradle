@@ -37,6 +37,31 @@ tasks.withType(JavaCompile).configureEach {
 	it.options.encoding = 'UTF-8'
 }
 
+// Только серверный стенд. В обычной сборке нет зависимостей от модов прогрессии.
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "sbs_eyes_test"
+		enableGameTests = true
+		enableClientGameTests = false
+		eula = true
+	}
+}
+
+def eyeMods = providers.gradleProperty('eyesMods').orElse('').get().tokenize(File.pathSeparator)
+dependencies {
+	gametestRuntimeOnly files(eyeMods)
+}
+
+// Для матрицы неполных сборок можно подставить ID ещё не выпущенных портов.
+processGametestResources {
+	def standIns = providers.gradleProperty('eyesStandIns').orElse('').get().tokenize(',')
+	inputs.property 'standIns', standIns
+	filesMatching('fabric.mod.json') {
+		expand standIns: groovy.json.JsonOutput.toJson(standIns)
+	}
+}
+
 jar {
 	def projectName = project.name
 	inputs.property "projectName", projectName
