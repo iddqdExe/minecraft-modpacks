@@ -60,9 +60,6 @@ test('обогатитель не принимает 1–3 пыли SBS, чет�
   const path = 'sbs_core/recipe/enriching/diamond_from_sbs_dust.json';
   const routes = [diamond('from_dust')];
   if (existsSync(join(data, path))) routes.push(read(join(data, path)));
-  const tag = 'c/tags/item/dusts/diamond.json';
-  const common = [join(mods, 'sbs-core/src/main/resources/data'), mek].flatMap(root => read(join(root, tag)).values);
-  assert.ok(common.includes(dust) && common.includes(fullDust));
   const matching = routes.filter(({ input }) => [dust, '#c:dusts/diamond'].includes(input.ingredient));
   assert.equal(matching.length, 1);
   const [route] = matching;
@@ -186,4 +183,96 @@ test('с рецептом золотой инфузии убрано дости�
   const path = 'mekanism/advancement/recipes/processing/netherite/scrap_to_dust.json';
   const adv = read(join(existsSync(join(data, path)) ? data : mek, path));
   assert.deepEqual(adv, disabledMek);
+});
+
+const pack = fileURLToPath(new URL('../pack/datapacks/sbs-core/', import.meta.url));
+const overlays = read(join(pack, 'pack.mcmeta'))['fabric:overlays'].entries.map(e => join(pack, e.directory, 'data'));
+const ids = values => values.map(v => (typeof v === 'string' ? v : v.id));
+
+// Значения тега из модов SBS Core и Mekanism, затем датапака: файл с replace заменяет всё, что было раньше.
+function commonTag(path) {
+  const file = `c/tags/item/${path}.json`;
+  let values = [join(mods, 'sbs-core/src/main/resources/data'), mek]
+    .filter(root => existsSync(join(root, file)))
+    .flatMap(root => ids(read(join(root, file)).values));
+  for (const root of [data, ...overlays]) {
+    if (!existsSync(join(root, file))) continue;
+    const tag = read(join(root, file));
+    values = tag.replace ? ids(tag.values) : [...values, ...ids(tag.values)];
+  }
+  return values;
+}
+
+test('обменник Mekanism не меняет пыль SBS на полную: в общем теге алмазной пыли только полная', () => {
+  // Oredictionificator принимает любой тег c:dusts/ и меняет предмет тега на другой предмет того же тега 1 к 1.
+  assert.deepEqual(commonTag('dusts/diamond'), [fullDust]);
+  // c:dusts без косой черты обменнику не подходит, пыль SBS остаётся просто пылью.
+  assert.ok(commonTag('dusts').includes(dust));
+});
+
+test('ускоритель частиц не делает алмаз из угольной пыли и незеритовый лом из адаманта', () => {
+  for (const id of ['particle/diamond', 'particle/netherite']) assert.deepEqual(recipe('oritech', id), disabled, id);
+});
+
+test('экстрактор на алмазном узле даёт две пыли SBS, то есть пол-алмаза за цикл', () => {
+  const original = read(join(ori, 'oritech/recipe/deepdrill/diamond.json'));
+  assert.deepEqual(recipe('oritech', 'deepdrill/diamond'), { ...original, itemResults: [{ count: 2, id: dust }] });
+});
+
+test('алмаз, незеритовый лом и алмазную пыль дают только рецепты из списка', () => {
+  const roots = [
+    mek, join(mods, 'mekanism/generators/original/src/datagen/generated/mekanismgenerators/data'),
+    ori, join(mods, 'oritech/src/compat/generated/resources/data'), join(mods, 'powah/src/generated/resources/data'),
+    data, ...overlays,
+  ];
+  const recipes = new Map();
+  for (const root of roots) {
+    if (!existsSync(root)) continue;
+    for (const ns of readdirSync(root)) {
+      const dir = join(root, ns, 'recipe');
+      if (!existsSync(dir)) continue;
+      for (const file of readdirSync(dir, { recursive: true })) {
+        if (file.endsWith('.json')) recipes.set(ns + ':' + file.replaceAll('\\', '/').slice(0, -5), read(join(dir, file)));
+      }
+    }
+  }
+  const targets = [gem, scrap, dust, fullDust];
+  const produced = {};
+  for (const [id, json] of recipes) {
+    if ((json['fabric:load_conditions'] ?? []).some(c => c.condition === 'fabric:false')) continue;
+    const out = [];
+    const walk = (node, inOutput) => {
+      if (Array.isArray(node)) return node.forEach(n => walk(n, inOutput));
+      if (!node || typeof node !== 'object') return;
+      if (inOutput && targets.includes(node.id)) out.push(`${node.count ?? 1}${node.chance ? '@' + node.chance : ''} ${node.id}`);
+      for (const [key, value] of Object.entries(node)) walk(value, inOutput || /result|output/i.test(key));
+    };
+    walk(json, false);
+    if (out.length) produced[id] = out.join(' + ');
+  }
+  // Рецепты Create и ванили лежат в jar и здесь видны только переопределения датапака.
+  // Нуклеосинтезатор берёт 4 мБ антиматерии, это 4 ведра полония: дорогой путь эндгейма, не обход.
+  // Пила возвращает алмаз проигрывателя, переработка снаряжения — один алмаз за вещь из 2–8 алмазов.
+  assert.deepEqual(produced, {
+    'create:crushing/deepslate_diamond_ore': `2 ${dust} + 1@0.75 ${dust}`,
+    'create:crushing/diamond_ore': `2 ${dust} + 1@0.5 ${dust}`,
+    'mekanism:nucleosynthesizing/diamond': `1 ${gem}`,
+    'mekanism:processing/diamond/from_dust': `1 ${gem}`,
+    'mekanism:processing/diamond/from_ore': `2 ${gem}`,
+    'mekanism:processing/diamond/to_dust': `1 ${fullDust}`,
+    'mekanism:processing/netherite/ancient_debris_to_scrap': `2 ${scrap}`,
+    'mekanism:processing/netherite/dirty_scrap_to_scrap': `1 ${scrap}`,
+    'mekanism:sawing/jukebox': `1 ${gem}`,
+    'oritech:deepdrill/diamond': `2 ${dust}`,
+    'oritech:fragment_forge/diamondore': `6 ${dust}`,
+    'oritech:fragment_forge/netheritescrap': `2 ${scrap}`,
+    'oritech:fragment_forge/recycle/diamond': `1 ${gem}`,
+    'oritech:fragment_forge/recycle/netherite_scrap': `1 ${scrap}`,
+    'oritech:pulverizer/diamondore': `4 ${dust}`,
+    'oritech:pulverizer/recycle/diamond': `4 ${dust}`,
+    'oritech:pulverizer/recycle/netherite_scrap': `1 ${scrap}`,
+    'sbs_core:diamond_from_dust': `1 ${gem}`,
+    'sbs_core:enriching/diamond_from_sbs_dust': `1 ${gem}`,
+    'sbs_core:pulverizer/ancient_debris': `2 ${scrap}`,
+  });
 });

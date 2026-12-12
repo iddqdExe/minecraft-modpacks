@@ -1,0 +1,13 @@
+{
+  "type": "oritech:bedrock_extractor",
+  "itemInputs": [
+    "oritech:diamond_resource_node"
+  ],
+  "itemResults": [
+    {
+      "count": 2,
+      "id": "sbs_core:diamond_dust"
+    }
+  ],
+  "time": 1
+}

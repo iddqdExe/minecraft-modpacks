@@ -43,6 +43,14 @@ hash = "44d490da6fb9fcd6f464a6f69b7ee6cfcb3365ab9893dfeb6ac5c6f7771801b6"
 metafile = true
 
 [[files]]
+file = "datapacks/sbs-core/data/c/tags/item/dusts.json"
+hash = "e9ad8a560a61b6eb1f7ee9864729aeaa79f0538b97e598a42b57bb689620235b"
+
+[[files]]
+file = "datapacks/sbs-core/data/c/tags/item/dusts/diamond.json"
+hash = "66069ab0383f91508898639a4e45aef926c5a86edc72cbdc1f08ceca4978f47a"
+
+[[files]]
 file = "datapacks/sbs-core/data/c/tags/item/ores/gold.json"
 hash = "7b9e9bc07dbeb671ea4a25196417104eda04e553558a73df761a8fb20085df8a"
 
@@ -407,6 +415,10 @@ file = "datapacks/sbs-core/data/oritech/recipe/crafting/electricfurnacealt.json"
 hash = "b73181198a95c6c4be0a4ab09364c666531ee69cdce7aa3d19ad6956f4afea45"
 
 [[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/deepdrill/diamond.json"
+hash = "32d97540756df545ef5111c9ca291a9179841381d75faf0d1d1212ee48b001a6"
+
+[[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/foundry/alloy/netherite.json"
 hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
 
@@ -461,6 +473,14 @@ hash = "2b7574a74933679a3f222ed00ae447370f6e06e46bec90dd63b7d96c89fdaa27"
 [[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/motor.json"
 hash = "b3cb029507924efc37ed30b8f27a6e0001d07e6d09bfd4de5ec5d10f424bdc8c"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/particle/diamond.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/particle/netherite.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
 
 [[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/pulverizer/diamondore.json"

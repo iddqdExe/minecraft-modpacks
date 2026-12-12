@@ -1,0 +1,9 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "mekanism:dust_diamond",
+      "required": false
+    }
+  ]
+}
