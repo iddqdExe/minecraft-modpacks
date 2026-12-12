@@ -10,19 +10,26 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
+import net.minecraft.client.renderer.chunk.SectionMesh;
 import net.minecraft.client.renderer.item.MissingItemModel;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.SectionPos;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.RandomSource;
+import net.minecraft.util.Util;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.Marker;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.io.IOException;
@@ -42,11 +49,14 @@ public class AetherClientGameTest implements FabricClientGameTest {
             connection.waitForChunksRender();
             context.runOnClient(AetherClientGameTest::checkAssets);
 
+            // Секция с травой уже могла отрисоваться до установки светокамня.
+            var before = context.computeOnClient(mc -> mc.levelRenderer.visibleSections().stream()
+                    .map(section -> section.getSectionMesh()).toList());
             BlockPos portal = server.computeOnServer(AetherClientGameTest::buildEntrance);
             connection.waitForClientboundPackets();
             context.waitFor(mc -> mc.level.getBlockState(portal).is(AetherIIBlocks.AETHER_PORTAL));
             connection.waitForChunksRender();
-            context.takeScreenshot("aether-portal");
+            photographPortal(context, portal, before, "aether-portal");
 
             BlockPos altar = portal.offset(-2, 0, -2);
             int menuId = server.computeOnServer(s -> {
@@ -69,18 +79,25 @@ public class AetherClientGameTest implements FabricClientGameTest {
             connection.waitForServerboundPackets();
 
             // Перемещаем игрока только внутрь рамки. Смену измерения и поиск выхода выполняет сам портал.
-            server.runOnServer(s -> {
+            var companion = server.computeOnServer(s -> {
                 var player = s.getPlayerList().getPlayers().getFirst();
                 check(player.getInventory().add(new ItemStack(AetherIIItems.GOLDEN_AMBER, 3)), "Не удалось выдать янтарь");
+                var bunny = CompanionFixture.spawn(player, portal.north(2));
                 check(player.teleportTo(player.level(), portal.getX() + 0.5, portal.getY(), portal.getZ() + 0.5,
                         Set.of(), 0, 0, true), "Не удалось встать в портал");
+                check(bunny.activeFor(player), "Спутник должен оставаться рядом до смены измерения");
+                return bunny;
             });
             context.waitFor(mc -> mc.level != null && mc.level.dimension() == AETHER_HOLY_ISLES_LEVEL
                     && mc.player != null && mc.gui.screen() == null, 1800);
             server.runOnServer(s -> {
                 var player = s.getPlayerList().getPlayers().getFirst();
                 check(player.level() == s.getLevel(AETHER_HOLY_ISLES_LEVEL), "Сервер остался в исходном мире");
+                check(companion.storedBy(player), "Спутник не вернулся в колокольчик при переходе в Holy Isles");
+                check(s.overworld().getEntity(companion.id()) == null && player.level().getEntity(companion.id()) == null,
+                        "После возврата в колокольчик осталась живая копия спутника");
             });
+            context.waitFor(mc -> mc.player != null && companion.storedBy(mc.player), 200);
             // Ждём загрузку чанка с выходом и видимые секции независимо от отрисовки дальних чанков.
             context.waitFor(mc -> mc.level != null && mc.level.dimension() == AETHER_HOLY_ISLES_LEVEL
                     && mc.player != null && mc.level.hasChunkAt(mc.player.blockPosition())
@@ -88,8 +105,16 @@ public class AetherClientGameTest implements FabricClientGameTest {
                     && BlockPos.betweenClosedStream(mc.player.blockPosition().offset(-2, -2, -2),
                             mc.player.blockPosition().offset(2, 2, 2))
                     .anyMatch(pos -> mc.level.getBlockState(pos).is(AetherIIBlocks.AETHER_PORTAL)), 600);
-            context.waitTicks(20);
-            context.takeScreenshot("aether-holy-isles");
+            BlockPos exitFrame = context.computeOnClient(mc -> {
+                var pos = mc.player.blockPosition();
+                var bottom = BlockPos.betweenClosedStream(pos.offset(-2, -2, -2), pos.offset(2, 2, 2))
+                        .filter(p -> mc.level.getBlockState(p).is(AetherIIBlocks.AETHER_PORTAL))
+                        .findFirst().orElseThrow().immutable();
+                while (mc.level.getBlockState(bottom.below()).is(AetherIIBlocks.AETHER_PORTAL)) bottom = bottom.below();
+                while (mc.level.getBlockState(bottom.west()).is(AetherIIBlocks.AETHER_PORTAL)) bottom = bottom.west();
+                return bottom;
+            });
+            photographPortal(context, exitFrame, List.of(), "aether-holy-isles");
 
             server.runOnServer(s -> {
                 var player = s.getPlayerList().getPlayers().getFirst();
@@ -112,6 +137,78 @@ public class AetherClientGameTest implements FabricClientGameTest {
                 check(player.getInventory().countItem(AetherIIItems.GOLDEN_AMBER) == 3, "Изменился инвентарь при возврате");
             });
         }
+    }
+
+    private static void photographPortal(ClientGameTestContext context, BlockPos portal, List<SectionMesh> before, String name) {
+        // Рамка 4×5 вдоль X. Камера не добавляется в мир, игрок остаётся на месте даже у выхода над пустотой.
+        Vec3 center = Vec3.atCenterOf(portal).add(0.5, 1, 0);
+        var previous = context.computeOnClient(Minecraft::getCameraEntity);
+        try {
+            Vec3 eye = context.computeOnClient(mc -> {
+                Vec3 view = portalView(mc, center);
+                Vec3 delta = center.subtract(view);
+                var camera = new Marker(EntityTypes.MARKER, mc.level);
+                camera.snapTo(view.x, view.y - camera.getEyeHeight(), view.z,
+                        (float) Math.toDegrees(Math.atan2(-delta.x, delta.z)),
+                        (float) -Math.toDegrees(Math.atan2(delta.y, delta.horizontalDistance())));
+                mc.setCameraEntity(camera);
+                return view;
+            });
+            context.waitTicks(20);
+            context.waitFor(mc -> portalInFrame(mc, portal, before, eye), 900);
+            // Даём завершиться обновлениям освещения и очереди кадров после смены камеры.
+            context.waitTicks(40);
+            context.waitFor(mc -> portalInFrame(mc, portal, before, eye), 300);
+            context.takeScreenshot(name);
+        } finally {
+            context.runOnClient(mc -> mc.setCameraEntity(previous));
+        }
+    }
+
+    private static Vec3 portalView(Minecraft mc, Vec3 center) {
+        // На острове с одной стороны рамки может быть склон. Смотрим с открытой стороны.
+        Vec3 best = center.add(2.5, 2, -7);
+        int bestScore = -1;
+        for (double rise : new double[]{2, 4, 6}) {
+            for (double side : new double[]{-7, 7}) {
+                Vec3 eye = center.add(2.5, rise, side);
+                int score = 0;
+                for (int x = -1; x <= 1; x++) {
+                    for (int y = -1; y <= 1; y++) {
+                        var ray = new ClipContext(eye, center.add(x, y, 0), ClipContext.Block.VISUAL,
+                                ClipContext.Fluid.NONE, mc.player);
+                        if (mc.level.clip(ray).getType() == HitResult.Type.MISS) score++;
+                    }
+                }
+                if (score > bestScore) {
+                    best = eye;
+                    bestScore = score;
+                }
+            }
+        }
+        return best;
+    }
+
+    private static boolean portalInFrame(Minecraft mc, BlockPos portal, List<SectionMesh> before, Vec3 eye) {
+        if (mc.level == null || mc.gui.screen() != null || mc.gui.overlay() != null
+                || mc.gameRenderer.mainCamera().position().distanceToSqr(eye) > 0.04) return false;
+        long fade = Math.round(mc.options.chunkSectionFadeInTime().get() * 1000);
+        for (int x = -1; x <= 2; x++) {
+            for (int y = -1; y <= 3; y++) {
+                var pos = portal.offset(x, y, 0);
+                boolean frame = x == -1 || x == 2 || y == -1 || y == 3;
+                if (!mc.level.hasChunkAt(pos) || !mc.level.getBlockState(pos).is(frame ? Blocks.GLOWSTONE : AetherIIBlocks.AETHER_PORTAL))
+                    return false;
+                if (!mc.levelRenderer.isSectionCompiledAndVisible(pos, fade)) return false;
+                var section = mc.levelRenderer.viewArea().getRenderSectionAt(pos);
+                if (section == null || section.getSectionNode() != SectionPos.asLong(pos)
+                        || !mc.levelRenderer.visibleSections().contains(section)
+                        || !section.getSectionMesh().hasRenderableLayers()
+                        || before.contains(section.getSectionMesh())
+                        || section.getVisibility(Util.getMillis(), fade) < 0.95F) return false;
+            }
+        }
+        return true;
     }
 
     private static BlockPos buildEntrance(MinecraftServer server) {
