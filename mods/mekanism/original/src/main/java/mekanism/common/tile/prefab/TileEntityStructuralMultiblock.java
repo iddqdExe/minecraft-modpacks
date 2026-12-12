@@ -4,6 +4,7 @@ import it.unimi.dsi.fastutil.objects.Reference2ObjectArrayMap;
 import java.util.Map;
 import mekanism.api.IConfigurable;
 import mekanism.api.SerializationConstants;
+import mekanism.common.inventory.container.tile.MekanismTileContainer;
 import mekanism.common.lib.multiblock.FormationProtocol.FormationResult;
 import mekanism.common.lib.multiblock.IMultiblock;
 import mekanism.common.lib.multiblock.IStructuralMultiblock;
@@ -148,7 +149,7 @@ public abstract class TileEntityStructuralMultiblock extends TileEntityMekanism 
                 if (data != null && data.isFormed() && data.allowsStructuralGuiAccess(this)) {
                     // make sure this block is on the structure first
                     if (data.getBounds().getRelativeLocation(getBlockPos()).isWall()) {
-                        InteractionResult result = master.onActivate(level, player, hand);
+                        InteractionResult result = MekanismTileContainer.activateThroughGlass(player, hand, this, structure, data, master);
                         if (result != InteractionResult.PASS) {
                             return result;
                         }

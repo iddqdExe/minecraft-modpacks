@@ -8,6 +8,7 @@ import mekanism.common.MekanismLang;
 import mekanism.common.block.attribute.Attribute;
 import mekanism.common.block.attribute.AttributeGui;
 import mekanism.common.network.IMekanismPacket;
+import mekanism.common.inventory.container.tile.MekanismTileContainer;
 import mekanism.common.network.PacketUtils;
 import mekanism.common.registries.MekanismContainerTypes;
 import mekanism.common.tile.base.TileEntityMekanism;
@@ -47,7 +48,7 @@ public record PacketTileButtonPress(ClickedTileButton buttonClicked, BlockPos po
     public void handle(IPayloadContext context) {
         Player player = context.player();
         if (PacketUtils.blockEntity(context, pos) instanceof TileEntityMekanism tile) {
-            player.openMenu(buttonClicked.getProvider(tile));
+            MekanismTileContainer.openTab(player, buttonClicked.getProvider(tile));
         }
     }
 
