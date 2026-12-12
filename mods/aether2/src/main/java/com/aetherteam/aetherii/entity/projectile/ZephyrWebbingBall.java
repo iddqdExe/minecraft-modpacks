@@ -36,6 +36,7 @@ public class ZephyrWebbingBall extends Fireball implements ItemSupplier {
     @Override
     public void tick() {
         if (!onGround()) ticksInAir++;
+        updateFluidInteraction();
         SkyBallFlight.WEB.advance(this, ticksInAir, getInertia(), getTrailParticle(),
                 this::canHitEntity, this::onHit, this::applyEffectsFromBlocks);
     }

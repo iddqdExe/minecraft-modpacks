@@ -37,6 +37,7 @@ public class TempestThunderball extends AbstractHurtingProjectile {
     @Override
     public void tick() {
         if (!onGround()) ticksInAir++;
+        updateFluidInteraction();
         SkyBallFlight.THUNDER.advance(this, ticksInAir, getInertia(), getTrailParticle(),
                 this::canHitEntity, this::onHit, this::applyEffectsFromBlocks);
     }

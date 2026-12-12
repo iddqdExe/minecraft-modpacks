@@ -8,8 +8,7 @@ import com.aetherteam.aetherii.entity.ai.controller.FlyingMoveControl;
 import com.aetherteam.aetherii.entity.monster.Zephyr;
 import com.aetherteam.aetherii.entity.passive.Aerwhale;
 import com.aetherteam.aetherii.entity.passive.Insect;
-import com.aetherteam.aetherii.entity.projectile.TempestThunderball;
-import com.aetherteam.aetherii.entity.projectile.ZephyrWebbingBall;
+import com.aetherteam.aetherii.entity.ElectricField;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -18,6 +17,7 @@ import net.minecraft.world.entity.projectile.hurtingprojectile.AbstractHurtingPr
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import static com.aetherteam.aetherii.entity.AetherIIEntityTypes.*;
@@ -118,23 +118,75 @@ public class FlightGameTests {
     }
 
     @GameTest
-    public void flightLifetimeAndWater(GameTestHelper h) {
+    public void thunderInWater(GameTestHelper h) {
+        waterFlight(h, true);
+    }
+
+    @GameTest
+    public void webInWater(GameTestHelper h) {
+        waterFlight(h, false);
+    }
+
+    private static void waterFlight(GameTestHelper h, boolean thunder) {
+        var world = h.getLevel();
+        var type = thunder ? TEMPEST_THUNDERBALL : ZEPHYR_WEBBING_BALL;
+        var pool = h.absolutePos(new BlockPos(3, 3, 3));
+        var start = Vec3.atCenterOf(pool);
+        var dry = start.add(0, 0, -2);
+        var approach = start.add(-1, 0, 2);
+        for (var cell : new BlockPos[]{pool, pool.south(2)}) {
+            world.setBlock(cell, Blocks.WATER.defaultBlockState(), 2);
+        }
+        var wet = type.create(world, EntitySpawnReason.COMMAND);
+        var air = type.create(world, EntitySpawnReason.COMMAND);
+        var entering = type.create(world, EntitySpawnReason.COMMAND);
+        wet.setPos(start);
+        air.setPos(dry);
+        entering.setPos(approach);
+        for (var ball : new AbstractHurtingProjectile[]{wet, air, entering}) {
+            ball.setDeltaMovement(ball == entering ? 1 : 0.25, 0, 0);
+            ball.accelerationPower = 0.125;
+            h.assertTrue(world.addFreshEntity(ball), "Шар не появился");
+        }
+        h.runAfterDelay(1, () -> {
+            checkStep(h, air, dry, 0.25, false, false);
+            checkStep(h, entering, approach, 1, false, false);
+            checkStep(h, wet, start, 0.25, true, thunder);
+            air.discard();
+            wet.discard();
+            h.runAfterDelay(1, () -> {
+                checkStep(h, entering, approach.add(1, 0, 0), 1.125 * 0.95f, true, thunder);
+                h.assertTrue(world.getEntitiesOfClass(ElectricField.class, new AABB(pool).inflate(3)).isEmpty(),
+                        "Погружение вызвало электрическое поле");
+                if (thunder) {
+                    h.succeed();
+                } else {
+                    var end = entering.position();
+                    double speed = entering.getDeltaMovement().x;
+                    h.runAfterDelay(1, () -> {
+                        checkStep(h, entering, end, speed, false, false);
+                        entering.discard();
+                        h.succeed();
+                    });
+                }
+            });
+        });
+    }
+
+    private static void checkStep(GameTestHelper h, AbstractHurtingProjectile ball, Vec3 start, double speed,
+                                  boolean water, boolean removed) {
+        double next = (speed + 0.125) * (water && !removed ? 0.8f : 0.95f);
+        h.assertTrue(ball.position().distanceTo(start.add(speed, 0, 0)) < 1e-6
+                        && ball.getDeltaMovement().distanceTo(new Vec3(next, 0, 0)) < 1e-6
+                        && ball.isInWater() == water && ball.isRemoved() == removed,
+                "Шаг от " + start + ", вода=" + ball.isInWater() + ", удалён=" + ball.isRemoved()
+                        + ", позиция=" + ball.position() + ", скорость=" + ball.getDeltaMovement());
+    }
+
+    @GameTest
+    public void flightLifetime(GameTestHelper h) {
         var world = h.getLevel();
         var start = sky(h);
-        var thunder = new TempestThunderball(TEMPEST_THUNDERBALL, world) {
-            @Override public boolean isInWater() { return true; }
-        };
-        var web = new ZephyrWebbingBall(ZEPHYR_WEBBING_BALL, world) {
-            @Override public boolean isInWater() { return true; }
-        };
-        for (var ball : new AbstractHurtingProjectile[]{thunder, web}) {
-            ball.setPos(start);
-            ball.setDeltaMovement(0.25, 0, 0);
-            ball.accelerationPower = 0.125;
-            ball.tick();
-            h.assertTrue(ball.position().equals(start.add(0.25, 0, 0)), "Сдвиг при ускорении");
-        }
-        h.assertTrue(thunder.isRemoved() && !web.isRemoved() && Math.abs(web.getDeltaMovement().x - 0.3) < 1e-6, "Вода");
         for (var ball : new AbstractHurtingProjectile[]{TEMPEST_THUNDERBALL.create(world, EntitySpawnReason.COMMAND),
                 ZEPHYR_WEBBING_BALL.create(world, EntitySpawnReason.COMMAND)}) {
             ball.setPos(start);
@@ -145,6 +197,9 @@ public class FlightGameTests {
             ball.load(TagValueInput.create(ProblemReporter.DISCARDING, world.registryAccess(), tag));
             ball.tick();
             h.assertTrue(!ball.isRemoved(), "Не дожил до 400");
+            var saved = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, world.registryAccess());
+            ball.saveWithoutId(saved);
+            h.assertTrue(saved.buildResult().getIntOr("TicksInAir", 0) == 400, "Возраст не сохранился");
             ball.tick();
             h.assertTrue(ball.isRemoved(), "Жив на 401");
         }

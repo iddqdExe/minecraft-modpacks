@@ -10,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
@@ -56,14 +57,22 @@ public final class ParticleChecks {
         var sparks = capture(ParticleTypes.ELECTRIC_SPARK, 5, thunder::tick);
         if (!sparks.getFirst().equals(thunder.position())) throw new AssertionError("Центр искр");
 
-        var web = new ZephyrWebbingBall(AetherIIEntityTypes.ZEPHYR_WEBBING_BALL, world) {
-            @Override public boolean isInWater() { return true; }
-        };
+        var web = new ZephyrWebbingBall(AetherIIEntityTypes.ZEPHYR_WEBBING_BALL, world);
         web.setPos(start);
         web.setDeltaMovement(0, 0, 0.25);
-        var bubbles = capture(ParticleTypes.BUBBLE, 4, web::tick);
-        if (!bubbles.getFirst().equals(start.add(0, 0, 0.1875))) throw new AssertionError("Пузырьки паутины");
+        var cell = web.blockPosition();
+        var previous = world.getBlockState(cell);
+        if (!previous.isAir()) throw new AssertionError("Нет места для проверки воды");
+        try {
+            world.setBlock(cell, Blocks.WATER.defaultBlockState(), 2);
+            var bubbles = capture(ParticleTypes.BUBBLE, 4, web::tick);
+            if (!web.isInWater() || !bubbles.stream().allMatch(start.add(0, 0, 0.1875)::equals)) {
+                throw new AssertionError("Пузырьки паутины");
+            }
+        } finally {
+            world.setBlock(cell, previous, 2);
+        }
         var flakes = capture(AetherIIParticleTypes.ZEPHYR_SNOWFLAKE, 1, web::tick);
-        if (!flakes.getFirst().equals(web.position().add(0, 0.5, 0))) throw new AssertionError("След паутины");
+        if (web.isInWater() || !flakes.getFirst().equals(web.position().add(0, 0.5, 0))) throw new AssertionError("След паутины");
     }
 }
