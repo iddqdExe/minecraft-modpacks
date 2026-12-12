@@ -142,7 +142,6 @@ mekanism/client/recipe_viewer/color/PaintingColorDetails.java
 mekanism/client/recipe_viewer/color/PigmentExtractorColorDetails.java
 mekanism/client/recipe_viewer/color/PigmentMixerColorDetails.java
 mekanism/client/recipe_viewer/color/RecipeViewerColorDetails.java
-mekanism/client/render/RenderPropertiesProvider.java
 mekanism/client/render/armor/ChestArmor.java
 mekanism/client/render/armor/FreeRunnerArmor.java
 mekanism/client/render/armor/ICustomArmor.java
