@@ -89,14 +89,20 @@ tasks.register('verifyMekanismData', Exec) {
     group = 'verification'
     commandLine 'node', 'tools/verify-upstream.mjs', '--converted', fabricData.get().asFile
 }
+apply from: 'tools/client-models.gradle'
 processResources {
     dependsOn convertData
     from(fabricData)
     from('original/src/main/resources') {
         include 'assets/**', 'META-INF/services/**'
         exclude 'assets/mekanism/lang/ru_ru.json'
+        exclude fabricModelPaths
     }
-    from('original/src/datagen/generated/mekanism') { include 'assets/**' }
+    from('original/src/datagen/generated/mekanism') {
+        include 'assets/**'
+        exclude fabricModelPaths
+    }
+    from tasks.named('convertClientModels')
     inputs.property 'version', project.version
     filesMatching('fabric.mod.json') { expand(version: project.version) }
 }
@@ -115,6 +121,7 @@ def verifyJar = tasks.register('verifyInfuserJar') {
     inputs.file(artifact)
     inputs.file(inventory)
     inputs.file('tools/client-links.tsv')
+    inputs.dir(fabricModelsDir)
     doLast {
         // В оригинале есть общие классы с клиентскими ветками. Зафиксированы только их текущие связи.
         def allowed = file('tools/client-links.tsv').readLines('UTF-8').drop(1) as Set
@@ -123,6 +130,9 @@ def verifyJar = tasks.register('verifyInfuserJar') {
         def hashes = inventory.asFile.readLines('UTF-8').drop(1).collectEntries { line ->
             def row = line.split('\\t')
             row[5] == '-' ? [:] : [(row[5]): row[2]]
+        }
+        fileTree(fabricModelsDir).visit { entry ->
+            if (!entry.directory) hashes[entry.path] = MessageDigest.getInstance('SHA-256').digest(entry.file.bytes).encodeHex().toString()
         }
         def required = ['META-INF/MANIFEST.MF', 'fabric.mod.json', 'LICENSE_mekanism', 'CREDITS_mekanism.md',
                         'UPSTREAM_mekanism', "META-INF/jars/energy-${energy_version}.jar".toString(),

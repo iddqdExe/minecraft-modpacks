@@ -1,0 +1,56 @@
+// Список исходников и их SHA-256 по-прежнему проверяет verifyMekanismData.
+def originalModels = file('tools/resources.tsv').readLines('UTF-8').drop(1).collectEntries { line ->
+    def row = line.split('\\t')
+    def target = row[5]
+    if (target == 'assets/minecraft/atlases/blocks.json' || target == 'assets/mekanism/models/block/energy_cube/base.json' ||
+          target ==~ /assets\/mekanism\/blockstates\/(.+_energy_cube|qio_redstone_adapter|qio_drive_array)\.json/ ||
+          target ==~ /assets\/mekanism\/items\/.+_bucket\.json/) {
+        return [(target): file('original/' + row[4])]
+    }
+    return [:]
+}
+ext.fabricModelPaths = originalModels.keySet()
+ext.fabricModelsDir = layout.buildDirectory.dir('generated/coreModels')
+ext.writeBucketModel = { File root, String namespace ->
+    def mask = new java.awt.image.BufferedImage(16, 16, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+    [4, 3, 3, 4].eachWithIndex { left, y ->
+        for (int x = left; x < 16 - left; x++) {
+            mask.setRGB(x, 4 + y, y == 0 ? 0xFFE0E0E0 as int : 0xFFFFFFFF as int)
+        }
+    }
+    def sprite = new File(root, 'textures/item/bucket_contents.png')
+    sprite.parentFile.mkdirs()
+    javax.imageio.ImageIO.write(mask, 'png', sprite)
+    def model = new File(root, 'models/item/filled_bucket.json')
+    model.parentFile.mkdirs()
+    model.setText(groovy.json.JsonOutput.toJson([parent: 'minecraft:item/generated',
+            textures: [layer0: 'minecraft:item/bucket', layer1: namespace + ':item/bucket_contents']]), 'UTF-8')
+}
+
+tasks.register('convertClientModels') {
+    inputs.files(originalModels.values())
+    inputs.file('tools/client-models.gradle')
+    inputs.file('tools/resources.tsv')
+    outputs.dir fabricModelsDir
+    doLast {
+        def directory = fabricModelsDir.get().asFile
+        if (originalModels.size() != 27) throw new GradleException("Неожиданный состав моделей: ${originalModels.keySet()}")
+        originalModels.each { path, source ->
+            def json = source.getText('UTF-8')
+            if (path.endsWith('/atlases/blocks.json')) {
+                def atlas = new groovy.json.JsonSlurper().parseText(json)
+                atlas.sources.add([type: 'minecraft:directory', prefix: 'entity/robit/', source: 'entity/robit'])
+                json = groovy.json.JsonOutput.toJson(atlas)
+            } else if (path.endsWith('_bucket.json')) {
+                json = json.replace('neoforge:fluid_container', 'mekanism:fluid_container')
+            } else {
+                json = json.replace('"type": "mekanism:', '"fabric:type": "mekanism:')
+                        .replace('"loader": "mekanism:', '"fabric:type": "mekanism:')
+            }
+            def result = new File(directory, path)
+            result.parentFile.mkdirs()
+            result.setText(json, 'UTF-8')
+        }
+        writeBucketModel(new File(directory, 'assets/mekanism'), 'mekanism')
+    }
+}
