@@ -138,7 +138,7 @@ public class InteractionGameTests {
         h.succeed();
     }
 
-    @GameTest
+    @GameTest(maxTicks = 240)
     public void sliderSpawn(GameTestHelper h) {
         var local = h.absolutePos(new BlockPos(2, 1, 2));
         // Координаты структур GameTest случайны. Отдельная площадка гарантирует обе отрицательные оси.
@@ -146,19 +146,24 @@ public class InteractionGameTests {
         var chunk = ChunkPos.containing(negative);
         var level = h.getLevel();
         boolean forced = level.setChunkForced(chunk.x(), chunk.z(), true);
-        // Загрузка блоков не гарантирует, что сущности уже попадают в выборку сервера.
-        h.startSequence().thenWaitUntil(() -> h.assertTrue(level.isPositionTickingWithEntitiesLoaded(chunk.pack())
-                && level.isPositionEntityTicking(negative), "Не загружены сущности " + chunk)).thenExecute(() -> {
+        // На холодном старте дальний чанк может загружаться дольше стандартных 20 тиков GameTest.
+        level.getChunkAt(negative);
+        h.onEachTick(() -> {
+            boolean ready = level.isPositionTickingWithEntitiesLoaded(chunk.pack())
+                    && level.isPositionEntityTicking(negative);
+            if (!ready && h.getTick() < 200) return;
             try {
+                h.assertTrue(ready, "Не загружены сущности " + chunk);
                 for (var mode : new GameType[]{GameType.SURVIVAL, GameType.CREATIVE}) {
                     var player = TestPlayers.inMode(h, mode);
                     sliderUse(h, player, local);
                     sliderUse(h, player, negative);
                 }
+                h.succeed();
             } finally {
                 if (forced) level.setChunkForced(chunk.x(), chunk.z(), false);
             }
-        }).thenSucceed();
+        });
     }
 
     private static void sliderUse(GameTestHelper h, ServerPlayer player, BlockPos pos) {
