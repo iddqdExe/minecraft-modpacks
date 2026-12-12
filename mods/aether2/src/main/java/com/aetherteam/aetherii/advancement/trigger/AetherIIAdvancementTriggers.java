@@ -22,4 +22,4 @@ public class AetherIIAdvancementTriggers {
     public static final ForgingCharmTrigger FORGING_CHARM = register("forging_charm", new ForgingCharmTrigger());
 
     public static void init() {}
-}
+}

@@ -32,4 +32,4 @@ public class AetherIIMenuTypes {
     public static final MenuType<AlkahestPurifierMenu> ALKAHEST_PURIFIER = register("alkahest_purifier", AlkahestPurifierMenu::new);
 
     public static void init() {}
-}
+}

@@ -17,4 +17,4 @@ public class AetherIILootFunctions {
     public static final MapCodec<SugarDropsFunction> SUGAR_DROPS = register("sugar_drops", SugarDropsFunction.CODEC);
 
     public static void init() {}
-}
+}

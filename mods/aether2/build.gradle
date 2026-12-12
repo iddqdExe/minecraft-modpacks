@@ -96,6 +96,11 @@ test {
 }
 
 tasks.withType(JavaExec).configureEach {
+    if (name == 'runGameTest') {
+        def report = layout.buildDirectory.file('test-results/gametest/server.xml')
+        systemProperty 'fabric-api.gametest.report-file', report.get().asFile.absolutePath
+        doFirst { report.get().asFile.parentFile.mkdirs() }
+    }
     if (providers.systemProperty('aether.original').isPresent()) {
         systemProperty 'aether.original', file(providers.systemProperty('aether.original').get()).absolutePath
     }
@@ -110,6 +115,6 @@ fabricApi {
         modId = 'aether_ii_gametest'
         enableGameTests = true
         enableClientGameTests = true
-        eula = false
+        eula = providers.gradleProperty('aether.acceptGameTestEula').map { it.toBoolean() }.getOrElse(false)
     }
 }
