@@ -11,6 +11,25 @@ const quests = path.join(here, '..', 'pack', 'datapacks', 'sbs-core', 'data', 's
 const quest = (id) => JSON.parse(fs.readFileSync(path.join(quests, `${id}.json`), 'utf8'));
 const text = (id) => quest(id).description;
 
+test('кремнёвый топор делается в инвентаре до получения первых досок', () => {
+  const data = path.resolve(quests, '../../..');
+  const axe = JSON.parse(fs.readFileSync(path.join(data, 'smithing_progression/recipe/flint_axe.json'), 'utf8'));
+  assert.equal(axe.type, 'minecraft:crafting_shaped');
+  assert.equal(axe.result.id, 'smithing_progression:flint_axe');
+  assert.equal(axe.result.count ?? 1, 1);
+  assert.equal(axe.pattern.length, 2);
+  const rows = axe.pattern.map(row => {
+    assert.equal(row.length, 2);
+    return [...row].map(symbol => axe.key[symbol]);
+  });
+  assert.deepEqual(rows, [
+    ['smithing_progression:flint_axe_head', 'minecraft:stick'],
+    ['#c:strings', 'minecraft:stick'],
+  ]);
+  assert.match(text('era_0/flint_axe'), /2×2/);
+  assert.deepEqual(quest('era_0/crafting_table').requires, ['sbs_core:era_0/flint_axe']);
+});
+
 test('после эпохи 6 книга и титр ведут к работающей индустрии', () => {
   const title = fs.readFileSync(path.resolve(quests, '../../function/era/open_7.mcfunction'), 'utf8');
   for (const hint of [text('era_6/gate'), title]) {

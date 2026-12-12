@@ -732,7 +732,7 @@ hash = "08df0e8333de6d0db3bc6217d3755ce3d18c0ba026286a205c991532648d2c20"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_0/flint_axe.json"
-hash = "d3566b697837b92b51555c1d53caad03cf77700403921cebef2c16bcc36b93d7"
+hash = "2239c3502072230e2232dc38084e1718c3e994522890d624e50b251ed3c03e17"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_0/flint_pickaxe.json"
@@ -1193,6 +1193,10 @@ hash = "6cecf9524c06761bc89cebe726e9d580f3a2f1b7378a21b6a52b7c5e216d860f"
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/tags/item/overworld_gold_ores.json"
 hash = "f9371e9a069ea306fe2ddfcc327311c3cc03b91ed87cf0e635d4811b2547e33e"
+
+[[files]]
+file = "datapacks/sbs-core/data/smithing_progression/recipe/flint_axe.json"
+hash = "820027942ac31331a8bdf101ddc741649e4415dbf177e2adee631266e109a328"
 
 [[files]]
 file = "datapacks/sbs-core/dragon/data/sbs_core/function/dragon/load.mcfunction"
