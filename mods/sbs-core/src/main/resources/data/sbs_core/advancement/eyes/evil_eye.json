@@ -1,0 +1,57 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": ["aether_ii", "mekanism", "endrem", "sbs_core", "create"]
+    }
+  ],
+  "criteria": {
+    "trial": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:all_of",
+          "terms": [
+            {
+              "type": "minecraft:match_block",
+              "blocks": "create:mechanical_mixer"
+            },
+            {
+              "type": "minecraft:location_check",
+              "offsetY": -1,
+              "predicate": {
+                "block": {
+                  "blocks": "minecraft:air"
+                }
+              }
+            },
+            {
+              "type": "minecraft:location_check",
+              "offsetY": -2,
+              "predicate": {
+                "block": {
+                  "blocks": "create:basin"
+                }
+              }
+            },
+            {
+              "type": "minecraft:location_check",
+              "offsetY": -3,
+              "predicate": {
+                "block": {
+                  "blocks": "create:blaze_burner",
+                  "state": {
+                    "blaze": "kindled"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "sbs_core:eyes/grant/evil_eye"
+  }
+}

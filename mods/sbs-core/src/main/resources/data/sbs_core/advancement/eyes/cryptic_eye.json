@@ -1,0 +1,19 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": ["aether_ii", "mekanism", "endrem", "sbs_core", "powah"]
+    }
+  ],
+  "criteria": {
+    "trial": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipes": "powah:crafting/energizing_rod_blazing"
+      }
+    }
+  },
+  "rewards": {
+    "function": "sbs_core:eyes/grant/cryptic_eye"
+  }
+}

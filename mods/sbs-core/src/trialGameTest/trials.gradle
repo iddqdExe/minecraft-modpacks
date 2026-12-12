@@ -1,0 +1,49 @@
+// Только серверный стенд. В обычной сборке нет зависимостей от модов прогрессии.
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "sbs_eyes_test"
+		enableGameTests = true
+		enableClientGameTests = false
+		eula = true
+	}
+}
+
+sourceSets.gametest {
+	java.setSrcDirs(['src/trialGameTest/java'])
+	resources.setSrcDirs(['src/trialGameTest/resources'])
+}
+
+def eyeMods = providers.gradleProperty('eyesMods').orElse('').get().tokenize(File.pathSeparator)
+eyeMods.each { path ->
+	if (!file(path).isFile()) throw new GradleException("Нет файла тестового мода: $path")
+}
+dependencies {
+	gametestRuntimeOnly files(eyeMods)
+}
+
+// Для матрицы неполных сборок можно подставить ID ещё не выпущенных портов.
+processGametestResources {
+	def standIns = providers.gradleProperty('eyesStandIns').orElse('').get().tokenize(',')
+	if (!['aether_ii', 'mekanism'].containsAll(standIns)) {
+		throw new GradleException('Тестовые подстановки допускаются только для aether_ii и mekanism')
+	}
+	def aliases = groovy.json.JsonOutput.toJson(standIns)
+	inputs.property 'standIns', standIns
+	filesMatching('fabric.mod.json') {
+		filter { line -> line.replace('"provides": []', '"provides": ' + aliases) }
+	}
+}
+
+def original = providers.systemProperty('aether.original')
+loom.runs.named('gameTest') {
+	runDir "build/trials/" + java.util.UUID.randomUUID().toString().substring(0, 8)
+	vmArg '-Djava.awt.headless=true'
+	vmArg '-Dnitrogen.offline=true'
+	if (original.isPresent()) vmArg "-Daether.original=" + file(original.get()).absolutePath
+}
+tasks.named('runGameTest') {
+	def report = layout.buildDirectory.file('test-results/trials/server.xml')
+	systemProperty 'fabric-api.gametest.report-file', report.get().asFile.absolutePath
+	doFirst { report.get().asFile.parentFile.mkdirs() }
+}

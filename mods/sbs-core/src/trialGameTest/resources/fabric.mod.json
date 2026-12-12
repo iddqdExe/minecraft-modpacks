@@ -1,0 +1,12 @@
+{
+	"schemaVersion": 1,
+	"id": "sbs_eyes_test",
+	"version": "1.0.0",
+	"name": "Серверные проверки Ок The Long Road",
+	"license": "MIT",
+	"provides": [],
+	"entrypoints": {
+		"main": ["io.github.iddqdexe.sbscore.eyes.CrystallizerFixture"],
+		"fabric-gametest": ["io.github.iddqdexe.sbscore.eyes.EyeTests"]
+	}
+}

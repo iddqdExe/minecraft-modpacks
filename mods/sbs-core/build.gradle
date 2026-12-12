@@ -92,3 +92,7 @@ jar {
 if (providers.gradleProperty('portalTests').isPresent()) {
 	apply from: 'portal-tests.gradle'
 }
+
+if (project.hasProperty('trialGameTest')) {
+	apply from: 'src/trialGameTest/trials.gradle'
+}
