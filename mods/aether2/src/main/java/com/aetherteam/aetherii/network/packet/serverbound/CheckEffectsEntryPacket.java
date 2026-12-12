@@ -11,7 +11,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.entity.player.Player;
 
 public record CheckEffectsEntryPacket(MobEffect effect) implements CustomPacketPayload {
     public static final Type<CheckEffectsEntryPacket> TYPE = new Type<>(Identifier.fromNamespaceAndPath(AetherII.MODID, "check_effects_entry"));
@@ -27,19 +26,12 @@ public record CheckEffectsEntryPacket(MobEffect effect) implements CustomPacketP
     }
 
     public static void handleServer(CheckEffectsEntryPacket payload, ServerPlayer player) {
-        ServerPlayer playerEntity = player;
-        if (playerEntity != null && playerEntity.level().getServer() != null && playerEntity instanceof ServerPlayer serverPlayer) {
-            GuidebookDiscoveryAttachment attachment = serverPlayer.getAttachedOrCreate(AetherIIDataAttachments.GUIDEBOOK_DISCOVERY);
-            attachment.getEffectsEntries().forEach((entry) -> {
-                if (entry.getEffect().value() == payload.effect()) {
-                    entry.getClientValues().values().forEach((info) -> {
-                        if (info.isVisible()) {
-                            info.view();
-                        }
-                    });
-                }
-            });
-            attachment.syncTo(serverPlayer);
+        GuidebookDiscoveryAttachment attachment = player.getAttached(AetherIIDataAttachments.GUIDEBOOK_DISCOVERY);
+        if (attachment == null) return;
+        boolean changed = false;
+        for (var entry : attachment.getEffectsEntries()) {
+            if (entry.getEffect().value() == payload.effect()) changed |= entry.markVisibleAsViewed();
         }
+        if (changed) attachment.syncTo(player);
     }
 }

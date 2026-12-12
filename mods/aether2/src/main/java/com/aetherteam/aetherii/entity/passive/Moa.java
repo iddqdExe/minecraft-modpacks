@@ -625,13 +625,7 @@ public class Moa extends MountableAetherAnimal implements ContainerListener, Has
             jumpAmount = 0;
         }
         this.playerJumpPendingScale = this.getPlayerJumpPendingScale(jumpAmount);
-
-        if (!this.onGround()) {
-            this.setStaminaHealCooldown(300);
-            this.setRemainingStamina(this.getRemainingStamina() - 1);
-        }
-
-        this.setJumpCooldown(10);
+        this.applyRiderJumpCost();
         if (!this.onGround()) {
             this.spawnExplosionParticle();
             if (this.getControllingPassenger() instanceof Player && this.isFallFlying()) {
@@ -641,6 +635,15 @@ public class Moa extends MountableAetherAnimal implements ContainerListener, Has
             }
         }
         this.setFlapCooldown(0); // Causes the flap sound to be played in Moa#riderTick().
+    }
+
+    /** Client prediction and server validation use the same cost. Only the rider simulates the impulse. */
+    public void applyRiderJumpCost() {
+        if (!this.onGround()) {
+            this.setStaminaHealCooldown(300);
+            this.setRemainingStamina(this.getRemainingStamina() - 1);
+        }
+        this.setJumpCooldown(10);
     }
 
     @Override

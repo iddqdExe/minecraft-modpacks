@@ -6,13 +6,10 @@ import com.aetherteam.aetherii.inventory.menu.provider.ExtraDataMenuProvider;
 import com.aetherteam.aetherii.network.packet.clientbound.ClientGrabItemPacket;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.SimpleMenuProvider;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 
@@ -30,18 +27,20 @@ public record OpenGuidebookPacket(ItemStack carryStack) implements CustomPacketP
     }
 
     public static void handleServer(OpenGuidebookPacket payload, ServerPlayer player) {
-        ServerPlayer playerEntity = player;
-        if (playerEntity != null && playerEntity.level().getServer() != null && playerEntity instanceof ServerPlayer serverPlayer) {
-            ItemStack itemStack = serverPlayer.isCreative() ? payload.carryStack() : serverPlayer.containerMenu.getCarried();
-            serverPlayer.containerMenu.setCarried(ItemStack.EMPTY);
-            serverPlayer.openMenu(new ExtraDataMenuProvider<>(
-                    (id, inventory, user) -> new GuidebookEquipmentMenu(id, inventory),
-                    (sp) -> -1,
-                    Component.translatable("gui.aether_ii.guidebook.equipment.title")));
-            if (!itemStack.isEmpty()) {
-                serverPlayer.containerMenu.setCarried(itemStack);
-                ServerPlayNetworking.send(serverPlayer, new ClientGrabItemPacket(itemStack));
-            }
+        ItemStack carried = player.containerMenu.getCarried();
+        if (player.isCreative()) {
+            carried = payload.carryStack();
+            if (!carried.isItemEnabled(player.level().enabledFeatures())
+                    || (!carried.isEmpty() && carried.getCount() > carried.getMaxStackSize())) return;
+        }
+        player.containerMenu.setCarried(ItemStack.EMPTY);
+        player.openMenu(new ExtraDataMenuProvider<>(
+                (id, inventory, user) -> new GuidebookEquipmentMenu(id, inventory),
+                (sp) -> -1,
+                Component.translatable("gui.aether_ii.guidebook.equipment.title")));
+        if (!carried.isEmpty()) {
+            player.containerMenu.setCarried(carried);
+            ServerPlayNetworking.send(player, new ClientGrabItemPacket(carried));
         }
     }
 }

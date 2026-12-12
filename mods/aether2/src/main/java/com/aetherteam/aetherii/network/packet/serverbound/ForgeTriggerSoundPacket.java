@@ -6,11 +6,11 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 
 public record ForgeTriggerSoundPacket() implements CustomPacketPayload {
     public static final CustomPacketPayload.Type<ForgeTriggerSoundPacket> TYPE = new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath(AetherII.MODID, "forge_trigger_sound"));
+    private static final OncePerTick LIMIT = new OncePerTick(TYPE);
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ForgeTriggerSoundPacket> STREAM_CODEC = CustomPacketPayload.codec(
             ForgeTriggerSoundPacket::write,
@@ -30,11 +30,8 @@ public record ForgeTriggerSoundPacket() implements CustomPacketPayload {
     }
 
     public static void handleServer(ForgeTriggerSoundPacket payload, ServerPlayer player) {
-        ServerPlayer playerEntity = player;
-        if (playerEntity.containerMenu instanceof ArkeniumForgeMenu menu) {
-            if (menu.stillValid(playerEntity)) {
-                menu.playSound();
-            }
+        if (player.containerMenu instanceof ArkeniumForgeMenu menu && menu.stillValid(player) && LIMIT.accept(player)) {
+            menu.playSound();
         }
     }
 }

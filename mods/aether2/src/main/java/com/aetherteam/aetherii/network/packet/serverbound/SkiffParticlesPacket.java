@@ -11,6 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 public record SkiffParticlesPacket(int entityID) implements CustomPacketPayload {
     public static final Type<SkiffParticlesPacket> TYPE = new Type<>(Identifier.fromNamespaceAndPath(AetherII.MODID, "skiff_particles"));
+    private static final OncePerTick LIMIT = new OncePerTick(TYPE);
 
     public static final StreamCodec<RegistryFriendlyByteBuf, SkiffParticlesPacket> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.INT, SkiffParticlesPacket::entityID,
@@ -24,7 +25,7 @@ public record SkiffParticlesPacket(int entityID) implements CustomPacketPayload 
 
     public static void handleServer(SkiffParticlesPacket payload, ServerPlayer player) {
         if (player.getVehicle() instanceof CloudSkiff skiff && skiff.getId() == payload.entityID()
-                && skiff.getControllingPassenger() == player) {
+                && skiff.getControllingPassenger() == player && LIMIT.accept(player)) {
             skiff.level().broadcastEntityEvent(skiff, (byte) CloudSkiff.PARTICLE_EVENT);
         }
     }

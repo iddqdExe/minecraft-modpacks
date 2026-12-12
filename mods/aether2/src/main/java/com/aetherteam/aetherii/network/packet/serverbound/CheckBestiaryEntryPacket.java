@@ -11,7 +11,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.player.Player;
 
 public record CheckBestiaryEntryPacket(EntityType<?> entityType) implements CustomPacketPayload {
     public static final Type<CheckBestiaryEntryPacket> TYPE = new Type<>(Identifier.fromNamespaceAndPath(AetherII.MODID, "check_bestiary_entry"));
@@ -27,19 +26,12 @@ public record CheckBestiaryEntryPacket(EntityType<?> entityType) implements Cust
     }
 
     public static void handleServer(CheckBestiaryEntryPacket payload, ServerPlayer player) {
-        ServerPlayer playerEntity = player;
-        if (playerEntity != null && playerEntity.level().getServer() != null && playerEntity instanceof ServerPlayer serverPlayer) {
-            GuidebookDiscoveryAttachment attachment = serverPlayer.getAttachedOrCreate(AetherIIDataAttachments.GUIDEBOOK_DISCOVERY);
-            attachment.getBestiaryEntries().forEach((entry) -> {
-                if (entry.getEntityType().value() == payload.entityType()) {
-                    entry.getClientValues().values().forEach((info) -> {
-                        if (info.isVisible()) {
-                            info.view();
-                        }
-                    });
-                }
-            });
-            attachment.syncTo(serverPlayer);
+        GuidebookDiscoveryAttachment attachment = player.getAttached(AetherIIDataAttachments.GUIDEBOOK_DISCOVERY);
+        if (attachment == null) return;
+        boolean changed = false;
+        for (var entry : attachment.getBestiaryEntries()) {
+            if (entry.getEntityType().value() == payload.entityType()) changed |= entry.markVisibleAsViewed();
         }
+        if (changed) attachment.syncTo(player);
     }
 }
