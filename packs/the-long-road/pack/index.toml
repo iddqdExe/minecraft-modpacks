@@ -260,7 +260,7 @@ hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
 
 [[files]]
 file = "datapacks/sbs-core/data/minecraft/tags/function/load.json"
-hash = "884a7670917a91a86d0a18fda5044b62bf7be17da7295232630005bb5c792706"
+hash = "55b90ef1f4002246555ef21aa02ac89486b7f1dce366c299baa9593c52a69970"
 
 [[files]]
 file = "datapacks/sbs-core/data/minecraft/tags/function/tick.json"
@@ -1195,6 +1195,42 @@ file = "datapacks/sbs-core/data/sbs_core/tags/item/overworld_gold_ores.json"
 hash = "f9371e9a069ea306fe2ddfcc327311c3cc03b91ed87cf0e635d4811b2547e33e"
 
 [[files]]
+file = "datapacks/sbs-core/dragon/data/sbs_core/function/dragon/load.mcfunction"
+hash = "ecb2d76c07ae34425ba4ae7aa25fe10390b55f2a3559e6d2cd379ffc7bb13158"
+
+[[files]]
+file = "datapacks/sbs-core/dragon/data/sbs_core/function/dragon/start.mcfunction"
+hash = "e46ecd5450e8e347784b011ee61f0894c1be295b3b971c92df61a9bd128b1e57"
+
+[[files]]
+file = "datapacks/sbs-core/dragon/data/sbs_core/function/dragon/victory.mcfunction"
+hash = "4f819a12c63e060c9fb99223a180af4f02b765437033b614feb475d5aa7a27df"
+
+[[files]]
+file = "datapacks/sbs-core/dragon/data/stellarity/function/entity/dragon/attacks/cloud_voided.mcfunction"
+hash = "59beafbe13b95a36c4223a4f06dbd4d5dc2aab926b9101029d918d635c906500"
+
+[[files]]
+file = "datapacks/sbs-core/dragon/data/stellarity/function/entity/dragon/butcher/scheduled.mcfunction"
+hash = "85bb4e604b97d4d0bddda3748c734de36e3323c5b7118ced2f686f02a7a6508c"
+
+[[files]]
+file = "datapacks/sbs-core/dragon/data/stellarity/function/entity/dragon/butcher/setup.mcfunction"
+hash = "29fabce656b1ef48729d4b200c8fb7ed2bdc8024e5341f9dcc7d0d677cbd9ef3"
+
+[[files]]
+file = "datapacks/sbs-core/dragon/data/stellarity/function/post_gen/remove_crystals.mcfunction"
+hash = "07b2225533e19d195de78d83cd4902feac6f4ecb0dacb03b7b076288009814fe"
+
+[[files]]
+file = "datapacks/sbs-core/dragon/data/stellarity/function/structure/exit_portal/main.mcfunction"
+hash = "9ae13e70c534636ffb76e38c25a2db4807e37dc13125349ddf2b29eb2c299248"
+
+[[files]]
+file = "datapacks/sbs-core/dragon/data/stellarity/worldgen/placed_feature/dragons_den/end_spike/ring.json"
+hash = "fc08bd9f65ca92a5e51022135f26027b13618a9dc193848cdea9aca69e2894d9"
+
+[[files]]
 file = "datapacks/sbs-core/enderite_advancements/data/enderitemod/advancement/enderite_scrap.json"
 hash = "8aa4197688c11eea5fd45267722504f82c7acd0790f977b46d16c9ef5f92b5ec"
 
@@ -1316,7 +1352,7 @@ hash = "af73bfdbddd392cbfcf94acfc3638cdeb8cc8f69f70341727b8e174504a838d3"
 
 [[files]]
 file = "datapacks/sbs-core/pack.mcmeta"
-hash = "765784773e0bce2ecc4a6236138ccdd35c8827353b242d229a2732c2d735dbbb"
+hash = "ea0da7ad713ed59cee52a18a830d4d200878961790030f853f899467b5c95aa6"
 
 [[files]]
 file = "datapacks/shared-lives/data/minecraft/tags/function/load.json"

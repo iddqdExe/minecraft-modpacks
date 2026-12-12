@@ -7,6 +7,14 @@ const furnace = 'aether_ii:holystone_furnace';
 const known = new Set(['minecraft:furnace']);
 const check = (...values) => checkItems(tag, { values }, known);
 
+test('Идентификаторы в теге функций проверяются без поиска в реестре предметов', () => {
+	const load = values => checkItems('data/minecraft/tags/function/load.json', { values }, known);
+	assert.deepEqual(load(['sbs_core:load', { id: 'sbs_core:dragon/load', required: false }]), []);
+	assert.match(load([{ id: 'sbs_core:Bad ID', required: false }])[0], /invalid tag entry/);
+	assert.match(load([{ id: 'sbs_core:dragon/load', required: 'false' }])[0], /invalid tag entry/);
+	assert.match(check({ id: 'sbs_core:dragon/load' })[0], /unknown item/);
+});
+
 test('Отсутствующий мод допустим для необязательного блока в теге', () => {
 	assert.deepEqual(check({ id: furnace, required: false }, 'minecraft:furnace'), []);
 });

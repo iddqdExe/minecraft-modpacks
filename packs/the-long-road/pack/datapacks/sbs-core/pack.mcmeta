@@ -7,6 +7,13 @@
   "fabric:overlays": {
     "entries": [
       {
+        "directory": "dragon",
+        "condition": {
+          "condition": "fabric:all_mods_loaded",
+          "values": ["stellarity", "mr_true_ending"]
+        }
+      },
+      {
         "directory": "era7_machinery",
         "condition": {
           "condition": "fabric:all_mods_loaded",

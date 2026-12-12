@@ -18,7 +18,8 @@ function isChemical(type, key) {
 
 export function checkItems(rel, json, knownItems, knownChemicals = new Set()) {
 	const errors = [];
-	if (/^data\/[^/]+\/tags\/(block|item)\//.test(rel) && Array.isArray(json?.values)) {
+	const tagKind = /^data\/[^/]+\/tags\/(block|item|function)\//.exec(rel)?.[1];
+	if (tagKind && Array.isArray(json?.values)) {
 		for (const entry of json.values) {
 			const raw = typeof entry === 'string' ? entry : entry?.id;
 			const name = typeof raw === 'string' ? raw.replace(/^#/, '') : '';
@@ -27,7 +28,7 @@ export function checkItems(rel, json, knownItems, knownChemicals = new Set()) {
 				errors.push(`ERROR ${rel}: invalid tag entry ${JSON.stringify(entry)}`);
 				continue;
 			}
-			if (raw.startsWith('#') || knownItems.has(id)) continue;
+			if (tagKind === 'function' || raw.startsWith('#') || knownItems.has(id)) continue;
 			// Пропускаем только необязательные ссылки на отсутствующий набор предметов.
 			const prefix = id.slice(0, id.indexOf(':') + 1);
 			if (entry.required === false && !hasNamespace(knownItems, prefix)) continue;
