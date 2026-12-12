@@ -1,0 +1,92 @@
+import java.security.MessageDigest
+
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = 'mekanism'
+base { archivesName = 'mekanism-fabric' }
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/' } }
+        filter { includeGroup 'fuzs.forgeconfigapiport' }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+    include(api("teamreborn:energy:${energy_version}")) { transitive = false }
+    implementation("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${config_version}") {
+        exclude group: 'net.fabricmc.fabric-api'
+    }
+    testImplementation "net.fabricmc:fabric-loader-junit:${loader_version}"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+    withSourcesJar()
+}
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand(version: project.version) }
+}
+tasks.withType(Jar).configureEach {
+    from('upstream/LICENSE') { rename { 'LICENSE_mekanism' } }
+    from('upstream/README.md') { rename { 'CREDITS_mekanism.md' } }
+    from('upstream/REVISION') { rename { 'UPSTREAM_mekanism' } }
+}
+test { useJUnitPlatform() }
+
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'mekanism_gametest'
+        enableGameTests = true
+        enableClientGameTests = false
+        eula = true
+    }
+}
+
+// Только серверный стенд. Версии и контрольные суммы из The Long Road на dbafbe8a.
+def fixtures = [
+    'powah.jar': [
+        'https://github.com/iddqdExe/minecraft-modpacks/releases/download/powah-26.3.0-alpha%2Bfabric.1/powah-fabric-26.3.0-alpha%2Bfabric.1.jar',
+        'SHA-256', '629c6bbed8e81e4190a9d9828fffa8a4c4744ef0f948b65fba36c6da8f123538'],
+    'cloth-config.jar': [
+        'https://cdn.modrinth.com/data/9s6osm5g/versions/x10ElkQ0/cloth-config-fabric-26.3.161.jar',
+        'SHA-512', '6c258fd152cc37d54d08e39a28bcf1e0bf663079f5c49dcd38d4065d9ec74b902de0c65f2bcea0525ed35e4a25da76b0f4c5e88255799e3abca3426d838f86d5']
+]
+def fixtureDir = layout.buildDirectory.dir('gametest-libs')
+def offline = gradle.startParameter.offline
+def prepareFixtures = tasks.register('prepareGameTestMods') {
+    inputs.property('artifacts', fixtures)
+    outputs.files(fixtures.keySet().collect { fixtureDir.get().file(it) })
+    doLast {
+        fixtures.each { name, spec ->
+            File target = fixtureDir.get().file(name).asFile
+            def digest = { bytes -> MessageDigest.getInstance(spec[1]).digest(bytes).encodeHex().toString() }
+            if (!target.isFile() || digest(target.bytes) != spec[2]) {
+                if (offline) throw new GradleException("Нет проверенного файла ${name} для серверного GameTest")
+                byte[] bytes = new URI(spec[0]).toURL().getBytes(connectTimeout: 20000, readTimeout: 90000)
+                if (digest(bytes) != spec[2]) throw new GradleException("Не совпадает хеш ${name}")
+                target.parentFile.mkdirs()
+                target.bytes = bytes
+            }
+        }
+    }
+}
+
+loom.runs.named('gameTest') {
+    runDir 'build/gametest/server'
+    vmArg '-Djava.awt.headless=true'
+    vmArg '-Dfabric-api.gametest.report-file=results.xml'
+}
+dependencies { gametestRuntimeOnly files(prepareFixtures) }
