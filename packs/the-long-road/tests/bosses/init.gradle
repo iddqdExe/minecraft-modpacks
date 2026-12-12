@@ -1,32 +1,59 @@
 // Из mods/sbs-core: gradlew runGameTest --no-configuration-cache -PacceptGameTestEula=true -I ../../packs/the-long-road/tests/bosses/init.gradle
-// Только для отдельного тестового сервера. В jar мода и в pack/ обвязка не попадает.
+// В jar мода и в pack/ обвязка не попадает.
 beforeProject { project ->
 	if (project.name != 'sbs-core') return
 	project.afterEvaluate {
 		def tests = project.file('../../packs/the-long-road/tests/bosses')
+		def suite = 'regression'
+		def mod = 'tlr_bosses_test'
+		def run = "build/bosses/${suite}-${UUID.randomUUID().toString().take(8)}"
+		def report = project.file("$run/server.xml")
+		def mods = project.providers.gradleProperty('bossMods').orElse('').get().tokenize(File.pathSeparator)
+		mods.each { path ->
+			if (!project.file(path).isFile()) throw new GradleException("Нет файла тестового мода: $path")
+		}
 		project.fabricApi.configureTests {
 			createSourceSet = true
-			modId = 'tlr_bosses_test'
+			modId = mod
 			enableGameTests = true
 			enableClientGameTests = false
 			eula = project.providers.gradleProperty('acceptGameTestEula').map { it.toBoolean() }.getOrElse(false)
 		}
 		project.sourceSets.gametest {
-			java.setSrcDirs([new File(tests, 'java')])
+			java.setSrcDirs([new File(tests, 'shared'), new File(tests, 'java')])
 			resources.setSrcDirs([new File(tests, 'resources')])
+			java.destinationDirectory.set(project.layout.buildDirectory.dir("classes/java/bosses/$suite"))
+			output.resourcesDir = project.file("build/resources/bosses/$suite")
 		}
+		project.dependencies.add('gametestRuntimeOnly', project.files(mods))
 		project.tasks.named('processGametestResources') {
+			inputs.property 'bossSuite', suite
 			from(new File(tests, '../../pack/datapacks/sbs-core')) {
 				include 'data/sbs_core/advancement/bosses/**', 'data/sbs_core/function/bosses/**'
 			}
 		}
-		project.tasks.withType(JavaExec).configureEach {
-			if (name == 'runGameTest') {
-				systemProperty 'java.awt.headless', 'true'
-				systemProperty 'fabric-api.gametest.report-file', project.file('build/bosses.xml').absolutePath
-				if (project.hasProperty('bossMods')) {
-					systemProperty 'fabric.addMods', project.property('bossMods')
+		project.loom.runs.named('gameTest') {
+			runDir run
+			vmArg '-Djava.awt.headless=true'
+			vmArg '-Dnitrogen.offline=true'
+		}
+		project.tasks.named('runGameTest') {
+			systemProperty 'fabric-api.gametest.report-file', report.absolutePath
+			doFirst {
+				logger.lifecycle("Стенд побед: $run")
+				if (report.exists() || new File(report.parentFile, 'world').exists()) {
+					throw new GradleException("Повторный каталог стенда. Используйте --no-configuration-cache")
 				}
+			}
+			doLast {
+				// Один minecraft:always_pass тоже даёт код выхода 0.
+				def xml = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(report)
+				def cases = xml.getElementsByTagName('testcase')
+				def count = (0..<cases.length).count { cases.item(it).getAttribute('name').startsWith(mod + ':') }
+				if (count != 6 || ['failure', 'error', 'skipped'].any { xml.getElementsByTagName(it).length }) {
+					throw new GradleException("Проверьте результаты GameTest: $report")
+				}
+				logger.lifecycle("Пройдено тестов $mod — $count")
 			}
 		}
 	}
