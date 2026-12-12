@@ -132,4 +132,6 @@ save(packagePath + 'UpstreamGameTests.java', [
   ...registrations, '    }', '', ...methods, '}', ''
 ].join('\n'));
 writeFileSync('build/generated/upstreamGames/methods.tsv', [...tests].map(([m, c]) => c + '\t' + m).join('\n') + '\n');
+writeFileSync('build/generated/upstreamGames/ids.txt', [...tests.keys()].map(name =>
+  'mekanism_gametest:upstream_game_tests_' + snake(name)).join('\n') + '\n');
 console.log('Mekanism upstream GameTest — ' + tests.size);

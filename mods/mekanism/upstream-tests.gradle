@@ -3,6 +3,17 @@ def exceptions = file('tools/upstream-test-exclusions.tsv').readLines('UTF-8').d
 def prepareUnit = tasks.register('prepareUpstreamTest', Sync) {
     inputs.file('upstream-tests.gradle')
     inputs.file('tools/upstream-test-exclusions.tsv')
+    doFirst {
+        def groups = exceptions.findAll { it[0].startsWith('test/java/') }.groupBy { it[0] }
+        groups.each { path, rows ->
+            def source = file("original/src/${path}").getText('UTF-8')
+            def methods = (source =~ /@Test\s+(?:@DisplayName\([^\n]*\)\s+)?(?:public\s+)?void\s+(\w+)\(/).collect { it[1] }
+            if (rows.any { it.size() != 3 || it[2].isBlank() } ||
+                    methods.sort() != rows.collect { it[1] }.sort() || source.count('@Test') != methods.size()) {
+                throw new GradleException("Уточните исключения по методам для ${path}")
+            }
+        }
+    }
     from('original/src/test/java') {
         exceptions.findAll { it[0].startsWith('test/java/') }.each { row ->
             exclude row[0].substring('test/java/'.length())

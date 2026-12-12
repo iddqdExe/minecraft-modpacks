@@ -265,7 +265,8 @@ tasks.named('runGameTest') {
         def count = (0..<tests.length).count { tests.item(it).getAttribute('name').startsWith('mekanism_gametest:') }
         if (checkUpstream) {
             def names = (0..<tests.length).collect { tests.item(it).getAttribute('name') } as Set
-            if (names.count { it.startsWith('mekanism_gametest:upstream_game_tests_') } != 71 ||
+            def expected = layout.buildDirectory.file('generated/upstreamGames/ids.txt').get().asFile.readLines('UTF-8') as Set
+            if (expected.size() != 71 || !names.containsAll(expected) ||
                     !names.contains('mekanism_gametest:port_regression_tests_template_order_ignores_nbt') ||
                     !names.contains('mekanism_gametest:port_regression_tests_deferred_item_identity')) {
                 throw new GradleException("Не все сценарии авторов и регрессии порта запущены. См. ${xml}")
