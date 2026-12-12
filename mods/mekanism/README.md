@@ -81,9 +81,6 @@
 `EventCoverageTest` сверяет этот список с подписками и публикациями в байткоде ядра и шимов.
 Для каждого события указан путь относительно `mekanism.port`. Обработчики ядра ожидают подключения на шаге 6.
 
-- `neo.event.entity.living.LivingFallEvent` — падение.
-- `neo.event.entity.living.LivingEvent$LivingJumpEvent` — прыжок.
-- `neo.event.entity.player.PlayerEvent$BreakSpeed` — скорость добычи.
 - `neo.event.entity.player.PlayerInteractEvent$RightClickBlock` — взаимодействие с блоком.
 - `core.client.ViewportEvent$ComputeFogColor` — цвет тумана, клиентский обработчик.
 - `core.client.ViewportEvent$RenderFog` — плотность тумана, клиентский обработчик.

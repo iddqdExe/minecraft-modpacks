@@ -62,10 +62,14 @@ public class GameplayTests {
     }
 
     private static ItemStack install(GameTestHelper test, ItemStack stack, ModuleRegistryObject<?> module) {
+        return install(test, stack, module, 1);
+    }
+
+    private static ItemStack install(GameTestHelper test, ItemStack stack, ModuleRegistryObject<?> module, int count) {
         var container = ModuleHelper.get().getModuleContainer(stack);
         try (var tx = Transaction.openRoot()) {
-            int added = container.addModule(test.getLevel().registryAccess(), ItemAccess.forStack(stack), module, 1, tx);
-            test.assertValueEqual(added, 1, "Установка модуля");
+            int added = container.addModule(test.getLevel().registryAccess(), ItemAccess.forStack(stack), module, count, tx);
+            test.assertValueEqual(added, count, "Установка модуля");
             tx.commit();
         }
         return stack;
@@ -189,6 +193,14 @@ public class GameplayTests {
         Mekanism.keyMap.add(player.getUUID(), KeySync.BOOST);
         try {
             player.jumpFromGround();
+            test.assertValueEqual(player.getDeltaMovement().y, vanilla, "400 FE недостаточно для усиления");
+            test.assertValueEqual(energy(player, FEET), before, "Откат частичного списания");
+            var upgraded = install(test, player.getItemBySlot(FEET).copy(), MekanismModules.ENERGY_UNIT, 4);
+            player.setItemSlot(FEET, ContainerType.ENERGY.getFilledVariant(ItemAccess.forStack(upgraded), null));
+            before = energy(player, FEET);
+            test.assertValueEqual(before, 6_400, "Четыре модуля энергии");
+            player.setDeltaMovement(Vec3.ZERO);
+            player.jumpFromGround();
             test.assertValueEqual(player.getDeltaMovement().y, vanilla + 0.5, "Однократное усиление после прыжка");
             test.assertValueEqual(energy(player, FEET), before - 5_000, "Стоимость прыжка");
         } finally {
@@ -211,12 +223,17 @@ public class GameplayTests {
                 MekanismModules.GYROSCOPIC_STABILIZATION_UNIT));
         var positions = new ArrayList<BlockPos>();
         NeoForge.EVENT_BUS.addListener(BreakSpeed.class, event -> {
-            if (event.getEntity() == player) positions.add(event.getPosition().orElseThrow());
+            if (event.getEntity() == player) event.getPosition().ifPresent(positions::add);
         });
         test.assertValueEqual(state.getDestroyProgress(player, level, pos), normal, "Гироскоп устранил штраф");
         player.setOnGround(true);
         test.assertValueEqual(state.getDestroyProgress(player, level, pos), normal, "На земле без бонуса");
         test.assertValueEqual(positions, List.of(pos, pos), "Позиция цели и число публикаций");
+        NeoForge.EVENT_BUS.addListener(BreakSpeed.class, event -> {
+            if (event.getEntity() == player && event.getPosition().isEmpty()) event.setCanceled(true);
+        });
+        test.assertValueEqual(player.getDestroySpeed(state), 0F, "Отмена прямого запроса без позиции");
+        test.assertValueEqual(state.getDestroyProgress(player, level, pos), normal, "Отмена не переходит на следующий запрос");
         test.succeed();
     }
 
