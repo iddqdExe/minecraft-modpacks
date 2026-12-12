@@ -50,6 +50,7 @@ public final class UserData { //TODO VERIFY
          * @param server The {@link MinecraftServer}.
          */
         public static void initializeFromCache(MinecraftServer server) {
+            STORED_USERS.clear();
             STORED_USERS.putAll(getSavedMap(server));
         }
 
@@ -61,6 +62,9 @@ public final class UserData { //TODO VERIFY
          * @param uuid         The {@link UUID} to query with.
          */
         public static void sendUserRequest(MinecraftServer server, ServerPlayer serverPlayer, UUID uuid) {
+            if (Boolean.getBoolean("nitrogen.offline") || net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("aether_ii_gametest")) {
+                return;
+            }
             HttpClient client = HttpClient.newBuilder()
                 .version(HttpClient.Version.HTTP_1_1)
                 .followRedirects(HttpClient.Redirect.NORMAL)
@@ -72,8 +76,20 @@ public final class UserData { //TODO VERIFY
                 .header("Content-Type", "application/json")
                 .build();
             client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
-                .thenApply(HttpResponse::body)
-                .thenAccept(response -> parseUserData(server, serverPlayer, uuid, response));
+                .thenAccept(response -> {
+                    if (response.statusCode() != 200) return;
+                    server.execute(() -> {
+                        if (server.getPlayerList().getPlayer(uuid) != serverPlayer) return;
+                        try {
+                            parseUserData(server, serverPlayer, uuid, response.body());
+                        } catch (RuntimeException error) {
+                            Nitrogen.LOGGER.warn("Invalid supporter data", error);
+                        }
+                    });
+                }).exceptionally(error -> {
+                    Nitrogen.LOGGER.debug("Unable to fetch supporter data", error);
+                    return null;
+                });
         }
 
         /**
@@ -160,7 +176,7 @@ public final class UserData { //TODO VERIFY
 
                     // Create a User for the player, store the data to the server, and send it to the client.
                     if (currentTier != null || highestPastTier != null || highestGroup != null) {
-                        User user = new User(Optional.of(currentTier), Optional.of(highestPastTier), ZonedDateTime.now(ZoneId.of("UTC")).plusDays(1).format(User.DATE_FORMAT), Optional.of(highestGroup));
+                        User user = new User(Optional.ofNullable(highestPastTier), Optional.ofNullable(currentTier), ZonedDateTime.now(ZoneId.of("UTC")).plusDays(1).format(User.DATE_FORMAT), Optional.ofNullable(highestGroup));
                         modifySavedData(server, uuid, user);
                         STORED_USERS.put(uuid, user);
                         if (ServerPlayNetworking.canSend(serverPlayer, UpdateUserInfoPacket.TYPE)) {
