@@ -1,7 +1,6 @@
 package mekanism.generators.client.gui;
 
 import java.util.List;
-import mekanism.api.math.MathUtils;
 import mekanism.client.SpecialColors;
 import mekanism.client.gui.GuiMekanismTile;
 import mekanism.client.gui.element.GuiSideHolder;
@@ -29,8 +28,7 @@ public class GuiGasGenerator extends GuiMekanismTile<TileEntityGasGenerator, Mek
         addRenderableWidget(GuiSideHolder.create(this, -26, 6, 98, true, true, SpecialColors.TAB_ARMOR_SLOTS));
         super.addGuiElements();
         addRenderableWidget(new GuiEnergyTab(this, gui -> {
-            long fuelDensity = tile.getCachedFuel() == null ? 0 : tile.getCachedFuel().energyDensity();
-            long productionAmount = MathUtils.clampToLong(fuelDensity * tile.getUsed());
+            long productionAmount = tile.getGeneratedLastTick();
             return List.of(
                   GeneratorsLang.PRODUCING_AMOUNT.translate(gui.energyDisplayOf(productionAmount))
             );

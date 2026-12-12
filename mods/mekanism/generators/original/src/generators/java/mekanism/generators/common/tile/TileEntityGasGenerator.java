@@ -44,6 +44,7 @@ public class TileEntityGasGenerator extends TileEntityGenerator {
     @Nullable
     private ChemicalFuel cachedFuel = null;
     private int gasUsedLastTick;
+    private int generatedLastTick;
 
     @UnknownNullability//Initialized via getInitialInventory
     @WrappingComputerMethod(wrapper = ComputerIInventorySlotWrapper.class, methodNames = "getFuelItem", docPlaceholder = "fuel item slot")
@@ -79,6 +80,9 @@ public class TileEntityGasGenerator extends TileEntityGenerator {
         energySlot.drainContainerIntoSlot(null);
         fuelSlot.fillTankFromSlot(null);
         gasUsedLastTick = 0;
+        generatedLastTick = 0;
+        // При /reload состав бака может не измениться, а параметры топлива уже другие.
+        cachedFuel = fuelTank.isEmpty() ? null : fuelTank.resource().getFuel(level.registryAccess());
 
         if (!fuelTank.isEmpty() && canFunction() && cachedFuel != null) {
             ChemicalResource fuel = fuelTank.resource();
@@ -100,6 +104,7 @@ public class TileEntityGasGenerator extends TileEntityGenerator {
                             int mbThisTick = Math.ceilDiv(inserted, energyDensity);
                             if (fuelTank.extract(fuel, mbThisTick, transaction, AutomationType.INTERNAL) == mbThisTick) {
                                 gasUsedLastTick = mbThisTick;
+                                generatedLastTick = inserted;
                                 transaction.commit();
                             }
                         }
@@ -135,6 +140,11 @@ public class TileEntityGasGenerator extends TileEntityGenerator {
     public void addContainerTrackers(MekanismContainer container) {
         super.addContainerTrackers(container);
         container.track(SyncableInt.create(this::getUsed, value -> gasUsedLastTick = value));
+        container.track(SyncableInt.create(this::getGeneratedLastTick, value -> generatedLastTick = value));
+    }
+
+    public int getGeneratedLastTick() {
+        return generatedLastTick;
     }
 
     @Nullable
