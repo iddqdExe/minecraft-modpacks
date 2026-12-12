@@ -5,8 +5,11 @@
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"BlockMixin",
+		"BodyChoicesMixin",
 		"FoodDataMixin",
-		"PlayerMixin"
+		"PlayerBodiesMixin",
+		"PlayerMixin",
+		"ServerPlayerMixin"
 	],
 	"client": [
 		"client.HudMixin"
