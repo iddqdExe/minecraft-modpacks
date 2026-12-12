@@ -56,6 +56,8 @@ public class GuidebookEquipmentMenu extends AbstractContainerMenu {
     private final Player owner;
     @Nullable
     private final Moa moa;
+    @Nullable
+    private final SimpleContainer moaInventory;
 
     public GuidebookEquipmentMenu(int containerId, Inventory playerInventory) {
         this(AetherIIMenuTypes.GUIDEBOOK, containerId, playerInventory, -1);
@@ -84,6 +86,7 @@ public class GuidebookEquipmentMenu extends AbstractContainerMenu {
             }
         }
 
+        this.moaInventory = this.moa == null ? null : this.moa.getInventory();
         this.createLeftPage(playerInventory);
         this.createRightPage(playerInventory);
     }
@@ -139,8 +142,6 @@ public class GuidebookEquipmentMenu extends AbstractContainerMenu {
 
             this.addSlot(new CurrencySlot(this.owner, 64, 112));
         } else {
-            SimpleContainer moaInventory = this.moa.getInventory(); //todo improve all these slots
-
             Container saddleContainer = this.moa.createEquipmentSlotContainer(EquipmentSlot.SADDLE);
             this.addSlot(new ArmorSlot(saddleContainer, this.moa, EquipmentSlot.SADDLE, 0, -64, 38, EMPTY_SADDLE_SLOT));
             this.addSlot(new Slot(moaInventory, 1, -64, 56) {
@@ -258,7 +259,12 @@ public class GuidebookEquipmentMenu extends AbstractContainerMenu {
      */
     @Override
     public boolean stillValid(Player player) {
-        return true;
+        if (player != this.owner || !player.isAlive()) return false;
+        if (this.moa == null) return true;
+        var inventory = this.moa.getInventory();
+        return this.moa.isAlive() && this.moa.level() == player.level()
+                && this.moaInventory == inventory && inventory.stillValid(player)
+                && player.isWithinEntityInteractionRange(this.moa, 4.0);
     }
 
     @Override
@@ -371,7 +377,7 @@ public class GuidebookEquipmentMenu extends AbstractContainerMenu {
                 }
 
                 slot.onTake(player, itemstack1);
-                if (index == 0) {
+                if (slot instanceof ResultSlot && !itemstack1.isEmpty()) {
                     player.drop(itemstack1, false, Prediction.PREDICTED);
                 }
             }
@@ -441,7 +447,7 @@ public class GuidebookEquipmentMenu extends AbstractContainerMenu {
                 }
 
                 slot.onTake(player, itemstack1);
-                if (index == 0) {
+                if (slot instanceof ResultSlot && !itemstack1.isEmpty()) {
                     player.drop(itemstack1, false, Prediction.PREDICTED);
                 }
             }

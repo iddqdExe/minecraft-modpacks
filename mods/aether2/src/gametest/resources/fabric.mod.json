@@ -9,6 +9,7 @@
   "entrypoints": {
     "fabric-gametest": [
       "com.aetherteam.aetherii.gametest.ArkeniumForgeGameTests",
+      "com.aetherteam.aetherii.gametest.GuidebookGameTests",
       "com.aetherteam.aetherii.gametest.AetherMechanicsGameTests",
       "com.aetherteam.aetherii.gametest.AetherDataGameTests"
     ],
