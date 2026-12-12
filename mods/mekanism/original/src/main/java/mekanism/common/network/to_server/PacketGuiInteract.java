@@ -138,8 +138,8 @@ public record PacketGuiInteract(GuiInteraction interaction, BlockPos pos, int ex
                 supportsXpContainment.popExperience(serverPlayer);
             }
         }),
-        DUMP_BUTTON((_, tile, _, _) -> {
-            if (tile instanceof IHasDumpButton hasDumpButton) {
+        DUMP_BUTTON((_, tile, player, _) -> {
+            if (tile instanceof IHasDumpButton hasDumpButton && PacketUtils.isMenuTarget(player, tile)) {
                 hasDumpButton.dump();
             }
         }),

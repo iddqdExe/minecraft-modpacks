@@ -669,26 +669,36 @@ public abstract class MekanismContainer extends RecipeBookMenu implements ISecur
     @Override
     public void sendAllDataToRemote() {
         super.sendAllDataToRemote();
-        sendInitialDataToRemote(trackedData, ShortUnaryOperator.identity());
+        if (inv.player instanceof ServerPlayer player) {
+            sendInitialPacket(player, initialSyncPacket());
+        }
+    }
+
+    public PacketUpdateContainer initialSyncPacket() {
+        return initialSyncPacket(trackedData, ShortUnaryOperator.identity(), inv.player.registryAccess());
     }
 
     private void sendInitialDataToRemote(List<ISyncableData> syncableData, ShortUnaryOperator propertyIndex) {
         if (inv.player instanceof ServerPlayer player) {
-            //Send all contents to the listener when it first gets added
-            List<PropertyData> dirtyData = new ArrayList<>();
-            RegistryAccess registryAccess = player.registryAccess();
-            for (short i = 0; i < syncableData.size(); i++) {
-                ISyncableData data = syncableData.get(i);
-                //Query if the data is dirty or not so that we update our last known value to the initial values
-                data.isDirty();
-                //And then add the property data as if it was dirty regardless of if it was in case the value is the same as the default
-                // as the client may not actually know about it
-                dirtyData.add(data.getPropertyData(registryAccess, propertyIndex.apply(i), DirtyType.DIRTY));
-            }
-            if (!dirtyData.isEmpty()) {
-                PacketDistributor.sendToPlayer(player, new PacketUpdateContainer((short) containerId, dirtyData));
-            }
+            sendInitialPacket(player, initialSyncPacket(syncableData, propertyIndex, player.registryAccess()));
         }
+    }
+
+    private static void sendInitialPacket(ServerPlayer player, PacketUpdateContainer packet) {
+        if (!packet.data().isEmpty()) {
+            PacketDistributor.sendToPlayer(player, packet);
+        }
+    }
+
+    private PacketUpdateContainer initialSyncPacket(List<ISyncableData> syncableData, ShortUnaryOperator propertyIndex, RegistryAccess registryAccess) {
+        List<PropertyData> dirtyData = new ArrayList<>(syncableData.size());
+        for (short i = 0; i < syncableData.size(); i++) {
+            ISyncableData data = syncableData.get(i);
+            // Обновляем последнее известное состояние и передаём весь набор, включая значения по умолчанию.
+            data.isDirty();
+            dirtyData.add(data.getPropertyData(registryAccess, propertyIndex.apply(i), DirtyType.DIRTY));
+        }
+        return new PacketUpdateContainer((short) containerId, dirtyData);
     }
     //End container sync management
 

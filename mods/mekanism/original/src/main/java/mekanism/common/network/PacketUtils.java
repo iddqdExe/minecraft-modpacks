@@ -11,6 +11,7 @@ import mekanism.api.security.IBlockSecurityUtils;
 import mekanism.common.Mekanism;
 import mekanism.common.config.MekanismConfig;
 import mekanism.common.content.filter.FilterManager;
+import mekanism.common.inventory.container.tile.MekanismTileContainer;
 import mekanism.common.lib.math.Range3D;
 import mekanism.common.lib.transmitter.DynamicBufferedNetwork;
 import mekanism.common.tile.component.TileComponentConfig;
@@ -32,6 +33,7 @@ import net.minecraft.network.protocol.game.ClientboundBundlePacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.PlayerList;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -93,10 +95,16 @@ public class PacketUtils {
 
     @Nullable
     public static TileComponentConfig config(IPayloadContext context, BlockPos pos) {
-        if (blockEntity(context, pos) instanceof ISideConfiguration sideConfig) {
+        BlockEntity tile = blockEntity(context, pos);
+        if (tile instanceof ISideConfiguration sideConfig && isMenuTarget(context.player(), tile)) {
             return sideConfig.getConfig();
         }
         return null;
+    }
+
+    public static boolean isMenuTarget(Player player, BlockEntity tile) {
+        return player.containerMenu instanceof MekanismTileContainer<?> menu && menu.getTileEntity() == tile
+              && tile.getLevel() == player.level() && menu.stillValid(player) && Container.stillValidBlockEntity(tile, player);
     }
 
     @Nullable
