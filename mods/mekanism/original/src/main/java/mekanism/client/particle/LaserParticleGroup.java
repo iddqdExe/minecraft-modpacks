@@ -14,7 +14,7 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.state.level.ParticleGroupRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
-import mekanism.port.neo.client.submit.RenderPhaseKeys;
+import net.fabricmc.fabric.api.client.rendering.v1.SubmitRenderPhases;
 
 public class LaserParticleGroup extends ParticleGroup<LaserParticle> {
 
@@ -33,7 +33,7 @@ public class LaserParticleGroup extends ParticleGroup<LaserParticle> {
               .filter(particle -> frustum.isVisible(particle.getBoundingBox()))
               .<LaserFeatureRenderer.Submit>mapMulti((particle, consumer) -> {
                   PoseStack poseStack = new PoseStack();
-                  Vec3 shift = particle.getPos().subtract(camera.position());
+                  Vec3 shift = particle.getBoundingBox().getCenter().subtract(camera.position());
                   poseStack.translate(shift.x, shift.y, shift.z);
                   poseStack.rotate(particle.direction().getRotation());
 
@@ -54,7 +54,7 @@ public class LaserParticleGroup extends ParticleGroup<LaserParticle> {
             for (LaserFeatureRenderer.Submit state : this.states) {
                 //Translucent particles happen during after terrain, but we use translucent custom geometry instead so that it can render when underwater
                 // as it is not that noticeable that it makes water disappear behind the beam
-                submitNodeCollector.submitSpecial(RenderPhaseKeys.TRANSLUCENT_CUSTOM_GEOMETRY, state);
+                submitNodeCollector.submitCustom(SubmitRenderPhases.TRANSLUCENT_CUSTOM_GEOMETRY, state);
             }
         }
     }

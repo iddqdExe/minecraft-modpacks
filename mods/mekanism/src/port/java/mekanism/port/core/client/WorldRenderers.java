@@ -20,6 +20,7 @@ public final class WorldRenderers {
 
     static void register() {
         CustomUnbakedBlockStateModel.register(TransmitterBlockStateModel.Unbaked.ID, TransmitterBlockStateModel.Unbaked.MAP_CODEC);
+        WorldEffects.register();
         TransmitterGeometry.register();
         TransmitterContentsManager.register();
         BlockEntityRendererRegistry.register(MekanismTileEntityTypes.BASIC_UNIVERSAL_CABLE.get(), _ -> new RenderUniversalCable());
