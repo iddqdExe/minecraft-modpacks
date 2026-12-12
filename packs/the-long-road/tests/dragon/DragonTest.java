@@ -180,12 +180,24 @@ public final class DragonTest implements DedicatedServerModInitializer {
             check(has("stellarity:dragons_den/sacrificial_ritual") == restart, "Ритуал");
             if (restart) check(has("minecraft:end/respawn_dragon"), "Возрождение");
             usePortal(exit.getFirst());
-        } else {
-            // До повторного боя убрать первые награды, как при подборе.
-            for (var entity : end.getAllEntities()) {
-                if (entity instanceof ExperienceOrb || entity instanceof ItemEntity) entity.discard();
-            }
-            placeCrystals(exit.getFirst().getY());
+        } else portalY = exit.getFirst().getY();
+    }
+
+    private int portalY;
+
+    private void collectRewards() {
+        // Сфера опыта на краю фонтана мешает установке кристалла. Имитируем подбор
+        // игроком, в том числе для объединённых сфер. Берём снимок до изменения списка.
+        var area = new AABB(-15, 50, -15, 15, 100, 15);
+        for (var orb : end.getEntitiesOfClass(ExperienceOrb.class, area)) {
+            player.takeXpDelay = 0;
+            orb.playerTouch(player);
+        }
+        for (var item : end.getEntitiesOfClass(ItemEntity.class, area)) item.playerTouch(player);
+        if (tick == 380) {
+            int remaining = end.getEntitiesOfClass(ExperienceOrb.class, area).size();
+            System.out.println("TLR collected xpLevel=" + player.experienceLevel + " remaining=" + remaining);
+            check(remaining == 0 && player.getInventory().countItem(Items.PHANTOM_MEMBRANE) > 0, "Подбор наград");
         }
     }
 
@@ -278,6 +290,8 @@ public final class DragonTest implements DedicatedServerModInitializer {
             }
         }
         if (restart && tick == 280) inspectIsland();
+        if (restart && tick > 280 && tick <= 380) collectRewards();
+        if (restart && tick == 381) placeCrystals(portalY);
         if (score("respawn_ender_dragon", "trueEnding_storage") > 30) respawning = true;
         if (dragon != null) {
             if (spawned == 0) {
