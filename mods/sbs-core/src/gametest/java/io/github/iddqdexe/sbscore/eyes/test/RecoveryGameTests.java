@@ -9,6 +9,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.AABB;
 
 import static io.github.iddqdexe.sbscore.eyes.test.EyesGameTests.*;
+import static net.minecraft.world.InteractionHand.MAIN_HAND;
 
 public class RecoveryGameTests {
 	private static String installed(Ring ring, int slot) {
@@ -23,7 +24,11 @@ public class RecoveryGameTests {
 		ring.click(user, slot, price);
 		ring.h.assertTrue(!ring.filled(slot) && price.getCount() == before, "Подсказка потратила око");
 		ring.h.assertTrue(user.overlay != null && user.overlay.getContents() instanceof TranslatableContents hint
-				&& hint.getKey().startsWith("hint.sbs_core.confirm") && hint.getArgs().length == 1, "Нет подтверждения с названием");
+				&& hint.getKey().startsWith("hint.sbs_core.confirm") && hint.getArgs().length == 1,
+				"Нет подтверждения с названием, сообщение " + user.overlay);
+		var preview = user.overlay;
+		user.gameMode.useItem(user, ring.level, price, MAIN_HAND);
+		ring.h.assertTrue(preview == user.overlay && price.getCount() == before, "Пакет броска затёр подсказку");
 	}
 
 	@GameTest

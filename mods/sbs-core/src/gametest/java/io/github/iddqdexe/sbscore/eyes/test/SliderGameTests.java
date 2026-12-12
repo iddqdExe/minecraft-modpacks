@@ -22,6 +22,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.EndPortalBlock;
 import net.minecraft.world.level.block.EndPortalFrameBlock;
@@ -253,6 +254,8 @@ public class SliderGameTests {
 			h.assertTrue(ring.filled(11) && price.getCount() == 1, "Не восстановлено потерянное око Slider");
 			ring.assertPortal(true);
 			h.assertValueEqual(partner.getInventory().countItem(eye(REQUIRED).getItem()), 0, "Бесплатная копия");
+			partner.stepInto(ring.center);
+			h.assertTrue(partner.level().dimension() == Level.END, "Игрок не перешёл в Энд");
 		}
 		h.succeed();
 	}

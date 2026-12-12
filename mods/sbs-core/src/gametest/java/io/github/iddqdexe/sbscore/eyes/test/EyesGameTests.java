@@ -22,6 +22,7 @@ import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.server.players.NameAndId;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -101,6 +102,12 @@ public class EyesGameTests {
 		public void sendOverlayMessage(Component message) {
 			overlay = message;
 			super.sendOverlayMessage(message);
+		}
+
+		void stepInto(BlockPos pos) {
+			setPos(pos.getX() + 0.5, pos.getY() + 0.125, pos.getZ() + 0.5);
+			level().getBlockState(pos).entityInside(level(), pos, this, InsideBlockEffectApplier.NOOP, true);
+			handlePortal();
 		}
 	}
 
@@ -386,6 +393,8 @@ public class EyesGameTests {
 			h.assertTrue(destination != null && destination.newLevel().dimension() == Level.END, "Вход без интеграции");
 			team.set("enabled", 1);
 			h.assertTrue(portal.getPortalDestination(ring.level, user, ring.center) == null, "Вход через старый портал без Slider");
+			user.stepInto(ring.center);
+			h.assertTrue(user.level() == ring.level, "Переход через старый портал");
 			var end = ring.level.getServer().getLevel(Level.END);
 			h.assertTrue(portal.getPortalDestination(end, user, ring.center) != null, "Заблокирован выход из Энда");
 		}
