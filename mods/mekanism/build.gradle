@@ -269,8 +269,8 @@ if (checkEvents) {
 def storageSuite = providers.gradleProperty('storageGameTest').orNull
 if (storageSuite != null) {
     if (!(storageSuite in ['', 'save', 'resume']) || checkDeep || checkEvents || checkScreens || checkLine ||
-            checkData || checkUpstream ||
-            checkWorldgen || checkpoint != null || generatorsSuite != null || providers.gradleProperty('generatorsClientTest').isPresent()) {
+            checkData || checkUpstream || checkWorldgen || checkpoint != null || generatorsSuite != null ||
+            providers.gradleProperty('generatorsClientTest').isPresent()) {
         throw new GradleException('Отдельно -PstorageGameTest без значения или с save/resume')
     }
     sourceSets.gametest.java.setSrcDirs(['src/storageGameTest/java'])
@@ -332,6 +332,8 @@ if (storageSuite != null) {
         checkpoint = storageSuite
     }
 }
+// У стенда с JEI свой мир и XML. Для save/resume сохраняем проверяемый суффикс build/gametest/<набор>.
+if (providers.gradleProperty('jeiGameTest').isPresent()) testRoot = "jei/build/${testRoot}"
 def report = "reports/${checkpoint ?: 'results'}.xml"
 loom.runs.named('gameTest') {
     runDir "build/${testRoot}"
