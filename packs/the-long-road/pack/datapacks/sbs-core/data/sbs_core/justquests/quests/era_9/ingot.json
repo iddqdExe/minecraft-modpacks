@@ -1,0 +1,40 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "mekanism",
+        "aether_ii",
+        "endrem",
+        "mr_true_ending",
+        "sbs_core",
+        "justquests",
+        "smithing_progression",
+        "stellarity",
+        "enderitemod"
+      ]
+    }
+  ],
+  "title": "Эндеритовый слиток",
+  "description": "Конец долгого пути\nСложите на верстаке 4 куска эндеритового лома и 4 алмаза в любом порядке. Заберите эндеритовый слиток. Одного хватит на двоих для зачёта.\nВы начинали с кремня, а теперь принесли домой металл с дальних островов Края. Заберите награду за последний этап. Если оставили разведку на потом, к ней можно вернуться вдвоём.",
+  "icon": "enderitemod:enderite_ingot",
+  "sort": 50,
+  "category": "team",
+  "team": true,
+  "requires": [
+    "sbs_core:era_9/scrap"
+  ],
+  "objectives": [
+    {
+      "type": "justquests:gain_advancement",
+      "advancement": "enderitemod:obtain_enderite_ingot",
+      "label": "Получить эндеритовый слиток"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "justquests:xp",
+      "amount": 80
+    }
+  ]
+}
