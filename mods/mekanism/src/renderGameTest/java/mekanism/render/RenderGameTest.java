@@ -4,26 +4,28 @@ import java.util.ArrayList;
 import java.util.List;
 import mekanism.api.chemical.ChemicalIds;
 import mekanism.api.chemical.ChemicalResource;
+import mekanism.api.text.EnumColor;
+import mekanism.client.render.transmitter.TransmitterRenderState.TransporterRenderState;
 import mekanism.common.component.containers.type.ContainerType;
 import mekanism.common.content.gear.ModuleHelper;
 import mekanism.common.entity.EntityRobit;
-import mekanism.common.registries.MekanismItems;
-import mekanism.common.registries.MekanismModules;
-import mekanism.port.neo.transfer.access.ItemAccess;
-import mekanism.port.neo.transfer.transaction.Transaction;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.EquipmentSlot;
+import mekanism.common.lib.transmitter.ConnectionType;
 import mekanism.common.particle.LaserParticleData;
 import mekanism.common.registries.MekanismBlocks;
 import mekanism.common.registries.MekanismEntityTypes;
+import mekanism.common.registries.MekanismItems;
+import mekanism.common.registries.MekanismModules;
 import mekanism.common.registries.MekanismParticleTypes;
 import mekanism.common.registries.MekanismRobitSkins;
 import mekanism.common.tile.multiblock.TileEntityDynamicTank;
+import mekanism.common.tile.transmitter.TileEntityLogisticalTransporter;
 import mekanism.common.tile.transmitter.TileEntityMechanicalPipe;
 import mekanism.common.tile.transmitter.TileEntityPressurizedTube;
 import mekanism.common.tile.transmitter.TileEntityUniversalCable;
 import mekanism.port.neo.client.model.DynamicBlockStateModel;
+import mekanism.port.neo.transfer.access.ItemAccess;
 import mekanism.port.neo.transfer.fluid.FluidResource;
+import mekanism.port.neo.transfer.transaction.Transaction;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.minecraft.client.Minecraft;
@@ -31,13 +33,17 @@ import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
-import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.phys.AABB;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.AABB;
 
 @SuppressWarnings("UnstableApiUsage")
 public final class RenderGameTest implements FabricClientGameTest {
@@ -63,6 +69,15 @@ public final class RenderGameTest implements FabricClientGameTest {
             server.runOnServer(s -> fill(s.overworld(), center));
             context.waitTicks(45);
             context.takeScreenshot("full");
+            context.runOnClient(client -> {
+                for (int x = -3; x <= 3; x++) {
+                    var transporter = client.level.getBlockEntity(center.above(2).east(x));
+                    var state = client.getBlockEntityRenderDispatcher().tryExtractRenderState(transporter, 0, null, false);
+                    if (state instanceof TransporterRenderState items && items.stacks.stream().anyMatch(stack ->
+                          stack.color() == EnumColor.RED && !stack.item().isEmpty())) return;
+                }
+                throw new AssertionError("Нет предмета с цветом маршрута в рендере транспортёра");
+            });
             context.runOnClient(client -> checkContents(client.level, center));
             server.runOnServer(s -> s.overworld().removeBlock(center, false));
             context.waitTicks(15);
@@ -205,12 +220,23 @@ public final class RenderGameTest implements FabricClientGameTest {
             player.getInventory().setItem(i + 1, new ItemStack(block));
             for (int x = -3; x <= 3; x++) level.setBlockAndUpdate(center.offset(x, i - 1, 0), block.defaultBlockState());
         }
+        var row = center.above(2);
+        level.setBlockAndUpdate(row.east(4), Blocks.BARREL.defaultBlockState());
+        level.setBlockAndUpdate(row.west(4), Blocks.BARREL.defaultBlockState());
+        var first = (TileEntityLogisticalTransporter) level.getBlockEntity(row.west(3));
+        first.getTransmitter().setConnectionTypeRaw(Direction.WEST, ConnectionType.PULL);
+        first.getTransmitter().setColor(EnumColor.RED);
+        first.sendUpdatePacket();
+        level.setBlockAndUpdate(center.east(3).north().above(), MekanismBlocks.BASIC_MECHANICAL_PIPE.defaultState());
+        level.setBlockAndUpdate(center.east(3).north().above(2), MekanismBlocks.BASIC_MECHANICAL_PIPE.defaultState());
         level.setBlockAndUpdate(center.east(3).north(), MekanismBlocks.BASIC_MECHANICAL_PIPE.defaultState());
         level.setBlockAndUpdate(center.west(2).north(), MekanismBlocks.BASIC_MECHANICAL_PIPE.defaultState());
         return center;
     }
 
     private static void fill(Level level, BlockPos center) {
+        var barrel = (BarrelBlockEntity) level.getBlockEntity(center.above(2).west(4));
+        barrel.setItem(0, new ItemStack(Blocks.DIAMOND_BLOCK, 64));
         var energy = ((TileEntityUniversalCable) level.getBlockEntity(center.below())).getTransmitter().getTransmitterNetworkNN();
         var water = ((TileEntityMechanicalPipe) level.getBlockEntity(center)).getTransmitter().getTransmitterNetworkNN();
         var gas = ((TileEntityPressurizedTube) level.getBlockEntity(center.above())).getTransmitter().getTransmitterNetworkNN();
@@ -247,6 +273,12 @@ public final class RenderGameTest implements FabricClientGameTest {
     }
 
     private static void checkModels(Minecraft client, BlockPos center) {
+        var elbow = center.east(3).north();
+        checkReach(client, elbow, Direction.UP, true);
+        checkReach(client, elbow.above(), Direction.DOWN, true);
+        checkReach(client, elbow.above(), Direction.UP, true);
+        checkReach(client, elbow.above(2), Direction.UP, false);
+        checkReach(client, center.west(2), Direction.NORTH, true);
         for (int y = -1; y <= 2; y++) {
             var pos = center.above(y);
             var state = client.level.getBlockState(pos);
@@ -260,7 +292,6 @@ public final class RenderGameTest implements FabricClientGameTest {
             checkReach(client, pos, Direction.WEST, true);
             checkReach(client, pos, Direction.EAST, true);
             checkReach(client, pos, Direction.NORTH, false);
-            checkReach(client, center.west(2), Direction.NORTH, true);
             var parts = new ArrayList<BlockStateModelPart>();
             dynamic.collectParts(client.level, pos, state, RandomSource.create(1), parts);
             if (parts.size() != 6 || parts.stream().anyMatch(part -> part.getQuads(null).isEmpty())) {
