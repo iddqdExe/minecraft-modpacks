@@ -1,6 +1,12 @@
 package mekanism.port.tests;
 
+import com.mojang.authlib.GameProfile;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
 import mekanism.api.RelativeSide;
+import mekanism.common.block.BlockMekanism;
+import mekanism.common.block.states.IStateFluidLoggable;
 import mekanism.common.capabilities.Capabilities;
 import mekanism.common.content.transporter.SorterItemStackFilter;
 import mekanism.common.lib.transmitter.ConnectionType;
@@ -31,13 +37,21 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ExplosionDamageCalculator;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.Vec3;
 
 import static mekanism.common.lib.transmitter.TransmissionType.CHEMICAL;
@@ -199,6 +213,9 @@ public class NetworkTests {
         block.setPlacedBy(world, pos, tile.getBlockState(), null, new ItemStack(block));
         var top = test.getBlockEntity(A.above(), TileEntityBoundingBlock.class);
         test.assertTrue(top.getMainTile() == tile && pos.equals(top.getMainPos()), "Связь верхнего блока");
+        var state = top.getBlockState();
+        var resistance = new ExplosionDamageCalculator().getBlockExplosionResistance(null, world, pos.above(), state, state.getFluidState());
+        test.assertValueEqual(block.getExplosionResistance(), resistance.orElseThrow(), "Сопротивление верхнего блока");
         side(tile, CHEMICAL, WEST, INPUT);
         var cache = BlockCapabilityCache.create(Capabilities.CHEMICAL.block(), world, pos.above(), WEST);
         // IBoundingBlock у активатора запрещает передачу газа через верх, но проксирует карту настройки.
@@ -269,5 +286,41 @@ public class NetworkTests {
             test.assertValueEqual(1, stopWatching(test), "Обновление кабеля при отключении");
             test.assertValueEqual(NONE, tile.getConfig().getConfig(ENERGY).getDataType(east), "Отключение входа");
         }).thenSucceed();
+    }
+
+    @GameTest(structure = ROOM)
+    public void machineRotationAndMovement(GameTestHelper test) {
+        for (var block : BuiltInRegistries.BLOCK) {
+            var state = block.defaultBlockState();
+            if (block instanceof BlockMekanism && state.hasBlockEntity()) {
+                test.assertValueEqual(PushReaction.IMMOVEABLE, state.getPistonPushReaction(), "Сдвиг " + block);
+            }
+        }
+        for (var block : List.of(CRUSHER.value(), ENRICHMENT_CHAMBER.value(), ENERGIZED_SMELTER.value(), PURIFICATION_CHAMBER.value())) {
+            var state = block.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, NORTH);
+            var rotated = state.rotate(Rotation.CLOCKWISE_90);
+            test.assertValueEqual(EAST, rotated.getValue(BlockStateProperties.HORIZONTAL_FACING), "Поворот " + block);
+            test.assertValueEqual(block.rotate(state, test.getLevel(), test.absolutePos(A), Rotation.CLOCKWISE_90), rotated, "Поворот с контекстом");
+        }
+        test.succeed();
+    }
+
+    @GameTest(structure = ROOM)
+    public void bucketSoundUsesOriginalFluid(GameTestHelper test) {
+        var world = test.getLevel();
+        var cable = BASIC_MECHANICAL_PIPE.value();
+        var wet = ((IStateFluidLoggable) cable).setState(cable.defaultBlockState(), Fluids.WATER);
+        test.setBlock(A, wet);
+        var sounds = new ArrayList<SoundEvent>();
+        var player = new ServerPlayer(world.getServer(), world, new GameProfile(UUID.randomUUID(), "bucket-test"), ClientInformation.createDefault()) {
+            @Override public void playSound(SoundEvent sound, float volume, float pitch) { sounds.add(sound); }
+        };
+        player.setPos(Vec3.atCenterOf(test.absolutePos(A.above())));
+        player.setXRot(90);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
+        Items.BUCKET.use(world, player, InteractionHand.MAIN_HAND);
+        test.assertTrue(world.getFluidState(test.absolutePos(A)).isEmpty(), "Вода осталась в трубе");
+        test.assertValueEqual(List.of(SoundEvents.BUCKET_FILL), sounds, "Звук воды при заборе ведром");
+        test.succeed();
     }
 }

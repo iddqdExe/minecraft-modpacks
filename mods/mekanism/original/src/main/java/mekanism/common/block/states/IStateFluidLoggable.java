@@ -12,7 +12,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.BucketPickup;
+import mekanism.port.neo.fluids.StatefulBucketPickup;
 import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
@@ -24,7 +24,7 @@ import mekanism.port.neo.fluids.FluidStack;
 import mekanism.port.neo.fluids.FluidType;
 import org.jspecify.annotations.Nullable;
 
-public interface IStateFluidLoggable extends BucketPickup, LiquidBlockContainer {
+public interface IStateFluidLoggable extends StatefulBucketPickup, LiquidBlockContainer {
 
     default boolean isValidFluid(Fluid fluid) {
         for (IFluidLogType possibleValue : getFluidLoggedProperty().getPossibleValues()) {
@@ -124,6 +124,7 @@ public interface IStateFluidLoggable extends BucketPickup, LiquidBlockContainer 
         return Optional.empty();
     }
 
+    @Override
     default Optional<SoundEvent> getPickupSound(BlockState state) {
         return getFluid(state).getType().getPickupSound();
     }
