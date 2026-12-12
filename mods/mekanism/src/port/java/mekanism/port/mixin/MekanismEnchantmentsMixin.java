@@ -23,13 +23,13 @@ abstract class MekanismEnchantmentsMixin {
         }
     }
 
-    @ModifyExpressionValue(method = "runIterationOnItem", at = @At(value = "INVOKE",
+    @ModifyExpressionValue(method = "runIterationOnItem(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/enchantment/EnchantmentHelper$EnchantmentVisitor;)V", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/item/ItemStack;getOrDefault(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;"))
     private static Object mekanism$itemEnchantments(Object original, @Local(argsOnly = true) ItemStack stack) {
         return ItemHooks.enchantments(stack, original, null);
     }
 
-    @ModifyExpressionValue(method = "runIterationOnItem", at = @At(value = "INVOKE",
+    @ModifyExpressionValue(method = "runIterationOnItem(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/enchantment/EnchantmentHelper$EnchantmentInSlotVisitor;)V", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/item/ItemStack;get(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;"))
     private static Object mekanism$equipmentEnchantments(Object original, @Local(argsOnly = true) ItemStack stack,
             @Local(argsOnly = true) LivingEntity wearer) {
