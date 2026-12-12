@@ -2,7 +2,6 @@ package io.github.iddqdexe.sbscore.portal;
 
 import io.github.iddqdexe.sbscore.portal.mixin.PortalShapeAccess;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -19,8 +18,6 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.BlockHitResult;
 
 public final class AetherGate {
-	private static final boolean ENABLED = FabricLoader.getInstance().isModLoaded("aether_ii")
-			&& FabricLoader.getInstance().isModLoaded("mekanism");
 	private static final Identifier ISLES = Identifier.parse("aether_ii:aether_holy_isles");
 	private static final Identifier PORTAL = Identifier.parse("aether_ii:aether_portal");
 	private static final Identifier CORE = Identifier.parse("mekanism:teleportation_core");
@@ -29,12 +26,12 @@ public final class AetherGate {
 	private AetherGate() {}
 
 	public static void register() {
-		if (ENABLED) UseBlockCallback.EVENT.register(AetherGate::use);
+		if (PortalMixinPlugin.enabled()) UseBlockCallback.EVENT.register(AetherGate::use);
 	}
 
 	// Встречный портал создаёт AetherPortalForcer. Его и все способы возвращения с островов оставляем штатными.
 	public static boolean restricts(Level level) {
-		return ENABLED && !level.dimension().identifier().equals(ISLES);
+		return !level.dimension().identifier().equals(ISLES);
 	}
 
 	private static InteractionResult use(Player player, Level level, InteractionHand hand, BlockHitResult hit) {
