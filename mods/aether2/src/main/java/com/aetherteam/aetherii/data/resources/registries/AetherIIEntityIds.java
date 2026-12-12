@@ -73,7 +73,7 @@ public class AetherIIEntityIds {
     public static final ResourceKey<EntityType<?>> ZEPHYR_WEBBING_BALL = createKey("zephyr_webbing_ball");
     public static final ResourceKey<EntityType<?>> SKEPHID_WEBBING_BALL = createKey("skephid_webbing_ball");
 
-    public static final ResourceKey<EntityType<?>> TEMPEST_THUNDERBALL = createKey("skephid_thunderball");
+    public static final ResourceKey<EntityType<?>> TEMPEST_THUNDERBALL = createKey("tempest_thunderball");
 
     public static final ResourceKey<EntityType<?>> GRAVITITE_DEBRIS_SHOT = createKey("gravitite_debris_shot");
 

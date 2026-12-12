@@ -18,7 +18,7 @@ public class AetherIIEntitySubPredicates {
     public static final Codec<EffectBuildupPredicate> EFFECT_BUILDUP = register("effect_buildup", EffectBuildupPredicate.CODEC);
     public static final Codec<KirridPredicate> KIRRID = register("kirrid", KirridPredicate.CODEC);
     public static final Codec<SheepuffPredicate> SHEEPUFF = register("sheepuff", SheepuffPredicate.CODEC);
+    public static final Codec<AndPredicate> AND = register("and", AndPredicate.CODEC);
 
     public static void init() {}
 }
-
