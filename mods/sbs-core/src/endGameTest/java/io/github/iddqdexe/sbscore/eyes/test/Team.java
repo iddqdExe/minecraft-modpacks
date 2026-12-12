@@ -11,7 +11,7 @@ import java.util.List;
 /** Изолированный контракт tlr-trials. Каждый сценарий выполняется синхронно за один тик. */
 final class Team implements AutoCloseable {
 	private final Scoreboard board;
-	private final Objective objective;
+	private Objective objective;
 	private final List<PlayerScoreEntry> initial;
 
 	Team(GameTestHelper h) {
@@ -27,6 +27,21 @@ final class Team implements AutoCloseable {
 		for (var entry : List.copyOf(board.listPlayerScores(objective))) {
 			if (!entry.owner().equals("#enabled")) {
 				board.resetSinglePlayerScore(ScoreHolder.forNameOnly(entry.owner()), objective);
+			}
+		}
+	}
+
+	// Старый мир до первой загрузки функций SBS Core, затем режим с выключенными правилами.
+	void beforeLoad(Runnable scenario) {
+		board.removeObjective(objective);
+		try {
+			scenario.run();
+		} finally {
+			if (board.getObjective(objective.getName()) == null) {
+				objective = board.addObjective(objective.getName(), objective.getCriteria(), objective.getDisplayName(),
+						objective.getRenderType(), objective.displayAutoUpdate(), objective.numberFormat());
+			} else {
+				objective = board.getObjective(objective.getName());
 			}
 		}
 	}

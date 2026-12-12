@@ -369,9 +369,12 @@ public class EyesGameTests {
 		if (ENDREM) {
 			var ring = new Ring(h);
 			var a = player(h);
-			ring.insert(a, 0, eye(OTHERS.getFirst()));
-			h.assertTrue(ring.level.getServer().getScoreboard().getObjective("tlr_eyes") == null, "Создан чужой objective");
 			try (var team = new Team(h)) {
+				team.beforeLoad(() -> {
+					ring.insert(a, 0, eye(OTHERS.getFirst()));
+					h.assertTrue(ring.level.getServer().getScoreboard().getObjective("tlr_eyes") == null,
+							"Создан чужой objective");
+				});
 				team.set("enabled", 0);
 				for (int i = 1; i < 12; i++) ring.insert(a, i, eye(OTHERS.get(i)));
 				ring.assertPortal(true);
