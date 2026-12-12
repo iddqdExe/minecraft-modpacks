@@ -69,7 +69,7 @@ public class PartyTests {
 		var server = h.getLevel().getServer();
 		var first = connect(server, "Builder");
 		var second = connect(server, "Scout");
-		// Вдали от добычи. Случайные глаза с мобов не должны попасть в подсчёт выдачи.
+		// Стоим вдали от добычи, чтобы проверять землю и инвентари раздельно.
 		var camp = Vec3.atCenterOf(h.absolutePos(POS.offset(8, 1, 0)));
 		first.snapTo(camp);
 		second.snapTo(camp.add(1, 0, 0));
@@ -87,6 +87,15 @@ public class PartyTests {
 
 		private void resources() {
 			score("enabled", 1);
+			// Отсутствие случайной награды за один бой не доказывает, что её отключили.
+			for (var mob : List.of("wither", "elder_guardian", "evoker")) {
+				var path = Identifier.parse("endrem:loot_table/minecraft/entities/" + mob + ".json");
+				var resources = server.getResourceManager();
+				h.assertTrue(resources.getResourceStack(path).stream().anyMatch(r -> r.sourcePackId().equals("endrem")),
+						"Нет исходного ресурса End Remastered " + path);
+				var winner = resources.getResource(path).orElseThrow();
+				h.assertValueEqual(winner.sourcePackId(), "file/sbs-core", "Источник таблицы " + path);
+			}
 			for (var mod : List.of("sbs_core", "aether_ii", "mekanism", "endrem", "mr_true_ending")) {
 				var metadata = FabricLoader.getInstance().getModContainer(mod).orElseThrow().getMetadata();
 				h.assertValueEqual(metadata.getId(), mod, "ID мода");
@@ -134,6 +143,7 @@ public class PartyTests {
 					var item = eye(id);
 					int total = first.getInventory().countItem(item) + second.getInventory().countItem(item);
 					h.assertValueEqual(total, count, "У команды endrem:" + id);
+					if (BOSSES.contains(id)) h.assertValueEqual(dropped(item), 0, "Лишний дроп " + id);
 				}
 			}
 			score("exotic_eye", 0);

@@ -51,6 +51,14 @@ beforeProject { project ->
 				if (report.exists() || new File(report.parentFile, 'world').exists()) {
 					throw new GradleException("Повторный каталог стенда. Используйте --no-configuration-cache")
 				}
+				if (party) {
+					// Проверяем выбор условного слоя самим Fabric при чтении датапака мира.
+					project.copy {
+						from new File(tests, '../../pack/datapacks/sbs-core')
+						include 'pack.mcmeta', 'era8_bosses/**'
+						into new File(report.parentFile, 'world/datapacks/sbs-core')
+					}
+				}
 			}
 			doLast {
 				// Один minecraft:always_pass тоже даёт код выхода 0.
