@@ -1,0 +1,12 @@
+{
+  "type": "oritech:fragment_forge",
+  "itemInputs": [
+    "#c:ores/nickel"
+  ],
+  "itemResults": [
+    {
+      "id": "oritech:nickel_clump"
+    }
+  ],
+  "time": 30
+}

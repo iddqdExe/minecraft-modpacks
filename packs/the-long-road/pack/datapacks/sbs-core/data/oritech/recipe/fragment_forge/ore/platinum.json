@@ -1,0 +1,12 @@
+{
+  "type": "oritech:fragment_forge",
+  "itemInputs": [
+    "#c:ores/platinum"
+  ],
+  "itemResults": [
+    {
+      "id": "oritech:platinum_clump"
+    }
+  ],
+  "time": 45
+}

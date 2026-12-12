@@ -1,0 +1,12 @@
+{
+  "type": "oritech:fragment_forge",
+  "itemInputs": [
+    "#minecraft:copper_ores"
+  ],
+  "itemResults": [
+    {
+      "id": "oritech:copper_clump"
+    }
+  ],
+  "time": 30
+}

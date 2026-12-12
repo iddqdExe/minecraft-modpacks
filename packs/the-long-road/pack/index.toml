@@ -239,6 +239,66 @@ file = "datapacks/sbs-core/data/oritech/recipe/assembler/motor.json"
 hash = "62d5ca7177795f55aba5c62d8433d5b1d52acab73f8f8eb1336b097a2ac5d062"
 
 [[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/centrifuge/clump/copper.json"
+hash = "361877b3a38c997f1d4788fe452e4370848b4efd31acad3bf76cd0ca252255cd"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/centrifuge/clump/gold.json"
+hash = "e05f4a411eadc5e3c0eb3c727d88534d4db16b075a2efd632d03e84a6d924c99"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/centrifuge/clump/iron.json"
+hash = "0202b07c3d772096956a56b0ff083d14f3941d272f7911b011ad105f569edb5c"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/centrifuge/clump/nickel.json"
+hash = "1bcea7f4e0166ce524bafa3be7130c89839fce84302e8863327b83f2b7893c2b"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/centrifuge/clump/platinum.json"
+hash = "5f63ab8b131552af376c57f77cd6d2a12592ae762a288d0dfba5d5da73df98c4"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/centrifuge/fluid/clump/copper.json"
+hash = "4099f80e5223747e755980c9ed0ba66550e6224cde8c6b41e6c889c23eb4a6b4"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/centrifuge/fluid/clump/gold.json"
+hash = "7ba85fe9f7b9ba1c9fc69bcbad0d6ec7da28e21b3ae2d4ed19bd3bc2008cfffd"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/centrifuge/fluid/clump/iron.json"
+hash = "c18fe09a52b01ab31770332c23234d4cf47f4131275048d572fd731539d515dd"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/centrifuge/fluid/clump/nickel.json"
+hash = "b67e8bcf7565c8e826797d6bae911ad5c9468e081d9f76eeefaeb8d5bb739a16"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/centrifuge/fluid/clump/platinum.json"
+hash = "10f079457a061ea9d127a985cce5762ee410517b9debb047214f1da1e5b27213"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/centrifuge/fluid/clumpacid/copper.json"
+hash = "19772ec432239ac1b28020024dc28520784e46c0b93f043ace0e09c559197f75"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/centrifuge/fluid/clumpacid/gold.json"
+hash = "f1d048a63d7fefa371494a49b3050f56d1352785367f2410905865e2b713f361"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/centrifuge/fluid/clumpacid/iron.json"
+hash = "a56577f23b102c0f0985153f7df84082fa456354c9f36c7ad4a0c804785ed0c3"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/centrifuge/fluid/clumpacid/nickel.json"
+hash = "1b89b287f39faf9833753258d4aecd23165cc8eafe671dc39e36020875cbc3e8"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/centrifuge/fluid/clumpacid/platinum.json"
+hash = "36d560780fdc2ce44f458210ceb304db39ca2fc7ccaf6a533c1a083e16e2c091"
+
+[[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/crafting/basicgen.json"
 hash = "7491476774c93d6922120275744d45a8a2e020fde90089da3ec431f3631edfbb"
 
@@ -261,6 +321,46 @@ hash = "b73181198a95c6c4be0a4ab09364c666531ee69cdce7aa3d19ad6956f4afea45"
 [[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/foundry/alloy/netherite.json"
 hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/fragment_forge/ore/copper.json"
+hash = "c1cef4c2e5b9640d5c9dd82593142f7ce19f7681554ff7cacbb0b0c633cb3a88"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/fragment_forge/ore/gold.json"
+hash = "cf5332409b3339e39f9bb82390c646a239ec344fa1ede7b3fbdcd6dc235cfb49"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/fragment_forge/ore/iron.json"
+hash = "9f28b986fae150f6ba4940a6d87429f687dfc3f5d2423c324557b2279cb12111"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/fragment_forge/ore/nickel.json"
+hash = "f370b02dc3653204be6e5498d62be61e6c75d63eb57d0806eb42138bc28dfa9f"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/fragment_forge/ore/platinum.json"
+hash = "54de3cdd769b1d7ea6b02faaa7da0a9ae9d4d95af33c37ebd282b857b0bc7b31"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/fragment_forge/raw/copper.json"
+hash = "2d008fe055539dbce57504cff4ef690451087a8ee6fc1e668a0864c0305f177f"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/fragment_forge/raw/gold.json"
+hash = "c3e19791e1b89e503f4db70b61073d4bf35d5e03c39586ce02db9ad001d23462"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/fragment_forge/raw/iron.json"
+hash = "30a9e517d6cf5db350107f15c91da2f7400be0828cd4b95c96ce9adc5ba172ce"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/fragment_forge/raw/nickel.json"
+hash = "8ac7e26d209eb8b2e689719e1e6325776a8cb6c7dac8a2e55951ab0b116bdd7b"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/recipe/fragment_forge/raw/platinum.json"
+hash = "4280bf6979b45a7312270cf908eb8c2f9a618219ce54dcd253ad450117c80ceb"
 
 [[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/magnetic_coil.json"

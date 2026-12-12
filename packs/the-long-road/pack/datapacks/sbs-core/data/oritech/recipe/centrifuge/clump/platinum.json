@@ -1,0 +1,12 @@
+{
+  "type": "oritech:centrifuge",
+  "itemInputs": [
+    "oritech:platinum_clump"
+  ],
+  "itemResults": [
+    {
+      "id": "oritech:platinum_gem"
+    }
+  ],
+  "time": 75
+}
