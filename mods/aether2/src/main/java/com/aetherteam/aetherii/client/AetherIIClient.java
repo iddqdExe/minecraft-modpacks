@@ -1,5 +1,6 @@
 package com.aetherteam.aetherii.client;
 
+import com.aetherteam.aetherii.item.components.ArmorSet;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.gui.screens.MenuScreens;
@@ -27,8 +28,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.CubeMapTexture;
 import net.minecraft.network.chat.Component;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
 import com.aetherteam.aetherii.client.network.AetherIIClientPackets;
 import net.fabricmc.api.ClientModInitializer;
 
@@ -83,9 +82,9 @@ public class AetherIIClient implements ClientModInitializer {
     public static void registerTooltipOverrides() {
         TooltipListeners.TooltipPredicate setBonusPredicate = (player, itemStack, components, context, component) -> {
             if (player != null && component.getString().contains("%s")) {
-                TagKey<Item> armorSet = itemStack.get(AetherIIDataComponents.ARMOR_SET);
+                ArmorSet armorSet = itemStack.get(AetherIIDataComponents.ARMOR_SET);
                 if (armorSet != null) {
-                    int currentEquipmentCount = EquipmentUtil.getArmorCount(player, armorSet);
+                    int currentEquipmentCount = EquipmentUtil.getArmorCount(player, armorSet.armor());
                     Component finalComponent;
                     if (currentEquipmentCount >= 3) {
                         finalComponent = Component.literal("3/3").withStyle(ChatFormatting.WHITE);

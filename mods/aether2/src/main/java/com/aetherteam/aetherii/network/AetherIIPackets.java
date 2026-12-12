@@ -25,7 +25,6 @@ public class AetherIIPackets {
     public static void init() {
         // CLIENTBOUND PAYLOADS
         PayloadTypeRegistry.clientboundPlay().register(AerbunnyMessagePacket.TYPE, AerbunnyMessagePacket.STREAM_CODEC);
-        PayloadTypeRegistry.clientboundPlay().register(AlkahestDamageBlockPacket.TYPE, AlkahestDamageBlockPacket.STREAM_CODEC);
         PayloadTypeRegistry.clientboundPlay().register(AlkahestFizzPacket.TYPE, AlkahestFizzPacket.STREAM_CODEC);
         PayloadTypeRegistry.clientboundPlay().register(AlkahestItemSmokePacket.TYPE, AlkahestItemSmokePacket.STREAM_CODEC);
         PayloadTypeRegistry.clientboundPlay().register(AltarParticlesPacket.TYPE, AltarParticlesPacket.STREAM_CODEC);
@@ -56,14 +55,11 @@ public class AetherIIPackets {
         PayloadTypeRegistry.clientboundPlay().register(SwetSyncPacket.TYPE, SwetSyncPacket.STREAM_CODEC);
 
         // SERVERBOUND PAYLOADS
-        PayloadTypeRegistry.serverboundPlay().register(AerbunnyPuffPacket.TYPE, AerbunnyPuffPacket.STREAM_CODEC);
-        PayloadTypeRegistry.serverboundPlay().register(AlkahestBreakBlockPacket.TYPE, AlkahestBreakBlockPacket.STREAM_CODEC);
         PayloadTypeRegistry.serverboundPlay().register(CheckBestiaryEntryPacket.TYPE, CheckBestiaryEntryPacket.STREAM_CODEC);
         PayloadTypeRegistry.serverboundPlay().register(CheckEffectsEntryPacket.TYPE, CheckEffectsEntryPacket.STREAM_CODEC);
         PayloadTypeRegistry.serverboundPlay().register(ClearAccessoriesPacket.TYPE, ClearAccessoriesPacket.STREAM_CODEC);
         PayloadTypeRegistry.serverboundPlay().register(ClearItemPacket.TYPE, ClearItemPacket.STREAM_CODEC);
-        PayloadTypeRegistry.serverboundPlay().register(CurrencyAmountPacket.TYPE, CurrencyAmountPacket.STREAM_CODEC);
-        PayloadTypeRegistry.serverboundPlay().register(DiscardCompanionDeathPacket.TYPE, DiscardCompanionDeathPacket.STREAM_CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(ClearCurrencyPacket.TYPE, ClearCurrencyPacket.STREAM_CODEC);
         PayloadTypeRegistry.serverboundPlay().register(DiscardCompanionPacket.TYPE, DiscardCompanionPacket.STREAM_CODEC);
         PayloadTypeRegistry.serverboundPlay().register(ForgeRenamePacket.TYPE, ForgeRenamePacket.STREAM_CODEC);
         PayloadTypeRegistry.serverboundPlay().register(ForgeSlotCharmsPacket.TYPE, ForgeSlotCharmsPacket.STREAM_CODEC);
@@ -77,17 +73,13 @@ public class AetherIIPackets {
         PayloadTypeRegistry.serverboundPlay().register(OutpostRespawnPacket.TYPE, OutpostRespawnPacket.STREAM_CODEC);
         PayloadTypeRegistry.serverboundPlay().register(SkiffParticlesPacket.TYPE, SkiffParticlesPacket.STREAM_CODEC);
         PayloadTypeRegistry.serverboundPlay().register(SkiffSteeringPacket.TYPE, SkiffSteeringPacket.STREAM_CODEC);
-        PayloadTypeRegistry.serverboundPlay().register(StoreCompanionItemEntityPacket.TYPE, StoreCompanionItemEntityPacket.STREAM_CODEC);
 
         // SERVER RECEIVERS
-        ServerPlayNetworking.registerGlobalReceiver(AerbunnyPuffPacket.TYPE, (payload, context) -> AerbunnyPuffPacket.handleServer(payload, context.player()));
-        ServerPlayNetworking.registerGlobalReceiver(AlkahestBreakBlockPacket.TYPE, (payload, context) -> AlkahestBreakBlockPacket.handleServer(payload, context.player()));
         ServerPlayNetworking.registerGlobalReceiver(CheckBestiaryEntryPacket.TYPE, (payload, context) -> CheckBestiaryEntryPacket.handleServer(payload, context.player()));
         ServerPlayNetworking.registerGlobalReceiver(CheckEffectsEntryPacket.TYPE, (payload, context) -> CheckEffectsEntryPacket.handleServer(payload, context.player()));
         ServerPlayNetworking.registerGlobalReceiver(ClearAccessoriesPacket.TYPE, (payload, context) -> ClearAccessoriesPacket.handleServer(payload, context.player()));
         ServerPlayNetworking.registerGlobalReceiver(ClearItemPacket.TYPE, (payload, context) -> ClearItemPacket.handleServer(payload, context.player()));
-        ServerPlayNetworking.registerGlobalReceiver(CurrencyAmountPacket.TYPE, (payload, context) -> CurrencyAmountPacket.handleServer(payload, context.player()));
-        ServerPlayNetworking.registerGlobalReceiver(DiscardCompanionDeathPacket.TYPE, (payload, context) -> DiscardCompanionDeathPacket.handleServer(payload, context.player()));
+        ServerPlayNetworking.registerGlobalReceiver(ClearCurrencyPacket.TYPE, (payload, context) -> ClearCurrencyPacket.handleServer(payload, context.player()));
         ServerPlayNetworking.registerGlobalReceiver(DiscardCompanionPacket.TYPE, (payload, context) -> DiscardCompanionPacket.handleServer(payload, context.player()));
         ServerPlayNetworking.registerGlobalReceiver(ForgeRenamePacket.TYPE, (payload, context) -> ForgeRenamePacket.handleServer(payload, context.player()));
         ServerPlayNetworking.registerGlobalReceiver(ForgeSlotCharmsPacket.TYPE, (payload, context) -> ForgeSlotCharmsPacket.handleServer(payload, context.player()));
@@ -101,6 +93,5 @@ public class AetherIIPackets {
         ServerPlayNetworking.registerGlobalReceiver(OutpostRespawnPacket.TYPE, (payload, context) -> OutpostRespawnPacket.handleServer(payload, context.player()));
         ServerPlayNetworking.registerGlobalReceiver(SkiffParticlesPacket.TYPE, (payload, context) -> SkiffParticlesPacket.handleServer(payload, context.player()));
         ServerPlayNetworking.registerGlobalReceiver(SkiffSteeringPacket.TYPE, (payload, context) -> SkiffSteeringPacket.handleServer(payload, context.player()));
-        ServerPlayNetworking.registerGlobalReceiver(StoreCompanionItemEntityPacket.TYPE, (payload, context) -> StoreCompanionItemEntityPacket.handleServer(payload, context.player()));
     }
 }

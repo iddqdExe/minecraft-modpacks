@@ -1,14 +1,18 @@
 package com.aetherteam.aetherii.inventory.menu;
 
+import com.aetherteam.aetherii.inventory.CurrencyTransfer;
 import net.minecraft.util.Prediction;
 import com.aetherteam.aetherii.AetherII;
 import com.aetherteam.aetherii.AetherIITags;
+import com.aetherteam.aetherii.advancement.trigger.AetherIIAdvancementTriggers;
 import com.aetherteam.aetherii.attachment.AetherIIDataAttachments;
 import com.aetherteam.aetherii.entity.passive.Moa;
 import com.aetherteam.aetherii.inventory.container.AccessoryContainer;
 import com.aetherteam.aetherii.inventory.menu.slot.AccessorySlot;
+import com.aetherteam.aetherii.inventory.menu.slot.CurrencySlot;
 import com.aetherteam.aetherii.inventory.menu.slot.SaddlebagSlot;
 import com.aetherteam.aetherii.item.AetherIIItems;
+import com.aetherteam.aetherii.item.miscellaneous.CurrencyItem;
 import com.aetherteam.aetherii.item.miscellaneous.MoaFeedItem;
 import com.aetherteam.aetherii.item.miscellaneous.MoaSaddlebagItem;
 import com.aetherteam.aetherii.mixin.mixins.common.accessor.CraftingMenuAccessor;
@@ -16,6 +20,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.Entity;
@@ -106,7 +111,34 @@ public class GuidebookEquipmentMenu extends AbstractContainerMenu {
     }
 
     private void createLeftPage(Inventory playerInventory) {
-        if (this.moa != null) {
+        if (this.moa == null) {
+            AccessoryContainer accessories = this.owner.getAttachedOrCreate(AetherIIDataAttachments.ACCESSORIES);
+            this.addSlot(new AccessorySlot(accessories, this.owner, AccessoryContainer.SlotType.RELIC, 0, 64, 38, RELIC_SLOT_LOCATION));
+            this.addSlot(new AccessorySlot(accessories, this.owner, AccessoryContainer.SlotType.RELIC, 1, 64, 56, RELIC_SLOT_LOCATION));
+            this.addSlot(new AccessorySlot(accessories, this.owner, AccessoryContainer.SlotType.HANDWEAR, 2, 64, 74, HANDWEAR_SLOT_LOCATION));
+            this.addSlot(new AccessorySlot(accessories, this.owner, AccessoryContainer.SlotType.ACCESSORY, 3, 64, 92, ACCESSORY_SLOT_LOCATION));
+
+            for (int k = 0; k < 4; k++) {
+                EquipmentSlot equipmentslot = SLOT_IDS[k];
+                Identifier resourceLocation = TEXTURE_EMPTY_SLOTS.get(equipmentslot);
+                this.addSlot(new ArmorSlot(playerInventory, this.owner, equipmentslot, 39 - k, -64, 38 + k * 18, resourceLocation));
+            }
+
+            this.addSlot(new Slot(playerInventory, 40, -64, 112) {
+                @Override
+                public void setByPlayer(ItemStack newItem, ItemStack oldItem) {
+                    GuidebookEquipmentMenu.this.owner.onEquipItem(EquipmentSlot.OFFHAND, oldItem, newItem);
+                    super.setByPlayer(newItem, oldItem);
+                }
+
+                @Override
+                public Identifier getNoItemIcon() {
+                    return InventoryMenu.EMPTY_ARMOR_SLOT_SHIELD;
+                }
+            });
+
+            this.addSlot(new CurrencySlot(this.owner, 64, 112));
+        } else {
             SimpleContainer moaInventory = this.moa.getInventory(); //todo improve all these slots
 
             Container saddleContainer = this.moa.createEquipmentSlotContainer(EquipmentSlot.SADDLE);
@@ -176,31 +208,6 @@ public class GuidebookEquipmentMenu extends AbstractContainerMenu {
                     this.addSlot(new SaddlebagSlot(moaInventory, 6 + slotId, -63 + j1 * 18, 114 + l * 18, slotId % 8 >= this.moa.getSaddlebagRowSize()));
                 }
             }
-        } else {
-            AccessoryContainer accessories = this.owner.getAttachedOrCreate(AetherIIDataAttachments.ACCESSORIES);
-            this.addSlot(new AccessorySlot(accessories, this.owner, AccessoryContainer.SlotType.RELIC, 0, 64, 38, RELIC_SLOT_LOCATION));
-            this.addSlot(new AccessorySlot(accessories, this.owner, AccessoryContainer.SlotType.RELIC, 1, 64, 56, RELIC_SLOT_LOCATION));
-            this.addSlot(new AccessorySlot(accessories, this.owner, AccessoryContainer.SlotType.HANDWEAR, 2, 64, 74, HANDWEAR_SLOT_LOCATION));
-            this.addSlot(new AccessorySlot(accessories, this.owner, AccessoryContainer.SlotType.ACCESSORY, 3, 64, 92, ACCESSORY_SLOT_LOCATION));
-
-            for (int k = 0; k < 4; k++) {
-                EquipmentSlot equipmentslot = SLOT_IDS[k];
-                Identifier resourceLocation = TEXTURE_EMPTY_SLOTS.get(equipmentslot);
-                this.addSlot(new ArmorSlot(playerInventory, this.owner, equipmentslot, 39 - k, -64, 38 + k * 18, resourceLocation));
-            }
-
-            this.addSlot(new Slot(playerInventory, 40, -64, 112) {
-                @Override
-                public void setByPlayer(ItemStack newItem, ItemStack oldItem) {
-                    GuidebookEquipmentMenu.this.owner.onEquipItem(EquipmentSlot.OFFHAND, oldItem, newItem);
-                    super.setByPlayer(newItem, oldItem);
-                }
-
-                @Override
-                public Identifier getNoItemIcon() {
-                    return InventoryMenu.EMPTY_ARMOR_SLOT_SHIELD;
-                }
-            });
         }
     }
 
@@ -254,12 +261,123 @@ public class GuidebookEquipmentMenu extends AbstractContainerMenu {
         return true;
     }
 
+    @Override
+    public void clicked(int slotIndex, int button, ContainerInput input, Player player) {
+        if (slotIndex >= this.slots.size()) return;
+        if (slotIndex < 0 || !(this.slots.get(slotIndex) instanceof CurrencySlot currency)) {
+            super.clicked(slotIndex, button, input, player);
+            return;
+        }
+        // Ванильный обработчик контейнера проверяет номер меню и пересылает только действие.
+        if (player != this.owner || !player.isAlive() || player.isSpectator()) return;
+        if (input == ContainerInput.QUICK_CRAFT) {
+            button = switch (button) {
+                case 1 -> 0;
+                case 5 -> 1;
+                default -> -1;
+            };
+        } else if (input != ContainerInput.PICKUP) {
+            return;
+        }
+
+        ItemStack carried = this.getCarried();
+        if (carried.isEmpty()) {
+            int amount = CurrencyTransfer.withdraw(currency.getAmount(), button);
+            if (amount == 0) return;
+            currency.setAmount(currency.getAmount() - amount);
+            this.setCarried(new ItemStack(AetherIIItems.GLINT_COIN, amount));
+        } else if (carried.getItem() instanceof CurrencyItem coin) {
+            int value = coin.getCurrencyAmount();
+            int amount = CurrencyTransfer.deposit(currency.getAmount(), carried.getCount(), value, button);
+            if (amount == 0) return;
+            currency.setAmount(currency.getAmount() + amount * value);
+            ItemStack remainder = carried.copy();
+            remainder.shrink(amount);
+            this.setCarried(remainder);
+        } else {
+            return;
+        }
+        if (player instanceof ServerPlayer serverPlayer) {
+            AetherIIAdvancementTriggers.CURRENCY.trigger(serverPlayer, currency.getAmount());
+        }
+    }
+
     /**
      * Handle when the stack in slot {@code index} is shift-clicked. Normally this moves the stack between the player inventory and the other inventory(s).
      */
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
-        if (this.moa != null) {
+        if (this.moa == null) {
+            ItemStack itemstack = ItemStack.EMPTY;
+            Slot slot = this.slots.get(index);
+            if (slot.hasItem()) {
+                ItemStack itemstack1 = slot.getItem();
+                itemstack = itemstack1.copy();
+                EquipmentSlot equipmentslot = player.getEquipmentSlotForItem(itemstack);
+                if (index >= 0 && index < 9) {
+                    if (!this.moveItemStackTo(itemstack1, 15, 51, false)) {
+                        return ItemStack.EMPTY;
+                    }
+                } else if (index == 10) {
+                    if (!this.moveItemStackTo(itemstack1, 15, 51, true)) {
+                        return ItemStack.EMPTY;
+                    }
+                    slot.onQuickCraft(itemstack1, itemstack);
+                } else if (index >= 11 && index < 15) {
+                    if (!this.moveItemStackTo(itemstack1, 15, 51, false)) {
+                        return ItemStack.EMPTY;
+                    }
+                } else if (itemstack.is(AetherIITags.Items.EQUIPMENT_RELICS) && (!this.slots.get(0).hasItem() || !this.slots.get(1).hasItem())) {
+                    if (!this.moveItemStackTo(itemstack1, 0, 2, false)) {
+                        return ItemStack.EMPTY;
+                    }
+                } else if (itemstack.is(AetherIITags.Items.EQUIPMENT_HANDWEAR) && !this.slots.get(2).hasItem()) {
+                    if (!this.moveItemStackTo(itemstack1, 2, 3, false)) {
+                        return ItemStack.EMPTY;
+                    }
+                } else if (itemstack.is(AetherIITags.Items.EQUIPMENT_ACCESSORIES) && !this.slots.get(3).hasItem()) {
+                    if (!this.moveItemStackTo(itemstack1, 3, 4, false)) {
+                        return ItemStack.EMPTY;
+                    }
+                } else if (equipmentslot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR && !this.slots.get(7 - equipmentslot.getIndex()).hasItem()) {
+                    int i = 7 - equipmentslot.getIndex();
+                    if (!this.moveItemStackTo(itemstack1, i, i + 1, false)) {
+                        return ItemStack.EMPTY;
+                    }
+                } else if (equipmentslot == EquipmentSlot.OFFHAND && !this.slots.get(8).hasItem()) {
+                    if (!this.moveItemStackTo(itemstack1, 8, 9, false)) {
+                        return ItemStack.EMPTY;
+                    }
+                } else if (index >= 15 && index < 42) {
+                    if (!this.moveItemStackTo(itemstack1, 42, 51, false)) {
+                        return ItemStack.EMPTY;
+                    }
+                } else if (index >= 42 && index < 51) {
+                    if (!this.moveItemStackTo(itemstack1, 15, 42, false)) {
+                        return ItemStack.EMPTY;
+                    }
+                } else if (!this.moveItemStackTo(itemstack1, 15, 51, false)) {
+                    return ItemStack.EMPTY;
+                }
+
+                if (itemstack1.isEmpty()) {
+                    slot.setByPlayer(ItemStack.EMPTY, itemstack);
+                } else {
+                    slot.setChanged();
+                }
+
+                if (itemstack1.getCount() == itemstack.getCount()) {
+                    return ItemStack.EMPTY;
+                }
+
+                slot.onTake(player, itemstack1);
+                if (index == 0) {
+                    player.drop(itemstack1, false, Prediction.PREDICTED);
+                }
+            }
+
+            return itemstack;
+        } else {
             ItemStack itemstack = ItemStack.EMPTY;
             Slot slot = this.slots.get(index);
             if (slot.hasItem()) {
@@ -310,76 +428,6 @@ public class GuidebookEquipmentMenu extends AbstractContainerMenu {
                     if (!this.moveItemStackTo(itemstack1, 6, 30, false)) {
                         return ItemStack.EMPTY;
                     }
-                }
-
-                if (itemstack1.isEmpty()) {
-                    slot.setByPlayer(ItemStack.EMPTY, itemstack);
-                } else {
-                    slot.setChanged();
-                }
-
-                if (itemstack1.getCount() == itemstack.getCount()) {
-                    return ItemStack.EMPTY;
-                }
-
-                slot.onTake(player, itemstack1);
-                if (index == 0) {
-                    player.drop(itemstack1, false, Prediction.PREDICTED);
-                }
-            }
-
-            return itemstack;
-        } else {
-            ItemStack itemstack = ItemStack.EMPTY;
-            Slot slot = this.slots.get(index);
-            if (slot.hasItem()) {
-                ItemStack itemstack1 = slot.getItem();
-                itemstack = itemstack1.copy();
-                EquipmentSlot equipmentslot = player.getEquipmentSlotForItem(itemstack);
-                if (index >= 0 && index < 9) {
-                    if (!this.moveItemStackTo(itemstack1, 14, 50, false)) {
-                        return ItemStack.EMPTY;
-                    }
-                } else if (index == 9) {
-                    if (!this.moveItemStackTo(itemstack1, 14, 50, true)) {
-                        return ItemStack.EMPTY;
-                    }
-                    slot.onQuickCraft(itemstack1, itemstack);
-                } else if (index >= 10 && index < 14) {
-                    if (!this.moveItemStackTo(itemstack1, 14, 50, false)) {
-                        return ItemStack.EMPTY;
-                    }
-                } else if (itemstack.is(AetherIITags.Items.EQUIPMENT_RELICS) && (!this.slots.get(0).hasItem() || !this.slots.get(1).hasItem())) {
-                    if (!this.moveItemStackTo(itemstack1, 0, 2, false)) {
-                        return ItemStack.EMPTY;
-                    }
-                } else if (itemstack.is(AetherIITags.Items.EQUIPMENT_HANDWEAR) && !this.slots.get(2).hasItem()) {
-                    if (!this.moveItemStackTo(itemstack1, 2, 3, false)) {
-                        return ItemStack.EMPTY;
-                    }
-                } else if (itemstack.is(AetherIITags.Items.EQUIPMENT_ACCESSORIES) && !this.slots.get(3).hasItem()) {
-                    if (!this.moveItemStackTo(itemstack1, 3, 4, false)) {
-                        return ItemStack.EMPTY;
-                    }
-                } else if (equipmentslot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR && !this.slots.get(7 - equipmentslot.getIndex()).hasItem()) {
-                    int i = 7 - equipmentslot.getIndex();
-                    if (!this.moveItemStackTo(itemstack1, i, i + 1, false)) {
-                        return ItemStack.EMPTY;
-                    }
-                } else if (equipmentslot == EquipmentSlot.OFFHAND && !this.slots.get(8).hasItem()) {
-                    if (!this.moveItemStackTo(itemstack1, 8, 9, false)) {
-                        return ItemStack.EMPTY;
-                    }
-                } else if (index >= 14 && index < 41) {
-                    if (!this.moveItemStackTo(itemstack1, 41, 50, false)) {
-                        return ItemStack.EMPTY;
-                    }
-                } else if (index >= 41 && index < 50) {
-                    if (!this.moveItemStackTo(itemstack1, 14, 41, false)) {
-                        return ItemStack.EMPTY;
-                    }
-                } else if (!this.moveItemStackTo(itemstack1, 14, 50, false)) {
-                    return ItemStack.EMPTY;
                 }
 
                 if (itemstack1.isEmpty()) {

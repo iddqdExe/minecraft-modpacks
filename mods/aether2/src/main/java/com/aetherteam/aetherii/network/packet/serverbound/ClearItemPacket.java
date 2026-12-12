@@ -6,7 +6,6 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 public record ClearItemPacket() implements CustomPacketPayload {
@@ -26,9 +25,8 @@ public record ClearItemPacket() implements CustomPacketPayload {
     }
 
     public static void handleServer(ClearItemPacket payload, ServerPlayer player) {
-        ServerPlayer playerEntity = player;
-        if (playerEntity != null && playerEntity.level().getServer() != null && playerEntity instanceof ServerPlayer serverPlayer) {
-            serverPlayer.containerMenu.setCarried(ItemStack.EMPTY);
+        if (player.isCreative() && player.isAlive() && player.containerMenu instanceof com.aetherteam.aetherii.inventory.menu.GuidebookEquipmentMenu menu) {
+            menu.setCarried(ItemStack.EMPTY);
         }
     }
 }

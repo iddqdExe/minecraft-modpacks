@@ -16,7 +16,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.world.entity.player.Player;
 
-public record AlkahestFizzPacket(BlockPos pos, Direction face) implements CustomPacketPayload {
+public record AlkahestFizzPacket(BlockPos pos, Direction face, Vec3 motion) implements CustomPacketPayload {
     public static final Type<AlkahestFizzPacket> TYPE = new Type<>(Identifier.fromNamespaceAndPath(AetherII.MODID, "alkahest_fizz"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, AlkahestFizzPacket> STREAM_CODEC = StreamCodec.composite(
@@ -24,6 +24,7 @@ public record AlkahestFizzPacket(BlockPos pos, Direction face) implements Custom
             AlkahestFizzPacket::pos,
             Direction.STREAM_CODEC,
             AlkahestFizzPacket::face,
+            Vec3.STREAM_CODEC, AlkahestFizzPacket::motion,
             AlkahestFizzPacket::new);
 
     @Override
@@ -34,7 +35,7 @@ public record AlkahestFizzPacket(BlockPos pos, Direction face) implements Custom
     @Environment(EnvType.CLIENT)
     public static void handleClient(AlkahestFizzPacket payload, Player player) {
         if (Minecraft.getInstance().player != null && Minecraft.getInstance().level != null) {
-            ParticleUtils.spawnParticlesOnBlockFace(player.level(), payload.pos().offset(payload.face().getOpposite().getUnitVec3i()), ParticleTypes.WHITE_SMOKE, UniformInt.of(10, 20), payload.face(), () -> Vec3.ZERO, 0.5);
+            ParticleUtils.spawnParticlesOnBlockFace(player.level(), payload.pos().offset(payload.face().getOpposite().getUnitVec3i()), ParticleTypes.WHITE_SMOKE, UniformInt.of(10, 20), payload.face(), payload::motion, 0.5);
         }
     }
 }

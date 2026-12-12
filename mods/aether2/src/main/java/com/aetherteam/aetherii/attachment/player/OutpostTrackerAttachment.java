@@ -1,5 +1,6 @@
 package com.aetherteam.aetherii.attachment.player;
 
+import com.aetherteam.aetherii.attachment.SyncedEntityAttachment;
 import com.aetherteam.aetherii.block.AetherIIBlocks;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -22,7 +23,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class OutpostTrackerAttachment {
+public class OutpostTrackerAttachment extends SyncedEntityAttachment {
     private List<CampfirePosition> campfirePositions;
     private boolean shouldRespawnAtOutpost;
 
@@ -99,16 +100,18 @@ public class OutpostTrackerAttachment {
                 }
             }
         }
-        this.campfirePositions.removeAll(toRemove);
+        if (this.campfirePositions.removeAll(toRemove)) this.markDirty();
         return respawnPos;
     }
 
     public void setCampfirePositions(List<CampfirePosition> campfirePositions) {
+        if (!this.campfirePositions.equals(campfirePositions)) this.markDirty();
         this.campfirePositions = new ArrayList<>(campfirePositions);
     }
 
     public void addCampfirePosition(CampfirePosition pos) {
         this.campfirePositions.add(pos);
+        this.markDirty();
     }
 
     public List<CampfirePosition> getCampfirePositions() {

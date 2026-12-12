@@ -7,7 +7,6 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 
 public record SkiffParticlesPacket(int entityID) implements CustomPacketPayload {
@@ -24,9 +23,8 @@ public record SkiffParticlesPacket(int entityID) implements CustomPacketPayload 
     }
 
     public static void handleServer(SkiffParticlesPacket payload, ServerPlayer player) {
-        ServerPlayer sender = player;
-        if (sender.level().getServer() != null && sender.level().getEntity(payload.entityID()) instanceof CloudSkiff skiff
-                && skiff.getControllingPassenger() == sender) {
+        if (player.getVehicle() instanceof CloudSkiff skiff && skiff.getId() == payload.entityID()
+                && skiff.getControllingPassenger() == player) {
             skiff.level().broadcastEntityEvent(skiff, (byte) CloudSkiff.PARTICLE_EVENT);
         }
     }

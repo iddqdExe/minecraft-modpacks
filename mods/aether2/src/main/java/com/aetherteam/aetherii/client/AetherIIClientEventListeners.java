@@ -1,5 +1,6 @@
 package com.aetherteam.aetherii.client;
 
+import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import java.util.ArrayList;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
@@ -42,6 +43,9 @@ import java.util.UUID;
 
 public class AetherIIClientEventListeners {
     public static void listen() {
+        ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+            if (!lines.isEmpty()) RenderHooks.addReinforcementTooltip(stack, lines, context, flag);
+        });
         ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
             onGuiInitializePost(screen);
             ScreenEvents.remove(screen).register(RenderHooks::storeGuidebookScreen);

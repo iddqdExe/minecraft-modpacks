@@ -1,5 +1,6 @@
 package com.aetherteam.aetherii.attachment;
 
+import com.aetherteam.aetherii.attachment.level.AlkahestBreakageAttachment;
 import com.aetherteam.aetherii.AetherII;
 import com.aetherteam.aetherii.attachment.entity.DroppedItemAttachment;
 import com.aetherteam.aetherii.attachment.living.DamageSystemAttachment;
@@ -14,6 +15,10 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.Identifier;
 
 public class AetherIIDataAttachments {
+    public static final AttachmentType<AlkahestBreakageAttachment> ALKAHEST_BREAKAGE = AttachmentRegistry.<AlkahestBreakageAttachment>builder()
+            .initializer(AlkahestBreakageAttachment::new)
+            .buildAndRegister(Identifier.fromNamespaceAndPath(AetherII.MODID, "alkahest_breakage"));
+
     // Entity
     public static final AttachmentType<Boolean> LASSO_CONNECTION = AttachmentRegistry.<Boolean>builder()
             .initializer(() -> false)

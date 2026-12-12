@@ -7,7 +7,6 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 
 public record SkiffSteeringPacket(int entityID, CloudSkiff.SteeringState steeringState) implements CustomPacketPayload {
@@ -25,9 +24,8 @@ public record SkiffSteeringPacket(int entityID, CloudSkiff.SteeringState steerin
     }
 
     public static void handleServer(SkiffSteeringPacket payload, ServerPlayer player) {
-        ServerPlayer sender = player;
-        if (sender.level().getServer() != null && sender.level().getEntity(payload.entityID()) instanceof CloudSkiff skiff
-                && skiff.getControllingPassenger() == sender) {
+        if (player.getVehicle() instanceof CloudSkiff skiff && skiff.getId() == payload.entityID()
+                && skiff.getControllingPassenger() == player) {
             skiff.setSteeringState(payload.steeringState());
         }
     }

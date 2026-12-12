@@ -1,13 +1,13 @@
 package com.aetherteam.aetherii.item.miscellaneous;
 
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.resources.ResourceKey;
 import com.aetherteam.aetherii.AetherII;
 import com.aetherteam.aetherii.attachment.AetherIIDataAttachments;
 import com.aetherteam.aetherii.item.components.AetherIIDataComponents;
-import com.aetherteam.aetherii.network.packet.serverbound.DiscardCompanionDeathPacket;
 import com.aetherteam.aetherii.network.packet.serverbound.DiscardCompanionPacket;
-import com.aetherteam.aetherii.network.packet.serverbound.StoreCompanionItemEntityPacket;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -41,6 +41,8 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import com.aetherteam.aetherii.network.AetherIIPackets;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
 
@@ -158,79 +160,70 @@ public class CompanionItem extends Item {
     }
 
     public static void companionPostTick(Entity entity) {
-        if (entity instanceof OwnableEntity owned && owned.getOwner() instanceof Player owner && entity.getAttachedOrCreate(AetherIIDataAttachments.COMPANION)) {
-            if (owner.level().isClientSide()) {
-                if (getMatchingStack(owner, entity).isEmpty()) {
-                    AetherIIPackets.sendToServer(new StoreCompanionItemEntityPacket(entity.getId()));
+        if (!(entity instanceof LivingEntity living) || !(living instanceof OwnableEntity owned)
+                || !(owned.getOwner() instanceof Player owner) || !living.getAttachedOrCreate(AetherIIDataAttachments.COMPANION)) {
+            return;
+        }
+        AbstractContainerMenu menu = owner.containerMenu;
+        ItemStack matching = getMatchingStack(owner, living);
+        if (living.level().isClientSide()) {
+            if (owner.isLocalPlayer() && owner.hasInfiniteMaterials() && menu instanceof InventoryMenu && UUIDsMatch(menu.getCarried(), living)) {
+                AetherIIPackets.sendToServer(new DiscardCompanionPacket(living.getId(), menu.getCarried().copy()));
+            }
+            return;
+        }
+        if (matching.isEmpty()) {
+            for (ItemEntity dropped : living.level().getEntitiesOfClass(ItemEntity.class, owner.getBoundingBox().inflate(2.0))) {
+                ItemStack stack = dropped.getItem();
+                if (UUIDsMatch(stack, living)) {
+                    ItemStack stored = stack.copy();
+                    stored.set(AetherIIDataComponents.COMPANION_NBT, removeCompanion(living, owner));
+                    dropped.setItem(stored);
+                    return;
                 }
             }
+            living.discard();
+        } else if (owner.hasInfiniteMaterials() && !(menu instanceof InventoryMenu) && UUIDsMatch(menu.getCarried(), living)) {
+            menu.getCarried().set(AetherIIDataComponents.COMPANION_NBT, removeCompanion(living, owner));
         }
     }
 
     public static boolean entityChangeDimension(Entity entity, ResourceKey<Level> dimension) {
-        if (entity instanceof LivingEntity companion && companion instanceof OwnableEntity owned && owned.getOwner() instanceof Player owner && entity.getAttachedOrCreate(AetherIIDataAttachments.COMPANION)) {
+        if (entity instanceof LivingEntity companion && companion instanceof OwnableEntity owned
+                && owned.getOwner() instanceof Player owner && entity.getAttachedOrCreate(AetherIIDataAttachments.COMPANION)) {
             if (isCompanionSeparateFromPlayer(owner, companion)) {
-                InventoryMenu menu = owner.inventoryMenu;
-                ItemStack stack = ItemStack.EMPTY;
-                for (ItemStack inventoryStack : menu.getItems()) {
-                    if (UUIDsMatch(inventoryStack, entity)) {
-                        stack = inventoryStack;
-                    }
-                }
+                ItemStack stack = getMatchingStack(owner, companion);
                 if (!stack.isEmpty()) {
-                    CompoundTag tag = removeCompanion(companion, owner);
-                    stack.set(AetherIIDataComponents.COMPANION_NBT, tag);
-                } else {
-                    if (owner.level().isClientSide()) {
-                        ItemStack carriedStack = menu.getCarried();
-                        if (UUIDsMatch(carriedStack, entity)) {
-                            CompoundTag tag = removeCompanion(companion, owner);
-                            stack.set(AetherIIDataComponents.COMPANION_NBT, tag);
-                            AetherIIPackets.sendToServer(new DiscardCompanionPacket(entity.getId()));
-                        }
-                    }
+                    stack.set(AetherIIDataComponents.COMPANION_NBT, removeCompanion(companion, owner));
                 }
                 return false;
             }
         } else if (entity instanceof Player owner) {
-            InventoryMenu menu = owner.inventoryMenu;
-            for (ItemStack inventoryStack : menu.getItems()) {
-                UUID thisUUID = inventoryStack.get(AetherIIDataComponents.COMPANION_UUID);
-                if (thisUUID != null && owner.level().getEntity(thisUUID) instanceof LivingEntity companion && companion.getAttachedOrCreate(AetherIIDataAttachments.COMPANION)) {
-                    if (isCompanionSeparateFromPlayer(owner, companion)) {
-                        CompoundTag tag = removeCompanion(companion, owner);
-                        inventoryStack.set(AetherIIDataComponents.COMPANION_NBT, tag);
-                    }
+            AbstractContainerMenu menu = owner.containerMenu;
+            List<ItemStack> items = new ArrayList<>(menu.getItems());
+            items.add(menu.getCarried());
+            for (ItemStack stack : items) {
+                UUID uuid = stack.get(AetherIIDataComponents.COMPANION_UUID);
+                if (uuid != null && owner.level().getEntity(uuid) instanceof LivingEntity companion
+                        && companion instanceof OwnableEntity owned && owned.getOwner() == owner
+                        && companion.getAttachedOrCreate(AetherIIDataAttachments.COMPANION)
+                        && isCompanionSeparateFromPlayer(owner, companion)) {
+                    stack.set(AetherIIDataComponents.COMPANION_NBT, removeCompanion(companion, owner));
                 }
             }
         }
         return true;
     }
 
-    public static boolean companionDeath(LivingEntity living, DamageSource source) {
-        if (living instanceof OwnableEntity owned && owned.getOwner() instanceof Player owner && living.getAttachedOrCreate(AetherIIDataAttachments.COMPANION)) {
-            InventoryMenu menu = owner.inventoryMenu;
-            ItemStack stack = ItemStack.EMPTY;
-            for (ItemStack inventoryStack : menu.getItems()) {
-                if (UUIDsMatch(inventoryStack, living)) {
-                    stack = inventoryStack;
-                }
-            }
+    public static boolean companionDeath(LivingEntity companion, DamageSource source) {
+        if (companion instanceof OwnableEntity owned && owned.getOwner() instanceof Player owner
+                && companion.getAttachedOrCreate(AetherIIDataAttachments.COMPANION)) {
+            ItemStack stack = getMatchingStack(owner, companion);
             if (!stack.isEmpty()) {
-                CompoundTag tag = removeCompanion(living, owner);
-                stack.set(AetherIIDataComponents.COMPANION_NBT, tag);
+                stack.set(AetherIIDataComponents.COMPANION_NBT, removeCompanion(companion, owner));
                 owner.getCooldowns().addCooldown(stack, 1000);
-                if (living.level() instanceof ServerLevel serverLevel && serverLevel.getGameRules().get(GameRules.SHOW_DEATH_MESSAGES) && owner instanceof ServerPlayer serverPlayer) {
-                    serverPlayer.sendSystemMessage(Component.translatable("death.attack.aether_ii.retreat", living.getDisplayName()));
-                }
-            } else {
-                if (owner.level().isClientSide()) {
-                    ItemStack carriedStack = menu.getCarried();
-                    if (UUIDsMatch(carriedStack, living)) {
-                        CompoundTag tag = removeCompanion(living, owner);
-                        stack.set(AetherIIDataComponents.COMPANION_NBT, tag);
-                        AetherIIPackets.sendToServer(new DiscardCompanionDeathPacket(living.getId(), stack));
-                    }
+                if (companion.level() instanceof ServerLevel serverLevel && serverLevel.getGameRules().get(GameRules.SHOW_DEATH_MESSAGES) && owner instanceof ServerPlayer serverPlayer) {
+                    serverPlayer.sendSystemMessage(Component.translatable("death.attack.aether_ii.retreat", companion.getDisplayName()));
                 }
             }
             return false;
@@ -292,7 +285,7 @@ public class CompanionItem extends Item {
     }
 
     public static ItemStack getMatchingStack(Player player, Entity entity) {
-        InventoryMenu menu = player.inventoryMenu;
+        AbstractContainerMenu menu = player.containerMenu;
         ItemStack carriedStack = menu.getCarried();
         if (UUIDsMatch(carriedStack, entity)) {
             return carriedStack;

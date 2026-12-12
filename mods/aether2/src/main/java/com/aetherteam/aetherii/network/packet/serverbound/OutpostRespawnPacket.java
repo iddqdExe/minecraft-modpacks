@@ -6,7 +6,6 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerPlayer;
 
 public record OutpostRespawnPacket() implements CustomPacketPayload {
@@ -30,9 +29,11 @@ public record OutpostRespawnPacket() implements CustomPacketPayload {
     }
 
     public static void handleServer(OutpostRespawnPacket payload, ServerPlayer player) {
-        ServerPlayer playerEntity = player;
-        if (playerEntity != null && playerEntity.level().getServer() != null) {
-            playerEntity.getAttachedOrCreate(AetherIIDataAttachments.OUTPOST_TRACKER).setShouldRespawnAtOutpost(true);
+        if (player.isDeadOrDying()) {
+            var outposts = player.getAttachedOrCreate(AetherIIDataAttachments.OUTPOST_TRACKER);
+            if (!outposts.getCampfirePositions().isEmpty()) {
+                outposts.setShouldRespawnAtOutpost(true);
+            }
         }
     }
 }

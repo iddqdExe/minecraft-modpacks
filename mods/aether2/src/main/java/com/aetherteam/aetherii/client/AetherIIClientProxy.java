@@ -100,19 +100,4 @@ public class AetherIIClientProxy {
             return null;
         }
     }
-
-    public static void progressivelyDestroyBlock(net.minecraft.world.level.Level level, BlockPos belowPos, int speed, boolean drop) {
-        int id = belowPos.hashCode();
-        net.minecraft.server.level.BlockDestructionProgress progress = ((ClientLevelAccessor) level).aether_ii$getDestroyingBlocks().get(id);
-        if (progress != null) {
-            int destroyProgress = progress.getProgress();
-            level.destroyBlockProgress(belowPos.hashCode(), belowPos, destroyProgress + speed);
-            if (destroyProgress >= 9) {
-                net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(new com.aetherteam.aetherii.network.packet.serverbound.AlkahestBreakBlockPacket(belowPos, drop));
-            }
-        } else {
-            level.destroyBlockProgress(belowPos.hashCode(), belowPos, speed);
-        }
-        net.minecraft.util.ParticleUtils.spawnParticlesOnBlockFace(level, belowPos.above(), net.minecraft.core.particles.ParticleTypes.WHITE_SMOKE, net.minecraft.util.valueproviders.UniformInt.of(10, 20), net.minecraft.core.Direction.DOWN, () -> new Vec3(0, 0.5, 0), 0.5);
-    }
 }

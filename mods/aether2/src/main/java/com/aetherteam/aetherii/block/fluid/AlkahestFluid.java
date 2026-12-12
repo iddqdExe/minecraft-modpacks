@@ -1,10 +1,15 @@
 package com.aetherteam.aetherii.block.fluid;
 
+import java.util.function.Predicate;
+import java.util.function.BiPredicate;
+import java.util.Map;
+import net.minecraft.world.level.block.PointedDripstoneBlock;
+import com.aetherteam.aetherii.attachment.level.AlkahestBreakageAttachment;
+import com.aetherteam.aetherii.attachment.AetherIIDataAttachments;
 import com.aetherteam.aetherii.AetherII;
 import com.aetherteam.aetherii.AetherIITags;
 import com.aetherteam.aetherii.block.AetherIIBlocks;
 import com.aetherteam.aetherii.block.AetherIIFluids;
-import com.aetherteam.aetherii.client.AetherIIClientProxy;
 import com.aetherteam.aetherii.client.particle.AetherIIParticleTypes;
 import com.aetherteam.aetherii.client.sound.AetherIISoundEvents;
 import com.aetherteam.aetherii.data.resources.registries.AetherIIDamageTypes;
@@ -14,7 +19,6 @@ import com.aetherteam.aetherii.item.AetherIIItems;
 import com.aetherteam.aetherii.item.components.AetherIIDataComponents;
 import com.aetherteam.aetherii.mixin.MixinHooks;
 import com.aetherteam.aetherii.mixin.mixins.common.accessor.ItemEntityAccessor;
-import com.aetherteam.aetherii.network.packet.clientbound.AlkahestDamageBlockPacket;
 import com.aetherteam.aetherii.network.packet.clientbound.AlkahestFizzPacket;
 import com.aetherteam.aetherii.network.packet.clientbound.AlkahestItemSmokePacket;
 import com.aetherteam.aetherii.recipe.input.SingleRecipeInputWithRandom;
@@ -70,7 +74,14 @@ public abstract class AlkahestFluid extends FlowingFluid implements CanisterFlui
         super.tick(level, pos, blockState, fluidState);
         this.applyGravity(level, pos, fluidState);
         this.corrodeNeighbors(level, pos);
-        this.destroyBelow(level, pos, fluidState);
+        this.damageFromStalactite(level, pos, pos.below(2), fluidState);
+        this.damageFromSource(level, pos, pos.below(), fluidState);
+    }
+
+    @Override
+    protected void randomTick(ServerLevel level, BlockPos pos, FluidState fluidState, RandomSource random) {
+        super.randomTick(level, pos, fluidState, random);
+        level.scheduleTick(pos, this, this.getTickDelay(level));
     }
 
     private void applyGravity(ServerLevel level, BlockPos pos, FluidState fluidState) {
@@ -96,7 +107,7 @@ public abstract class AlkahestFluid extends FlowingFluid implements CanisterFlui
                     if (recipe.value().matches(null, level, offsetPos, null, offsetState, newState, AetherIIRecipeTypes.ALKAHEST_CORROSION)) {
                         if (recipe.value().convert(level, offsetPos, newState, recipe.value().getFunction())) {
                             for (ServerPlayer player : PlayerLookup.level(level)) {
-                                ServerPlayNetworking.send(player, new AlkahestFizzPacket(pos, direction.getOpposite()));
+                                ServerPlayNetworking.send(player, new AlkahestFizzPacket(pos, direction.getOpposite(), Vec3.ZERO));
                             }
                         }
                     }
@@ -105,36 +116,59 @@ public abstract class AlkahestFluid extends FlowingFluid implements CanisterFlui
         }
     }
 
-    private void destroyBelow(Level level, BlockPos pos, FluidState fluidState) {
-        if (fluidState.isSource() && level instanceof ServerLevel serverLevel) {
-            BlockPos belowPos = pos.below();
-            BlockState belowState = serverLevel.getBlockState(belowPos);
-            if (!belowState.isAir() && !belowState.is(this.createLegacyBlock(fluidState).getBlock()) && !belowState.is(AetherIITags.Blocks.ALKAHEST_RESISTANT)) {
-                int destroySpeed = 0;
-                if (belowState.is(AetherIITags.Blocks.ALKAHEST_INSTANTLY_DESTROYS)) {
-                    destroySpeed = 9;
-                } else if (belowState.is(AetherIITags.Blocks.ALKAHEST_QUICKLY_DESTROYS)) {
-                    destroySpeed = 3;
-                } else if (belowState.is(AetherIITags.Blocks.ALKAHEST_SLOWLY_DESTROYS)) {
-                    destroySpeed = 1;
-                }
-                if (destroySpeed != 0) {
-                    for (ServerPlayer player : PlayerLookup.level(serverLevel)) {
-                        ServerPlayNetworking.send(player, new AlkahestDamageBlockPacket(belowPos, destroySpeed, false));
+    private void damageFromStalactite(ServerLevel level, BlockPos fluidPos, BlockPos blockPos, FluidState fluidState) {
+        if (fluidState.isSource()) {
+            BlockState belowState = level.getBlockState(blockPos);
+            if (PointedDripstoneBlock.isStalactiteStartPos(belowState, level, blockPos)) {
+                BlockPos stalactiteTipPos = PointedDripstoneBlock.findTip(belowState, level, blockPos, 11, false);
+                if (stalactiteTipPos != null) {
+                    BlockPos damageBlockPos = findBlockBelowStalactiteTip(level, stalactiteTipPos, fluidState);
+                    if (damageBlockPos != null) {
+                        level.levelEvent(1504, stalactiteTipPos, 0);
+                        int fallDistance = stalactiteTipPos.getY() - damageBlockPos.getY();
+                        int delay = 50 + fallDistance;
+                        this.damageBlock(level, fluidState.getType(), fluidPos, damageBlockPos, 2, true, delay);
                     }
-                    serverLevel.scheduleTick(pos, this, this.getTickDelay(serverLevel) + 10);
                 }
             }
         }
     }
 
-    public static void progressivelyDestroyBlock(Level level, BlockPos belowPos, int speed, boolean drop) {
-        AetherIIClientProxy.progressivelyDestroyBlock(level, belowPos, speed, drop);
+    private static BlockPos findBlockBelowStalactiteTip(ServerLevel level, BlockPos stalactiteTipPos, FluidState fluidState) {
+        Predicate<BlockState> damagePredicate = state -> !PointedDripstoneBlock.isStalactite(state) && canDamageBlock(state, fluidState);
+        BiPredicate<BlockPos, BlockState> pathPredicate = (pos, state) -> PointedDripstoneBlock.canDripThrough(level, pos, state);
+        return PointedDripstoneBlock.findBlockVertical(level, stalactiteTipPos, Direction.DOWN.getAxisDirection(), pathPredicate, damagePredicate, 11).orElse(null);
     }
 
-    public static void fullyDestroyBlock(Level level, BlockPos belowPos, boolean drop) {
-        level.setBlock(belowPos.above(), Blocks.AIR.defaultBlockState(), 3);
-        level.destroyBlock(belowPos, drop);
+    private void damageFromSource(ServerLevel level, BlockPos fluidPos, BlockPos blockPos, FluidState fluidState) {
+        if (fluidState.isSource()) {
+            BlockState blockState = level.getBlockState(blockPos);
+            if (canDamageBlock(blockState, fluidState)) {
+                int destroySpeed = 0;
+                if (blockState.is(AetherIITags.Blocks.ALKAHEST_INSTANTLY_DESTROYS)) {
+                    destroySpeed = 9;
+                } else if (blockState.is(AetherIITags.Blocks.ALKAHEST_QUICKLY_DESTROYS)) {
+                    destroySpeed = 3;
+                } else if (blockState.is(AetherIITags.Blocks.ALKAHEST_SLOWLY_DESTROYS)) {
+                    destroySpeed = 1;
+                }
+                if (destroySpeed != 0) {
+                    this.damageBlock(level, fluidState.getType(), fluidPos, blockPos, destroySpeed, false, 10);
+                }
+            }
+        }
+    }
+
+    public void damageBlock(ServerLevel level, Fluid fluid, BlockPos fluidPos, BlockPos blockPos, int destroySpeed, boolean drop, int delay) {
+        Map<BlockPos, AlkahestBreakageAttachment.BreakageData> damagedBlocks = level.getAttachedOrCreate(AetherIIDataAttachments.ALKAHEST_BREAKAGE).getBlockBreakage();
+        if (!damagedBlocks.containsKey(blockPos)) {
+            damagedBlocks.put(blockPos.immutable(), new AlkahestBreakageAttachment.BreakageData(0, new AlkahestBreakageAttachment.StaticData(fluidPos.immutable(), destroySpeed, drop, level.getServer().getTickCount(), delay)));
+        }
+        level.scheduleTick(fluidPos, fluid, fluid.getTickDelay(level) + 10);
+    }
+
+    public static boolean canDamageBlock(BlockState blockState, FluidState fluidState) {
+        return !blockState.isAir() && !blockState.is(fluidState.createLegacyBlock().getBlock()) && !blockState.is(AetherIITags.Blocks.ALKAHEST_RESISTANT);
     }
 
     @Override

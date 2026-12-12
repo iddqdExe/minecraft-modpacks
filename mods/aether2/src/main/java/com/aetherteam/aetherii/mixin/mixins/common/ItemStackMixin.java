@@ -1,5 +1,9 @@
 package com.aetherteam.aetherii.mixin.mixins.common;
 
+import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.network.chat.Component;
+import com.aetherteam.aetherii.item.components.ArmorSet;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.component.DataComponentType;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -70,7 +74,10 @@ public abstract class ItemStackMixin<E> {
     }
 
     @Inject(method = "addAttributeTooltips", at = @At("RETURN"))
-    private void aether_ii$endAttributeTooltips(CallbackInfo ci) {
+    private void aether_ii$endAttributeTooltips(Consumer<Component> tooltip, TooltipDisplay display, @Nullable Player player, CallbackInfo ci) {
         AttributeTooltipUtil.CURRENT_STACK.remove();
+        if (display.shows(DataComponents.ATTRIBUTE_MODIFIERS)) {
+            ArmorSet.addAbilityAttributeTooltip((ItemStack) (Object) this, tooltip, player);
+        }
     }
 }

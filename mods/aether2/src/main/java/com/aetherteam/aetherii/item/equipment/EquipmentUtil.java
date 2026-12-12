@@ -1,5 +1,6 @@
 package com.aetherteam.aetherii.item.equipment;
 
+import com.aetherteam.aetherii.item.components.ArmorSet;
 import net.fabricmc.loader.api.FabricLoader;
 import com.aetherteam.aetherii.integration.AccessoryUtil;
 import com.aetherteam.aetherii.inventory.container.AccessoryContainer;
@@ -25,8 +26,8 @@ public final class EquipmentUtil {
         int armorTypeCount = 0;
         List<ItemStack> equipment = getEquipment(entity);
         for (ItemStack itemStack : equipment) {
-            TagKey<Item> armorSet = itemStack.get(AetherIIDataComponents.ARMOR_SET);
-            if (armorSet == checkSet) {
+            ArmorSet armorSet = itemStack.get(AetherIIDataComponents.ARMOR_SET);
+            if (armorSet != null && armorSet.armor().equals(checkSet)) {
                 armorTypeCount++;
             }
         }

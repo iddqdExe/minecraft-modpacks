@@ -113,7 +113,7 @@ public class CloudSkiff extends AbstractBoat implements RiderSitContext {
             } else if (accessor.aether$getInputLeft()) {
                 clientState = SteeringState.LEFT;
             }
-            if (this.getControllingPassenger() instanceof Player driver && driver.isLocalPlayer()) {
+            if (clientState != this.getSteeringState() && this.getControllingPassenger() instanceof Player driver && driver.isLocalPlayer()) {
                 AetherIIPackets.sendToServer(new SkiffSteeringPacket(this.getId(), clientState));
             }
 

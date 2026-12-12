@@ -1,5 +1,6 @@
 package com.aetherteam.aetherii;
 
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import com.aetherteam.aetherii.advancement.trigger.AetherIIAdvancementTriggers;
 import com.aetherteam.aetherii.attachment.AetherIIDataAttachments;
 import com.aetherteam.aetherii.block.AetherIIBlocks;
@@ -105,6 +106,10 @@ public class AetherIIEventListeners {
         FreezeEvent.FREEZE_FROM_BLOCK.register(AetherIIEventListeners::onBlockFreeze);
 
         // Level
+        ServerTickEvents.END_LEVEL_TICK.register(level -> {
+            var pending = level.getAttached(AetherIIDataAttachments.ALKAHEST_BREAKAGE);
+            if (pending != null) pending.postTickUpdate(level);
+        });
         ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register(AetherIIEventListeners::onDatapackSync);
     }
 
@@ -156,6 +161,7 @@ public class AetherIIEventListeners {
             com.aetherteam.aetherii.attachment.SyncedEntityAttachment.flush(player, AetherIIDataAttachments.PLAYER);
             com.aetherteam.aetherii.attachment.SyncedEntityAttachment.flush(player, AetherIIDataAttachments.ABILITY_BEHAVIOR);
             com.aetherteam.aetherii.attachment.SyncedEntityAttachment.flush(player, AetherIIDataAttachments.CURRENCY);
+            com.aetherteam.aetherii.attachment.SyncedEntityAttachment.flush(player, AetherIIDataAttachments.OUTPOST_TRACKER);
         }
     }
 

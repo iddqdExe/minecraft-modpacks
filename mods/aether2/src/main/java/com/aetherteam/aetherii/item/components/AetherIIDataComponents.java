@@ -18,13 +18,10 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import java.util.function.UnaryOperator;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.ExtraCodecs;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -40,7 +37,7 @@ public class AetherIIDataComponents {
     public static final DataComponentType<MoaVariant> MOA_VARIANT = register("moa/variant", b -> b.persistent(MoaVariant.CODEC).networkSynchronized(MoaVariant.STREAM_CODEC));
     public static final DataComponentType<Integer> HEALING_STONE_CHARGES = register("healing_stone_charges", b -> b.persistent(ExtraCodecs.intRange(0, 5)).networkSynchronized(ByteBufCodecs.VAR_INT));
     public static final DataComponentType<ArmorStyle> ARMOR_STYLE = register("armor_style", b -> b.persistent(ArmorStyle.CODEC).networkSynchronized(ArmorStyle.STREAM_CODEC));
-    public static final DataComponentType<TagKey<Item>> ARMOR_SET = register("armor_set", b -> b.persistent(TagKey.codec(Registries.ITEM)).networkSynchronized(TagKey.streamCodec(Registries.ITEM)));
+    public static final DataComponentType<ArmorSet> ARMOR_SET = register("armor_set", b -> b.persistent(ArmorSet.CODEC).networkSynchronized(ArmorSet.STREAM_CODEC));
     public static final DataComponentType<Integer> DARTS_LOADED = register("darts_loaded", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.INT));
     public static final DataComponentType<BuildupContents> BUILDUP_CONTENTS = register("buildup_contents", b -> b.persistent(BuildupContents.CODEC).networkSynchronized(BuildupContents.STREAM_CODEC));
     public static final DataComponentType<ResourceKey<ItemReinforcement>> ITEM_REINFORCEMENTS = register("item_reinforcement", b -> b.persistent(ResourceKey.codec(AetherIIRegistries.ITEM_REINFORCEMENT)).networkSynchronized(ResourceKey.streamCodec(AetherIIRegistries.ITEM_REINFORCEMENT)).cacheEncoding());

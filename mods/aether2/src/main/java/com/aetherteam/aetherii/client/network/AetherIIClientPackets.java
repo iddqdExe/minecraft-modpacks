@@ -17,7 +17,6 @@ public class AetherIIClientPackets {
         AetherIIPackets.setClientSender(ClientPlayNetworking::send);
 
         ClientPlayNetworking.registerGlobalReceiver(AerbunnyMessagePacket.TYPE, (payload, context) -> AerbunnyMessagePacket.handleClient(payload, context.player()));
-        ClientPlayNetworking.registerGlobalReceiver(AlkahestDamageBlockPacket.TYPE, (payload, context) -> AlkahestDamageBlockPacket.handleClient(payload, context.player()));
         ClientPlayNetworking.registerGlobalReceiver(AlkahestFizzPacket.TYPE, (payload, context) -> AlkahestFizzPacket.handleClient(payload, context.player()));
         ClientPlayNetworking.registerGlobalReceiver(AlkahestItemSmokePacket.TYPE, (payload, context) -> AlkahestItemSmokePacket.handleClient(payload, context.player()));
         ClientPlayNetworking.registerGlobalReceiver(AltarParticlesPacket.TYPE, (payload, context) -> AltarParticlesPacket.handleClient(payload, context.player()));

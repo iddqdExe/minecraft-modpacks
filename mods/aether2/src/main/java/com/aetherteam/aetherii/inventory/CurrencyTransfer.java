@@ -6,8 +6,8 @@ public final class CurrencyTransfer {
 
     public static int withdraw(int balance, int button) {
         if (balance <= 0 || (button != 0 && button != 1)) return 0;
-        int stack = Math.min(64, balance);
-        return button == 0 ? stack : (stack + 1) / 2;
+        // Alpha 4.2 делит весь баланс пополам, округляет вниз, затем ограничивает размером стака.
+        return Math.min(64, button == 0 ? balance : balance / 2);
     }
 
     public static int deposit(int balance, int carried, int value, int button) {
