@@ -4,16 +4,20 @@ import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import com.aetherteam.aetherii.block.AetherIIBlocks;
 import com.aetherteam.aetherii.effect.AetherIIMobEffects;
+import com.aetherteam.aetherii.entity.ElectricField;
 import com.aetherteam.aetherii.entity.ai.controller.FlyingMoveControl;
+import com.aetherteam.aetherii.entity.ai.navigator.FlyInsectPathNavigation;
 import com.aetherteam.aetherii.entity.monster.Zephyr;
 import com.aetherteam.aetherii.entity.passive.Aerwhale;
+import com.aetherteam.aetherii.entity.passive.Glitterwing;
 import com.aetherteam.aetherii.entity.passive.Insect;
-import com.aetherteam.aetherii.entity.ElectricField;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.projectile.hurtingprojectile.AbstractHurtingProjectile;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
@@ -86,16 +90,54 @@ public class FlightGameTests {
     }
 
     @GameTest
-    public void shortFlights(GameTestHelper h) {
+    public void insectFlight(GameTestHelper h) {
         var world = h.getLevel();
-        var insect = GLITTERWING.create(world, EntitySpawnReason.COMMAND);
+        class RecordedFlight extends FlyInsectPathNavigation {
+            int calls;
+            Vec3 target;
+            double speed;
+
+            RecordedFlight(Insect owner, Level level) {
+                super(owner, level);
+            }
+
+            @Override
+            public boolean moveTo(double x, double y, double z, double speed) {
+                calls++;
+                target = new Vec3(x, y, z);
+                this.speed = speed;
+                return true;
+            }
+        }
+        var insect = new Glitterwing(world) {
+            @Override
+            protected PathNavigation createNavigation(Level level) {
+                return new RecordedFlight(this, level);
+            }
+        };
         insect.setPos(sky(h));
         var flight = new Insect.RandomFloatAroundGoal(insect);
         insect.setRest(true);
         h.assertTrue(!flight.canUse(), "Отдых");
         insect.setRest(false);
         h.assertTrue(flight.canUse() && !flight.canContinueToUse(), "Взлёт");
-        flight.start();
+        var path = (RecordedFlight) insect.getNavigation();
+        insect.getRandom().setSeed(73);
+        for (int i = 1; i <= 16; i++) {
+            var previous = path.target;
+            flight.start();
+            h.assertTrue(path.calls == i && path.speed == 1 && !path.target.equals(previous),
+                    "Ожидался один вызов moveTo к новой цели со скоростью 1");
+            var offset = path.target.subtract(insect.position());
+            h.assertTrue(Math.abs(offset.x) <= 4 && Math.abs(offset.y) <= 4 && Math.abs(offset.z) <= 4,
+                    "Вылет за радиус " + offset);
+        }
+        h.succeed();
+    }
+
+    @GameTest
+    public void shortFlights(GameTestHelper h) {
+        var world = h.getLevel();
         var flyer = ZEPHYR.create(world, EntitySpawnReason.COMMAND);
         flyer.setPos(sky(h));
         var goal = new Zephyr.RandomFloatAroundGoal(flyer);

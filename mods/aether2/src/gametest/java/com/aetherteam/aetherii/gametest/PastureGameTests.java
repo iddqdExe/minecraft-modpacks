@@ -14,12 +14,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import java.lang.reflect.Proxy;
@@ -100,23 +102,47 @@ public class PastureGameTests {
         player.setItemInHand(hand, Items.DYE.cyan().getDefaultInstance());
         sheep.mobInteract(player, hand);
         h.assertTrue(sheep.getColor() == Sheepuff.SheepuffColor.CYAN && player.getItemInHand(hand).isEmpty(), "Окраска");
+        sheep = reload(h, sheep);
         var shears = Items.SHEARS.getDefaultInstance();
         player.setItemInHand(hand, shears);
         sheep.mobInteract(player, hand);
-        h.assertTrue(!sheep.getPuffed() && sheep.readyForShearing(), "Первый слой");
+        h.assertTrue(!sheep.getPuffed() && sheep.readyForShearing() && shears.getDamageValue() == 1, "Первый слой");
+        collectWool(h, pos, 2, 4);
         sheep.mobInteract(player, hand);
         h.assertTrue(sheep.isSheared() && !sheep.readyForShearing() && shears.getDamageValue() == 2, "Второй слой");
-        var saved = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, world.registryAccess());
-        sheep.addAdditionalSaveData(saved);
-        var other = SHEEPUFF.create(world, EntitySpawnReason.COMMAND);
-        other.readAdditionalSaveData(TagValueInput.create(ProblemReporter.DISCARDING, world.registryAccess(), saved.buildResult()));
-        h.assertTrue(other.isSheared() && other.getColor() == Sheepuff.SheepuffColor.CYAN, "Сохранение");
+        collectWool(h, pos, 1, 3);
+        var other = reload(h, sheep);
         other.ate();
         h.assertTrue(other.readyForShearing(), "Отрастание");
         other.handleEntityEvent(EatAetherGrassGoal.EAT_START_EVENT);
         h.assertTrue(other.getHeadEatPositionScale(0.5f) == 0.125f && other.getHeadEatAngleScale(0) > 0.6f, "Анимация");
         h.assertTrue(((Sheepuff) other.getBreedOffspring(world, sheep)).getColor() == other.getColor(), "Цвет потомства");
         h.succeed();
+    }
+
+    private static Sheepuff reload(GameTestHelper h, Sheepuff sheep) {
+        var world = h.getLevel();
+        var saved = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, world.registryAccess());
+        sheep.saveWithoutId(saved);
+        var tag = saved.buildResult();
+        var copy = SHEEPUFF.create(world, EntitySpawnReason.COMMAND);
+        copy.load(TagValueInput.create(ProblemReporter.DISCARDING, world.registryAccess(), tag));
+        h.assertTrue(tag.getBoolean("Puffed").orElseThrow() == sheep.getPuffed()
+                && tag.getBoolean("Sheared").orElseThrow() == sheep.isSheared()
+                && tag.getInt("Color").orElseThrow() == sheep.getColor().id()
+                && copy.getPuffed() == sheep.getPuffed() && copy.isSheared() == sheep.isSheared()
+                && copy.getColor() == sheep.getColor(), "Потеря состояния Sheepuff");
+        return copy;
+    }
+
+    private static void collectWool(GameTestHelper h, BlockPos pos, int min, int max) {
+        var wool = h.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(2));
+        h.assertTrue(wool.size() >= min && wool.size() <= max, "Число предметов шерсти " + wool.size());
+        for (var drop : wool) {
+            h.assertTrue(drop.getItem().is(AetherIIBlocks.CYAN_CLOUDWOOL.asItem()) && drop.getItem().getCount() == 1,
+                    "Неверная шерсть " + drop.getItem());
+            drop.discard();
+        }
     }
 
     @GameTest
