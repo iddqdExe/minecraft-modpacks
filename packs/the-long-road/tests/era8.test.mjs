@@ -17,6 +17,13 @@ const trials = ['cold_eye', 'lost_eye', 'rogue_eye', 'evil_eye', 'corrupted_eye'
   'black_eye', 'witch_eye', 'old_eye', 'nether_eye', 'undead_eye', 'cursed_eye'];
 const eyes = [...wins, ...trials];
 
+test('книга объясняет цену восстановления Ока, смену выбора и подтверждение', () => {
+  const text = quest('eyes').description;
+  for (const step of [/потеряли/i, /обычным оком Эндера/i, /пустую рамку/i, /стоя/i, /10 секунд/i, /одно око Эндера/i]) {
+    assert.match(text, step);
+  }
+});
+
 test('книга объясняет активацию и повторное использование путевого компаса', () => {
   const { description } = quest('eyes');
   for (const step of [/компас/i, /основную руку/i, /вторую.*пустой/i, /присев/i, /выберите цель/i, /держите компас/i]) {
