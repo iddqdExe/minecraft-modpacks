@@ -17,6 +17,8 @@ import mekanism.common.tile.machine.TileEntityChemicalInjectionChamber;
 import mekanism.common.tile.machine.TileEntityChemicalWasher;
 import mekanism.common.tile.machine.TileEntityPigmentExtractor;
 import mekanism.common.tile.machine.TileEntityPigmentMixer;
+import mekanism.common.tile.multiblock.TileEntityBoilerCasing;
+import mekanism.common.tile.multiblock.TileEntityInductionCasing;
 import mekanism.common.tile.multiblock.TileEntityThermalEvaporationController;
 import mekanism.port.neo.transfer.fluid.FluidResource;
 import mekanism.port.neo.transfer.item.ItemResource;
@@ -88,6 +90,18 @@ final class MachineFixtures {
         return start.offset(1, 1, 0);
     }
 
+    static void stats(TileEntityMekanism tile, String type) {
+        if (tile instanceof TileEntityInductionCasing matrix) {
+            var data = matrix.getMultiblock();
+            if (data.getStorageCap() <= 0) throw new AssertionError("Пустая ёмкость матрицы");
+            if (type.equals("matrix_stats") && (data.getCellCount() != 1 || data.getProviderCount() != 1 || data.getTransferCap() <= 0)) {
+                throw new AssertionError("Статистика матрицы не соответствует установленным ячейке и провайдеру");
+            }
+        } else if (tile instanceof TileEntityBoilerCasing boiler && boiler.getMultiblock().superheatingElements != 1) {
+            throw new AssertionError("Не учтён нагреватель котла");
+        }
+    }
+
     // Машины без питания. При повторном открытии только читаем фактические данные.
     static void contents(TileEntityMekanism tile, boolean fill) {
         switch (tile) {
@@ -95,7 +109,9 @@ final class MachineFixtures {
                 var tank = t.getMultiblock().outputTank;
                 var brine = FluidResource.of(BuiltInRegistries.FLUID.getOptional(Mekanism.rl("brine")).orElseThrow());
                 if (fill) tank.setContents(brine, 5_000, null);
-                if (!tank.resource().equals(brine) || tank.amountAsLong() != 5_000) throw new AssertionError("Нет 5 вёдер рассола");
+                if (!tank.resource().equals(brine) || tank.amountAsLong() != 5_000) {
+                    throw new AssertionError("Ожидалось 5 вёдер рассола, получено " + tank.amountAsLong() + " " + tank.resource().getFluid());
+                }
             }
             case TileEntityChemicalInjectionChamber t -> tank(t, t.chemicalTank, "hydrogen_chloride", fill);
             case TileEntityChemicalDissolutionChamber t -> tank(t, t.injectTank, "sulfuric_acid", fill);
