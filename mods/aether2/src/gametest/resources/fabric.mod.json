@@ -13,6 +13,7 @@
       "com.aetherteam.aetherii.gametest.ShieldGameTests",
       "com.aetherteam.aetherii.gametest.NetworkGameTests",
       "com.aetherteam.aetherii.gametest.AetherMechanicsGameTests",
+      "com.aetherteam.aetherii.gametest.TerrainGameTests",
       "com.aetherteam.aetherii.gametest.AetherDataGameTests"
     ],
     "fabric-client-gametest": [
