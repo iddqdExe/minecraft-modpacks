@@ -1,21 +1,27 @@
 {
-  "neoforge:conditions": [
+  "fabric:load_conditions": [
     {
-      "type": "neoforge:mod_loaded",
-      "modid": "productivemetalworks"
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "productivemetalworks"
+      ]
     },
     {
-      "type": "neoforge:not",
+      "condition": "fabric:not",
       "value": {
-        "type": "neoforge:or",
+        "condition": "fabric:or",
         "values": [
           {
-            "type": "neoforge:mod_loaded",
-            "modid": "alltheores"
+            "condition": "fabric:all_mods_loaded",
+            "values": [
+              "alltheores"
+            ]
           },
           {
-            "type": "neoforge:mod_loaded",
-            "modid": "ftbmaterials"
+            "condition": "fabric:all_mods_loaded",
+            "values": [
+              "ftbmaterials"
+            ]
           }
         ]
       }

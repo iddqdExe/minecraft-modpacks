@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oritech:resource_node_resonator"
+        "recipes": "oritech:resource_node_resonator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

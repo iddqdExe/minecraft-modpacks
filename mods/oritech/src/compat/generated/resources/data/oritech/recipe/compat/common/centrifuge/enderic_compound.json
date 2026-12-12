@@ -1,10 +1,16 @@
 {
-  "neoforge:conditions": [
+  "fabric:load_conditions": [
     {
-      "type": "neoforge:not",
+      "condition": "fabric:not",
       "value": {
-        "type": "neoforge:tag_empty",
-        "tag": "c:dusts/ender_pearl"
+        "condition": "fabric:not",
+        "value": {
+          "condition": "fabric:tags_populated",
+          "registry": "minecraft:item",
+          "values": [
+            "c:dusts/ender_pearl"
+          ]
+        }
       }
     }
   ],

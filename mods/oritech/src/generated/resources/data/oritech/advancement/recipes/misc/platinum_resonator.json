@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oritech:platinum_resonator"
+        "recipes": "oritech:platinum_resonator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

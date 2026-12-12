@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oritech:oil_resonator"
+        "recipes": "oritech:oil_resonator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oritech:crafting/equipment_charger"
+        "recipes": "oritech:crafting/equipment_charger"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "oritech:geode_resonator"
+        "recipes": "oritech:geode_resonator"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

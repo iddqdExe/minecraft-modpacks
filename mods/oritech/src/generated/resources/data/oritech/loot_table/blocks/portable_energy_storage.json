@@ -2,24 +2,20 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ],
+      "bonus_rolls": 0,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "oritech:nbt_block_loot_function"
-            }
-          ],
+          "modifier": {
+            "type": "oritech:nbt_block_loot_function"
+          },
           "name": "oritech:portable_energy_storage"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "oritech:blocks/portable_energy_storage"
