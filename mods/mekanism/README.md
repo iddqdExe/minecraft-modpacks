@@ -211,6 +211,14 @@
 Версии Fabric Loader, Fabric API, Forge Config API Port и Team Reborn Energy в [gradle.properties](gradle.properties).
 Проверка Oritech требует наличия объекта исходного коммита в локальной истории.
 
+Для обычного сервера, проверок данных и линии нужны `powah.jar` и `cloth-config.jar`.
+По умолчанию `prepareGameTestMods` использует `build/gametest-libs` и при наличии сети
+может загрузить недостающие файлы. Для автономной сборки можно указать каталог вне `build`,
+например `.\gradlew.bat build --offline -PgameTestModsDir=C:/local/mek-tests`.
+В таком режиме каталог используется только для чтения. Задача каждый раз сверяет SHA-256 Powah
+и SHA-512 Cloth Config из [build.gradle](build.gradle), при отсутствии или несовпадении
+останавливает запуск. Остальные файлы каталога в стенд не попадают.
+
 ```powershell
 node tools/import-oritech.mjs
 node tools/test-convert-data.mjs --reference original
