@@ -15,7 +15,6 @@ import mekanism.client.recipe_viewer.type.IRecipeViewerRecipeType;
 import mekanism.common.inventory.container.slot.SlotOverlay;
 import mekanism.common.tile.component.config.DataType;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
-import mezz.jei.api.gui.placement.HorizontalAlignment;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
@@ -64,6 +63,6 @@ public class ChemicalChemicalToChemicalRecipeCategory<BOOK_CATEGORY extends Meka
 
     @Override
     protected void addExperienceText(IRecipeExtrasBuilder builder, float experience) {
-        setExperienceTextPosition(builder.addCookingExperienceText(experience, 54, 10).setTextAlignment(HorizontalAlignment.RIGHT), 97, 3);
+        addExperienceLabel(builder, experience, 54, TextAlignment.RIGHT, 97, 3);
     }
 }

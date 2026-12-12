@@ -15,7 +15,6 @@ import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
-import mezz.jei.api.gui.placement.HorizontalAlignment;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
@@ -42,7 +41,7 @@ public class ItemStackToEnergyRecipeCategory extends HolderRecipeCategory<ItemSt
 
     @Override
     protected void addExperienceText(IRecipeExtrasBuilder builder, float experience) {
-        setExperienceTextPosition(builder.addCookingExperienceText(experience, ProgressType.LARGE_RIGHT.getWidth(), 10).setTextAlignment(HorizontalAlignment.CENTER), 64, 30);
+        addExperienceLabel(builder, experience, ProgressType.LARGE_RIGHT.getWidth(), TextAlignment.CENTER, 64, 30);
     }
 
     @Override

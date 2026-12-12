@@ -1,6 +1,8 @@
 package mekanism.client.recipe_viewer.jei;
 
 import com.mojang.serialization.Codec;
+import java.math.BigDecimal;
+import java.math.MathContext;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
@@ -34,7 +36,6 @@ import mezz.jei.api.gui.drawable.TilingDirection;
 import mezz.jei.api.gui.ingredient.IRecipeSlotView;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
-import mezz.jei.api.gui.widgets.ITextWidget;
 import mezz.jei.api.helpers.ICodecHelper;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.ingredients.IIngredientType;
@@ -135,8 +136,24 @@ public abstract class BaseRecipeCategory<RECIPE> extends AbstractContainerEventH
     protected void addExperienceText(IRecipeExtrasBuilder builder, float experience) {
     }
 
-    protected final void setExperienceTextPosition(ITextWidget experienceText, int x, int y) {
-        experienceText.setPosition(x + getLeftPos(), y + getTopPos());
+    protected final void addExperienceLabel(IRecipeExtrasBuilder builder, float experience, int width, TextAlignment alignment, int x, int y) {
+        // В узких полях JEI обрезает 1.00000005E-4 до «1.0000…». Подгоняем подпись под поле
+        // исходной машины, а при наведении оставляем полную точность рецепта.
+        BigDecimal value = new BigDecimal(Float.toString(experience));
+        String key = "gui.jei.category.smelting.experience";
+        Component label = Component.translatable(key, value.round(new MathContext(6)).stripTrailingZeros().toPlainString());
+        int left = x + getLeftPos();
+        int top = y + getTopPos();
+        builder.addDrawableWidget(new IDrawable() {
+            @Override public int getWidth() { return width; }
+            @Override public int getHeight() { return 10; }
+
+            @Override
+            public void draw(GuiGraphicsExtractor graphics, int left, int top) {
+                float scale = Math.min(1F, (float) width / font().width(label));
+                drawScaledScrollingString(graphics, label, left, top, alignment, 0xFF404040, width, 0, false, scale);
+            }
+        }).setTooltip(Component.translatable(key, value.toPlainString())).setPosition(left, top);
     }
 
     /// @apiNote x and y are based on the values set in the tile, as the GUI then shifts the slots by one to account for the border. This method is mostly meant as a

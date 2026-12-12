@@ -60,6 +60,6 @@ public class SawmillRecipeCategory extends HolderRecipeCategory<SawmillRecipe> {
 
     @Override
     protected void addExperienceText(IRecipeExtrasBuilder builder, float experience) {
-        setExperienceTextPosition(builder.addCookingExperienceText(experience, 42, 10).setTextAlignment(HorizontalAlignment.RIGHT), 112, 21);
+        addExperienceLabel(builder, experience, 42, TextAlignment.RIGHT, 112, 21);
     }
 }
