@@ -35,7 +35,8 @@ public final class LaserMachinePlayer extends FakePlayer {
     public static boolean capture(Entity source, ItemStack stack) {
         var captured = CAPTURED.get(source);
         if (captured == null) return false;
-        captured.add(stack.copy());
+        // Порт: в 26.3 добыча бывает пустой стопкой (set_count 0); ваниль её не роняет, захват её не берёт.
+        if (!stack.isEmpty()) captured.add(stack.copy());
         return true;
     }
 
@@ -45,6 +46,7 @@ public final class LaserMachinePlayer extends FakePlayer {
         try (var transaction = Transaction.openRoot()) {
             long inserted = 0;
             for (var stack : drops) {
+                if (stack.isEmpty()) continue;
                 inserted += player.targetInventory.insert(ItemResource.of(stack), stack.getCount(), transaction);
             }
             if (inserted > 0) transaction.commit();

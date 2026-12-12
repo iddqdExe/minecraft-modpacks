@@ -33,6 +33,8 @@ public final class BlockCapabilityCache<T, C> {
 
     @Nullable
     public T getCapability() {
+        // Как BlockCapabilityCache NeoForge: в незагруженной позиции capability нет. BlockApiCache Fabric загрузил бы чанк.
+        if (!level.isLoaded(pos)) return null;
         return cache.find(context);
     }
 

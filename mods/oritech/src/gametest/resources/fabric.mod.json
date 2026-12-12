@@ -9,11 +9,13 @@
 	"entrypoints": {
 		"fabric-gametest": [
 			"rearth.oritech.gametest.OritechDataGameTests",
-			"rearth.oritech.gametest.OritechMachineGameTests"
+			"rearth.oritech.gametest.OritechMachineGameTests",
+			"rearth.oritech.gametest.OritechRegressionGameTests"
 		],
 		"fabric-client-gametest": [
 			"rearth.oritech.gametest.OritechClientGameTests",
-			"rearth.oritech.gametest.OritechMultiplayerClientGameTest"
+			"rearth.oritech.gametest.OritechMultiplayerClientGameTest",
+			"rearth.oritech.gametest.OritechWorldReloadClientGameTest"
 		]
 	},
 	"depends": {

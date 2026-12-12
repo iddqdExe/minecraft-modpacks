@@ -23,6 +23,7 @@ import rearth.oritech.port.neo.registries.datamaps.RegisterDataMapTypesEvent;
 import rearth.oritech.init.world.BiomeModifierContent;
 import rearth.oritech.init.compat.jei.OritechJeiRecipeServerSync;
 import rearth.oritech.util.MachineControllerLifecycle;
+import rearth.oritech.util.MachineLoadQueue;
 import rearth.oritech.port.neo.network.registration.PayloadRegistrar;
 import org.slf4j.Logger;
 import rearth.oritech.api.networking.NetworkManager;
@@ -131,8 +132,9 @@ public final class Oritech implements ModInitializer {
         });
         ServerEntityEvents.EQUIPMENT_CHANGE.register((entity, slot, from, to) -> ArmorEventHandler.processEvent(entity, slot, from, to));
         ServerBlockEntityEvents.BLOCK_ENTITY_LOAD.register((blockEntity, level) -> {
-            if (blockEntity instanceof MachineControllerLifecycle lifecycle) lifecycle.onLoad();
+            if (blockEntity instanceof MachineControllerLifecycle) MachineLoadQueue.enqueue(blockEntity);
         });
+        ServerTickEvents.START_LEVEL_TICK.register(MachineLoadQueue::process);
 
         commonSetup();
 
@@ -175,6 +177,7 @@ public final class Oritech implements ModInitializer {
 
     private void onServerStopped(MinecraftServer server) {
         ResonatorSearch.clear();
+        MachineLoadQueue.clear();
     }
 
     private void onServerStarted(MinecraftServer server) {

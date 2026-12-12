@@ -28,6 +28,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
@@ -115,7 +116,7 @@ public class StabilizedEnchanterBlockEntity extends NetworkedBlockEntity impleme
                 || !inventory.getResource(1).isEmpty()
                 || selectedEnchantment.equals(NONE_SELECTED)
                 || !getSelectedEnchantment().isBound()
-                || !content.canBeEnchantedWith(getSelectedEnchantment(), EnchantingContext.ACCEPTABLE)) {
+                || !supportsEnchantment(content, getSelectedEnchantment())) {
             progress = 0;
             return;
         }
@@ -361,4 +362,12 @@ public class StabilizedEnchanterBlockEntity extends NetworkedBlockEntity impleme
         }
     }
 
+
+    /**
+     * Порт: ItemStack#supportsEnchantment NeoForge — зачарованная книга принимает любые чары, остальное по supportedItems
+     * (Fabric canBeEnchantedWith(..., ACCEPTABLE)). Экран берёт тот же метод.
+     */
+    public static boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+        return stack.is(Items.ENCHANTED_BOOK) || stack.canBeEnchantedWith(enchantment, EnchantingContext.ACCEPTABLE);
+    }
 }
