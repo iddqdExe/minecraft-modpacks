@@ -1,0 +1,11 @@
+{
+    "schemaVersion": 1,
+    "id": "tlr_teleport",
+    "version": "1.0.0",
+    "name": "Телепорты The Long Road",
+    "environment": "server",
+    "entrypoints": {
+        "fabric-gametest": ["tlr.TeleportTests"]
+    },
+    "depends": { "mekanism": "*" }
+}

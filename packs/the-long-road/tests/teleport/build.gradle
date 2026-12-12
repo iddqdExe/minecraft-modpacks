@@ -1,0 +1,73 @@
+// Из корня: mods/mekanism/gradlew -p packs/the-long-road/tests/teleport runGameTest
+// -PmekJar=<абсолютный путь к ядру> -Pworld=<новое имя>. Повторить с тем же именем и -Presume.
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
+}
+
+def versions = new Properties()
+file('../../../../mods/mekanism/gradle.properties').withInputStream { versions.load(it) }
+def jarFile = file(providers.gradleProperty('mekJar').get())
+if (!jarFile.isFile()) throw new GradleException("Не найден jar Mekanism ${jarFile}")
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/' } }
+        filter { includeGroup 'fuzs.forgeconfigapiport' }
+    }
+}
+dependencies {
+    minecraft "com.mojang:minecraft:${versions.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${versions.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${versions.fabric_api_version}"
+    implementation "teamreborn:energy:${versions.energy_version}"
+    implementation("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${versions.config_version}") {
+        exclude group: 'net.fabricmc.fabric-api'
+    }
+    implementation files(jarFile)
+}
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+fabricApi.configureTests {
+    createSourceSet = true
+    modId = 'tlr_teleport'
+    enableGameTests = true
+    enableClientGameTests = false
+    eula = true
+}
+
+def world = providers.gradleProperty('world').get()
+if (!(world ==~ /[a-zA-Z0-9_-]+/)) throw new GradleException('Недопустимое имя тестового мира')
+def folder = "build/gametest/${world}"
+def resume = providers.gradleProperty('resume').isPresent()
+def report = "reports/${resume ? 'resume' : 'save'}.xml"
+loom.runs.named('gameTest') {
+    runDir folder
+    vmArg '-Djava.awt.headless=true'
+    vmArg "-Dtlr.resume=${resume}"
+    vmArg "-Dfabric-api.gametest.report-file=${report}"
+}
+tasks.named('runGameTest') {
+    def xml = file("${folder}/${report}")
+    doFirst {
+        if (xml.exists() || file("${folder}/reports/save.xml").exists() != resume) {
+            throw new GradleException("Проверьте -Pworld и -Presume для ${folder}")
+        }
+        if (!resume) {
+            if (file("${folder}/config").exists()) throw new GradleException('Нужен новый каталог сервера')
+            project.copy {
+                from '../../pack'
+                include 'config/Mekanism/**', 'defaultconfigs/Mekanism/**'
+                into folder
+            }
+        }
+    }
+    doLast {
+        def result = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(xml)
+        def tests = result.getElementsByTagName('testcase')
+        def names = (0..<tests.length).collect { tests.item(it).getAttribute('name') }
+        if (['failure', 'error', 'skipped'].any { result.getElementsByTagName(it).length } ||
+                !['stationary', 'portable'].every { names.contains("tlr_teleport:teleport_tests_${it}".toString()) }) {
+            throw new GradleException("Неполный прогон GameTest, см. ${xml}")
+        }
+    }
+}
