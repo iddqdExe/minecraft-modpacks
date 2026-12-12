@@ -1,6 +1,6 @@
 package com.aetherteam.aetherii.item;
 
-import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
@@ -511,6 +511,6 @@ public class AetherIIItems {
         AetherIIEvents.ENTITY_TICK_POST.register(CompanionItem::companionPostTick);
         AetherIIEvents.ENTITY_TRAVEL_TO_DIMENSION.register(CompanionItem::entityChangeDimension);
         ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> CompanionItem.companionDeath(entity, source));
-        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> CompanionItem.playerLoggedOut(handler.getPlayer()));
+        ServerPlayerEvents.LEAVE.register(CompanionItem::playerLoggedOut);
     }
 }

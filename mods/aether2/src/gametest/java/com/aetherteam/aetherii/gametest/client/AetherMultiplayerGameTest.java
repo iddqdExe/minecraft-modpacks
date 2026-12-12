@@ -26,6 +26,7 @@ public class AetherMultiplayerGameTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext context) {
         try (TestDedicatedServerContext server = context.worldBuilder().createServer()) {
+            CompanionFixture companion = null;
             for (int visit = 1; visit <= 2; visit++) {
                 // В ClientGameTest клиент и выделенный сервер делят один ConfigTracker.
                 // DISCONNECT выгружает SERVER-конфиги обоих. Перед повторным входом
@@ -51,9 +52,24 @@ public class AetherMultiplayerGameTest implements FabricClientGameTest {
                         var blockFuel = AMBER_HOURGLASS_FUELS.get(block);
                         check(blockFuel != null && blockFuel.powerTime() == 4000, "Неверное время работы блока янтаря");
                     });
+                    if (visit == 2) {
+                        var returning = companion;
+                        server.runOnServer(s -> {
+                            check(returning.storedBy(player(s)), "При повторном входе в колокольчике нет прежнего спутника");
+                            check(s.overworld().getEntity(returning.id()) == null, "Дубликат спутника при повторном входе");
+                        });
+                        context.waitFor(mc -> returning.storedBy(mc.player), 200);
+                    }
                     checkGuidebook(context, server, connection, visit);
+                    if (visit == 1) {
+                        var active = server.computeOnServer(s -> CompanionFixture.spawn(player(s), player(s).blockPosition().south(2)));
+                        context.waitFor(mc -> active.activeFor(mc.player), 200);
+                        companion = active;
+                    }
                 }
                 server.waitFor(s -> s.getPlayerList().getPlayers().isEmpty());
+                var id = companion.id();
+                server.runOnServer(s -> check(s.overworld().getEntity(id) == null, "После выхода владельца спутник остался в мире"));
             }
         }
     }

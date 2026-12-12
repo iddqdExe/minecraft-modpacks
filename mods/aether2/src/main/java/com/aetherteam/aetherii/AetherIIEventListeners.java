@@ -65,7 +65,8 @@ public class AetherIIEventListeners {
     public static void register() {
         // Player
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> onPlayerLogin(handler.getPlayer()));
-        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> onPlayerLogout(handler.getPlayer()));
+        // LEAVE выполняется на серверном потоке до сохранения игрока, DISCONNECT может прийти из Netty.
+        ServerPlayerEvents.LEAVE.register(AetherIIEventListeners::onPlayerLogout);
         ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> onPlayerJoinLevel(entity));
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> onPlayerRespawn(newPlayer));
         ServerPlayerEvents.COPY_FROM.register((oldPlayer, newPlayer, alive) -> onPlayerClone(oldPlayer, newPlayer, !alive));
