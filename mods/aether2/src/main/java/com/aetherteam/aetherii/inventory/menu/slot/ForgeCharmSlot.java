@@ -19,10 +19,23 @@ public class ForgeCharmSlot extends Slot {
     private Charms.Type charmType;
     private Charms.Tier charmTier;
 
-    public ForgeCharmSlot(ArkeniumForgeMenu menu, Container container, int slot, int x, int y, int charmIndex) {
-        super(container, slot, x, y);
+    public ForgeCharmSlot(ArkeniumForgeMenu menu, Container pending, int charmIndex, int x, int y) {
+        super(pending, charmIndex, x, y);
         this.menu = menu;
         this.charmIndex = charmIndex;
+    }
+
+    @Override
+    public ItemStack getItem() {
+        var holder = Charms.getCharmHolderForItem(this.menu.getInput(), this.charmIndex);
+        if (holder != null && !holder.getStack().isEmpty()) return holder.getStack().copy();
+        return super.getItem();
+    }
+
+    @Override
+    public void set(ItemStack stack) {
+        // Client menu synchronization also sends the displayed, locked stack.
+        super.set(this.isLocked(this.menu.getInput()) ? ItemStack.EMPTY : stack);
     }
 
     @Override
@@ -58,16 +71,8 @@ public class ForgeCharmSlot extends Slot {
     }
 
     public boolean isLocked(ItemStack input) {
-        boolean flag = false;
-        if (!input.isEmpty()) {
-            Charms.CharmHolder charmHolder = Charms.getCharmHolderForItem(input, this.charmIndex);
-            if (charmHolder != null) {
-                if (!charmHolder.getStack().isEmpty()) {
-                    flag = true;
-                }
-            }
-        }
-        return flag;
+        var holder = Charms.getCharmHolderForItem(input, this.charmIndex);
+        return holder != null && !holder.getStack().isEmpty();
     }
 
     public int getCharmIndex() {

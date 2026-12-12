@@ -25,53 +25,44 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.minecraft.server.level.ServerLevel;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.function.Consumer;
 
 public class ArkeniumForgeMenu extends AbstractContainerMenu {
     public static final Identifier SLOT_PRIMARY = Identifier.fromNamespaceAndPath(AetherII.MODID, "container/arkenium_forge/slot_primary");
     public static final Identifier SLOT_SECONDARY = Identifier.fromNamespaceAndPath(AetherII.MODID, "container/arkenium_forge/slot_secondary");
     private final Container container;
+    private final Player owner;
+    private ItemStack pendingInput = ItemStack.EMPTY;
+    private final SimpleContainer pending = new SimpleContainer(8) {
+        @Override
+        public void setItem(int slot, ItemStack stack) {
+            if (!stack.isEmpty() && this.isEmpty()) pendingInput = getInput();
+            super.setItem(slot, stack);
+        }
+    };
     @Nullable
     private String itemName;
     private Consumer<ItemStack> inputUpdater = (input) -> {};
 
     public ArkeniumForgeMenu(int containerId, Inventory playerInventory) {
-        this(containerId, playerInventory, new SimpleContainer(11));
+        this(containerId, playerInventory, new SimpleContainer(ArkeniumForgeBlockEntity.INVENTORY_SIZE));
     }
 
     public ArkeniumForgeMenu(int containerId, Inventory playerInventory, Container container) {
         super(AetherIIMenuTypes.ARKENIUM_FORGE, containerId);
         this.container = container;
+        this.owner = playerInventory.player;
 
         this.addSlot(new Slot(this.container, 0, 29, 65) {
             @Override
-            public void setChanged() {
-                if (!this.getItem().isEmpty()) {
-                    for (Slot slot : ArkeniumForgeMenu.this.slots) {
-                        if (slot instanceof ForgeCharmSlot forgeCharmSlot) {
-                            Charms.CharmHolder charmHolder = Charms.getCharmHolderForItem(this.getItem(), forgeCharmSlot.getCharmIndex());
-                            if (charmHolder != null) {
-                                if (!charmHolder.getStack().isEmpty()) {
-                                    forgeCharmSlot.set(charmHolder.getStack());
-                                }
-                            }
-                        }
-                    }
-                }
-                super.setChanged();
-            }
-
-            @Override
             public void onTake(Player player, ItemStack stack) {
-                ArkeniumForgeMenu.this.resetCharmSlots(player, stack);
+                ArkeniumForgeMenu.this.clearContainer(player, pending);
                 super.onTake(player, stack);
             }
         });
@@ -99,10 +90,10 @@ public class ArkeniumForgeMenu extends AbstractContainerMenu {
             }
         });
 
-        int index = 3;
+        int index = 0;
         for (int j = 0; j < 4; j++) {
             for (int i = 0; i < 2; i++) {
-                this.addSlot(new ForgeCharmSlot(this, this.container, index, 54 + (52 * i), 39 + (17 * j), index - 3));
+                this.addSlot(new ForgeCharmSlot(this, this.pending, index, 54 + (52 * i), 39 + (17 * j)));
                 index++;
             }
         }
@@ -116,15 +107,36 @@ public class ArkeniumForgeMenu extends AbstractContainerMenu {
     }
 
     @Override
+    public void removed(Player player) {
+        super.removed(player);
+        this.clearContainer(player, this.pending);
+    }
+
+    @Override
+    public void broadcastChanges() {
+        this.returnStaleCharms();
+        super.broadcastChanges();
+    }
+
+    // Another viewer or a hopper can change the input without calling our slot's onTake.
+    private void returnStaleCharms() {
+        if (!(this.owner instanceof ServerPlayer) || this.pending.isEmpty()) return;
+        for (int i = 0; i < this.pending.getContainerSize(); i++) {
+            var stack = this.pending.getItem(i);
+            if (!stack.isEmpty() && (this.pendingInput != this.getInput() || !this.getSlot(3 + i).mayPlace(stack))) {
+                this.clearContainer(this.owner, this.pending);
+                return;
+            }
+        }
+    }
+
+    @Override
     public ItemStack quickMoveStack(Player player, int slotIndex) {
         ItemStack itemStack = ItemStack.EMPTY;
         Slot slot = this.slots.get(slotIndex);
-        if (slot != null && slot.hasItem()) {
+        if (slot != null && slot.hasItem() && slot.mayPickup(player)) {
             ItemStack slotStack = slot.getItem();
             itemStack = slotStack.copy();
-            if (slotIndex == 0) {
-                this.resetCharmSlots(player, slotStack);
-            }
             if (slotIndex > 10) {
                 if (this.isPrimaryMaterial(slotStack)) {
                     if (!this.moveItemStackTo(slotStack, 1, 2, false)) {
@@ -165,20 +177,6 @@ public class ArkeniumForgeMenu extends AbstractContainerMenu {
         return itemStack;
     }
 
-    private void resetCharmSlots(Player player, ItemStack stack) {
-        for (Slot otherSlots : ArkeniumForgeMenu.this.slots) {
-            if (otherSlots instanceof ForgeCharmSlot forgeCharmSlot) {
-                if (!forgeCharmSlot.getItem().isEmpty()) {
-                    if (forgeCharmSlot.isLocked(stack)) {
-                        forgeCharmSlot.set(ItemStack.EMPTY);
-                    } else {
-                        ArkeniumForgeMenu.this.quickMoveStack(player, forgeCharmSlot.index);
-                    }
-                }
-            }
-        }
-    }
-
     public boolean upgradeItem(RegistryAccess registryAccess, ReinforcementTier target) {
         ItemStack input = this.getInput();
         if (target == null || input.isEmpty()) return false;
@@ -188,10 +186,12 @@ public class ArkeniumForgeMenu extends AbstractContainerMenu {
 
         int primary = ReinforcementTier.getPrimaryCostForTier(registryAccess, input, tier);
         int secondary = ReinforcementTier.getSecondaryCostForTier(registryAccess, input, tier);
+        this.returnStaleCharms();
         var upgraded = reinforcement.modify(input, tier).copy();
         this.getPrimaryMaterial().shrink(primary);
         this.getSecondaryMaterial().shrink(secondary);
         this.inputUpdater.accept(upgraded);
+        this.pendingInput = this.getInput();
         this.container.setChanged();
         return true;
     }
@@ -224,33 +224,28 @@ public class ArkeniumForgeMenu extends AbstractContainerMenu {
     }
 
     public boolean replaceCharms(Player player, ItemStack stack, boolean lock) {
-        boolean flag = false;
-        List<Charms.CharmHolder> charmHolders = Charms.getCharmsForItem(stack);
-        Charms newCharms = new Charms();
-        if (charmHolders != null) {
-            for (Slot slot : this.slots) {
-                if (slot instanceof ForgeCharmSlot forgeCharmSlot) {
-                    Charms.CharmHolder charmHolder = Charms.getCharmHolderForItem(stack, forgeCharmSlot.getCharmIndex());
-                    if (charmHolder != null) {
-                        if (forgeCharmSlot.isLocked(stack)) {
-                            newCharms.charmHolders().add(forgeCharmSlot.getCharmIndex(), new Charms.CharmHolder(charmHolder));
-                        } else {
-                            newCharms.charmHolders().add(forgeCharmSlot.getCharmIndex(), new Charms.CharmHolder(charmHolder, slot.getItem()));
-                            if (!slot.getItem().isEmpty() && lock) {
-                                if (player instanceof ServerPlayer serverPlayer) {
-                                    AetherIIAdvancementTriggers.FORGING_CHARM.trigger(serverPlayer, slot.getItem());
-                                }
-                            }
-                        }
-                        flag = true;
-                    }
+        if (lock) this.returnStaleCharms();
+        var holders = Charms.getCharmsForItem(stack);
+        if (holders == null || this.pending.isEmpty()) return false;
+        var updated = new ArrayList<>(holders);
+        boolean changed = false;
+        for (int i = 0; i < holders.size(); i++) {
+            var holder = holders.get(i);
+            var charm = this.pending.getItem(i);
+            if (!holder.getStack().isEmpty() || charm.isEmpty() || !this.getSlot(3 + i).mayPlace(charm)) continue;
+            updated.set(i, new Charms.CharmHolder(holder, charm.copy()));
+            changed = true;
+            if (lock) {
+                this.pending.removeItemNoUpdate(i);
+                if (player instanceof ServerPlayer serverPlayer) {
+                    AetherIIAdvancementTriggers.FORGING_CHARM.trigger(serverPlayer, charm);
                 }
             }
         }
-        if (flag) {
-            stack.set(AetherIIDataComponents.CHARMS, newCharms);
-        }
-        return flag;
+        if (!changed) return false;
+        stack.set(AetherIIDataComponents.CHARMS, new Charms(updated));
+        if (lock) this.container.setChanged();
+        return true;
     }
 
     public boolean setItemName(String itemName) {
@@ -264,6 +259,7 @@ public class ArkeniumForgeMenu extends AbstractContainerMenu {
                 } else {
                     itemstack.set(DataComponents.CUSTOM_NAME, Component.literal(s));
                 }
+                this.container.setChanged();
             }
             return true;
         } else {

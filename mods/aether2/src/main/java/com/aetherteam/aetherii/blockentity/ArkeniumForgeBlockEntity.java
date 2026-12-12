@@ -4,6 +4,7 @@ import com.aetherteam.aetherii.AetherII;
 import com.aetherteam.aetherii.block.utility.ArkeniumForgeBlock;
 import com.aetherteam.aetherii.inventory.menu.ArkeniumForgeMenu;
 import com.aetherteam.aetherii.item.AetherIIItems;
+import com.aetherteam.aetherii.item.components.Charms;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -12,6 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.StackedItemContents;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -26,7 +28,9 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 public class ArkeniumForgeBlockEntity extends BaseContainerBlockEntity implements StackedContentsCompatible {
-    protected NonNullList<ItemStack> items = NonNullList.withSize(11, ItemStack.EMPTY);
+    public static final int INVENTORY_SIZE = 3;
+    protected NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+    private final NonNullList<ItemStack> legacyReturns = NonNullList.create();
 
     public ArkeniumForgeBlockEntity(BlockPos pos, BlockState blockState) {
         super(AetherIIBlockEntityTypes.ARKENIUM_FORGE, pos, blockState);
@@ -50,14 +54,44 @@ public class ArkeniumForgeBlockEntity extends BaseContainerBlockEntity implement
     @Override
     public void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
-        this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
-        ContainerHelper.loadAllItems(input, this.items);
+        // Old saves mixed real pending items with copies of already socketed charms.
+        var saved = NonNullList.withSize(11, ItemStack.EMPTY);
+        ContainerHelper.loadAllItems(input, saved);
+        this.items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+        for (int i = 0; i < INVENTORY_SIZE; i++) this.items.set(i, saved.get(i));
+
+        this.legacyReturns.clear();
+        input.read("LegacyReturns", ItemStack.CODEC.listOf()).ifPresent(this.legacyReturns::addAll);
+        for (int i = INVENTORY_SIZE; i < saved.size(); i++) {
+            var stack = saved.get(i);
+            if (stack.isEmpty()) continue;
+            var holder = Charms.getCharmHolderForItem(saved.get(0), i - INVENTORY_SIZE);
+            if (holder == null || !ItemStack.matches(holder.getStack(), stack)) this.legacyReturns.add(stack);
+        }
     }
 
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         ContainerHelper.saveAllItems(output, this.items);
+        if (!this.legacyReturns.isEmpty()) {
+            output.store("LegacyReturns", ItemStack.CODEC.listOf(), this.legacyReturns);
+        }
+    }
+
+    // Chunks may be saved or the block broken before the first server tick.
+    private void returnLegacyItems() {
+        if (!this.legacyReturns.isEmpty() && this.level != null && !this.level.isClientSide()) {
+            Containers.dropContents(this.level, this.worldPosition, this.legacyReturns);
+            this.legacyReturns.clear();
+            this.setChanged();
+        }
+    }
+
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        this.returnLegacyItems();
+        super.preRemoveSideEffects(pos, state);
     }
 
     @Override
@@ -72,6 +106,7 @@ public class ArkeniumForgeBlockEntity extends BaseContainerBlockEntity implement
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, ArkeniumForgeBlockEntity blockEntity) {
+        blockEntity.returnLegacyItems();
         boolean changed = false;
         boolean isCharged = blockEntity.getItem(2).is(AetherIIItems.CORROBONITE_CRYSTAL);
 
@@ -146,6 +181,7 @@ public class ArkeniumForgeBlockEntity extends BaseContainerBlockEntity implement
     @Override
     public void clearContent() {
         this.items.clear();
+        this.legacyReturns.clear();
     }
 
     @Override
