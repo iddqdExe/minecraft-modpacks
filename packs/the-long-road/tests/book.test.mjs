@@ -70,7 +70,8 @@ test('вступление, авторство и новые правила', ()
 
 test('короткое название второй главы совпадает с подсказкой и титром врат', () => {
   assert.equal(chapters[1].title, '1 · Обжиг');
-  assert.match(chapters[1].subtitle.join(' '), /глин/i);
+  // При 1280×760 и масштабе 2 длинная фраза обрывалась у поля поиска на «ки».
+  assert.deepEqual(chapters[1].subtitle, ['Обжиг глины на костре и каменная кирка']);
   assert.match(text('e0/gate'), /«Обжиг»/);
   assert.match(fn('era/open_1'), /name:"Обжиг"/);
 });
