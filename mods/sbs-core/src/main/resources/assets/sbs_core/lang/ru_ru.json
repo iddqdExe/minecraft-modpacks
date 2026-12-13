@@ -1,4 +1,13 @@
 {
+	"message.sbs_core.five.stage": "Линия ×5 · %s/%s · %s",
+	"message.sbs_core.five.dissolve": "Руда растворена",
+	"message.sbs_core.five.wash": "Суспензия промыта",
+	"message.sbs_core.five.crystal": "Получены 5 кристаллов",
+	"message.sbs_core.five.shard": "Получены 5 осколков",
+	"message.sbs_core.five.clump": "Получены 5 сгустков",
+	"message.sbs_core.five.crush": "Сгустки раздроблены",
+	"message.sbs_core.five.enrich": "Пыль обогащена",
+	"message.sbs_core.five.smelt": "Готово 5 железных слитков",
 	"hint.sbs_core.island_gear": "На островах чужая броня теряет четверть защиты и половину твёрдости. Занит, аркениум и гравитит здесь сильнее. За порталом свойства восстановятся.",
 	"hint.sbs_core.slider_altar": "Слайдер спит. Изготовьте пластину гравитита на алтаре Aether.",
 	"hint.sbs_core.slider_ready": "Пластина гравитита готова! Теперь любой из вас может разбудить Слайдера киркой.",

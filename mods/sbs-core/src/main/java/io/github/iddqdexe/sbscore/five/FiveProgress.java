@@ -56,14 +56,14 @@ public final class FiveProgress extends SavedData {
 		Stage stage = RECIPES.get(recipe);
 		if (stage == null || operations <= 0) return;
 		var progress = server.getDataStorage().computeIfAbsent(TYPE);
-		progress.advance(stage, operations, server.getScoreboard());
+		progress.advance(stage, operations, server);
 	}
 
 	private int count(Stage stage) {
 		return counts.getOrDefault(stage.recipe, 0);
 	}
 
-	private void advance(Stage stage, int operations, Scoreboard board) {
+	private void advance(Stage stage, int operations, MinecraftServer server) {
 		if (count(Stage.SMELT) == INGOTS) return;
 		// Заранее обработанные материалы не дают запаса. Поштучная передача и пакетная
 		// промывка работают и тогда, когда первый слиток готов раньше пятого кристалла.
@@ -82,7 +82,17 @@ public final class FiveProgress extends SavedData {
 		int after = before + Math.min(operations, limit - before);
 		counts.put(stage.recipe, after);
 		setDirty();
-		if (stage == Stage.SMELT && after == INGOTS) award(board);
+		// Партия идёт по конвейеру. Отмечаем каждую стадию один раз, когда прошла вся партия.
+		int required = switch (stage) {
+			case DISSOLVE -> 1;
+			case WASH -> 1000;
+			default -> INGOTS;
+		};
+		if (after != required) return;
+		if (stage == Stage.SMELT) award(server.getScoreboard());
+		var name = Component.translatable("message.sbs_core.five." + stage.name().toLowerCase(java.util.Locale.ROOT));
+		server.getPlayerList().broadcastSystemMessage(Component.translatable("message.sbs_core.five.stage",
+				stage.ordinal() + 1, Stage.values().length, name), false);
 	}
 
 	private static void award(Scoreboard board) {

@@ -1,6 +1,12 @@
 package io.github.iddqdexe.sbscore.navigation;
 
+import com.mojang.authlib.GameProfile;
 import java.util.List;
+import java.util.UUID;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.world.InteractionHand;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
@@ -31,6 +37,26 @@ import net.minecraft.world.scores.Scoreboard;
 import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 
 public class CompassGameTest {
+	@GameTest
+	public void disabled(GameTestHelper test) {
+		var level = test.getLevel();
+		var login = CommonListenerCookie.createInitial(new GameProfile(UUID.randomUUID(), "Compass"), false);
+		var user = new ServerPlayer(level.getServer(), level, login.gameProfile(), login.clientInformation()) {
+			Component overlay;
+
+			@Override
+			public void sendOverlayMessage(Component message) {
+				overlay = message;
+			}
+		};
+		user.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.COMPASS));
+		user.setShiftKeyDown(true);
+		UseItemCallback.EVENT.invoker().interact(user, level, InteractionHand.MAIN_HAND);
+		test.assertTrue(user.overlay != null && user.overlay.getString().contains("mekanism"),
+				"Без модов игрок не видит причину отключения компаса");
+		test.succeed();
+	}
+
 	@GameTest
 	public void strongholdRooms(GameTestHelper test) {
 		var level = test.getLevel();
