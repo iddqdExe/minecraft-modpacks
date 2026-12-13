@@ -4,12 +4,8 @@
   "processing_time": 350,
   "results": [
     {
-      "count": 7,
+      "count": 2,
       "id": "create:crushed_raw_copper"
-    },
-    {
-      "chance": 0.75,
-      "id": "create:experience_nugget"
     },
     {
       "chance": 0.125,

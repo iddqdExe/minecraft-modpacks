@@ -59,29 +59,26 @@ test('блок руды (шёлковое касание) — те же 2 пыл
   assert.deepEqual([...tag.values].sort(), ['minecraft:deepslate_gold_ore', 'minecraft:gold_ore']);
 });
 
-// Доменная печь даёт один слиток с каждой дроблёной единицы. Кирка без чар даёт 2–5 меди.
+// Доменная печь даёт один слиток с каждой дроблёной единицы.
 for (const metal of ['iron', 'gold', 'zinc', 'copper']) {
-  test(`колёса Create: глубинная руда ${metal} — максимум ×2 к средней добыче, опыт и порода остаются`, () => {
+  test(`колёса Create: глубинная руда ${metal} — ×2, порода остаётся`, () => {
     const block = `deepslate_${metal}_ore`;
     const ns = metal === 'zinc' ? 'create' : 'minecraft';
-    const xp = { chance: 0.75, id: 'create:experience_nugget' };
-    if (metal === 'gold') xp.count = 2;
     assert.deepEqual(recipe('create', `crushing/${block}`), {
       type: 'create:crushing', ingredient: `${ns}:${block}`, processing_time: 350,
       results: [
-        { count: metal === 'copper' ? 7 : 2, id: `create:crushed_raw_${metal}` },
-        xp, { chance: 0.125, id: 'minecraft:cobbled_deepslate' },
+        { count: 2, id: `create:crushed_raw_${metal}` },
+        { chance: 0.125, id: 'minecraft:cobbled_deepslate' },
       ],
     });
   });
 }
 
-test('колёса Create: золотая руда Незера даёт 6 самородков, опыт и незерак', () => {
+test('колёса Create: золотая руда Незера даёт 6 самородков и незерак', () => {
   assert.deepEqual(recipe('create', 'crushing/nether_gold_ore'), {
     type: 'create:crushing', ingredient: 'minecraft:nether_gold_ore', processing_time: 350,
     results: [
       { count: 6, id: 'minecraft:gold_nugget' },
-      { chance: 0.75, id: 'create:experience_nugget' },
       { chance: 0.125, id: 'minecraft:netherrack' },
     ],
   });

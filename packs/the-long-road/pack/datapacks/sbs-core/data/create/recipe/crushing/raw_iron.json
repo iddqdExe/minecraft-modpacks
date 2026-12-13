@@ -1,0 +1,10 @@
+{
+  "type": "create:crushing",
+  "ingredient": "#c:raw_materials/iron",
+  "processing_time": 400,
+  "results": [
+    {
+      "id": "create:crushed_raw_iron"
+    }
+  ]
+}

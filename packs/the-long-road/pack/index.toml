@@ -128,12 +128,36 @@ file = "datapacks/sbs-core/data/c/tags/item/ores/gold.json"
 hash = "7b9e9bc07dbeb671ea4a25196417104eda04e553558a73df761a8fb20085df8a"
 
 [[files]]
+file = "datapacks/sbs-core/data/create/advancement/recipes/misc/crafting/materials/experience_block.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/advancement/recipes/misc/crafting/materials/experience_nugget_from_block.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crafting/materials/experience_block.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crafting/materials/experience_nugget_from_block.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/asurine.json"
 hash = "e40e641cdaa6e3bf29e8b11311e73776df0dd941097e69b7986067527b423ede"
 
 [[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/asurine_recycling.json"
 hash = "9f005cce4a9edee322cb46eef3f64a4f9faff77f19c4fbea43077349d56e2fba"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/coal_ore.json"
+hash = "1fccdf691c3b9ce6fdaf5884789a59c4b70236a4bbf4c59a6066228b9996d50c"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/copper_ore.json"
+hash = "b67e419105ab843f47b2a2fcca7e4e2412fa374c3bef70d16cb6e0814221af5f"
 
 [[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/crimsite.json"
@@ -144,32 +168,72 @@ file = "datapacks/sbs-core/data/create/recipe/crushing/crimsite_recycling.json"
 hash = "edff120c55d55fefeb672ca21334dac7e21391afb220af66292747d72d0e5bf4"
 
 [[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/deepslate_coal_ore.json"
+hash = "2a86874d92595fa61510f1fd3a3eceed1a8045265a759fea7ad0806729390780"
+
+[[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/deepslate_copper_ore.json"
-hash = "9c175eb5774b8d85713964c612ed9adb6d8eddadcd4a356dcdf66be33a7e644a"
+hash = "f491f877dbba9e91689a05fc968d37223f0b63de9c83486c49c82e44306d0ebc"
 
 [[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/deepslate_diamond_ore.json"
-hash = "8f1eacc2a8145dc8e24f0ca12af86ff15916a9e2c9f283b535973ff55c9cf245"
+hash = "4407b6ff0fd15574761d23b454fc60135dc2c86ccf19c04aaaf169be8450463b"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/deepslate_emerald_ore.json"
+hash = "6e03c56c60b1537b0d742fae44512acf11e3619ee925bc753feec13d1b7a3723"
 
 [[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/deepslate_gold_ore.json"
-hash = "88a47ed8ad08580d2d47a5534c4052eef856686dda0fc3bb0cadb29c0d2b177f"
+hash = "c2fd037f549b7b9c711f07841fe2c4deb86d9a2b09e5fd7a06c1848d07861d30"
 
 [[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/deepslate_iron_ore.json"
-hash = "698005ea746022eb15bf59f6726da6ccbf3e3f99476bd9b1645202b861d9e711"
+hash = "d94ac9f4fe2e4e3d49758696c9658cf9035d9e1c7a4d1e4a500547909070ff9b"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/deepslate_lapis_ore.json"
+hash = "65c1b11aceb84e3305343688a35515d80fe93b888ec03b2d9adb97fe6fc2a217"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/deepslate_redstone_ore.json"
+hash = "8ee779522cd0feb409dbdc0dbfe2c2972cf074837f4ac8de0fdebeec42e70152"
 
 [[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/deepslate_zinc_ore.json"
-hash = "d3b6fe228793187f9c2d3e2e9cf63b6859765ccaafa49f32504862b8094f8d99"
+hash = "ca41b4ee6ac4dda1e0d04dd2030fbdee123b037899c6fb384d12e1ae99c93ffd"
 
 [[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/diamond_ore.json"
-hash = "7073bc7c44dd6e0412d810ff64048e89b7f6ab2b5172aa31059041f20c504bbf"
+hash = "09f56918a65d20e2cece5cd20ada26c3b2ec057c62b82f8579a8e9c9f756d3e4"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/emerald_ore.json"
+hash = "8672d6e401254efa8e2698842a831429b8d24a422c5905a02848fb5998c08b15"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/gilded_blackstone.json"
+hash = "9112c967654718e25436ef8a65b8897fdf295e58a93ea96df0a24c9dd6ddd622"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/gold_ore.json"
+hash = "be6c27e8720be81f3584f96b69b21a280be282e4979fccbdb3b561fb74806887"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/iron_ore.json"
+hash = "4c322f75b65a4635189e048827d5daa434cfe70493f9ab7ba88b079a0fdabf91"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/lapis_ore.json"
+hash = "84683a1756cc6c57e41fbee7dc695cefd229cc79ccaa289d8c297fe78cdf8b77"
 
 [[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/nether_gold_ore.json"
-hash = "f8815f52ff87050158095c76901982e8afc44ae452091d63e12ff00a7107cbf0"
+hash = "b8c3aeba4bb9e961b350b5fd4c79f4ed810daac9d96c86d40aa722963e3d0e88"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/nether_quartz_ore.json"
+hash = "8d283d40ebc6b1dc06f23147964c9c4e484b3aff50a1febb63f42bae866b632a"
 
 [[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/ochrum.json"
@@ -178,6 +242,42 @@ hash = "988d404c1d3ac2047fc2b93f6a51f6694c321b4d8bd5a83fa6213d246fb31120"
 [[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/ochrum_recycling.json"
 hash = "cb0d872f63f1f22740c500740daa4e8705209dd0666626fa0808952ca3843390"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/raw_copper.json"
+hash = "617b57a98c68c13e746faebbc881b8f8c14e5f5764be621cb36567897b010c0b"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/raw_copper_block.json"
+hash = "cc2fa94bbfb669f51a8aa6f2b17a70c39014523726b013fdd74f03a7c4b7d164"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/raw_gold.json"
+hash = "678215073034ec8ea88381ee9e80847c5c279af063a021796808b99205995103"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/raw_gold_block.json"
+hash = "9fd222160ad7e85201819beb9414677c76bc1cd92ca6f50a5e75773c14eba91b"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/raw_iron.json"
+hash = "885f4f7aa5e0ce2ca95809b83dc68d3ab32e2785c007baa24741bf9d34cc02ee"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/raw_iron_block.json"
+hash = "ea29c7c97f69c459c18b58e17d953af4a5ffbc8c04d884cd3e7b49ffb6d15bb5"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/raw_zinc.json"
+hash = "d4cea00b9b5c2be4f2b2b5eff766c9b34f79da7f5b18b0207a14c15bcf206441"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/raw_zinc_block.json"
+hash = "f151af886da826cd9137a4ea363fa2a1dd5a08ab13f6e3f919dca7874c70fa3e"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/redstone_ore.json"
+hash = "704c9854b75ac4b2c0d79ca2a4ad1e915558e27a1a984ded616661c5485e7135"
 
 [[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/tuff.json"
@@ -194,6 +294,10 @@ hash = "8171348a3abef08de673fa896d81afdaf244ff62c478f52a289b0d83197f6648"
 [[files]]
 file = "datapacks/sbs-core/data/create/recipe/crushing/veridium_recycling.json"
 hash = "c4d937919493af3a19d7f2de0b33c2faa26ebc04502418e153d99d69dedd3a22"
+
+[[files]]
+file = "datapacks/sbs-core/data/create/recipe/crushing/zinc_ore.json"
+hash = "b1ef23233401980e8d5fa1b0750744a4f261ea8779bde675b668bef35e745dce"
 
 [[files]]
 file = "datapacks/sbs-core/data/create/recipe/smelting/gold_ingot_from_crushed.json"
@@ -294,6 +398,14 @@ hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
 [[files]]
 file = "datapacks/sbs-core/data/minecraft/advancement/recipes/misc/netherite_scrap.json"
 hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/minecraft/loot_table/blocks/copper_ore.json"
+hash = "ff68c0dc571fd8bb213a0856cd8b169f79636d1764d465eb0dd4edf8f6b95605"
+
+[[files]]
+file = "datapacks/sbs-core/data/minecraft/loot_table/blocks/deepslate_copper_ore.json"
+hash = "5fa0a4eae33673c80e84dda997cb16ee6d8827286569206c8d330773338174cb"
 
 [[files]]
 file = "datapacks/sbs-core/data/minecraft/loot_table/blocks/deepslate_diamond_ore.json"
@@ -1320,6 +1432,10 @@ file = "datapacks/sbs-core/data/sbs_core/recipe/enriching/diamond_from_sbs_dust.
 hash = "af9eed4a3f44f3e7380040a579205a52bac6cb1b10a0df8cdd992d4e2b5ed76a"
 
 [[files]]
+file = "datapacks/sbs-core/data/sbs_core/recipe/milling/raw_copper.json"
+hash = "7c99fd8362b3baa7a25c279b11680fbba352c971f389099e7b2871c95a3068fc"
+
+[[files]]
 file = "datapacks/sbs-core/data/sbs_core/recipe/milling/raw_gold.json"
 hash = "396eece475320b40a7f6cf4a5e2321555dfc3c3a9eabb98c2122027f270db343"
 
@@ -1337,7 +1453,7 @@ hash = "fc0d07c72c48d739beefcbc05a0aef9b64c1bb25538c3d5e72b16961b696bf27"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/tags/block/no_block_experience.json"
-hash = "6cecf9524c06761bc89cebe726e9d580f3a2f1b7378a21b6a52b7c5e216d860f"
+hash = "c135a874f2bb6a88bba8eddb265d1ceef2212f3e5bf876bb657d1978c17c4e07"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/tags/item/overworld_gold_ores.json"
