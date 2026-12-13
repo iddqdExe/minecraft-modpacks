@@ -3,6 +3,7 @@ package io.github.iddqdexe.sbscore;
 import com.adio501.unbreakablesmithing.Crawling;
 import com.adio501.unbreakablesmithing.PlayerBodies;
 import com.mojang.authlib.GameProfile;
+import io.github.iddqdexe.sbscore.hunger.LevelHunger;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.UUID;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -21,6 +22,7 @@ import net.minecraft.server.network.CommonListenerCookie;
 import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
@@ -43,14 +45,22 @@ public class SharedLivesGameTest {
 		partner = join(new GameProfile(UUID.randomUUID(), "Partner"));
 		partner.snapTo(patient.getX() + 1, patient.getY(), patient.getZ());
 		pool(5, "Начало");
+		patient.experienceLevel = 17;
+		patient.experienceProgress = 0.375F;
+		patient.totalExperience = 409;
 		boolean smithing = FabricLoader.getInstance().isModLoaded("smithing_progression");
 		test.assertValueEqual(smithing, Boolean.getBoolean("sbs.test.smithing"), "Состав стенда");
 		if (!smithing) {
 			patient.kill(test.getLevel());
+			test.assertTrue(test.getLevel().getEntitiesOfClass(ExperienceOrb.class,
+					patient.getBoundingBox().inflate(3)).isEmpty(), "После смерти выпал опыт");
 			test.startSequence().thenExecuteAfter(2, () -> {
 				pool(4, "Обычная смерть");
 				vanillaRespawn();
-			}).thenExecuteAfter(2, () -> pool(4, "Обычное возрождение")).thenSucceed();
+			}).thenExecuteAfter(2, () -> {
+				pool(4, "Обычное возрождение");
+				keptExperience();
+			}).thenSucceed();
 			return;
 		}
 
@@ -89,6 +99,7 @@ public class SharedLivesGameTest {
 		}).thenExecuteAfter(3, () -> {
 			test.assertFalse(patient.isSpectator(), "Smithing возродил игрока");
 			pool(4, "Возрождение ванили и Smithing");
+			keptExperience();
 			// В творческом режиме Smithing пропускает обычную смерть.
 			patient.setGameMode(GameType.CREATIVE);
 			patient.kill(test.getLevel());
@@ -119,6 +130,7 @@ public class SharedLivesGameTest {
 		}).thenExecuteAfter(3, () -> {
 			test.assertFalse(patient.isSpectator(), "Игрок выбрал возрождение");
 			pool(2, "Отказ от спасения после перезахода");
+			keptExperience();
 		});
 	}
 
@@ -215,6 +227,13 @@ public class SharedLivesGameTest {
 		player.connection.handleAcceptPlayerLoad(new ServerboundPlayerLoadedPacket());
 		if (saved.isEmpty()) player.setGameMode(GameType.SURVIVAL);
 		return player;
+	}
+
+	private void keptExperience() {
+		test.assertValueEqual(patient.experienceLevel, 17, "Уровень после смерти");
+		test.assertValueEqual(patient.experienceProgress, 0.375F, "Прогресс уровня");
+		test.assertValueEqual(patient.totalExperience, 409, "Очки опыта");
+		test.assertValueEqual(((LevelHunger.Holder) patient.getFoodData()).sbsCore$getMaxFood(), 12, "Предел голода");
 	}
 
 	private void vanillaRespawn() {

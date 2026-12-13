@@ -1,4 +1,5 @@
 {
+	"navigation.sbs_core.disabled": "Путевой компас отключён. Не установлены моды %s.",
 	"navigation.sbs_core.fortress": "Крепость Незера",
 	"navigation.sbs_core.monument": "Океанский монумент",
 	"navigation.sbs_core.outpost": "Аванпост разбойников",

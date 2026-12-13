@@ -44,6 +44,7 @@ public final class TravelCompass implements ModInitializer {
 
 	private record Request(ItemStack stack, Destination target, StructureSearch search, long deadline) {}
 
+	private final List<String> missingMods = MODS.stream().filter(id -> !FabricLoader.getInstance().isModLoaded(id)).toList();
 	private final LinkedHashMap<UUID, Request> requests = new LinkedHashMap<>();
 	private final Map<UUID, Long> ready = new HashMap<>();
 	private final Cache<StructureSearch.Key, Optional<BlockPos>> cache = CacheBuilder.newBuilder()
@@ -51,9 +52,12 @@ public final class TravelCompass implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		if (!MODS.stream().allMatch(FabricLoader.getInstance()::isModLoaded)) return;
-		Registry.register(BuiltInRegistries.TICKET_TYPE, Identifier.parse("sbs_core:compass"), StructureSearch.SEARCH);
 		UseItemCallback.EVENT.register(this::use);
+		if (!missingMods.isEmpty()) {
+			SbsCore.LOGGER.warn("Путевой компас отключён. Нет модов {}", missingMods);
+			return;
+		}
+		Registry.register(BuiltInRegistries.TICKET_TYPE, Identifier.parse("sbs_core:compass"), StructureSearch.SEARCH);
 		ServerTickEvents.END_SERVER_TICK.register(this::tick);
 		ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resources, success) -> reset());
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> reset());
@@ -82,6 +86,10 @@ public final class TravelCompass implements ModInitializer {
 		boolean sneak = player.isShiftKeyDown();
 		if (target == null && (!sneak || stack.has(DataComponents.LODESTONE_TRACKER)
 				|| !player.getOffhandItem().isEmpty())) return InteractionResult.PASS;
+		if (!missingMods.isEmpty()) {
+			if (player instanceof ServerPlayer user) tell(user, "disabled", String.join(", ", missingMods));
+			return InteractionResult.PASS;
+		}
 		if (player instanceof ServerPlayer user) {
 			if (!unlocked(level.getScoreboard())) {
 				if (target != null) stack.set(DataComponents.LODESTONE_TRACKER, Destination.UNSET);

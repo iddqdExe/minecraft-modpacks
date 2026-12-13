@@ -1,4 +1,5 @@
 {
+	"navigation.sbs_core.disabled": "Travel compass disabled. Missing mods – %s.",
 	"navigation.sbs_core.fortress": "Nether fortress",
 	"navigation.sbs_core.monument": "Ocean monument",
 	"navigation.sbs_core.outpost": "Pillager outpost",

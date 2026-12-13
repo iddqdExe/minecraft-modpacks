@@ -46,7 +46,7 @@ public final class SliderReward {
 				|| !SLIDER.equals(BuiltInRegistries.ENTITY_TYPE.getKey(boss.getType()))
 				|| !(source.getEntity() instanceof ServerPlayer player) || player.level() != level
 				|| player.isCreative() || player.isSpectator() || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)
-				|| !EyeRule.enabled(level) || !inBossRoom(boss, player)) return;
+				|| !EyeRule.enabled(level)) return;
 
 		var stack = issue(level, boss.getUUID().toString());
 		if (stack.isEmpty()) return;
@@ -72,21 +72,15 @@ public final class SliderReward {
 	}
 
 	// BossRoomProcessor проставляет Dungeon при генерации комнаты. Читаем формат
-	// сохранения Nitrogen при пробуждении и смерти, без зависимости от классов порта.
+	// сохранения Nitrogen только для подсчёта участников при пробуждении.
 	static AABB roomBounds(LivingEntity boss) {
 		var output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, boss.registryAccess());
 		boss.saveWithoutId(output);
-		// Флаг BossFight выставляется только после несмертельного первого удара.
 		var dungeon = output.buildResult().getCompound("Dungeon").orElse(null);
 		if (dungeon == null) return null;
 		var min = dungeon.read("min_bounds", Vec3.CODEC).orElse(null);
 		var max = dungeon.read("max_bounds", Vec3.CODEC).orElse(null);
 		return min == null || max == null ? null : new AABB(min, max);
-	}
-
-	private static boolean inBossRoom(LivingEntity boss, ServerPlayer player) {
-		var room = roomBounds(boss);
-		return room != null && room.contains(boss.position()) && room.contains(player.position());
 	}
 
 	private static String victory(ItemStack stack) {
