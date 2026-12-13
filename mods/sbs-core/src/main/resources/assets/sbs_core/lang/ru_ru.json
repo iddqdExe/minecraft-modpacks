@@ -1,4 +1,6 @@
 {
+	"hint.sbs_core.zgc.title": "Для The Long Road включите ZGC:",
+	"hint.sbs_core.zgc.message": "Modrinth App → профиль → Настройки → Java и память → аргументы -XX:+UseZGC, память 10 ГБ",
 	"message.sbs_core.five.stage": "Линия ×5 · %s/%s · %s",
 	"message.sbs_core.five.dissolve": "Руда растворена",
 	"message.sbs_core.five.wash": "Суспензия промыта",

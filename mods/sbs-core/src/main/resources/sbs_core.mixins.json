@@ -16,6 +16,7 @@
 	],
 	"client": [
 		"client.HudMixin",
+		"client.TitleScreenMixin",
 		"client.ShaderManagerMixin"
 	],
 	"injectors": {

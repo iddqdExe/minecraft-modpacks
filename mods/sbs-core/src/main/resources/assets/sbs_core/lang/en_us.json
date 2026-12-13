@@ -1,4 +1,6 @@
 {
+	"hint.sbs_core.zgc.title": "Enable ZGC for The Long Road:",
+	"hint.sbs_core.zgc.message": "Modrinth App → profile → Settings → Java and memory → arguments -XX:+UseZGC, memory 10 GB",
 	"message.sbs_core.five.stage": "×5 processing · %s/%s · %s",
 	"message.sbs_core.five.dissolve": "Ore dissolved",
 	"message.sbs_core.five.wash": "Slurry washed",
