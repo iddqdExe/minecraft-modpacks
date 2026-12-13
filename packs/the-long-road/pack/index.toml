@@ -481,7 +481,7 @@ hash = "85153549ed1025bcad31434ce4e2e98ee190eb5505d68f2c5db4c6178ac553e4"
 
 [[files]]
 file = "datapacks/sbs-core/data/minecraft/worldgen/placed_feature/ore_iron_upper.json"
-hash = "f42fcbf7827e235a415243c3599705aaf5544b9d5aa5aa20ea3378f39799df10"
+hash = "93a0fb124944e37aff39cfa9067a9c0d3e23d01de5758c334b1e5ca66aabe8a3"
 
 [[files]]
 file = "datapacks/sbs-core/data/oritech/advancement/recipes/misc/steel_ingot.json"
@@ -754,6 +754,18 @@ hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
 [[files]]
 file = "datapacks/sbs-core/data/oritech/recipe/steel_ingot.json"
 hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/worldgen/feature/resource_node_common.json"
+hash = "6c316ee5ef13607e78226803351c4032e09628aeb53ef7633067079941f4b0e5"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/worldgen/feature/resource_node_other.json"
+hash = "7169f4f855e0ec31ffbd257f2f60ff0d289f7bbf2ade070ea08c48a8627086f5"
+
+[[files]]
+file = "datapacks/sbs-core/data/oritech/worldgen/feature/resource_node_rare.json"
+hash = "5b7a8ca3595ee1463e185324cf706595dcc62aef8c3d750e20232cd056f7942f"
 
 [[files]]
 file = "datapacks/sbs-core/data/powah/recipe/crafting/dielectric_casing.json"
@@ -1412,6 +1424,14 @@ file = "datapacks/sbs-core/data/sbs_core/justquests/quests/era_9/upgrade.json"
 hash = "dbe2c8b1af6b9cd609ecd1ca050249f25f9a193fc609bb79d0dea960e286ebc9"
 
 [[files]]
+file = "datapacks/sbs-core/data/sbs_core/lithostitched/worldgen_modifier/no_ores_named_lists.json"
+hash = "c7566a23fa15d7a157846da698f477ad13ab0ead324bd58d46bd0d2d4301bc31"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/lithostitched/worldgen_modifier/no_structure_ores.json"
+hash = "d84f13b8b5e0146f379fbf3fb696a642dff21de8d1eb1ddf2cc94223e186d8bc"
+
+[[files]]
 file = "datapacks/sbs-core/data/sbs_core/predicate/era_7/five.json"
 hash = "b96ed7c96417725abca9f1aef98e143bdc95f32642625d087682bf8c522f59bd"
 
@@ -1458,6 +1478,14 @@ hash = "c135a874f2bb6a88bba8eddb265d1ceef2212f3e5bf876bb657d1978c17c4e07"
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/tags/item/overworld_gold_ores.json"
 hash = "f9371e9a069ea306fe2ddfcc327311c3cc03b91ed87cf0e635d4811b2547e33e"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/worldgen/feature/buried_iron.json"
+hash = "b6c9669dc1d57ccc53565a88b61dac4bfb41efc5bf5d1ac9f97ba39624f50272"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/worldgen/processor_list/no_structure_ores.json"
+hash = "24467b242f3be4279b63ccd65b4b94a264d3e7216948ac7e8f78aecd3efeb0a9"
 
 [[files]]
 file = "datapacks/sbs-core/data/smithing_progression/recipe/flint_axe.json"
