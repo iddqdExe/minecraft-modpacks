@@ -82,11 +82,11 @@ hash = "53fbb4a36a20ee5920c97d4f95688086b33e1e2cc29037092b4e3e3bc4957f7c"
 
 [[files]]
 file = "config/corerpg_quests/book/chapters/era_0.json"
-hash = "b8eaecb207d0ddf1ede09b0be72dcb07e75fd2815a7939db6aa32eccd8633a5c"
+hash = "e376d54c593812f0059440aa7cfd6c5410e02dcb09b6dd0d1abb5fdd1ae6ff92"
 
 [[files]]
 file = "config/corerpg_quests/book/chapters/era_1.json"
-hash = "50b930c0ebc3a6e8d38dafc8faec6d6e6c839f0ac690d907bc0cc4622c4df463"
+hash = "0f207e0688cef5689ecf8c7cfd662c19c1c572b7ad5b7f4a0b068efd4b735a2c"
 
 [[files]]
 file = "config/corerpg_quests/book/chapters/era_2.json"
@@ -985,7 +985,7 @@ hash = "a8f6b636557ffdb448dff1d9e3a8fc92e3c65d95058304c5c5b215cee26f741b"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/era/open_1.mcfunction"
-hash = "0f151b95883b20d7db9678c97350255fb487437796122e40e78d3cb322cb2a53"
+hash = "ccbd83981505adbaefaefee320f145a7649abe707dfb51d83e3a91b6bcc348b6"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/era/open_2.mcfunction"
@@ -1645,7 +1645,7 @@ metafile = true
 
 [[files]]
 file = "mods/sbs-core.pw.toml"
-hash = "650443527bdda1cb64ca4fb94843ef6b4e7c89b51ab73b3c56813a6c4626172b"
+hash = "47d0f27c1dbaec694efde0400003508fb2d2ba597b79ccce6dde8b851d9fcb1c"
 metafile = true
 
 [[files]]

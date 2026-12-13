@@ -53,10 +53,18 @@ test('команда табло остаётся независимой от п�
 
 test('вступление, авторство и новые правила', () => {
   const hello = text('e0/welcome');
-  for (const re of [/Team/, /пригласите/i, /до|потом/, /WurfilaXDD/, /Gradual Tech Survival/, /смерти опыт сохраняется/, /35/]) assert.match(hello, re);
+  for (const re of [/«Партия»/, /пригласите/i, /до|потом/, /«Отметить»/, /WurfilaXDD/, /Gradual Tech Survival/, /смерти опыт сохраняется/, /35/]) assert.match(hello, re);
+  assert.doesNotMatch(hello, /Team|Check/);
   assert.equal(quest('e0/welcome').tasks[0].type, 'checkmark');
   assert.match(text('e0/sleep'), /всем игрокам/);
   assert.match(text('e0/stone'), /руд и плавку опыта нет/);
+});
+
+test('короткое название второй главы совпадает с подсказкой и титром врат', () => {
+  assert.equal(chapters[1].title, '1 · Обжиг');
+  assert.match(chapters[1].subtitle.join(' '), /глин/i);
+  assert.match(text('e0/gate'), /«Обжиг»/);
+  assert.match(fn('era/open_1'), /name:"Обжиг"/);
 });
 
 test('шесть инструментов 2×2, кремень до гравия, топор до верстака', () => {
