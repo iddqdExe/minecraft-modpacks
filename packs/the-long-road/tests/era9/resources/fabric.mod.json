@@ -8,6 +8,6 @@
   },
   "depends": {
     "sbs_core": "*",
-    "justquests": "0.6.6"
+    "corerpg_quests": "1.0.2"
   }
 }

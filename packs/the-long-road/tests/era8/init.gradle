@@ -1,8 +1,11 @@
 // Серверный стенд на копии mods/sbs-core. В основной jar и в pack/ он не попадает.
 // -I <путь к этому файлу> -Pbook8=<путь к tests/era8> -PacceptGameTestEula=true
-// Без портов нужны JustQuests, True Ending и End Remastered. По умолчанию берём их из tests/dist.
-// -Pbook8JustQuests=<jar> -Pbook8Mods=<остальные jar через File.pathSeparator>
-// -Pbook8Active -Pbook8Original=<оригинал Aether II> проверяют обе главы с портами и правилами Ок.
+// Без портов нужны Core RPG, True Ending и End Remastered. По умолчанию берём их из tests/dist.
+// -Pbook8CoreRpg=<jar> -Pbook8Mods=<остальные jar через File.pathSeparator>
+// С -Pbook8Active передайте через book8Mods также Smithing, Mekanism, Aether II и их зависимости,
+// а через -Pbook8Original — оригинал Aether II. Первый прогон требует нового мира.
+// Для проверки перезапуска укажите один и тот же -Pbook8Run=<каталог> в обоих запусках,
+// во втором добавьте -Pbook8Restart.
 beforeProject { project ->
 	if (project.name != 'sbs-core') return
 	project.afterEvaluate {
@@ -10,8 +13,8 @@ beforeProject { project ->
 		def active = project.hasProperty('book8Active')
 		def profile = active ? 'active' : 'base'
 		def libs = new File(tests, '../dist')
-		def jq = project.file(project.findProperty('book8JustQuests') ?: new File(libs, 'justquests.jar'))
-		def mods = [jq]
+		def coreRpg = project.file(project.findProperty('book8CoreRpg') ?: new File(libs, 'corerpg_quests.jar'))
+		def mods = [coreRpg]
 		if (project.hasProperty('book8Mods')) {
 			mods += project.property('book8Mods').tokenize(File.pathSeparator).collect { project.file(it) }
 		} else {
@@ -22,9 +25,6 @@ beforeProject { project ->
 		if (active && (!original || !project.file(original).isFile())) {
 			throw new GradleException('Передайте оригинал Aether II через -Pbook8Original=<jar>')
 		}
-		// В исходной ветке главы 8 ещё нет ни главы 7, ни обработчика Ок.
-		def integrated = project.file('src/main/resources/data/sbs_core/function/eyes/load.mcfunction').isFile()
-				|| new File(tests, '../../pack/datapacks/sbs-core/data/sbs_core/function/era_7/sync.mcfunction').isFile()
 		project.fabricApi.configureTests {
 			createSourceSet = true
 			modId = 'tlr_book8_test'
@@ -36,22 +36,21 @@ beforeProject { project ->
 			java.setSrcDirs([new File(tests, 'java')])
 			resources.setSrcDirs([new File(tests, 'resources')])
 		}
-		project.dependencies.add('gametestCompileOnly', project.files(jq))
+		project.dependencies.add('gametestCompileOnly', project.files(coreRpg))
 		project.tasks.named('processGametestResources') {
 			from(new File(tests, '../../pack/datapacks/sbs-core')) {
 				include 'data/minecraft/tags/function/**', 'data/sbs_core/function/**'
 				for (def era in ['era_7', 'era_8']) {
-					include "data/sbs_core/advancement/$era/**", "data/sbs_core/predicate/$era/**",
-							"data/sbs_core/justquests/quests/$era/**"
+					include "data/sbs_core/advancement/$era/**", "data/sbs_core/predicate/$era/**"
 				}
 			}
 		}
-		// Предыдущий сервер сохраняет табло мира и прогресс sbs_road даже после остановки.
-		def run = "build/run/book8-${profile}-${UUID.randomUUID()}"
+		// Предыдущий сервер сохраняет табло мира и прогресс партии даже после остановки.
+		def run = project.findProperty('book8Run') ?: "build/run/book8-${profile}-${UUID.randomUUID()}"
 		project.loom.runs.gameTest.runDir run
 		def config = project.tasks.register('copyBook8Config', Copy) {
-			from new File(tests, '../../pack/config/justquests.json')
-			into project.file("${run}/config")
+			from new File(tests, '../../pack/config/corerpg_quests')
+			into project.file("${run}/config/corerpg_quests")
 		}
 		project.tasks.withType(JavaExec).configureEach {
 			if (name == 'runGameTest') {
@@ -64,7 +63,7 @@ beforeProject { project ->
 				systemProperty 'fabric-api.gametest.report-file', report.absolutePath
 				systemProperty 'fabric.addMods', mods.join(File.pathSeparator)
 				systemProperty 'book8.active', active
-				systemProperty 'book8.integrated', integrated
+				systemProperty 'book8.restart', project.hasProperty('book8Restart')
 				doLast {
 					// Один minecraft:always_pass ничего не говорит о загрузке нашего теста.
 					def xml = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(report)
