@@ -1,0 +1,664 @@
+{
+  "id": "era_0",
+  "title": "0 · Первобытная",
+  "subtitle": [
+    "Как разбить лагерь без верстака"
+  ],
+  "icon": "minecraft:flint",
+  "quests": [
+    {
+      "id": "e0/welcome",
+      "title": "Сначала соберитесь вместе",
+      "icon": "corerpg_quests:quest_book",
+      "x": 0.0,
+      "y": 0.0,
+      "dependencies": [],
+      "shape": "star",
+      "size": 1.3,
+      "description": [
+        "Нажмите в книге «Team» («Команда»). Создайте партию и пригласите напарника по имени. Ему нужно открыть тот же экран и принять приглашение. Проверьте оба имени и только потом нажмите «Check» у цели «Мы готовы». Книга открывается клавишей J.",
+        "У вас пять общих жизней. Начинаете с трёх сердец и трёх делений еды. Каждые пять уровней добавляют по одному делению, до десяти на уровне 35. После смерти опыт сохраняется. Зачарование и ремонт по-прежнему стоят уровней.",
+        "Опыт и еду за задания получит каждый. Общий запас выдаётся один раз на партию. Врата открывают следующую главу. Круги ведут к вратам, шестиугольники отмечают задания по желанию.",
+        "В основе глав 0–6 лежат квесты WurfilaXDD из Gradual Tech Survival. Спасибо автору за разрешение перенести и доработать их."
+      ],
+      "tasks": [
+        {
+          "id": "e0/welcome/t1",
+          "type": "checkmark",
+          "title": "Мы готовы"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e0/welcome/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 2
+        },
+        {
+          "id": "e0/welcome/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:bread",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "e0/sticks",
+      "title": "Палки без топора",
+      "icon": "minecraft:stick",
+      "x": 1.95,
+      "y": -1.95,
+      "dependencies": [
+        "e0/welcome"
+      ],
+      "description": [
+        "Осмотрите землю под деревьями, обыщите кусты и листву. Сложите четыре палки в один инвентарь.",
+        "Бревно без топора не сломается. Первые палки пойдут на рукояти лопаты и топора."
+      ],
+      "tasks": [
+        {
+          "id": "e0/sticks/t1",
+          "type": "item",
+          "item": "minecraft:stick",
+          "count": 4,
+          "match_components": "ignore",
+          "title": "Палка ×4"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e0/sticks/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 3
+        }
+      ]
+    },
+    {
+      "id": "e0/fiber",
+      "title": "Прочная обвязка",
+      "icon": "smithing_progression:fiber",
+      "x": 1.95,
+      "y": 0.0,
+      "dependencies": [
+        "e0/welcome"
+      ],
+      "description": [
+        "Сорвите траву или папоротник. Травинки можно рвать руками, а для блока дёрна нужна лопата.",
+        "Покажите книге три волокна, затем соедините их в сетке крафта. Получится одна нить. Повторите ещё раз. Обычная нить тоже подойдёт."
+      ],
+      "tasks": [
+        {
+          "id": "e0/fiber/t1",
+          "type": "item",
+          "item": "smithing_progression:fiber",
+          "count": 3,
+          "match_components": "ignore",
+          "title": "Волокно ×3"
+        },
+        {
+          "id": "e0/fiber/t2",
+          "type": "item",
+          "item": "minecraft:string",
+          "count": 2,
+          "match_components": "ignore",
+          "title": "Нить ×2"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e0/fiber/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "e0/flint",
+      "title": "На берегу",
+      "icon": "minecraft:flint",
+      "x": 1.95,
+      "y": 1.95,
+      "dependencies": [
+        "e0/welcome"
+      ],
+      "description": [
+        "Ищите кремень прямо на земле у воды. Подберите два куска. Гравий оставьте до лопаты, рукой или чужим инструментом его не сломать.",
+        "Найдите обычный камень на склоне или у входа в пещеру. Подойдёт и булыжник."
+      ],
+      "tasks": [
+        {
+          "id": "e0/flint/t1",
+          "type": "item",
+          "item": "minecraft:flint",
+          "count": 2,
+          "match_components": "ignore",
+          "title": "Кремень ×2"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e0/flint/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 4
+        }
+      ]
+    },
+    {
+      "id": "e0/shovel",
+      "title": "Первая лопата",
+      "icon": "smithing_progression:flint_shovel",
+      "x": 3.9,
+      "y": 0.0,
+      "dependencies": [
+        "e0/sticks",
+        "e0/fiber",
+        "e0/flint"
+      ],
+      "description": [
+        "Возьмите по куску кремня в каждую руку. Зажмите Shift и нажмите ПКМ по обычному камню или булыжнику. Отколите навершие лопаты.",
+        "В инвентаре в сетке 2×2 положите сверху навершие и палку. Снизу под навершием положите нить, а под палкой ещё одну палку.",
+        "У всех шести кремнёвых инструментов одна раскладка. Меняется только навершие лопаты, топора, кирки, мотыги, меча или копья."
+      ],
+      "tasks": [
+        {
+          "id": "e0/shovel/t1",
+          "type": "item",
+          "item": "smithing_progression:flint_shovel",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Кремнёвая лопата"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e0/shovel/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 5
+        },
+        {
+          "id": "e0/shovel/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "e0/gravel",
+      "title": "Запас кремня",
+      "icon": "minecraft:gravel",
+      "x": 5.85,
+      "y": 0.0,
+      "dependencies": [
+        "e0/shovel"
+      ],
+      "description": [
+        "Сломайте лопатой блок гравия. Если выпал гравий, поставьте его снова и продолжайте копать, пока не соберёте шесть кусков кремня.",
+        "Лопата нужна также для песка, земли, дёрна и глины. Без нужного инструмента эти блоки не ломаются. Подсказка над хотбаром поможет подобрать инструмент."
+      ],
+      "tasks": [
+        {
+          "id": "e0/gravel/t1",
+          "type": "break_block",
+          "block": "minecraft:gravel",
+          "title": "Выкопайте гравий"
+        },
+        {
+          "id": "e0/gravel/t2",
+          "type": "item",
+          "item": "minecraft:flint",
+          "count": 6,
+          "match_components": "ignore",
+          "title": "Кремень ×6"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e0/gravel/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "e0/axe",
+      "title": "Первое лезвие",
+      "icon": "smithing_progression:flint_axe",
+      "x": 7.8,
+      "y": -1.95,
+      "dependencies": [
+        "e0/gravel"
+      ],
+      "description": [
+        "С кремнем в обеих руках зажмите Shift и нажмите ПКМ по обычному камню или булыжнику. Выберите навершие топора.",
+        "Соберите топор в инвентаре 2×2. Верхний ряд — навершие и палка, нижний — нить и палка. Теперь можно срубить дерево."
+      ],
+      "tasks": [
+        {
+          "id": "e0/axe/t1",
+          "type": "item",
+          "item": "smithing_progression:flint_axe",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Кремнёвый топор"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e0/axe/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 6
+        }
+      ]
+    },
+    {
+      "id": "e0/table",
+      "title": "Верстак у костра",
+      "icon": "minecraft:crafting_table",
+      "x": 9.75,
+      "y": -1.95,
+      "dependencies": [
+        "e0/axe"
+      ],
+      "description": [
+        "Срубите топором бревно, сделайте доски и заполните ими все четыре клетки в инвентаре. Дождитесь отметки, прежде чем ставить верстак.",
+        "Сохраните несколько целых брёвен для костра."
+      ],
+      "tasks": [
+        {
+          "id": "e0/table/t1",
+          "type": "item",
+          "item": "minecraft:crafting_table",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Верстак"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e0/table/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 4
+        },
+        {
+          "id": "e0/table/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "e0/pick",
+      "title": "Вход в шахту",
+      "icon": "smithing_progression:flint_pickaxe",
+      "x": 7.8,
+      "y": 1.95,
+      "dependencies": [
+        "e0/gravel"
+      ],
+      "description": [
+        "Отколите навершие кирки и соедините с двумя палками и нитью так же, как топор. Для природного камня и руд нужна подходящая кирка.",
+        "Кремнёвая возьмёт камень и уголь. До медной руды сначала улучшите кирку до каменной."
+      ],
+      "tasks": [
+        {
+          "id": "e0/pick/t1",
+          "type": "item",
+          "item": "smithing_progression:flint_pickaxe",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Кремнёвая кирка"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e0/pick/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 6
+        }
+      ]
+    },
+    {
+      "id": "e0/stone",
+      "title": "Камень и уголь",
+      "icon": "minecraft:cobblestone",
+      "x": 9.75,
+      "y": 1.95,
+      "dependencies": [
+        "e0/pick"
+      ],
+      "description": [
+        "На склоне добудьте восемь блоков булыжника и уголь. Оставьте уголь для костра, а булыжник для будущей печи.",
+        "За добычу руд и плавку опыта нет. Уровень поднимут задания, рыбалка и сражения."
+      ],
+      "tasks": [
+        {
+          "id": "e0/stone/t1",
+          "type": "item",
+          "item": "minecraft:cobblestone",
+          "count": 8,
+          "match_components": "ignore",
+          "title": "Булыжник ×8"
+        },
+        {
+          "id": "e0/stone/t2",
+          "type": "item",
+          "item": "minecraft:coal",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Уголь"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e0/stone/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "e0/gate",
+      "title": "Первый лагерь",
+      "icon": "minecraft:crafting_table",
+      "x": 11.7,
+      "y": 0.0,
+      "dependencies": [
+        "e0/table",
+        "e0/stone"
+      ],
+      "shape": "diamond",
+      "size": 1.35,
+      "subtitle": "Врата эпохи 1",
+      "description": [
+        "Возьмите кремнёвую кирку, топор и верстак в инвентарь. Если верстак уже стоит, снимите его топором. Вещи останутся у вас.",
+        "Дождитесь отметки в книге. Награда придёт автоматически, а в главе «Глина и огонь» откроются первые задания."
+      ],
+      "tasks": [
+        {
+          "id": "e0/gate/t1",
+          "type": "item",
+          "item": "smithing_progression:flint_axe",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Кремнёвый топор"
+        },
+        {
+          "id": "e0/gate/t2",
+          "type": "item",
+          "item": "smithing_progression:flint_pickaxe",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Кремнёвая кирка"
+        },
+        {
+          "id": "e0/gate/t3",
+          "type": "item",
+          "item": "minecraft:crafting_table",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Верстак"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e0/gate/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 11
+        },
+        {
+          "id": "e0/gate/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:bread",
+          "count": 3
+        },
+        {
+          "id": "e0/gate/kit",
+          "type": "item",
+          "team_reward": "true",
+          "autoclaim": "enabled",
+          "item": "minecraft:string",
+          "count": 3
+        },
+        {
+          "id": "e0/gate/open",
+          "type": "command",
+          "team_reward": "true",
+          "autoclaim": "enabled",
+          "command": "function sbs_core:era/open_1",
+          "permission_level": 2,
+          "title": "Открыть эпоху 1"
+        }
+      ]
+    },
+    {
+      "id": "e0/hoe",
+      "title": "Грядка у воды",
+      "icon": "smithing_progression:flint_hoe",
+      "x": 5.85,
+      "y": 3.12,
+      "dependencies": [
+        "e0/gravel"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Отколите навершие мотыги. Соберите её в сетке 2×2, как лопату. Вспашите землю у воды и посадите семена из травы.",
+        "Оставьте место для второй грядки. Пшеница пригодится и на хлеб, и для разведения животных."
+      ],
+      "tasks": [
+        {
+          "id": "e0/hoe/t1",
+          "type": "item",
+          "item": "smithing_progression:flint_hoe",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Кремнёвая мотыга"
+        },
+        {
+          "id": "e0/hoe/t2",
+          "type": "advancement",
+          "advancement": "minecraft:husbandry/plant_seed",
+          "title": "Посадите семена"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e0/hoe/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 3
+        }
+      ]
+    },
+    {
+      "id": "e0/spear",
+      "title": "На расстоянии",
+      "icon": "smithing_progression:flint_spear",
+      "x": 5.85,
+      "y": -3.12,
+      "dependencies": [
+        "e0/gravel"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Отколите навершие копья и поставьте над нитью в сетке 2×2. Справа положите две палки. Испытайте досягаемость копья, пока напарник освещает проход."
+      ],
+      "tasks": [
+        {
+          "id": "e0/spear/t1",
+          "type": "item",
+          "item": "smithing_progression:flint_spear",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Кремнёвое копьё"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e0/spear/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 3
+        }
+      ]
+    },
+    {
+      "id": "e0/bandage",
+      "title": "Первая помощь",
+      "icon": "smithing_progression:fiber_bandage",
+      "x": 3.51,
+      "y": 3.7,
+      "dependencies": [
+        "e0/fiber"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Соедините растительное волокно и нить. Два лёгких бинта поделите после зачёта. На первых вылазках у каждого всего три сердца."
+      ],
+      "tasks": [
+        {
+          "id": "e0/bandage/t1",
+          "type": "item",
+          "item": "smithing_progression:fiber_bandage",
+          "count": 2,
+          "match_components": "ignore",
+          "title": "Повязка из волокна ×2"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e0/bandage/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 3
+        },
+        {
+          "id": "e0/bandage/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "e0/sleep",
+      "title": "Ночь под крышей",
+      "icon": "minecraft:red_bed",
+      "x": 9.75,
+      "y": -4.09,
+      "dependencies": [
+        "e0/table"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Из трёх блоков шерсти одного цвета и трёх досок сделайте кровать. Поставьте по кровати каждому в освещённом укрытии.",
+        "Сон включён. Чтобы пропустить ночь, всем игрокам нужно лечь в кровати."
+      ],
+      "tasks": [
+        {
+          "id": "e0/sleep/t1",
+          "type": "advancement",
+          "advancement": "minecraft:adventure/sleep_in_bed",
+          "title": "Лягте в кровать"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e0/sleep/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 3
+        }
+      ]
+    },
+    {
+      "id": "e0/storage",
+      "title": "Сухой запас",
+      "icon": "minecraft:chest",
+      "x": 11.7,
+      "y": 3.12,
+      "dependencies": [
+        "e0/table",
+        "e0/stone"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Сложите из восьми досок сундук и сделайте четыре факела из палки и угля. Осветите лагерь, спрячьте лишние навершия и нити."
+      ],
+      "tasks": [
+        {
+          "id": "e0/storage/t1",
+          "type": "item",
+          "item": "minecraft:chest",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Сундук"
+        },
+        {
+          "id": "e0/storage/t2",
+          "type": "item",
+          "item": "minecraft:torch",
+          "count": 4,
+          "match_components": "ignore",
+          "title": "Факел ×4"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e0/storage/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 3
+        }
+      ]
+    }
+  ]
+}

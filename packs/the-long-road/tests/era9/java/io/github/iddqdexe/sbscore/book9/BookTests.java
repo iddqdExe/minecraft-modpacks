@@ -1,11 +1,8 @@
 package io.github.iddqdexe.sbscore.book9;
 
-import com.erikedits.justquests.data.PlayerQuestData;
-import com.erikedits.justquests.data.QuestManager;
-import com.erikedits.justquests.event.FabricQuestHooks;
-import com.erikedits.justquests.progress.QuestProgressService;
-import com.erikedits.justquests.storage.WorldQuestStore;
-import com.erikedits.justquests.team.TeamQuests;
+import dev.nightbeam.corerpg.quests.server.ServerQuests;
+import dev.nightbeam.corerpg.quests.server.ServerPacketHandler;
+import dev.nightbeam.corerpg.quests.network.Payloads;
 import com.mojang.authlib.GameProfile;
 import io.netty.channel.embedded.EmbeddedChannel;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
@@ -52,17 +49,6 @@ import java.util.Set;
 import java.util.UUID;
 
 public class BookTests {
-	private static final Identifier GATE = Identifier.parse("sbs_core:era_8/gate");
-	private static final List<String> STOPS = List.of("islands", "survey", "ore", "scrap", "ingot", "upgrade");
-
-	private static Identifier id(String path) {
-		return Identifier.parse("sbs_core:era_9/" + path);
-	}
-
-	private static PlayerQuestData state(ServerPlayer player) {
-		return WorldQuestStore.get().get(player.getUUID());
-	}
-
 	private static void run(GameTestHelper h, String command) {
 		var server = h.getLevel().getServer();
 		server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), command);
@@ -82,20 +68,19 @@ public class BookTests {
 		return player;
 	}
 
-	private static void accept(GameTestHelper h, ServerPlayer player, Identifier key, boolean expected) {
-		var result = TeamQuests.accept(player, key, QuestManager.INSTANCE.get(key));
-		h.assertValueEqual(result.ok(), expected, "Принятие " + key + " " + result);
+	private static boolean done(ServerPlayer player, String id) {
+		var q = ServerQuests.get();
+		return q.logicOf(player).isCompleted(q.book().quest(id));
 	}
 
-	private static void finish(GameTestHelper h, Identifier key, ServerPlayer actor, ServerPlayer partner) {
-		FabricQuestHooks.onPlayerTickReach(actor);
-		for (var player : List.of(actor, partner)) {
-			var progress = state(player);
-			h.assertTrue(progress.isCompleted(key), player.getScoreboardName() + " получает зачёт " + key);
-			h.assertTrue(QuestProgressService.claim(player, progress, key), "Награда " + key);
-			h.assertFalse(QuestProgressService.claim(player, progress, key), "Повторная награда " + key);
+	private static void finish(GameTestHelper h, String name, ServerPlayer actor, ServerPlayer partner) {
+		var q = ServerQuests.get();
+		var key = "e9/" + name;
+		for (var p : List.of(actor, partner)) q.engine().recheckAll(p);
+		for (var p : List.of(actor, partner)) {
+			h.assertTrue(done(p, key), "Общая цель " + key);
+			h.assertFalse(q.engine().claim(p, key + "/xp", 0), "Повторная выдача " + key);
 		}
-		System.out.println("Книга 9 · " + key + " · " + actor.getScoreboardName() + " · зачёт и награда обоим");
 	}
 
 	private static int era(GameTestHelper h) {
@@ -105,23 +90,25 @@ public class BookTests {
 	}
 
 	private static void dragon(GameTestHelper h, ServerPlayer scout, ServerPlayer miner) {
-		// Входное состояние — пройдены врата 7, получены четыре обязательных Ока и восемь на выбор.
-		for (var player : List.of(scout, miner)) state(player).complete(Identifier.parse("sbs_core:era_7/gate"));
+		var q = ServerQuests.get();
+		// Требования до Ок проверены в тесте восьмой главы.
+		for (var key : List.of("e7/gate", "e8/isles", "e8/gravitite"))
+			q.engine().forceComplete(q.teamOf(scout), q.book().quest(key), scout);
 		for (String eye : List.of("exotic", "wither", "guardian", "magical", "black", "cold", "corrupted",
 				"cryptic", "cursed", "evil", "lost", "nether")) run(h, "scoreboard players set #" + eye + "_eye tlr_eyes 1");
 		run(h, "function sbs_core:era_8/watch");
-		accept(h, scout, GATE, true);
-		FabricQuestHooks.onPlayerTickReach(scout);
-		h.assertFalse(state(scout).isCompleted(GATE), "Ок недостаточно");
-		accept(h, miner, id("islands"), false);
+		q.engine().recheckAll(scout);
+		h.assertTrue(done(miner, "e8/eyes"), "Ока есть");
+		h.assertFalse(done(miner, "e8/gate"), "Ок недостаточно");
+		h.assertFalse(q.logicOf(miner).canStart(q.book().quest("e9/islands")), "Острова закрыты");
 		h.assertTrue(h.getLevel().getServer().getAdvancements().get(Identifier.parse("true_ending:kill_dragon")) != null,
 				"Критерий True Ending загружен");
 		var dragon = h.spawn(EntityTypes.ENDER_DRAGON, 2, 2, 2);
 		dragon.getPhaseManager().setPhase(EnderDragonPhase.SITTING_SCANNING);
 		dragon.hurt(h.getLevel(), dragon.head, scout.damageSources().playerAttack(scout), 1000);
 		run(h, "function sbs_core:era_8/watch");
-		h.assertTrue(era(h) < 9, "До награды эпоха ещё закрыта");
-		finish(h, GATE, miner, scout);
+		q.engine().recheckAll(miner);
+		h.assertTrue(done(scout, "e8/gate"), "Автоматические врата");
 		h.assertValueEqual(era(h), 9, "Врата 8 открыли эпоху 9");
 	}
 
@@ -132,17 +119,15 @@ public class BookTests {
 	}
 
 	private static void travel(GameTestHelper h, ServerPlayer scout, ServerPlayer miner) {
-		accept(h, miner, id("islands"), true);
-		accept(h, scout, id("ore"), false);
 		var end = h.getLevel().getServer().getLevel(Level.END);
 		visit(scout, end, new BlockPos(0, 85, 0));
-		FabricQuestHooks.onPlayerTickReach(scout);
-		h.assertFalse(state(miner).isCompleted(id("islands")), "Центральный остров не подходит");
+		ServerQuests.get().engine().recheckAll(scout);
+		h.assertFalse(done(miner, "e9/islands"), "Центральный остров не подходит");
 		var pos = campsite(end);
 		System.out.println("Книга 9 · лагерь " + pos + " " + end.getBiome(pos));
 		visit(scout, end, pos);
-		finish(h, id("islands"), scout, miner);
-		h.assertFalse(state(scout).isCompleted(id("survey")), "Разведка ещё не принята");
+		finish(h, "islands", scout, miner);
+		finish(h, "survey", scout, miner);
 	}
 
 	// Мир GameTest плоский, с одним биомом и без генерации построек. В одном тестовом чанке
@@ -196,8 +181,6 @@ public class BookTests {
 	}
 
 	private static void forge(GameTestHelper h, ServerPlayer miner, ServerPlayer scout) {
-		accept(h, scout, id("ore"), true);
-		accept(h, miner, id("ingot"), false);
 		// Начальная ступень инструментов шахтёра. Незеритовую кирку делаем через меню Smithing.
 		run(h, "advancement grant Miner only smithing_progression:tiers/tools/diamond");
 		var pick = smith(h, miner, item("smithing_progression:netherite_pickaxe_template"),
@@ -214,25 +197,22 @@ public class BookTests {
 		h.assertTrue(miner.gameMode.destroyBlock(pos), "Добыча киркой после открытия ступени");
 		var drop = level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(1.0)).getFirst().getItem();
 		collect(miner, drop);
-		finish(h, id("ore"), miner, scout);
+		finish(h, "ore", miner, scout);
 		var recipes = level.getServer().getRecipeManager();
 		var input = new SingleRecipeInput(drop);
 		h.assertTrue(recipes.getRecipeFor(RecipeType.SMELTING, input, level).isEmpty(), "Обычная печь не подходит");
 		var scrap = recipes.getRecipeFor(RecipeType.BLASTING, input, level).orElseThrow().value().assemble(input);
 		collect(scout, scrap);
-		// Лом у напарника уже до принятия квеста.
-		accept(h, miner, id("scrap"), true);
-		finish(h, id("scrap"), scout, miner);
-		accept(h, scout, id("ingot"), true);
+		finish(h, "scrap", scout, miner);
+
 		var diamond = new ItemStack(Items.DIAMOND);
 		var craft = CraftingInput.of(3, 3, List.of(scrap, diamond, scrap, diamond, ItemStack.EMPTY, diamond, scrap, diamond, scrap));
 		var ingot = recipes.getRecipeFor(RecipeType.CRAFTING, craft, level).orElseThrow().value().assemble(craft);
 		collect(miner, ingot);
-		finish(h, id("ingot"), miner, scout);
-		h.assertFalse(state(miner).isCompleted(id("survey")), "Финал без разведки");
-		accept(h, scout, id("upgrade"), true);
-		FabricQuestHooks.onPlayerTickReach(miner);
-		h.assertFalse(state(miner).isCompleted(id("upgrade")), "Слиток не заменяет улучшение");
+		finish(h, "ingot", miner, scout);
+
+		ServerQuests.get().engine().recheckAll(miner);
+		h.assertFalse(done(miner, "e9/upgrade"), "Слиток не заменяет улучшение");
 		var end = scout.level();
 		var params = new LootParams.Builder(end).withParameter(LootContextParams.ORIGIN, scout.position())
 				.create(LootContextParamSets.CHEST);
@@ -249,41 +229,53 @@ public class BookTests {
 			}
 		}
 		h.assertTrue(hits > 0 && hits < 32, "Шаблон встречается, но не гарантирован");
+		var q = ServerQuests.get();
+		// В плоском мире нет сгенерированного города. Шаблон проверен на настоящей таблице добычи.
+		q.engine().forceComplete(q.teamOf(scout), q.book().quest("e9/city"), scout);
+		collect(scout, sample);
+		finish(h, "template", scout, miner);
+		run(h, "advancement grant Miner only smithing_progression:tiers/armor/netherite");
+		collect(miner, new ItemStack(Items.NETHERITE_CHESTPLATE));
+		collect(miner, new ItemStack(Items.NETHERITE_LEGGINGS));
+		finish(h, "base", miner, scout);
 		var upgraded = smith(h, miner, sample, pick, ingot);
 		h.assertTrue(upgraded.is(item("enderitemod:enderite_pickaxe").getItem()), "Эндеритовая кирка");
 		collect(miner, upgraded);
-		finish(h, id("upgrade"), miner, scout);
-		accept(h, miner, id("survey"), true);
-		finish(h, id("survey"), scout, miner);
+		q.engine().recheckAll(miner);
+		h.assertFalse(done(miner, "e9/upgrade"), "Кирка не заменяет нагрудник");
+		collect(miner, smith(h, miner, sample, new ItemStack(Items.NETHERITE_CHESTPLATE), ingot));
+		finish(h, "upgrade", miner, scout);
+		h.assertFalse(done(scout, "e9/finish"), "Нужны поножи");
+		collect(miner, smith(h, miner, sample, new ItemStack(Items.NETHERITE_LEGGINGS), ingot));
+		finish(h, "greaves", miner, scout);
+		finish(h, "finish", scout, miner);
+		h.assertFalse(done(miner, "e9/full"), "Шлем и ботинки остаются веткой");
 		h.assertValueEqual(era(h), 9, "Книга заканчивается в девятой эпохе");
 	}
 
 	@GameTest
 	public void chapter(GameTestHelper h) {
 		var server = h.getLevel().getServer();
-		var profile = System.getProperty("book9.profile");
+		var profile = System.getProperty("book9.profile", "full");
 		var active = profile.equals("full");
-		var quests = QuestManager.INSTANCE;
-		var ids = quests.getQuests().keySet();
-		h.assertValueEqual(ids.stream().filter(k -> k.getPath().startsWith("era_9/")).count(),
-				active ? (long) STOPS.size() : 0L, "Условная загрузка главы 9");
-		h.assertValueEqual(ids.stream().filter(k -> k.getPath().startsWith("era_8/")).count(),
-				profile.equals("noPorts") ? 0L : 20L, "Глава 8 сохраняет свои условия");
+		var q = ServerQuests.get();
 		for (String name : List.of("islands", "survey", "ore", "upgrade")) {
-			h.assertValueEqual(server.getAdvancements().get(id(name)) != null, active, "Условная отметка " + name);
+			var key = Identifier.parse("sbs_core:era_9/" + name);
+			h.assertValueEqual(server.getAdvancements().get(key) != null, active, "Условная отметка " + name);
 		}
-		var scout = join(h, "Scout");
-		var miner = join(h, "Miner");
 		if (active) {
-			for (String name : STOPS) {
-				var quest = quests.get(id(name));
-				h.assertTrue(quest.team(), "Командное задание " + name);
-				h.assertValueEqual(quest.category(), "era_9", "Глава в книге");
-				h.assertTrue(quest.shown(0, "ru_ru").getString().matches(".*[А-Яа-яЁё].*"), "Русская цель");
-			}
+			h.assertValueEqual(q.book().chapter("era_9").quests.size(), 16, "Финальная глава");
+			var scout = join(h, "Scout");
+			var miner = join(h, "Miner");
+			ServerPacketHandler.teamAction(new Payloads.TeamAction("create", "End"), scout);
+			ServerPacketHandler.teamAction(new Payloads.TeamAction("invite", "Miner"), scout);
+			ServerPacketHandler.teamAction(new Payloads.TeamAction("accept", q.teamOf(scout).id().toString()), miner);
+			h.assertTrue(q.teamOf(scout).id().equals(q.teamOf(miner).id()), "Общая партия");
 			dragon(h, scout, miner);
 			travel(h, scout, miner);
 			forge(h, miner, scout);
+			server.getPlayerList().remove(scout);
+			server.getPlayerList().remove(miner);
 		}
 		System.out.println("Книга 9 · " + profile + " · проверка пройдена");
 		h.succeed();

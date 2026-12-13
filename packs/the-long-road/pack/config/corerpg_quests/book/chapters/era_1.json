@@ -1,0 +1,676 @@
+{
+  "id": "era_1",
+  "title": "1 · Глина и огонь",
+  "subtitle": [
+    "От первого костра до каменной кирки"
+  ],
+  "icon": "minecraft:campfire",
+  "quests": [
+    {
+      "id": "e1/fire",
+      "title": "Живой огонь",
+      "icon": "primity:fire_starter",
+      "x": 0.0,
+      "y": -1.95,
+      "dependencies": [
+        "e0/gate"
+      ],
+      "description": [
+        "Соберите костёр из трёх брёвен, трёх палок и угля. Из палок и трута сделайте огниво Primity. Трут можно подобрать по рецепту в JEI.",
+        "Костёр ставится потушенным. Разожгите его огнивом. Факел для розжига не подходит."
+      ],
+      "tasks": [
+        {
+          "id": "e1/fire/t1",
+          "type": "item",
+          "item": "primity:fire_starter",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Огниво Primity"
+        },
+        {
+          "id": "e1/fire/t2",
+          "type": "item",
+          "item": "minecraft:campfire",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Костёр"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e1/fire/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 9
+        },
+        {
+          "id": "e1/fire/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:bread",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "e1/clay",
+      "title": "Глина на мелководье",
+      "icon": "minecraft:clay_ball",
+      "x": 0.0,
+      "y": 0.0,
+      "dependencies": [
+        "e0/gate"
+      ],
+      "description": [
+        "Ищите под водой серые глиняные блоки. Лопатой добудьте восемь комков для кильна. Для каждого глиняного шаблона понадобятся ещё шесть."
+      ],
+      "tasks": [
+        {
+          "id": "e1/clay/t1",
+          "type": "item",
+          "item": "minecraft:clay_ball",
+          "count": 8,
+          "match_components": "ignore",
+          "title": "Комок глины ×8"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e1/clay/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 7
+        }
+      ]
+    },
+    {
+      "id": "e1/kiln",
+      "title": "Глиняный кильн",
+      "icon": "smithing_progression:clay_kiln",
+      "x": 1.95,
+      "y": 0.0,
+      "dependencies": [
+        "e1/fire",
+        "e1/clay"
+      ],
+      "description": [
+        "Выложите восемь комков глины по периметру верстака. Положите сырой кильн на горящий костёр и дождитесь обжига.",
+        "Поставьте обожжённый кильн над огнём. Дальше пусть один игрок забирает готовые изделия, чтобы быстрее открыть доступ к печи."
+      ],
+      "tasks": [
+        {
+          "id": "e1/kiln/t1",
+          "type": "item",
+          "item": "smithing_progression:clay_kiln",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Глиняный кильн"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e1/kiln/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 11
+        }
+      ]
+    },
+    {
+      "id": "e1/smith",
+      "title": "Стол из гладкого камня",
+      "icon": "minecraft:smooth_stone",
+      "x": 3.9,
+      "y": -1.95,
+      "dependencies": [
+        "e1/kiln"
+      ],
+      "description": [
+        "Обожгите булыжник в кильне до камня, затем ещё раз до гладкого камня. Из двух гладких камней и четырёх досок соберите примитивный кузнечный стол."
+      ],
+      "tasks": [
+        {
+          "id": "e1/smith/t1",
+          "type": "item",
+          "item": "minecraft:smooth_stone",
+          "count": 2,
+          "match_components": "ignore",
+          "title": "Гладкий камень ×2"
+        },
+        {
+          "id": "e1/smith/t2",
+          "type": "item",
+          "item": "smithing_progression:primitive_smithing_table",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Примитивный кузнечный стол"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e1/smith/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 10
+        }
+      ]
+    },
+    {
+      "id": "e1/template",
+      "title": "Шаблон и точило",
+      "icon": "smithing_progression:stone_pickaxe_template",
+      "x": 3.9,
+      "y": 0.0,
+      "dependencies": [
+        "e1/kiln"
+      ],
+      "description": [
+        "Из шести комков глины сделайте шаблон. Добавьте три булыжника по форме кирки и обожгите заготовку на костре или в кильне.",
+        "Для точила заполните кремнем два верхних ряда, снизу положите три доски."
+      ],
+      "tasks": [
+        {
+          "id": "e1/template/t1",
+          "type": "item",
+          "item": "smithing_progression:stone_pickaxe_template",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Шаблон каменной кирки"
+        },
+        {
+          "id": "e1/template/t2",
+          "type": "item",
+          "item": "smithing_progression:whetstone",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Точило"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e1/template/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 8
+        },
+        {
+          "id": "e1/template/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:bread",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "e1/stone",
+      "title": "Каменная кирка",
+      "icon": "minecraft:stone_pickaxe",
+      "x": 5.85,
+      "y": -0.97,
+      "dependencies": [
+        "e1/template",
+        "e1/smith"
+      ],
+      "description": [
+        "В примитивный кузнечный стол положите обожжённый шаблон, кремнёвую кирку и точило. Заберите каменную кирку. Теперь можно добывать медь.",
+        "Ступени Smithing открываются лично. Если напарнику тоже нужна такая кирка, пусть сам выполнит улучшение."
+      ],
+      "tasks": [
+        {
+          "id": "e1/stone/t1",
+          "type": "item",
+          "item": "minecraft:stone_pickaxe",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Каменная кирка"
+        },
+        {
+          "id": "e1/stone/t2",
+          "type": "advancement",
+          "advancement": "smithing_progression:tiers/tools/stone",
+          "title": "Ступень инструментов · камень"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e1/stone/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 10
+        }
+      ]
+    },
+    {
+      "id": "e1/defense",
+      "title": "Меч и баклер",
+      "icon": "smithing_progression:flint_sword",
+      "x": 0.0,
+      "y": 2.92,
+      "dependencies": [
+        "e0/gate"
+      ],
+      "description": [
+        "Соберите кремнёвый меч в инвентаре 2×2 из навершия, нити и двух палок. Для баклера понадобится шесть досок. Возьмите его во вторую руку."
+      ],
+      "tasks": [
+        {
+          "id": "e1/defense/t1",
+          "type": "item",
+          "item": "smithing_progression:flint_sword",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Кремнёвый меч"
+        },
+        {
+          "id": "e1/defense/t2",
+          "type": "item",
+          "item": "primity:buckler",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Баклер"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e1/defense/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 8
+        }
+      ]
+    },
+    {
+      "id": "e1/leather",
+      "title": "Кожаная броня",
+      "icon": "minecraft:leather_helmet",
+      "x": 3.9,
+      "y": 2.92,
+      "dependencies": [
+        "e1/defense"
+      ],
+      "description": [
+        "Запасите 24 кожи на шлем, нагрудник, поножи и ботинки. Сшейте комплект на верстаке. Книга засчитает разные детали у разных участников.",
+        "Сохраните броню. Каждая часть станет основой медной. Если хотите поделить работу кузнеца, выберите, кто какой слот будет улучшать дальше."
+      ],
+      "tasks": [
+        {
+          "id": "e1/leather/t1",
+          "type": "item",
+          "item": "minecraft:leather_helmet",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Кожаный шлем"
+        },
+        {
+          "id": "e1/leather/t2",
+          "type": "item",
+          "item": "minecraft:leather_chestplate",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Кожаная куртка"
+        },
+        {
+          "id": "e1/leather/t3",
+          "type": "item",
+          "item": "minecraft:leather_leggings",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Кожаные штаны"
+        },
+        {
+          "id": "e1/leather/t4",
+          "type": "item",
+          "item": "minecraft:leather_boots",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Кожаные ботинки"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e1/leather/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 13
+        },
+        {
+          "id": "e1/leather/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:bread",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "e1/furnace",
+      "title": "Холодная печь",
+      "icon": "minecraft:furnace",
+      "x": 5.85,
+      "y": 1.27,
+      "dependencies": [
+        "e1/kiln"
+      ],
+      "description": [
+        "Сложите восемь булыжников по краю верстака. Печь можно собрать уже сейчас. Пользоваться ею получится после 25 обработок в кильне.",
+        "Сохраните огниво Primity. Поставленная печь тоже требует розжига."
+      ],
+      "tasks": [
+        {
+          "id": "e1/furnace/t1",
+          "type": "item",
+          "item": "minecraft:furnace",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Печь"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e1/furnace/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 8
+        }
+      ]
+    },
+    {
+      "id": "e1/gate",
+      "title": "Двадцать пять обжигов",
+      "icon": "minecraft:furnace",
+      "x": 7.8,
+      "y": 0.0,
+      "dependencies": [
+        "e1/stone",
+        "e1/leather",
+        "e1/furnace"
+      ],
+      "shape": "diamond",
+      "size": 1.35,
+      "subtitle": "Врата эпохи 2",
+      "description": [
+        "Пусть один игрок завершит 25 обработок в кильне. Удобно запастись камнем и обжечь шаблоны для инструментов и брони. Два неполных личных счётчика не складываются.",
+        "Покажите печь книге, установите её и разожгите огнивом. Следующий металл — медь."
+      ],
+      "tasks": [
+        {
+          "id": "e1/gate/t1",
+          "type": "advancement",
+          "advancement": "smithing_progression:furnace_unlock",
+          "title": "Завершите 25 обжигов в кильне"
+        },
+        {
+          "id": "e1/gate/t2",
+          "type": "item",
+          "item": "minecraft:furnace",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Печь"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e1/gate/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 21
+        },
+        {
+          "id": "e1/gate/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:bread",
+          "count": 4
+        },
+        {
+          "id": "e1/gate/kit",
+          "type": "item",
+          "team_reward": "true",
+          "autoclaim": "enabled",
+          "item": "minecraft:torch",
+          "count": 8
+        },
+        {
+          "id": "e1/gate/open",
+          "type": "command",
+          "team_reward": "true",
+          "autoclaim": "enabled",
+          "command": "function sbs_core:era/open_2",
+          "permission_level": 2,
+          "title": "Открыть эпоху 2"
+        }
+      ]
+    },
+    {
+      "id": "e1/pen",
+      "title": "Загон",
+      "icon": "minecraft:oak_fence_gate",
+      "x": -1.95,
+      "y": -3.9,
+      "dependencies": [
+        "e1/fire"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Огородите участок, установите дубовую калитку и приведите пару животных одного вида. Покормите обоих, например двух коров пшеницей. Дождитесь детёныша."
+      ],
+      "tasks": [
+        {
+          "id": "e1/pen/t1",
+          "type": "place_block",
+          "block": "minecraft:oak_fence_gate",
+          "title": "Поставьте дубовые ворота"
+        },
+        {
+          "id": "e1/pen/t2",
+          "type": "advancement",
+          "advancement": "minecraft:husbandry/breed_an_animal",
+          "title": "Разведите пару животных"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e1/pen/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 5
+        },
+        {
+          "id": "e1/pen/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "e1/fish",
+      "title": "Удочка",
+      "icon": "minecraft:fishing_rod",
+      "x": 0.0,
+      "y": -4.29,
+      "dependencies": [
+        "e1/fire"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Разложите три палки по диагонали и привяжите две нити. Забросьте поплавок в открытую воду и подсеките, когда он уйдёт под воду. Обжарьте улов на костре."
+      ],
+      "tasks": [
+        {
+          "id": "e1/fish/t1",
+          "type": "item",
+          "item": "minecraft:fishing_rod",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Удочка"
+        },
+        {
+          "id": "e1/fish/t2",
+          "type": "advancement",
+          "advancement": "minecraft:husbandry/fishy_business",
+          "title": "Поймайте рыбу"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e1/fish/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "e1/garden",
+      "title": "Первый хлеб",
+      "icon": "minecraft:wheat",
+      "x": 1.95,
+      "y": -3.9,
+      "dependencies": [
+        "e1/fire"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Дождитесь, пока колосья станут золотистыми. Соберите три пшеницы и выложите их в ряд на верстаке. Испеките хлеб сами после открытия задания."
+      ],
+      "tasks": [
+        {
+          "id": "e1/garden/t1",
+          "type": "item",
+          "item": "minecraft:wheat",
+          "count": 3,
+          "match_components": "ignore",
+          "title": "Пшеница ×3"
+        },
+        {
+          "id": "e1/garden/t2",
+          "type": "craft",
+          "item": "minecraft:bread",
+          "count": 1,
+          "title": "Испеките хлеб на верстаке"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e1/garden/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 5
+        }
+      ]
+    },
+    {
+      "id": "e1/boar",
+      "title": "Друг с пятачком",
+      "icon": "minecraft:chicken",
+      "x": -1.95,
+      "y": 2.92,
+      "dependencies": [
+        "e1/defense"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Возьмите несколько кусков сырой курицы. Найдите кабана Smithing Progression и покормите его с руки. Первая попытка может не сработать.",
+        "Дождитесь успешного приручения. Простая передача корма напарнику не даёт зачёта."
+      ],
+      "tasks": [
+        {
+          "id": "e1/boar/t1",
+          "type": "tame",
+          "entity": "smithing_progression:boar",
+          "title": "Приручите кабана"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e1/boar/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 5
+        },
+        {
+          "id": "e1/boar/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:bread",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "e1/bricks",
+      "title": "Окно с цветами",
+      "icon": "minecraft:brick",
+      "x": 1.95,
+      "y": 1.95,
+      "dependencies": [
+        "e1/kiln"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Обожгите в кильне три комка глины. Расставьте кирпичи буквой V, поставьте горшок на подоконник и посадите любимый цветок."
+      ],
+      "tasks": [
+        {
+          "id": "e1/bricks/t1",
+          "type": "item",
+          "item": "minecraft:brick",
+          "count": 3,
+          "match_components": "ignore",
+          "title": "Кирпич ×3"
+        },
+        {
+          "id": "e1/bricks/t2",
+          "type": "item",
+          "item": "minecraft:flower_pot",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Цветочный горшок"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e1/bricks/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 5
+        }
+      ]
+    }
+  ]
+}

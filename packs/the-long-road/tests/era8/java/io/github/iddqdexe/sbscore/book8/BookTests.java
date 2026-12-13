@@ -1,15 +1,11 @@
 package io.github.iddqdexe.sbscore.book8;
 
-import com.erikedits.justquests.data.PlayerQuestData;
-import com.erikedits.justquests.data.QuestManager;
-import com.erikedits.justquests.event.FabricQuestHooks;
-import com.erikedits.justquests.progress.QuestProgressService;
-import com.erikedits.justquests.storage.WorldQuestStore;
-import com.erikedits.justquests.team.TeamQuests;
 import com.mojang.authlib.GameProfile;
+import dev.nightbeam.corerpg.quests.network.Payloads;
+import dev.nightbeam.corerpg.quests.server.ServerPacketHandler;
+import dev.nightbeam.corerpg.quests.server.ServerQuests;
 import io.netty.channel.embedded.EmbeddedChannel;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.Connection;
@@ -17,232 +13,212 @@ import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
-import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.scores.ScoreHolder;
-import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.UUID;
 
 public class BookTests {
-	private static final String[] WINS = {"exotic_eye", "wither_eye", "guardian_eye", "magical_eye"};
-	private static final String[] TRIALS = {"cold_eye", "lost_eye", "rogue_eye", "evil_eye", "corrupted_eye", "cryptic_eye",
-			"black_eye", "witch_eye", "old_eye", "nether_eye", "undead_eye", "cursed_eye"};
-	private static final Identifier PREVIOUS = Identifier.parse("sbs_core:era_7/gate");
-	private static final boolean ACTIVE = Boolean.getBoolean("book8.active");
-	private static final boolean INTEGRATED = Boolean.getBoolean("book8.integrated");
-
-	private static Identifier id(String path) {
-		return Identifier.parse("sbs_core:era_8/" + path);
-	}
-
-	private static PlayerQuestData state(ServerPlayer player) {
-		return WorldQuestStore.get().get(player.getUUID());
-	}
-
-	// Аналог makeMockServerPlayerInLevel с разными именами для команды JustQuests.
-	private static ServerPlayer join(GameTestHelper h, GameProfile profile) {
+	private static ServerPlayer join(GameTestHelper h, String name) {
 		var server = h.getLevel().getServer();
+		var profile = new GameProfile(UUID.nameUUIDFromBytes(name.getBytes(StandardCharsets.UTF_8)), name);
 		var cookie = CommonListenerCookie.createInitial(profile, false);
 		var player = new ServerPlayer(server, h.getLevel(), profile, cookie.clientInformation());
 		var connection = new Connection(PacketFlow.SERVERBOUND);
 		new EmbeddedChannel(connection);
 		server.getPlayerList().placeNewPlayer(connection, player, cookie);
-		run(h, "team join sbs_road " + profile.name());
+		player.setGameMode(GameType.SURVIVAL);
+		player.setPermanentlyInvulnerable(true);
 		return player;
 	}
 
 	private static void run(GameTestHelper h, String command) {
-		var server = h.getLevel().getServer();
-		server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), command);
+		var s = h.getLevel().getServer();
+		s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), command);
 	}
 
-	private static boolean earned(ServerPlayer player, Identifier key) {
-		var holder = player.level().getServer().getAdvancements().get(key);
-		return player.getAdvancements().getOrStartProgress(holder).isDone();
+	private static boolean done(ServerPlayer p, String id) {
+		var q = ServerQuests.get();
+		return q.logicOf(p).isCompleted(q.book().quest(id));
 	}
 
-	private static void flag(GameTestHelper h, String name, int value) {
-		if (!name.endsWith("_eye") && !name.equals("gravitite")) throw new IllegalArgumentException(name);
-		run(h, "scoreboard players set #" + name + " tlr_eyes " + value);
+	private static void give(ServerPlayer p, String item, int count) {
+		p.addItem(new ItemStack(BuiltInRegistries.ITEM.get(Identifier.parse(item)).orElseThrow().value(), count));
+		ServerQuests.get().engine().recheckAll(p);
 	}
 
-	private static int result(GameTestHelper h, String name) {
+	private static int era(GameTestHelper h) {
 		var board = h.getLevel().getScoreboard();
-		var score = board.getPlayerScoreInfo(ScoreHolder.forNameOnly("#" + name), board.getObjective("sbs_core.era"));
+		var score = board.getPlayerScoreInfo(ScoreHolder.forNameOnly("#world"), board.getObjective("sbs_core.era"));
 		return score == null ? 0 : score.value();
 	}
 
-	private static void sync(GameTestHelper h) {
+	private static void first(GameTestHelper h, ServerPlayer a, ServerPlayer b) {
+		var q = ServerQuests.get();
+		run(h, "function sbs_core:tick");
+		h.assertTrue(a.getTeam() != null && a.getTeam() == b.getTeam() && a.getTeam().getName().equals("sbs_road"), "Ванильная команда");
+		h.assertFalse(q.teamOf(a).id().equals(q.teamOf(b).id()), "Раздельные партии");
+		h.assertFalse(q.canEdit(a), "Редактор закрыт");
+		ServerPacketHandler.teamAction(new Payloads.TeamAction("create", "Road"), a);
+		ServerPacketHandler.teamAction(new Payloads.TeamAction("invite", b.getScoreboardName()), a);
+		ServerPacketHandler.teamAction(new Payloads.TeamAction("accept", q.teamOf(a).id().toString()), b);
+		h.assertTrue(q.teamOf(a).id().equals(q.teamOf(b).id()), "Партия до первого задания");
+		h.assertFalse(q.logicOf(a).canStart(q.book().quest("e1/fire")), "Следующая глава закрыта");
+		q.engine().submit(a, "e0/welcome/t1");
+		give(a, "stick", 2);
+		give(b, "stick", 2);
+		h.assertFalse(done(a, "e0/sticks"), "Стопки не складываются между игроками");
+		give(b, "stick", 2);
+		give(a, "smithing_progression:fiber", 3);
+		give(b, "string", 2);
+		give(b, "flint", 2);
+		give(a, "smithing_progression:flint_shovel", 1);
+		h.assertTrue(done(b, "e0/shovel"), "Общая лопата");
+		a.getInventory().setSelectedSlot(a.getInventory().findSlotMatchingItem(new ItemStack(
+				BuiltInRegistries.ITEM.getValue(Identifier.parse("smithing_progression:flint_shovel")))));
+		var pos = h.absolutePos(new net.minecraft.core.BlockPos(1, 1, 1));
+		a.level().setBlockAndUpdate(pos, Blocks.GRAVEL.defaultBlockState());
+		h.assertTrue(a.gameMode.destroyBlock(pos), "Гравий лопатой");
+		give(b, "flint", 4);
+		h.assertTrue(done(a, "e0/gravel"), "Расколотый блок и кремень");
+		give(a, "smithing_progression:flint_pickaxe", 1);
+		give(b, "smithing_progression:flint_axe", 1);
+		give(b, "crafting_table", 1);
+		give(a, "cobblestone", 8);
+		h.assertFalse(done(a, "e0/gate"), "Нет угля");
+		give(a, "coal", 1);
+		for (var p : List.of(a, b)) q.engine().recheckAll(p);
+		for (var p : List.of(a, b)) {
+			h.assertTrue(done(p, "e0/gate"), "Первые врата");
+			h.assertTrue(q.logicOf(p).canStart(q.book().quest("e1/fire")), "Доступно задание 1");
+			h.assertValueEqual(p.totalExperience, 55, "Опыт каждому");
+			h.assertValueEqual(p.getInventory().countItem(Items.BREAD), 7, "Еда каждому");
+			h.assertFalse(q.engine().claim(p, "e0/gate/xp", 0), "Повторная выдача опыта");
+		}
+		h.assertValueEqual(a.getInventory().countItem(Items.STRING) + b.getInventory().countItem(Items.STRING), 5, "Три нити один раз");
+		h.assertValueEqual(era(h), 1, "Команда первых врат");
+		System.out.println("Книга · первая глава и награды проверены");
+	}
+
+	private static void sync(GameTestHelper h, ServerPlayer p) {
 		run(h, "function sbs_core:era_8/watch");
+		ServerQuests.get().engine().recheckAll(p);
 	}
 
-	private static void checkPack(GameTestHelper h) {
-		var server = h.getLevel().getServer();
-		var quests = QuestManager.INSTANCE;
-		var loader = FabricLoader.getInstance();
-		for (String mod : List.of("aether_ii", "mekanism")) {
-			// provides не достаточно: нужен контейнер самого порта.
-			h.assertValueEqual(loader.getModContainer(mod).map(c -> c.getMetadata().getId().equals(mod)).orElse(false),
-					ACTIVE, "Настоящий мод " + mod);
+	private static void late(GameTestHelper h, ServerPlayer a, ServerPlayer b) {
+		var q = ServerQuests.get();
+		var players = h.getLevel().getServer().getPlayerList();
+		players.remove(b);
+		// Подготовка только предыдущих врат и машин. Зачёт технологических условий идёт через функции.
+		q.engine().forceComplete(q.teamOf(a), q.book().quest("e6/gate"), a);
+		for (var name : List.of("infuser", "circuits", "triple", "quad", "atomic", "acid", "crystals", "core"))
+			q.engine().forceComplete(q.teamOf(a), q.book().quest("e7/" + name), a);
+		if (h.getLevel().getScoreboard().getObjective("tlr_tech") == null)
+			run(h, "scoreboard objectives add tlr_tech dummy");
+		run(h, "scoreboard players set #five tlr_tech 1");
+		run(h, "function sbs_core:era_7/sync");
+		q.engine().recheckAll(a);
+		h.assertTrue(done(a, "e7/five") && !done(a, "e7/gate"), "Одной линии мало");
+		run(h, "scoreboard players set #reactor tlr_tech 1");
+		run(h, "function sbs_core:era_7/sync");
+		q.engine().recheckAll(a);
+		h.assertTrue(done(a, "e7/gate") && !done(a, "e7/echo"), "Эхо не блокирует врата");
+		run(h, "advancement grant RoadOne only aether_ii:enter_holy_isles");
+		for (var f : List.of("gravitite", "exotic_eye", "wither_eye", "guardian_eye", "cold_eye", "lost_eye",
+				"rogue_eye", "evil_eye", "corrupted_eye", "cryptic_eye", "witch_eye", "nether_eye"))
+			run(h, "scoreboard players set #" + f + " tlr_eyes 1");
+		sync(h, a);
+		h.assertFalse(done(a, "e8/eyes"), "3 + 8");
+		run(h, "scoreboard players set #nether_eye tlr_eyes 0");
+		run(h, "scoreboard players set #magical_eye tlr_eyes 1");
+		sync(h, a);
+		h.assertFalse(done(a, "e8/eyes"), "4 + 7");
+		run(h, "scoreboard players set #nether_eye tlr_eyes 1");
+		sync(h, a);
+		h.assertTrue(done(a, "e8/eyes") && !done(a, "e8/gate"), "4 + 8 до дракона");
+		for (var key : List.of("field", "industry", "adventure"))
+			h.assertFalse(done(a, "e8/" + key), "Зачёт 3 + 3 + 2 без полных групп");
+		var late = join(h, "RoadTwo");
+		run(h, "function sbs_core:era_7/sync");
+		sync(h, late);
+		h.assertTrue(done(late, "e8/eyes"), "Опоздавший видит общие цели");
+		for (var id : List.of("era_7/five", "era_7/reactor", "era_8/eyes")) {
+			var adv = late.level().getServer().getAdvancements().get(Identifier.parse("sbs_core:" + id));
+			h.assertTrue(late.getAdvancements().getOrStartProgress(adv).isDone(), id);
 		}
-		var keys = quests.getQuests().keySet();
-		long seven = keys.stream().filter(key -> key.toString().startsWith("sbs_core:era_7/")).count();
-		long eight = keys.stream().filter(key -> key.toString().startsWith("sbs_core:era_8/")).count();
-		h.assertValueEqual(seven, ACTIVE ? 17L : 0L, "Число заданий эпохи 7");
-		h.assertValueEqual(eight, ACTIVE ? 20L : 0L, "Число заданий эпохи 8");
-		h.assertValueEqual(quests.get(id("gravitite")) != null, ACTIVE, "Пластина гравитита");
-		h.assertValueEqual(quests.get(PREVIOUS) != null, ACTIVE, "Врата 7");
-		h.assertValueEqual(quests.get(id("gate")) != null, ACTIVE, "Врата 8");
-		var board = server.getScoreboard();
-		var eyes = board.getObjective("tlr_eyes");
-		if (!INTEGRATED) {
-			h.assertTrue(eyes == null, "Одна книга не создаёт табло Ок");
-			return;
-		}
-		for (String function : List.of("eyes/load", "era_7/sync", "era_8/watch", "era_8/sync", "era/open_9")) {
-			h.assertTrue(server.getFunctions().get(Identifier.parse("sbs_core:" + function)).isPresent(), function);
-		}
-		for (String name : List.of("five", "reactor")) {
-			var key = Identifier.parse("sbs_core:era_7/" + name);
-			h.assertTrue(server.getAdvancements().get(key) != null, "Нет достижения " + key);
-		}
-		h.assertTrue(eyes != null && eyes.getCriteria() == ObjectiveCriteria.DUMMY, "SBS Core создаёт tlr_eyes");
-		var enabled = board.getPlayerScoreInfo(ScoreHolder.forNameOnly("#enabled"), eyes);
-		h.assertTrue(enabled != null, "SBS Core не записал #enabled");
-		h.assertValueEqual(enabled.value(), ACTIVE ? 1 : 0, "Интеграция Ок");
-		h.assertValueEqual(server.getAdvancements().get(Identifier.parse("sbs_core:eyes/cold_eye")) != null,
-				ACTIVE, "Испытания SBS Core");
-		System.out.printf("Книга: глава 7 — %d, глава 8 — %d, #enabled = %d%n", seven, eight, enabled.value());
-	}
-
-	private static void noEyes(GameTestHelper h, ServerPlayer player) {
-		for (var group : List.of(WINS, TRIALS)) {
-			for (String eye : group) {
-				BuiltInRegistries.ITEM.getOptional(Identifier.parse("endrem:" + eye)).ifPresent(item ->
-						h.assertValueEqual(player.getInventory().countItem(item), 0, "Книга выдала " + eye));
-				if (!ACTIVE) h.assertFalse(earned(player, id(eye)), "Ложный зачёт " + eye);
+		h.assertTrue(q.logicOf(late).isClaimed(q.book().reward("e8/eyes/xp"), late.getUUID()), "Личная награда опоздавшему");
+		h.assertValueEqual(late.getInventory().countItem(Items.COMPASS), 0, "Общий компас не продублирован");
+		run(h, "scoreboard players set #old_eye tlr_eyes 1");
+		run(h, "execute as RoadOne run function sbs_core:era_8/remember");
+		sync(h, late);
+		h.assertTrue(done(a, "e8/field") && done(a, "e8/gate"), "Группа и дракон");
+		h.assertValueEqual(era(h), 9, "Открыта эпоха 9");
+		run(h, "function sbs_core:era/open_1");
+		h.assertValueEqual(era(h), 9, "Эпоха не понижается");
+		for (var p : List.of(a, late)) {
+			for (var item : BuiltInRegistries.ITEM.keySet()) {
+				if (item.getNamespace().equals("endrem") && item.getPath().endsWith("_eye"))
+					h.assertValueEqual(p.getInventory().countItem(BuiltInRegistries.ITEM.getValue(item)), 0, "Нет выдачи Ока");
 			}
+			players.remove(p);
 		}
+		q.save();
+		System.out.println("Книга · опоздавший игрок, Ока и врата проверены");
 	}
 
-	private static void reload(GameTestHelper h, Runnable next) {
-		var server = h.getLevel().getServer();
-		server.reloadResources(server.getPackRepository().getSelectedIds()).join();
-		// После смены ресурсов тег minecraft:load выполняется на следующем тике.
-		h.runAfterDelay(2, () -> {
-			checkPack(h);
-			next.run();
-		});
+	// Новый игрок, у которого ещё не было ни партии, ни личных отметок в этом мире.
+	private static void newcomer(GameTestHelper h, ServerPlayer leader) {
+		var q = ServerQuests.get();
+		var players = h.getLevel().getServer().getPlayerList();
+		var guest = join(h, "Guest");
+		h.assertFalse(done(guest, "e0/gate"), "Эпоха мира не завершает книгу чужой партии");
+		ServerPacketHandler.teamAction(new Payloads.TeamAction("invite", "Guest"), leader);
+		ServerPacketHandler.teamAction(new Payloads.TeamAction("accept", q.teamOf(leader).id().toString()), guest);
+		h.assertTrue(done(guest, "e8/gate"), "Новому участнику доступен прогресс партии");
+		players.remove(guest);
+		var back = join(h, "Guest");
+		run(h, "function sbs_core:era_7/sync");
+		sync(h, back);
+		h.assertTrue(q.logicOf(back).isClaimed(q.book().reward("e0/gate/xp"), back.getUUID()), "Автовыдача при входе");
+		h.assertTrue(back.totalExperience >= 55, "Есть опыт за предыдущие главы");
+		h.assertValueEqual(back.getInventory().countItem(Items.COMPASS), 0, "Компас остался у партии");
+		players.remove(back);
 	}
 
 	@GameTest(maxTicks = 600)
 	public void chapter(GameTestHelper h) {
-		var server = h.getLevel().getServer();
-		checkPack(h);
-		var explorer = new GameProfile(UUID.randomUUID(), "Explorer");
-		var first = join(h, explorer);
-		sync(h);
-		h.assertFalse(earned(first, id("eyes")), "До испытаний нет зачёта");
-		h.assertFalse(earned(first, id("gravitite")), "До изготовления нет зачёта");
-		noEyes(h, first);
-		if (INTEGRATED) {
-			// Имитируем только уже пройденные испытания. Без портов они должны остаться неактивны.
-			for (String name : WINS) flag(h, name, 1);
-			for (int i = 4; i < TRIALS.length; i++) flag(h, TRIALS[i], 1);
-		}
-		if (!ACTIVE) {
-			if (INTEGRATED) flag(h, "gravitite", 1);
-			sync(h);
-			noEyes(h, first);
-			reload(h, () -> {
-				sync(h);
-				noEyes(h, first);
-				h.assertFalse(earned(first, id("gravitite")), "Без портов пластина не засчитывается");
-				h.assertFalse(earned(first, id("eyes")) || earned(first, id("dragon")), "Ложный зачёт без портов");
-				h.assertValueEqual(result(h, "world"), 0, "Эпоха не открыта");
-				h.succeed();
-			});
+		var q = ServerQuests.get();
+		h.assertValueEqual(q.book().chapters.size(), 10, "Десять глав");
+		h.assertValueEqual(q.book().allQuests().size(), 162, "Все задания");
+		if (!Boolean.parseBoolean(System.getProperty("book8.active", "true"))) {
+			h.assertTrue(h.getLevel().getServer().getAdvancements().get(Identifier.parse("sbs_core:eyes/cold_eye")) == null,
+					"Условие интеграции Ок");
+			h.succeed();
 			return;
 		}
-
-		var gate = id("gate");
-		var quest = QuestManager.INSTANCE.get(gate);
-		var traveller = new GameProfile(UUID.randomUUID(), "Traveller");
-		var absent = join(h, traveller);
-		server.getPlayerList().remove(absent);
-		flag(h, "exotic_eye", 0);
-		flag(h, "gravitite", 1);
-		sync(h);
-		h.assertTrue(earned(first, id("gravitite")), "Пластина до победы над Slider");
-		h.assertFalse(earned(first, id("exotic_eye")) || earned(first, id("eyes")), "Пластина не заменяет победу");
-		flag(h, "exotic_eye", 1);
-		h.assertFalse(TeamQuests.accept(first, gate, quest).ok(), "Нужны врата 7");
-		h.assertTrue(quest.shown(0, "ru_ru").getString().contains("Ока"), "Русская цель вместо служебного имени");
-		for (String name : WINS) {
-			flag(h, name, 0);
-			sync(h);
-			h.assertFalse(earned(first, id("eyes")), "Нужно Око " + name);
-			flag(h, name, 1);
+		var a = join(h, "RoadOne");
+		var b = join(h, "RoadTwo");
+		if (Boolean.getBoolean("book8.restart")) {
+			h.assertTrue(q.teamOf(a).id().equals(q.teamOf(b).id()), "Партия после рестарта");
+			for (var p : List.of(a, b)) {
+				h.assertTrue(done(p, "e0/gate") && done(p, "e8/gate"), "Врата сохранены");
+				h.assertFalse(q.engine().claim(p, "e0/gate/xp", 0), "Повторная выдача после рестарта");
+				h.assertTrue(q.logicOf(p).canStart(q.book().quest("e9/islands")), "Доступ к финалу");
+			}
+			newcomer(h, a);
+			for (var p : List.of(a, b)) h.getLevel().getServer().getPlayerList().remove(p);
+			System.out.println("Книга · перезапуск и новый участник проверены");
+		} else {
+			first(h, a, b);
+			q.reloadBook();
+			h.assertTrue(done(b, "e0/gate"), "Перезагрузка книги");
+			late(h, a, b);
 		}
-		flag(h, TRIALS[4], 2);
-		sync(h);
-		h.assertFalse(earned(first, id("eyes")), "Семь разных Ок и дубль");
-		flag(h, TRIALS[4], 1);
-		sync(h);
-		h.assertTrue(earned(first, id("eyes")), "Четыре и последние восемь из двенадцати");
-		h.assertFalse(earned(first, id("dragon")), "Впереди ещё бой");
-		noEyes(h, first);
-		h.assertTrue(server.getAdvancements().get(Identifier.parse("true_ending:kill_dragon")) != null, "Загружен True Ending");
-
-		// Решающий удар по сидящему дракону проходит через код урона Minecraft.
-		var dragon = h.spawn(EntityTypes.ENDER_DRAGON, 2, 2, 2);
-		dragon.getPhaseManager().setPhase(EnderDragonPhase.SITTING_SCANNING);
-		dragon.hurt(h.getLevel(), dragon.head, first.damageSources().playerAttack(first), 1000);
-		h.assertTrue(earned(first, Identifier.parse("minecraft:end/kill_dragon")), "Настоящий триггер убийства дракона");
-		h.assertValueEqual(result(h, "dragon"), 1, "Мир запоминает победу до следующей сверки");
-		server.getPlayerList().remove(first);
-		reload(h, () -> checkGate(h, traveller, explorer));
-	}
-
-	private static void checkGate(GameTestHelper h, GameProfile traveller, GameProfile explorer) {
-		var gate = id("gate");
-		var quest = QuestManager.INSTANCE.get(gate);
-		// Победитель вышел до первой сверки, его напарник пропустил бой целиком.
-		var late = join(h, traveller);
-		h.assertFalse(earned(late, Identifier.parse("minecraft:end/kill_dragon")), "У напарника нет личной победы");
-		sync(h);
-		h.assertTrue(earned(late, id("dragon")), "Зачёт без победителя в игре");
-		var first = join(h, explorer);
-		sync(h);
-		for (var player : new ServerPlayer[]{first, late}) {
-			h.assertTrue(earned(player, id("dragon")), "Зачёт после перезагрузки и позднего входа");
-			// В этом стенде предыдущая глава пройдена до принятия заданий.
-			state(player).complete(PREVIOUS);
-			state(player).accept(id("exotic_eye"));
-			state(player).accept(id("gravitite"));
-			FabricQuestHooks.onPlayerTickReach(player);
-			h.assertTrue(state(player).isCompleted(id("exotic_eye")), "Личный квест задним числом");
-			h.assertTrue(earned(player, id("gravitite")) && state(player).isCompleted(id("gravitite")),
-					"Общая пластина при позднем входе и принятии задания");
-		}
-		var accepted = TeamQuests.accept(late, gate, quest);
-		h.assertTrue(accepted.ok(), accepted.toString());
-		FabricQuestHooks.onPlayerTickReach(late);
-		h.assertValueEqual(result(h, "world"), 0, "До получения награды эпоха ещё не открылась");
-		for (var player : new ServerPlayer[]{first, late}) {
-			var progress = state(player);
-			h.assertTrue(progress.isCompleted(gate), "Командные врата задним числом");
-			h.assertTrue(QuestProgressService.claim(player, progress, gate), "Награда каждому участнику");
-			h.assertValueEqual(result(h, "world"), 9, "Награда открыла эпоху 9");
-			sync(h);
-			h.assertFalse(QuestProgressService.claim(player, progress, gate), "Награда одноразовая");
-			noEyes(h, player);
-		}
-		run(h, "scoreboard players set #world sbs_core.era 10");
-		run(h, "function sbs_core:era/open_9");
-		h.assertValueEqual(result(h, "world"), 10, "Поздняя награда не откатывает прогресс");
 		h.succeed();
 	}
 }

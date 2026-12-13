@@ -1,0 +1,913 @@
+{
+  "id": "era_5",
+  "title": "5 · Латунь",
+  "subtitle": [
+    "Латунь и Незер · первые алмазы"
+  ],
+  "icon": "create:brass_ingot",
+  "quests": [
+    {
+      "id": "e5/nether",
+      "title": "За красным камнем",
+      "icon": "minecraft:obsidian",
+      "x": 0.0,
+      "y": -1.17,
+      "dependencies": [
+        "e4/gate"
+      ],
+      "description": [
+        "Отлейте обсидиановую рамку с помощью воды и вёдер лавы. Зажгите портал и войдите в Незер. Запишите координаты выхода, возьмите кварц и немного адского камня."
+      ],
+      "tasks": [
+        {
+          "id": "e5/nether/t1",
+          "type": "advancement",
+          "advancement": "minecraft:story/enter_the_nether",
+          "title": "Войдите в Незер"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e5/nether/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 25
+        }
+      ]
+    },
+    {
+      "id": "e5/burner",
+      "title": "Пойманный сполох",
+      "icon": "create:blaze_burner",
+      "x": 1.95,
+      "y": -1.17,
+      "dependencies": [
+        "e5/nether"
+      ],
+      "description": [
+        "Окружите адский камень четырьмя железными листами. В крепости Незера примените пустую горелку к сполоху или его рассаднику. Дождитесь отметки, затем поставьте горелку под чашу смешивателя."
+      ],
+      "tasks": [
+        {
+          "id": "e5/burner/t1",
+          "type": "item",
+          "item": "create:blaze_burner",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Горелка всполоха"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e5/burner/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 30
+        },
+        {
+          "id": "e5/burner/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "e5/brass",
+      "title": "Первая латунь",
+      "icon": "create:brass_ingot",
+      "x": 3.9,
+      "y": -1.17,
+      "dependencies": [
+        "e5/burner"
+      ],
+      "description": [
+        "Дайте горелке топливо. В нагретой чаше смешайте медь с цинком. Отложите 16 латунных слитков, затем обшейте латунью восемь обтёсанных брёвен."
+      ],
+      "tasks": [
+        {
+          "id": "e5/brass/t1",
+          "type": "item",
+          "item": "create:brass_ingot",
+          "count": 16,
+          "match_components": "ignore",
+          "title": "Латунный слиток ×16"
+        },
+        {
+          "id": "e5/brass/t2",
+          "type": "item",
+          "item": "create:brass_casing",
+          "count": 8,
+          "match_components": "ignore",
+          "title": "Латунный корпус ×8"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e5/brass/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 35
+        }
+      ]
+    },
+    {
+      "id": "e5/assembly",
+      "title": "Электронные лампы",
+      "icon": "create:electron_tube",
+      "x": 5.85,
+      "y": -2.34,
+      "dependencies": [
+        "e5/brass"
+      ],
+      "description": [
+        "Окружите кварц Незера восемью порциями редстоуна. Отполируйте розовый кварц наждачной бумагой из бумаги и песка. Положите полированный кварц над железным листом.",
+        "Соберите четыре лампы и латунную руку. Сделайте два установщика Create. Для непрерывной линии пригодится третий."
+      ],
+      "tasks": [
+        {
+          "id": "e5/assembly/t1",
+          "type": "item",
+          "item": "create:electron_tube",
+          "count": 4,
+          "match_components": "ignore",
+          "title": "Электронная лампа ×4"
+        },
+        {
+          "id": "e5/assembly/t2",
+          "type": "item",
+          "item": "create:brass_hand",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Латунная рука"
+        },
+        {
+          "id": "e5/assembly/t3",
+          "type": "item",
+          "item": "create:deployer",
+          "count": 2,
+          "match_components": "ignore",
+          "title": "Автономный активатор ×2"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e5/assembly/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 32
+        }
+      ]
+    },
+    {
+      "id": "e5/wheels",
+      "title": "Стена крафтеров",
+      "icon": "create:mechanical_crafter",
+      "x": 5.85,
+      "y": 0.0,
+      "dependencies": [
+        "e5/brass"
+      ],
+      "description": [
+        "Семь ламп, семь латунных корпусов и семь верстаков дадут 21 механический крафтер. Соберите их в инвентаре, затем выложите стену по форме рецепта дробильных колёс в JEI.",
+        "Сведите стрелки к общему выходу. Поставьте два готовых колеса так, чтобы они затягивали руду сверху между собой."
+      ],
+      "tasks": [
+        {
+          "id": "e5/wheels/t1",
+          "type": "item",
+          "item": "create:mechanical_crafter",
+          "count": 21,
+          "match_components": "ignore",
+          "title": "Механический сборщик ×21"
+        },
+        {
+          "id": "e5/wheels/t2",
+          "type": "item",
+          "item": "create:crushing_wheel",
+          "count": 2,
+          "match_components": "ignore",
+          "title": "Дробильное колесо ×2"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e5/wheels/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 38
+        },
+        {
+          "id": "e5/wheels/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "e5/precision",
+      "title": "Пять проходов",
+      "icon": "create:precision_mechanism",
+      "x": 7.8,
+      "y": -2.34,
+      "dependencies": [
+        "e5/assembly"
+      ],
+      "description": [
+        "На золотой лист по порядку установите малую шестерню, большую шестерню и железный самородок. Повторите цикл пять раз. Подойдёт конвейер с тремя установщиками или один с заменой детали.",
+        "Часть заготовок уйдёт в брак. Накопите четыре точных механизма и берегите их до запуска моторного цеха."
+      ],
+      "tasks": [
+        {
+          "id": "e5/precision/t1",
+          "type": "item",
+          "item": "create:precision_mechanism",
+          "count": 4,
+          "match_components": "ignore",
+          "title": "Механизм точности ×4"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e5/precision/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 39
+        }
+      ]
+    },
+    {
+      "id": "e5/prism",
+      "title": "Подводный монумент",
+      "icon": "smithing_progression:prismatic_core",
+      "x": 3.9,
+      "y": 2.54,
+      "dependencies": [
+        "e4/gate"
+      ],
+      "description": [
+        "За Призматическим ядром отправляйтесь к Древнему стражу. Возьмите зелья подводного дыхания. Для поиска подойдёт компас монумента Smithing из компаса аванпоста и золота.",
+        "Скопируйте ядро до расходования последнего экземпляра. На обычном кузнечном столе улучшите железную кирку золотым шаблоном и ядром. Эту победу мир запомнит и для Ока."
+      ],
+      "tasks": [
+        {
+          "id": "e5/prism/t1",
+          "type": "item",
+          "item": "smithing_progression:prismatic_core",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Призматическое ядро"
+        },
+        {
+          "id": "e5/prism/t2",
+          "type": "item",
+          "item": "minecraft:golden_pickaxe",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Золотая кирка"
+        },
+        {
+          "id": "e5/prism/t3",
+          "type": "advancement",
+          "advancement": "smithing_progression:tiers/tools/gold",
+          "title": "Ступень инструментов · золото"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e5/prism/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 36
+        }
+      ]
+    },
+    {
+      "id": "e5/gold",
+      "title": "Золотые доспехи",
+      "icon": "minecraft:golden_helmet",
+      "x": 7.8,
+      "y": 2.54,
+      "dependencies": [
+        "e5/prism"
+      ],
+      "description": [
+        "Из 24 слитков золота и четырёх глиняных шаблонов изготовьте заготовки и обожгите их. На каждую железную деталь подготовьте Призматическое ядро. Копия требует четыре золотых слитка."
+      ],
+      "tasks": [
+        {
+          "id": "e5/gold/t1",
+          "type": "item",
+          "item": "minecraft:golden_helmet",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Золотой шлем"
+        },
+        {
+          "id": "e5/gold/t2",
+          "type": "item",
+          "item": "minecraft:golden_chestplate",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Золотой нагрудник"
+        },
+        {
+          "id": "e5/gold/t3",
+          "type": "item",
+          "item": "minecraft:golden_leggings",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Золотые поножи"
+        },
+        {
+          "id": "e5/gold/t4",
+          "type": "item",
+          "item": "minecraft:golden_boots",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Золотые ботинки"
+        },
+        {
+          "id": "e5/gold/t5",
+          "type": "advancement",
+          "advancement": "smithing_progression:tiers/armor/gold",
+          "title": "Ступень брони · золото"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e5/gold/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 43
+        },
+        {
+          "id": "e5/gold/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "e5/diamond",
+      "title": "Первый алмаз",
+      "icon": "sbs_core:diamond_dust",
+      "x": 7.8,
+      "y": 0.0,
+      "dependencies": [
+        "e5/wheels",
+        "e5/prism"
+      ],
+      "description": [
+        "Алмазную руду добывайте золотой киркой или лучше. Выпадет блок руды. Пропустите его между дробильными колёсами. На один алмаз соберите четыре порции пыли.",
+        "Приготовьте пламенный пирог Create, дождитесь зачёта и отдайте горелке. В чаше над перегретой горелкой спрессуйте четыре порции пыли в алмаз."
+      ],
+      "tasks": [
+        {
+          "id": "e5/diamond/t1",
+          "type": "item",
+          "item": "sbs_core:diamond_dust",
+          "count": 4,
+          "match_components": "ignore",
+          "title": "Алмазная пыль ×4"
+        },
+        {
+          "id": "e5/diamond/t2",
+          "type": "item",
+          "item": "create:blaze_cake",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Торт всполоха"
+        },
+        {
+          "id": "e5/diamond/t3",
+          "type": "item",
+          "item": "minecraft:diamond",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Алмаз"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e5/diamond/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 34
+        }
+      ]
+    },
+    {
+      "id": "e5/pick",
+      "title": "Древний углерод",
+      "icon": "smithing_progression:ancient_carbon",
+      "x": 9.75,
+      "y": 0.0,
+      "dependencies": [
+        "e5/diamond"
+      ],
+      "description": [
+        "Поищите древний углерод у скелетов-иссушителей в крепости Незера. Сохраните запас для брони. Каждая копия стоит ещё четыре алмаза.",
+        "Обожгите шаблон алмазной кирки и соедините его на столе с золотой киркой и древним углеродом."
+      ],
+      "tasks": [
+        {
+          "id": "e5/pick/t1",
+          "type": "item",
+          "item": "smithing_progression:ancient_carbon",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Древний углерод"
+        },
+        {
+          "id": "e5/pick/t2",
+          "type": "item",
+          "item": "minecraft:diamond_pickaxe",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Алмазная кирка"
+        },
+        {
+          "id": "e5/pick/t3",
+          "type": "advancement",
+          "advancement": "smithing_progression:tiers/tools/diamond",
+          "title": "Ступень инструментов · алмаз"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e5/pick/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 34
+        }
+      ]
+    },
+    {
+      "id": "e5/armor",
+      "title": "Алмазная защита",
+      "icon": "minecraft:diamond_chestplate",
+      "x": 11.7,
+      "y": 1.56,
+      "dependencies": [
+        "e5/gold",
+        "e5/pick"
+      ],
+      "description": [
+        "На нагрудник и поножи нужны 15 алмазов для шаблонов, две золотые основы и две порции древнего углерода. Обожгите шаблоны и улучшите обе детали.",
+        "Шлем и ботинки можно закончить позже. До освоения незерита обязательно покажите книге кирку и эти две части брони."
+      ],
+      "tasks": [
+        {
+          "id": "e5/armor/t1",
+          "type": "item",
+          "item": "minecraft:diamond_chestplate",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Алмазный нагрудник"
+        },
+        {
+          "id": "e5/armor/t2",
+          "type": "item",
+          "item": "minecraft:diamond_leggings",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Алмазные поножи"
+        },
+        {
+          "id": "e5/armor/t3",
+          "type": "advancement",
+          "advancement": "smithing_progression:tiers/armor/diamond",
+          "title": "Ступень брони · алмаз"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e5/armor/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 42
+        },
+        {
+          "id": "e5/armor/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "e5/gate",
+      "title": "От валов к току",
+      "icon": "create:precision_mechanism",
+      "x": 13.65,
+      "y": 0.0,
+      "dependencies": [
+        "e5/precision",
+        "e5/armor"
+      ],
+      "shape": "diamond",
+      "size": 1.35,
+      "subtitle": "Врата эпохи 6",
+      "description": [
+        "Соберите четыре точных механизма и восемь латунных корпусов. Они пригодятся для моторов и корпусов электрических машин.",
+        "В следующей главе запустите измельчитель. Он удвоит выход лома из древних обломков."
+      ],
+      "tasks": [
+        {
+          "id": "e5/gate/t1",
+          "type": "item",
+          "item": "create:precision_mechanism",
+          "count": 4,
+          "match_components": "ignore",
+          "title": "Механизм точности ×4"
+        },
+        {
+          "id": "e5/gate/t2",
+          "type": "item",
+          "item": "create:brass_casing",
+          "count": 8,
+          "match_components": "ignore",
+          "title": "Латунный корпус ×8"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e5/gate/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 97
+        },
+        {
+          "id": "e5/gate/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 5
+        },
+        {
+          "id": "e5/gate/kit",
+          "type": "item",
+          "team_reward": "true",
+          "autoclaim": "enabled",
+          "item": "create:electron_tube",
+          "count": 2
+        },
+        {
+          "id": "e5/gate/open",
+          "type": "command",
+          "team_reward": "true",
+          "autoclaim": "enabled",
+          "command": "function sbs_core:era/open_6",
+          "permission_level": 2,
+          "title": "Открыть эпоху 6"
+        }
+      ]
+    },
+    {
+      "id": "e5/nuggets",
+      "title": "Печь против домны",
+      "icon": "minecraft:raw_gold",
+      "x": 0.0,
+      "y": 2.54,
+      "dependencies": [
+        "e4/gate"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Добывайте золото железной киркой или лучше. В обычной печи девять порций сырого золота дадут девять самородков.",
+        "Другую порцию пропустите через жернова. Переплавьте дроблёное золото в домне и сравните расход на слиток."
+      ],
+      "tasks": [
+        {
+          "id": "e5/nuggets/t1",
+          "type": "item",
+          "item": "minecraft:raw_gold",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Рудное золото"
+        },
+        {
+          "id": "e5/nuggets/t2",
+          "type": "item",
+          "item": "minecraft:gold_nugget",
+          "count": 9,
+          "match_components": "ignore",
+          "title": "Кусочек золота ×9"
+        },
+        {
+          "id": "e5/nuggets/t3",
+          "type": "item",
+          "item": "create:crushed_raw_gold",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Дроблёное рудное золото"
+        },
+        {
+          "id": "e5/nuggets/t4",
+          "type": "item",
+          "item": "minecraft:gold_ingot",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Золотой слиток"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e5/nuggets/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "e5/full",
+      "title": "Алмазный комплект",
+      "icon": "minecraft:diamond_helmet",
+      "x": 11.7,
+      "y": 3.9,
+      "dependencies": [
+        "e5/armor"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Добавьте шлем и ботинки. На шаблоны уйдут ещё девять алмазов. Оставьте готовые детали для полного незеритового комплекта."
+      ],
+      "tasks": [
+        {
+          "id": "e5/full/t1",
+          "type": "item",
+          "item": "minecraft:diamond_helmet",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Алмазный шлем"
+        },
+        {
+          "id": "e5/full/t2",
+          "type": "item",
+          "item": "minecraft:diamond_boots",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Алмазные ботинки"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e5/full/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "e5/smart",
+      "title": "Сортировочная",
+      "icon": "create:rotation_speed_controller",
+      "x": 7.8,
+      "y": -4.58,
+      "dependencies": [
+        "e5/precision"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Подключите регулятор скорости вращения. Укажите механической руке точки забора и выгрузки до установки. На латунных воронках задайте разные фильтры для пыли и готовых слитков."
+      ],
+      "tasks": [
+        {
+          "id": "e5/smart/t1",
+          "type": "item",
+          "item": "create:rotation_speed_controller",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Регулятор скорости вращения"
+        },
+        {
+          "id": "e5/smart/t2",
+          "type": "item",
+          "item": "create:mechanical_arm",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Механическая рука"
+        },
+        {
+          "id": "e5/smart/t3",
+          "type": "item",
+          "item": "create:brass_funnel",
+          "count": 2,
+          "match_components": "ignore",
+          "title": "Латунный шлюз ×2"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e5/smart/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "e5/steam",
+      "title": "Паровая котельная",
+      "icon": "create:fluid_tank",
+      "x": 9.75,
+      "y": -3.9,
+      "dependencies": [
+        "e5/precision"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Соберите котёл из резервуаров, обеспечьте подачу воды и нагрев снизу. Закрепите два паровых двигателя сбоку и соедините с валами. Сначала проверьте подачу воды, затем увеличивайте нагрев."
+      ],
+      "tasks": [
+        {
+          "id": "e5/steam/t1",
+          "type": "item",
+          "item": "create:fluid_tank",
+          "count": 9,
+          "match_components": "ignore",
+          "title": "Жидкостный бак ×9"
+        },
+        {
+          "id": "e5/steam/t2",
+          "type": "item",
+          "item": "create:steam_engine",
+          "count": 2,
+          "match_components": "ignore",
+          "title": "Паровой двигатель ×2"
+        },
+        {
+          "id": "e5/steam/t3",
+          "type": "advancement",
+          "advancement": "create:steam_engine",
+          "title": "Запустите паровой двигатель"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e5/steam/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 20
+        },
+        {
+          "id": "e5/steam/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "e5/train",
+      "title": "Первая станция",
+      "icon": "create:track",
+      "x": 9.75,
+      "y": -1.95,
+      "dependencies": [
+        "e5/precision",
+        "e5/pick"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Раздробите обсидиан. Под дозатором залейте пыль лавой и дважды спрессуйте. Соедините крепкий лист с латунным корпусом.",
+        "Проложите путь и поставьте станцию. Переключите её в режим сборки, установите тележки и пульт, скрепите вагон и завершите сборку поезда через станцию."
+      ],
+      "tasks": [
+        {
+          "id": "e5/train/t1",
+          "type": "item",
+          "item": "create:track",
+          "count": 32,
+          "match_components": "ignore",
+          "title": "Железнодорожный путь ×32"
+        },
+        {
+          "id": "e5/train/t2",
+          "type": "item",
+          "item": "create:railway_casing",
+          "count": 4,
+          "match_components": "ignore",
+          "title": "Железнодорожный корпус ×4"
+        },
+        {
+          "id": "e5/train/t3",
+          "type": "item",
+          "item": "create:track_station",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Железнодорожная станция"
+        },
+        {
+          "id": "e5/train/t4",
+          "type": "item",
+          "item": "create:controls",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Контроллер поезда"
+        },
+        {
+          "id": "e5/train/t5",
+          "type": "advancement",
+          "advancement": "create:train",
+          "title": "Соберите поезд"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e5/train/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "e5/enchant",
+      "title": "Уголок зачарований",
+      "icon": "minecraft:enchanting_table",
+      "x": 9.75,
+      "y": 2.92,
+      "dependencies": [
+        "e5/pick"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Добудьте обсидиан алмазной киркой, изготовьте стол зачарований и три книжные полки. Оставьте между столом и полками один блок воздуха.",
+        "Начните искать Шёлковое касание. Для полного цикла ×5 понадобится целый блок железной руды. Расход уровней на чары может уменьшить запас здоровья."
+      ],
+      "tasks": [
+        {
+          "id": "e5/enchant/t1",
+          "type": "item",
+          "item": "minecraft:enchanting_table",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Чародейский стол"
+        },
+        {
+          "id": "e5/enchant/t2",
+          "type": "item",
+          "item": "minecraft:bookshelf",
+          "count": 3,
+          "match_components": "ignore",
+          "title": "Книжная полка ×3"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e5/enchant/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 20
+        }
+      ]
+    }
+  ]
+}

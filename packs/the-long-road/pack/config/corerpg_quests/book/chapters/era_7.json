@@ -1,0 +1,867 @@
+{
+  "id": "era_7",
+  "title": "7 · Индустрия",
+  "subtitle": [
+    "Пять слитков из блока руды и запуск реактора"
+  ],
+  "icon": "mekanism:steel_casing",
+  "quests": [
+    {
+      "id": "e7/infuser",
+      "title": "Пять слитков осмия",
+      "icon": "mekanism:ingot_osmium",
+      "x": 0.0,
+      "y": 0.0,
+      "dependencies": [
+        "e6/gate"
+      ],
+      "description": [
+        "Ищите осмий в обычном мире, например на высоте Y = 12 в середине его слоя от −32 до 56. Сырой осмий переплавьте в обычной печи. Отложите пять слитков. Один пойдёт в наполнитель, четыре — на схемы. Не обрабатывайте весь запас сразу, позже камера обогащения позволит сэкономить руду.",
+        "Захватите в шахту кирку с Шёлковым касанием. Для зачёта линии ×5 нужны целые блоки железной руды. Сохраните несколько до последней пробы.",
+        "Подготовьте мотор, ядро машины третьего уровня и диэлектрический корпус из запаса, который вы собрали для прошлых врат. В литейной печи Oritech выплавите сталь из железных слитков и угольной пыли.",
+        "Соберите металлургический наполнитель и запитайте его от генератора из прошлого цеха. Для 8 базовых универсальных проводов положите на верстаке редстоун между двумя стальными слитками."
+      ],
+      "tasks": [
+        {
+          "id": "e7/infuser/t1",
+          "type": "item",
+          "item": "mekanism:ingot_osmium",
+          "count": 5,
+          "match_components": "ignore",
+          "title": "Осмиевый слиток ×5"
+        },
+        {
+          "id": "e7/infuser/t2",
+          "type": "item",
+          "item": "mekanism:metallurgic_infuser",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Металлургический наполнитель"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e7/infuser/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 58
+        }
+      ]
+    },
+    {
+      "id": "e7/circuits",
+      "title": "Схемы и корпуса",
+      "icon": "mekanism:alloy_infused",
+      "x": 1.95,
+      "y": 0.0,
+      "dependencies": [
+        "e7/infuser"
+      ],
+      "description": [
+        "Положите в металлургический наполнитель 12 порций редстоуна. Сначала пропустите через него 4 медных слитка, потом 4 осмиевых. На каждый наполненный сплав уходит одна порция редстоуна, на базовую схему управления уходят две.",
+        "Оставьте часть базовых схем для машин. Чтобы получить продвинутую схему, положите по наполненному сплаву слева и справа от базовой.",
+        "Соберите три стальных корпуса. Один пойдёт на дробитель, два других понадобятся для камер обогащения. Одну из камер превратите в камеру очистки, а вторую оставьте для загрязнённой пыли.",
+        "Если сталь заканчивается, заправьте пустой металлургический наполнитель углём. Пропустите железный слиток через него дважды. Сначала получите обогащённое железо, затем стальную пыль. Переплавьте её в слиток."
+      ],
+      "tasks": [
+        {
+          "id": "e7/circuits/t1",
+          "type": "item",
+          "item": "mekanism:alloy_infused",
+          "count": 4,
+          "match_components": "ignore",
+          "title": "Наполненный сплав ×4"
+        },
+        {
+          "id": "e7/circuits/t2",
+          "type": "item",
+          "item": "mekanism:basic_control_circuit",
+          "count": 4,
+          "match_components": "ignore",
+          "title": "Базовая схема управления ×4"
+        },
+        {
+          "id": "e7/circuits/t3",
+          "type": "item",
+          "item": "mekanism:steel_casing",
+          "count": 3,
+          "match_components": "ignore",
+          "title": "Стальной корпус ×3"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e7/circuits/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 64
+        },
+        {
+          "id": "e7/circuits/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "e7/triple",
+      "title": "Кислород и три глыбы",
+      "icon": "mekanism:electrolytic_separator",
+      "x": 3.9,
+      "y": -1.17,
+      "dependencies": [
+        "e7/circuits"
+      ],
+      "description": [
+        "Отправьте в дробитель два слитка осмия, один железный и один золотой. Из полученной пыли и пяти наполненных сплавов сделайте электролитическое ядро. Соберите сепаратор и подведите к нему воду.",
+        "По механическим трубам идёт вода, по герметичным идут газы. Отведите кислород к камере очистки. Водород сохраните для хлороводорода. Когда бак заполнится, включите сброс избытка, иначе остановится и выработка кислорода.",
+        "Загрузите в камеру очистки с кислородом один блок железной руды. Заберите сразу 3 железные глыбы. Из одной порции сырого железа получите 2 глыбы.",
+        "Пропустите глыбы через дробитель, затем через камеру обогащения. Из загрязнённой пыли получится чистая. Переплавьте её в печи и проверьте выход. С блока руды должно получиться три железных слитка.",
+        "Заодно попробуйте раздробить древний обломок. Выйдет 3 куска загрязнённого незеритового лома. Пропустите их через камеру обогащения, чтобы получить 3 куска чистого лома."
+      ],
+      "tasks": [
+        {
+          "id": "e7/triple/t1",
+          "type": "item",
+          "item": "mekanism:electrolytic_separator",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Электролитический сепаратор"
+        },
+        {
+          "id": "e7/triple/t2",
+          "type": "item",
+          "item": "mekanism:clump_iron",
+          "count": 3,
+          "match_components": "ignore",
+          "title": "Железная глыба ×3"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e7/triple/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 62
+        }
+      ]
+    },
+    {
+      "id": "e7/quad",
+      "title": "Рассол и четыре осколка",
+      "icon": "mekanism:elite_control_circuit",
+      "x": 5.85,
+      "y": -1.17,
+      "dependencies": [
+        "e7/triple"
+      ],
+      "description": [
+        "Камера обогащения даёт 2 алмаза из блока алмазной руды. Если пользуетесь кузней фрагментов Oritech, с блока выйдет 6 порций алмазной пыли. Спекайте по 4 на алмаз над перегретой горелкой. Из двух блоков выйдет три алмаза.",
+        "Пропустите алмаз через камеру обогащения. Обогащённого алмаза в металлургическом наполнителе хватит на 4 укреплённых сплава из наполненных. К каждой продвинутой схеме добавьте два укреплённых сплава, по одному с каждой стороны. Получите две элитные схемы.",
+        "Пока напарник налаживает очистку, соберите контроллер и три вентиля. Из блоков теплового испарителя выложите сплошное дно 4×4 и два ряда стенок. Оставьте середину открытой сверху. Встройте контроллер и вентили в стенки между углами.",
+        "Подайте воду, выведите рассол, а к третьему вентилю подведите тепло от устойчивого нагревателя по теплотрассе. Подключите нагреватель к сети и задайте расход энергии.",
+        "Второй электролитический сепаратор разделит рассол на натрий и хлор. Освобождайте бак для натрия.",
+        "Соедините хлор из рассола и водород из воды в химическом наполнителе. Подведите хлороводород по герметичной трубе к химической инъекционной камере.",
+        "Для её сборки сделайте ещё одну камеру очистки из новой камеры обогащения. Добавьте две элитные схемы, четыре укреплённых сплава и два золотых слитка.",
+        "С блока железной руды получите 4 железных осколка. Из 3 порций сырого железа выйдет 8 осколков. Отправьте их в камеру очистки с кислородом. Каждый даст одну глыбу."
+      ],
+      "tasks": [
+        {
+          "id": "e7/quad/t1",
+          "type": "item",
+          "item": "mekanism:elite_control_circuit",
+          "count": 2,
+          "match_components": "ignore",
+          "title": "Элитная схема управления ×2"
+        },
+        {
+          "id": "e7/quad/t2",
+          "type": "item",
+          "item": "mekanism:thermal_evaporation_controller",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Контроллер испарителя"
+        },
+        {
+          "id": "e7/quad/t3",
+          "type": "item",
+          "item": "mekanism:thermal_evaporation_valve",
+          "count": 3,
+          "match_components": "ignore",
+          "title": "Вентиль испарителя ×3"
+        },
+        {
+          "id": "e7/quad/t4",
+          "type": "item",
+          "item": "mekanism:shard_iron",
+          "count": 4,
+          "match_components": "ignore",
+          "title": "Железный осколок ×4"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e7/quad/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 76
+        }
+      ]
+    },
+    {
+      "id": "e7/atomic",
+      "title": "Совершенная схема",
+      "icon": "mekanism:alloy_atomic",
+      "x": 3.9,
+      "y": 1.36,
+      "dependencies": [
+        "e7/circuits"
+      ],
+      "description": [
+        "Раздробите обсидиан в 4 порции пыли. Обработайте пыль в металлургическом наполнителе с алмазной заправкой. Теперь разделите пыль очищенного обсидиана на две части.",
+        "Одну порцию обогатите и заправьте ею пустой наполнитель. Пропустите через него два укреплённых сплава. Получите два атомных. Положите их по бокам элитной схемы, чтобы получить совершенную.",
+        "Остальную пыль отправьте в осмиевый компрессор с осмием. Слитки пригодятся для химических машин."
+      ],
+      "tasks": [
+        {
+          "id": "e7/atomic/t1",
+          "type": "item",
+          "item": "mekanism:alloy_atomic",
+          "count": 2,
+          "match_components": "ignore",
+          "title": "Атомный сплав ×2"
+        },
+        {
+          "id": "e7/atomic/t2",
+          "type": "item",
+          "item": "mekanism:ultimate_control_circuit",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Совершенная схема управления"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e7/atomic/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 67
+        },
+        {
+          "id": "e7/atomic/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "e7/acid",
+      "title": "Серная кислота",
+      "icon": "mekanism:chemical_oxidizer",
+      "x": 5.85,
+      "y": 1.07,
+      "dependencies": [
+        "e7/atomic"
+      ],
+      "description": [
+        "Соберите химический окислитель и ротационный конденсентратор. В дробителе измельчите блок серы в 4 порции пыли. Окислитель превратит пыль в диоксид серы.",
+        "Подведите диоксид серы и кислород к химическому наполнителю. Получится триоксид серы. В конденсентраторе превратите воду в пар. Смешайте пар с триоксидом во втором химическом наполнителе.",
+        "Для камеры растворения нужна серная кислота Mekanism. Ведите её по герметичной трубе отдельно от других химикатов."
+      ],
+      "tasks": [
+        {
+          "id": "e7/acid/t1",
+          "type": "item",
+          "item": "mekanism:chemical_oxidizer",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Химический окислитель"
+        },
+        {
+          "id": "e7/acid/t2",
+          "type": "item",
+          "item": "mekanism:rotary_condensentrator",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Ротационный конденсентратор"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e7/acid/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 61
+        }
+      ]
+    },
+    {
+      "id": "e7/crystals",
+      "title": "Пять кристаллов",
+      "icon": "mekanism:chemical_dissolution_chamber",
+      "x": 7.8,
+      "y": 0.0,
+      "dependencies": [
+        "e7/quad",
+        "e7/acid"
+      ],
+      "description": [
+        "Для камеры растворения, мойщика и кристаллизатора вместе подготовьте 12 очищенных слитков обсидиана, 6 совершенных схем и 3 стальных корпуса. Ещё понадобятся 3 базовых химических бака, базовый жидкостный бак и два кристалла флюорита.",
+        "Подведите к камере растворения серную кислоту, а к мойщику воду. Взвесь из камеры направьте в мойщик, очищенную взвесь из него подайте в кристаллизатор. Обе линии для взвеси соберите из герметичных труб.",
+        "Положите один блок железной руды в камеру растворения. На очистку 1 000 единиц взвеси уйдёт пять вёдер воды. На каждые 200 единиц чистой взвеси получите кристалл.",
+        "Соберите все пять кристаллов для отметки в книге. Из 3 порций сырого железа получится 10 кристаллов, но для зачёта полного цикла нужна новая партия из целого блока руды."
+      ],
+      "tasks": [
+        {
+          "id": "e7/crystals/t1",
+          "type": "item",
+          "item": "mekanism:chemical_dissolution_chamber",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Камера растворения"
+        },
+        {
+          "id": "e7/crystals/t2",
+          "type": "item",
+          "item": "mekanism:chemical_washer",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Химический мойщик"
+        },
+        {
+          "id": "e7/crystals/t3",
+          "type": "item",
+          "item": "mekanism:chemical_crystallizer",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Химический кристаллизатор"
+        },
+        {
+          "id": "e7/crystals/t4",
+          "type": "item",
+          "item": "mekanism:crystal_iron",
+          "count": 5,
+          "match_components": "ignore",
+          "title": "Железный кристалл ×5"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e7/crystals/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 83
+        }
+      ]
+    },
+    {
+      "id": "e7/five",
+      "title": "Полный цикл ×5",
+      "icon": "minecraft:iron_ore",
+      "x": 9.75,
+      "y": 0.0,
+      "dependencies": [
+        "e7/crystals"
+      ],
+      "description": [
+        "Начните испытание заново с целого блока железной руды, добытого с Шёлковым касанием. Сырое железо для зачёта ×5 не подходит. Подайте блок в камеру растворения. Промойте взвесь и вырастите пять кристаллов.",
+        "Не вынимайте промежуточные продукты. Соедините машины транспортёрами, настройте ввод, вывод и автоматическую выгрузку.",
+        "Дальше нужны инъекционная камера с хлороводородом, камера очистки с кислородом, дробитель, камера обогащения и энергетическая плавильня или плавильная фабрика Mekanism. Дождитесь всех пяти слитков и отметки мира."
+      ],
+      "tasks": [
+        {
+          "id": "e7/five/t1",
+          "type": "advancement",
+          "advancement": "sbs_core:era_7/five",
+          "title": "Завершите полный цикл ×5"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e7/five/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 91
+        },
+        {
+          "id": "e7/five/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "e7/reactor",
+      "title": "Первый реактор",
+      "icon": "powah:reactor_starter",
+      "x": 7.8,
+      "y": -2.83,
+      "dependencies": [
+        "e6/gate"
+      ],
+      "description": [
+        "Для зачёта запустите один реактор на выбор — Powah, Oritech или деления Mekanism. Один из вас может готовить топливо, пока другой делает элитные схемы.",
+        "Проще всего начать с Powah Reactor (Starter). На четыре блока нужны диэлектрический корпус, три малых базовых конденсатора, элитная схема Mekanism и четыре порции уранинита. На 36 блоков запасите 9 корпусов, 27 конденсаторов, 9 схем и 36 порций уранинита.",
+        "Соберите 36 одинаковых блоков в одном инвентаре. Освободите площадку 3×3 высотой четыре блока. Поставьте первый блок в центре основания. Загрузите ещё уранинит как топливо и подключите пустую ячейку. Дождитесь расхода топлива."
+      ],
+      "tasks": [
+        {
+          "id": "e7/reactor/t1",
+          "type": "advancement",
+          "advancement": "sbs_core:era_7/reactor",
+          "title": "Запустите реактор"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e7/reactor/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 88
+        }
+      ]
+    },
+    {
+      "id": "e7/core",
+      "title": "Ключ к небесным островам",
+      "icon": "mekanism:teleportation_core",
+      "x": 7.8,
+      "y": 1.95,
+      "dependencies": [
+        "e7/atomic"
+      ],
+      "description": [
+        "Разложите на верстаке четыре жемчужины Эндера по углам. В середину верхнего и нижнего ряда положите по атомному сплаву. В среднем ряду между двумя золотыми слитками положите алмаз.",
+        "Заберите ядро телепортации и дождитесь зачёта, прежде чем отправляться к рамке. Для первого открытия портала в Aether постройте рамку из светокамня. Когда полная линия ×5 и один реактор поработают хотя бы раз, примените ядро к рамке."
+      ],
+      "tasks": [
+        {
+          "id": "e7/core/t1",
+          "type": "item",
+          "item": "mekanism:teleportation_core",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Ядро телепортации"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e7/core/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 50
+        }
+      ]
+    },
+    {
+      "id": "e7/echo",
+      "title": "Броня эха",
+      "icon": "smithing_progression:echo_upgrade_template",
+      "x": 1.95,
+      "y": 2.73,
+      "dependencies": [
+        "e7/circuits"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Эхо — сильнейшая броня Smithing Progression. Для ядра нужен фрагмент Хранителя. На сложности «Сложно» встреча с ним крайне опасна, а жизни у вас общие. Эту ветку можно целиком пропустить.",
+        "Найдите шаблон улучшения эха в древнем городе. Для каждого ядра нужны фрагмент, семь осколков эха и калиброванный скалк-сенсор. Улучшите незеритовые нагрудник и поножи.",
+        "Сохраните отдельный незеритовый комплект для эндерита. Превратить броню эха в эндерит нельзя."
+      ],
+      "tasks": [
+        {
+          "id": "e7/echo/t1",
+          "type": "item",
+          "item": "smithing_progression:echo_upgrade_template",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Шаблон улучшения эха"
+        },
+        {
+          "id": "e7/echo/t2",
+          "type": "item",
+          "item": "smithing_progression:echo_core",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Ядро эха"
+        },
+        {
+          "id": "e7/echo/t3",
+          "type": "item",
+          "item": "smithing_progression:echo_chestplate",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Нагрудник эха"
+        },
+        {
+          "id": "e7/echo/t4",
+          "type": "item",
+          "item": "smithing_progression:echo_leggings",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Поножи эха"
+        },
+        {
+          "id": "e7/echo/t5",
+          "type": "advancement",
+          "advancement": "smithing_progression:tiers/armor/echo",
+          "title": "Ступень брони · эхо"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e7/echo/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 40
+        },
+        {
+          "id": "e7/echo/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "e7/gate",
+      "title": "Дорога в Aether",
+      "icon": "mekanism:teleportation_core",
+      "x": 11.7,
+      "y": 0.0,
+      "dependencies": [
+        "e7/five",
+        "e7/reactor",
+        "e7/core"
+      ],
+      "shape": "diamond",
+      "size": 1.35,
+      "subtitle": "Врата эпохи 8",
+      "description": [
+        "Проверьте зачёт двух запусков в мире. Линия превратила блок железной руды в пять слитков, реактор начал расходовать топливо. Повторять запуск каждому не требуется.",
+        "Возьмите ядро телепортации к рамке из светокамня. Путевой компас поможет найти новые цели. Эхо, MekaSuit и QIO для перехода не нужны."
+      ],
+      "tasks": [
+        {
+          "id": "e7/gate/t1",
+          "type": "advancement",
+          "advancement": "sbs_core:era_7/five",
+          "title": "Завершите полный цикл ×5"
+        },
+        {
+          "id": "e7/gate/t2",
+          "type": "advancement",
+          "advancement": "sbs_core:era_7/reactor",
+          "title": "Запустите реактор"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e7/gate/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 175
+        },
+        {
+          "id": "e7/gate/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        },
+        {
+          "id": "e7/gate/kit",
+          "type": "item",
+          "team_reward": "true",
+          "autoclaim": "enabled",
+          "item": "minecraft:compass",
+          "count": 1
+        },
+        {
+          "id": "e7/gate/open",
+          "type": "command",
+          "team_reward": "true",
+          "autoclaim": "enabled",
+          "command": "function sbs_core:era/open_8",
+          "permission_level": 2,
+          "title": "Открыть эпоху 8"
+        }
+      ]
+    },
+    {
+      "id": "e7/wind",
+      "title": "Энергия ветра",
+      "icon": "mekanismgenerators:wind_generator",
+      "x": 1.95,
+      "y": -2.73,
+      "dependencies": [
+        "e7/circuits"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Подготовьте осмий, схему, сплав и энергетические планшеты. Установите ветрогенератор Mekanism Generators на открытой высоте и проложите универсальный кабель до накопителя."
+      ],
+      "tasks": [
+        {
+          "id": "e7/wind/t1",
+          "type": "item",
+          "item": "mekanismgenerators:wind_generator",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Ветрогенератор"
+        },
+        {
+          "id": "e7/wind/t2",
+          "type": "item",
+          "item": "mekanism:basic_universal_cable",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Базовый универсальный провод"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e7/wind/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 40
+        }
+      ]
+    },
+    {
+      "id": "e7/qio",
+      "title": "Склад QIO",
+      "icon": "mekanism:qio_drive_array",
+      "x": 3.9,
+      "y": 3.51,
+      "dependencies": [
+        "e7/atomic"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "В этой ветке нужен плутоний из переработки отходов реактора деления. Если начинали с Powah, вернитесь к заданию после освоения деления.",
+        "Установите диск Hyper-Dense в массив QIO и выберите одну частоту для массива и панели. Проверьте, что через панель можно положить предмет и забрать его обратно."
+      ],
+      "tasks": [
+        {
+          "id": "e7/qio/t1",
+          "type": "item",
+          "item": "mekanism:qio_drive_array",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Массив QIO-накопителей"
+        },
+        {
+          "id": "e7/qio/t2",
+          "type": "item",
+          "item": "mekanism:qio_drive_hyper_dense",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Сверхплотный QIO-накопитель"
+        },
+        {
+          "id": "e7/qio/t3",
+          "type": "item",
+          "item": "mekanism:qio_dashboard",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Панель QIO"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e7/qio/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 40
+        },
+        {
+          "id": "e7/qio/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "e7/suit",
+      "title": "Комплект MekaSuit",
+      "icon": "mekanism:mekasuit_helmet",
+      "x": 5.85,
+      "y": 3.51,
+      "dependencies": [
+        "e7/atomic"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Подготовьте отдельную незеритовую броню. Для костюма понадобится полоний из линии переработки отходов реактора деления.",
+        "Соберите четыре части костюма и зарядите их перед дальней вылазкой. Следите за запасом энергии. В Крае защита щита ограничена."
+      ],
+      "tasks": [
+        {
+          "id": "e7/suit/t1",
+          "type": "item",
+          "item": "mekanism:mekasuit_helmet",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Шлем MekaSuit"
+        },
+        {
+          "id": "e7/suit/t2",
+          "type": "item",
+          "item": "mekanism:mekasuit_bodyarmor",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Бронежилет MekaSuit"
+        },
+        {
+          "id": "e7/suit/t3",
+          "type": "item",
+          "item": "mekanism:mekasuit_pants",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Штаны MekaSuit"
+        },
+        {
+          "id": "e7/suit/t4",
+          "type": "item",
+          "item": "mekanism:mekasuit_boots",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Ботинки MekaSuit"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e7/suit/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 40
+        }
+      ]
+    },
+    {
+      "id": "e7/full",
+      "title": "Полный комплект эха",
+      "icon": "smithing_progression:echo_helmet",
+      "x": 1.95,
+      "y": 4.88,
+      "dependencies": [
+        "e7/echo"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Если решили закончить комплект, улучшите ещё шлем и ботинки. Сначала запасите шаблоны, два ядра эха и отдельные незеритовые основы. Для финала книги эта охота не нужна."
+      ],
+      "tasks": [
+        {
+          "id": "e7/full/t1",
+          "type": "item",
+          "item": "smithing_progression:echo_helmet",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Шлем эха"
+        },
+        {
+          "id": "e7/full/t2",
+          "type": "item",
+          "item": "smithing_progression:echo_boots",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Ботинки эха"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e7/full/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 40
+        }
+      ]
+    },
+    {
+      "id": "e7/teleport",
+      "title": "Две точки на карте",
+      "icon": "mekanism:teleporter",
+      "x": 9.75,
+      "y": 3.31,
+      "dependencies": [
+        "e7/core"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Соберите пару телепортов, установите рамки, подведите питание и выберите одну частоту. Проверьте обратный путь до того, как перевозить груз. Первый портал в Aether всё равно открывается ядром."
+      ],
+      "tasks": [
+        {
+          "id": "e7/teleport/t1",
+          "type": "item",
+          "item": "mekanism:teleporter",
+          "count": 2,
+          "match_components": "ignore",
+          "title": "Телепорт ×2"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e7/teleport/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 40
+        },
+        {
+          "id": "e7/teleport/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 3
+        }
+      ]
+    }
+  ]
+}

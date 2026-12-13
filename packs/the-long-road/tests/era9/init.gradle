@@ -7,8 +7,8 @@ beforeProject { project ->
 		def profile = project.property('book9Profile')
 		assert profile in ['full', 'base', 'noEnderite', 'noStellarity', 'noSmithing', 'noPorts']
 		def jar = { pattern -> project.fileTree('../libs') { include pattern }.singleFile }
-		def jq = jar('JustQuests-*.jar')
-		def mods = [jq, jar('tru.e-ending-*.jar'), jar('endrem-*.jar')]
+		def coreRpg = jar('corerpg_quests-*.jar')
+		def mods = [coreRpg, jar('tru.e-ending-*.jar'), jar('endrem-*.jar')]
 		if (profile != 'noPorts') {
 			mods += [jar('mekanism-fabric-*.jar'), jar('aether_ii-fabric-*.jar'),
 					 jar('nitrogen_internals-*.jar'), jar('ForgeConfigAPIPort-*.jar')]
@@ -29,19 +29,18 @@ beforeProject { project ->
 			java.setSrcDirs([new File(tests, 'java')])
 			resources.setSrcDirs([new File(tests, 'resources')])
 		}
-		project.dependencies.add('gametestCompileOnly', project.files(jq))
+		project.dependencies.add('gametestCompileOnly', project.files(coreRpg))
 		project.tasks.named('processGametestResources') {
 			from(new File(tests, '../../pack/datapacks/sbs-core')) {
 				include 'data/minecraft/tags/function/**', 'data/sbs_core/function/**',
-						'data/sbs_core/advancement/era_*/**', 'data/sbs_core/predicate/era_*/**',
-						'data/sbs_core/justquests/quests/era_8/**', 'data/sbs_core/justquests/quests/era_9/**'
+						'data/sbs_core/advancement/era_*/**', 'data/sbs_core/predicate/era_*/**'
 			}
 		}
 		def run = "build/run/book9-${profile}-${UUID.randomUUID()}"
 		project.loom.runs.gameTest.runDir run
 		def config = project.tasks.register('copyBook9Config', Copy) {
 			from(new File(tests, '../../pack/config')) {
-				include 'justquests.json', 'smithing_progression-server.json'
+				include 'corerpg_quests/**', 'smithing_progression-server.json'
 				into 'config'
 			}
 			if (profile != 'noPorts') {

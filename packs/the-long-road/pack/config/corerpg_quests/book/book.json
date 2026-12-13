@@ -1,0 +1,23 @@
+{
+  "title": "Долгий путь",
+  "subtitle": [
+    "Вместе от кремня до эндерита"
+  ],
+  "chapter_order": [
+    "era_0",
+    "era_1",
+    "era_2",
+    "era_3",
+    "era_4",
+    "era_5",
+    "era_6",
+    "era_7",
+    "era_8",
+    "era_9"
+  ],
+  "progression_mode": "linear",
+  "default_consume_items": false,
+  "give_book_on_first_join": false,
+  "loot_crate_drops": false,
+  "lock_message": "Сначала завершите предыдущие задания."
+}

@@ -1,0 +1,11 @@
+[teams]
+parties_enabled = true
+
+[quests]
+editor_permission_level = 2
+
+[vein_mining]
+enabled = false
+right_click_harvest = false
+single_crop_harvest = false
+right_click_tools = false

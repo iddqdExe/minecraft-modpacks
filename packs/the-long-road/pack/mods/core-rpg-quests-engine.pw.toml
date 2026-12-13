@@ -1,0 +1,13 @@
+name = "Core RPG - Quests Engine"
+filename = "corerpg_quests-fabric-26.3-1.0.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ywtf09FK/versions/vYyHpLx8/corerpg_quests-fabric-26.3-1.0.2.jar"
+hash-format = "sha512"
+hash = "28a6fc4dac77ad6e2ef44718dac1517b6f82be39750083d87effe11f64c8b69f18216bf77851e9313473a479feb473528db3412283793c5545e2454d9b40b20f"
+
+[update]
+[update.modrinth]
+mod-id = "ywtf09FK"
+version = "vYyHpLx8"
