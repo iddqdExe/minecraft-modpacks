@@ -1,0 +1,692 @@
+{
+  "id": "era_8",
+  "title": "8 · Дракон",
+  "subtitle": [
+    "Четыре победы и восемь испытаний"
+  ],
+  "icon": "endrem:exotic_eye",
+  "quests": [
+    {
+      "id": "e8/isles",
+      "title": "Святые острова",
+      "icon": "minecraft:glowstone",
+      "x": 0.0,
+      "y": -1.95,
+      "dependencies": [
+        "e7/gate"
+      ],
+      "description": [
+        "Соберите рамку из светокамня и примените ядро телепортации. При первом открытии оно израсходуется. Для возвращения второе ядро не потребуется.",
+        "Войдите в Aether и найдите Святые острова. Сохраните координаты портала, запасите блоки для мостов и берегитесь края острова."
+      ],
+      "tasks": [
+        {
+          "id": "e8/isles/t1",
+          "type": "advancement",
+          "advancement": "aether_ii:enter_holy_isles",
+          "title": "Посетите Святые острова"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e8/isles/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 60
+        }
+      ]
+    },
+    {
+      "id": "e8/gravitite",
+      "title": "Пластина с алтаря",
+      "icon": "aether_ii:gravitite_plate",
+      "x": 1.95,
+      "y": -1.95,
+      "dependencies": [
+        "e8/isles"
+      ],
+      "description": [
+        "Чтобы разбудить Slider киркой, сначала сделайте пластину гравитита на алтаре. Летать между островами удобно с заправленным джетпаком Oritech, но можно обойтись мостами.",
+        "Один из вас может заняться янтарём. Сделайте топор из трёх блоков Holystone и двух палок Skyroot. Без «Шёлкового касания» рубите им брёвна с вкраплениями янтаря (Amberoot Deposit).",
+        "Для янтарных часов (Amber Hourglass) положите на верстаке пять кусков золотого янтаря по углам и в центре. Сверху и снизу добавьте по доске Skyroot, по бокам — по палке Skyroot. Оставьте ещё два куска янтаря на топливо для часов.",
+        "Напарник тем временем может спуститься в шахту. Без «Шёлкового касания» добудьте из занитовой руды окаменевший занит, а из амброзиумной — четыре осколка амброзиума. Возьмите три блока Undershale. В глубине острова ищите гравититовую руду. Из неё выпадает инертный гравитит.",
+        "В часах восстановите из занита четыре самоцвета. На верстаке положите три в верхний ряд, четвёртый в центр, а нижний ряд заполните блоками Undershale. Получится алтарь Aether II.",
+        "Положите в центр алтаря инертный гравитит или гравититовую руду. Разложите по одному осколку амброзиума в четыре подсвеченные ячейки. Дождитесь, пока алтарь изготовит пластину гравитита.",
+        "Достаточно сделать это один раз на весь мир. Пластина останется у вас. Пластины из сундука, выданные командой или полученные при разборке блока, не засчитываются."
+      ],
+      "tasks": [
+        {
+          "id": "e8/gravitite/t1",
+          "type": "advancement",
+          "advancement": "sbs_core:era_8/gravitite",
+          "title": "Изготовьте пластину на алтаре"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e8/gravitite/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 90
+        },
+        {
+          "id": "e8/gravitite/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "e8/exotic",
+      "title": "Экзотическое Око",
+      "icon": "endrem:exotic_eye",
+      "x": 3.9,
+      "y": -1.95,
+      "dependencies": [
+        "e8/gravitite"
+      ],
+      "description": [
+        "После алтаря выберите на путевом компасе Sentry Ruins в Aether. Для боя каждому нужна исправная кирка, разрешённая ему в Smithing. Атомный дезинтегратор не будит Slider. Начните с алмазной или занитовой кирки.",
+        "На островах привезённые вещи теряют четверть брони и половину твёрдости. Занит и гравитит помогут защититься. Оба войдите в зал до первого удара. Когда босс проснётся, вход закроется.",
+        "Ударьте Slider киркой, уходите в сторону от рывков и бейте после остановки. Пластину приносить не нужно."
+      ],
+      "tasks": [
+        {
+          "id": "e8/exotic/t1",
+          "type": "advancement",
+          "advancement": "sbs_core:era_8/exotic_eye",
+          "title": "Экзотическое Око"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e8/exotic/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 120
+        }
+      ]
+    },
+    {
+      "id": "e8/wither",
+      "title": "Око Иссушителя",
+      "icon": "endrem:wither_eye",
+      "x": 3.9,
+      "y": 0.0,
+      "dependencies": [
+        "e7/gate"
+      ],
+      "description": [
+        "В крепости Незера убейте трёх скелетов-иссушителей. Первые три таких убийства игроками в этом мире гарантируют по черепу. Счёт общий на всю команду.",
+        "Подальше от базы выложите букву Т из четырёх блоков песка душ. Поставьте сверху три черепа. Переждите первый взрыв за укрытием и победите Иссушителя. Последний удар должен нанести игрок.",
+        "Сохраните звезду Незера для маяка."
+      ],
+      "tasks": [
+        {
+          "id": "e8/wither/t1",
+          "type": "advancement",
+          "advancement": "sbs_core:era_8/wither_eye",
+          "title": "Око Иссушителя"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e8/wither/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 110
+        },
+        {
+          "id": "e8/wither/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "e8/guardian",
+      "title": "Око Древнего стража",
+      "icon": "endrem:guardian_eye",
+      "x": 3.9,
+      "y": 1.95,
+      "dependencies": [
+        "e7/gate"
+      ],
+      "description": [
+        "Если уже победили Древнего стража ради Призматического ядра, дождитесь синхронизации. Второй поход не нужен, если мир сохранил зачёт.",
+        "Возьмите зелья подводного дыхания и ночного зрения. Найдите подводный монумент и загляните в боковые крылья или в верхнюю комнату.",
+        "Ищите Древнего стража. Он крупнее и светлее остальных. Последний удар должен нанести игрок. Обычные стражи не подойдут."
+      ],
+      "tasks": [
+        {
+          "id": "e8/guardian/t1",
+          "type": "advancement",
+          "advancement": "sbs_core:era_8/guardian_eye",
+          "title": "Око Стража"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e8/guardian/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 85
+        }
+      ]
+    },
+    {
+      "id": "e8/raid",
+      "title": "Магическое Око",
+      "icon": "endrem:magical_eye",
+      "x": 3.9,
+      "y": 3.9,
+      "dependencies": [
+        "e7/gate"
+      ],
+      "description": [
+        "Укройте жителей и проверьте, что у них остались кровати. Выпейте зловещую бутылочку и войдите в деревню.",
+        "Победите хотя бы одного участника рейда и защитите деревню до объявления победы. Дождитесь её в живых и в игре, чтобы стать героем деревни. Гибели одного заклинателя для победы мало."
+      ],
+      "tasks": [
+        {
+          "id": "e8/raid/t1",
+          "type": "advancement",
+          "advancement": "sbs_core:era_8/magical_eye",
+          "title": "Магическое Око"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e8/raid/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 100
+        }
+      ]
+    },
+    {
+      "id": "e8/eyes",
+      "title": "Двенадцать разных Ок",
+      "icon": "minecraft:end_portal_frame",
+      "x": 5.85,
+      "y": 0.97,
+      "dependencies": [
+        "e8/exotic",
+        "e8/wither",
+        "e8/guardian",
+        "e8/raid"
+      ],
+      "description": [
+        "Победите Slider, Иссушителя и Древнего стража, защитите деревню от рейда. К этим четырём Окам добавьте любые восемь из двенадцати испытаний. Каждый успех даёт одно Око на команду. Ока можно передавать. Добыча из сундуков и повторные победы не заменяют пропущенную цель.",
+        "После эпохи 7 возьмите один обычный компас в основную руку, а вторую оставьте пустой. Присев, нажимайте кнопку использования и выберите цель. Перейдите в нужное измерение, встаньте в полный рост и нажмите ещё раз. Держите компас в руке до конца поиска.",
+        "Отдельные компасы Smithing работают как раньше. Новый компас ищет монумент, аванпост, крепость Незера и бастион. Ещё три цели — деревня для рейда, Sentry Ruins в Aether и крепость с порталом в Энд.",
+        "Вставьте двенадцать разных Ок в рамки одного портала.",
+        "Потеряли Око? Присядьте и нажмите обычным оком Эндера на пустую рамку. Игра предложит уже заработанное Око. Стоя можно сменить выбор. Чтобы подтвердить, снова присядьте и нажмите на ту же рамку. На подтверждение есть 10 секунд. За установку уйдёт одно око Эндера.",
+        "Можно выполнить, например, три полевых испытания, три промышленных и два в пути. Необязательные группы дают дополнительный опыт за все четыре цели внутри каждой."
+      ],
+      "tasks": [
+        {
+          "id": "e8/eyes/t1",
+          "type": "advancement",
+          "advancement": "sbs_core:era_8/eyes",
+          "title": "4 победы и 8 разных испытаний"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e8/eyes/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 165
+        },
+        {
+          "id": "e8/eyes/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "e8/dragon",
+      "title": "Дракон Края",
+      "icon": "minecraft:dragon_head",
+      "x": 7.8,
+      "y": 0.97,
+      "dependencies": [
+        "e8/eyes"
+      ],
+      "description": [
+        "Если взяли MekaSuit, зарядите его перед прыжком. В Крае его щит поглощает до пятой части урона, прошедшего сквозь броню. Подготовьте еду, блоки, лук и зелья плавного падения.",
+        "Разбейте кристаллы на башнях. Следите за лучами и уходите из облаков драконьего дыхания. На земле оставляйте друг другу путь для отхода.",
+        "Победа сохраняется на весь мир. Обработка эндерита откроется после первой победы над драконом."
+      ],
+      "tasks": [
+        {
+          "id": "e8/dragon/t1",
+          "type": "advancement",
+          "advancement": "sbs_core:era_8/dragon",
+          "title": "Победите дракона"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e8/dragon/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 150
+        }
+      ]
+    },
+    {
+      "id": "e8/gate",
+      "title": "За центральный остров",
+      "icon": "minecraft:dragon_egg",
+      "x": 9.75,
+      "y": 0.97,
+      "dependencies": [
+        "e8/dragon"
+      ],
+      "shape": "diamond",
+      "size": 1.35,
+      "subtitle": "Врата эпохи 9",
+      "description": [
+        "Проверьте, что книга отметила все двенадцать разных Ок и победу над драконом. Сами Ока остаются в портале.",
+        "Возьмите жемчуг Эндера для прохода к внешним островам. Перед переходом пополните запасы и освободите место в рюкзаке."
+      ],
+      "tasks": [
+        {
+          "id": "e8/gate/t1",
+          "type": "advancement",
+          "advancement": "sbs_core:era_8/eyes",
+          "title": "4 победы и 8 разных испытаний"
+        },
+        {
+          "id": "e8/gate/t2",
+          "type": "advancement",
+          "advancement": "sbs_core:era_8/dragon",
+          "title": "Победите дракона"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e8/gate/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 220
+        },
+        {
+          "id": "e8/gate/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        },
+        {
+          "id": "e8/gate/kit",
+          "type": "item",
+          "team_reward": "true",
+          "autoclaim": "enabled",
+          "item": "minecraft:ender_pearl",
+          "count": 4
+        },
+        {
+          "id": "e8/gate/open",
+          "type": "command",
+          "team_reward": "true",
+          "autoclaim": "enabled",
+          "command": "function sbs_core:era/open_9",
+          "permission_level": 2,
+          "title": "Открыть эпоху 9"
+        }
+      ]
+    },
+    {
+      "id": "e8/field",
+      "title": "Испытания в поле",
+      "icon": "minecraft:beacon",
+      "x": 5.85,
+      "y": 4.09,
+      "dependencies": [
+        "e7/gate"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Ледяное Око. В обычном мире поставьте костёр на сноп сена. Высота костра должна быть Y ≥ 160. Подойдёт своя башня.",
+        "Потерянное Око. На Y ≤ −40 поставьте обычный фонарь на резной глубинный сланец. Отсчитывайте высоту по фонарю.",
+        "Око Изгоя. Попадите в центр мишени с 20 блоков или дальше по горизонтали. Нужен сигнал силой 15.",
+        "Старинное Око. Для дешёвого основания хватит одного яруса 3×3 из девяти железных блоков. Поставьте маяк в центре под открытым небом и дождитесь луча рядом с ним."
+      ],
+      "tasks": [
+        {
+          "id": "e8/field/t1",
+          "type": "advancement",
+          "advancement": "sbs_core:era_8/cold_eye",
+          "title": "Ледяное Око"
+        },
+        {
+          "id": "e8/field/t2",
+          "type": "advancement",
+          "advancement": "sbs_core:era_8/lost_eye",
+          "title": "Потерянное Око"
+        },
+        {
+          "id": "e8/field/t3",
+          "type": "advancement",
+          "advancement": "sbs_core:era_8/rogue_eye",
+          "title": "Око Изгоя"
+        },
+        {
+          "id": "e8/field/t4",
+          "type": "advancement",
+          "advancement": "sbs_core:era_8/old_eye",
+          "title": "Старинное Око"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e8/field/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 61
+        }
+      ]
+    },
+    {
+      "id": "e8/industry",
+      "title": "Четыре мастерские",
+      "icon": "create:mechanical_mixer",
+      "x": 7.8,
+      "y": 4.09,
+      "dependencies": [
+        "e7/gate"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Зловещее Око · Create. Поставьте чашу на горелку сполоха, оставьте над чашей блок воздуха. Подкормите горелку углём и последним установите смешиватель. Нужен обычный нагрев без перегрева.",
+        "Повреждённое Око · Oritech. Отключите выгрузку. Дважды переработайте упакованную пшеницу с водой по 250 мБ. Загрузите оба сырых биополимера и ещё 500 мБ воды. Когда в центрифуге останутся биополимер и пластиковый лист, поставьте под ней блок резной меди.",
+        "Загадочное Око · Powah. Вручную улучшите усиленный зарядоотвод до пламенного на верстаке. Заберите результат сами, автоматическая сборка не засчитывается.",
+        "Чёрное Око · Mekanism. Отключите выгрузку кристаллизатора. Пока в выходной ячейке лежит кристалл железа, поставьте под машиной железный блок."
+      ],
+      "tasks": [
+        {
+          "id": "e8/industry/t1",
+          "type": "advancement",
+          "advancement": "sbs_core:era_8/evil_eye",
+          "title": "Зловещее Око"
+        },
+        {
+          "id": "e8/industry/t2",
+          "type": "advancement",
+          "advancement": "sbs_core:era_8/corrupted_eye",
+          "title": "Повреждённое Око"
+        },
+        {
+          "id": "e8/industry/t3",
+          "type": "advancement",
+          "advancement": "sbs_core:era_8/cryptic_eye",
+          "title": "Загадочное Око"
+        },
+        {
+          "id": "e8/industry/t4",
+          "type": "advancement",
+          "advancement": "sbs_core:era_8/black_eye",
+          "title": "Чёрное Око"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e8/industry/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 61
+        },
+        {
+          "id": "e8/industry/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "e8/adventure",
+      "title": "Испытания в пути",
+      "icon": "minecraft:brewing_stand",
+      "x": 9.75,
+      "y": 4.09,
+      "dependencies": [
+        "e7/gate"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Око Ведьмы. Под действием скорости, огнестойкости и ночного зрения заберите зелье силы II из варочной стойки. Варить может товарищ.",
+        "Око Ада. Отбейте огненный шар гаста обратно. Добейте гаста прямым попаданием возвращённого шара, не взрывом рядом с ним.",
+        "Око Нежити. Укройте зомби-жителя от солнца. Примените взрывное зелье слабости и дайте обычное золотое яблоко. Останьтесь в игре до выздоровления.",
+        "Проклятое Око. Купите у картографа карту палат испытаний. Победите вихря внутри подземной палаты. Снаружи победа не засчитается."
+      ],
+      "tasks": [
+        {
+          "id": "e8/adventure/t1",
+          "type": "advancement",
+          "advancement": "sbs_core:era_8/witch_eye",
+          "title": "Око Ведьмы"
+        },
+        {
+          "id": "e8/adventure/t2",
+          "type": "advancement",
+          "advancement": "sbs_core:era_8/nether_eye",
+          "title": "Око Ада"
+        },
+        {
+          "id": "e8/adventure/t3",
+          "type": "advancement",
+          "advancement": "sbs_core:era_8/undead_eye",
+          "title": "Око Нежити"
+        },
+        {
+          "id": "e8/adventure/t4",
+          "type": "advancement",
+          "advancement": "sbs_core:era_8/cursed_eye",
+          "title": "Проклятое Око"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e8/adventure/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 61
+        }
+      ]
+    },
+    {
+      "id": "e8/moa",
+      "title": "Моа из яйца",
+      "icon": "aether_ii:moa_egg",
+      "x": 0.0,
+      "y": -4.29,
+      "dependencies": [
+        "e8/isles"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Найдите яйцо моа на островах и выведите птенца в инкубаторе Aether II. Проверьте рецепт и топливо в JEI. Важен момент вылупления, поэтому откройте ветку заранее."
+      ],
+      "tasks": [
+        {
+          "id": "e8/moa/t1",
+          "type": "advancement",
+          "advancement": "aether_ii:incubate_moa",
+          "title": "Выведите моа"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e8/moa/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 61
+        },
+        {
+          "id": "e8/moa/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "e8/zanite",
+      "title": "Местная защита",
+      "icon": "aether_ii:zanite_helmet",
+      "x": 0.0,
+      "y": 0.39,
+      "dependencies": [
+        "e8/isles"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Восстановите окаменевший занит в янтарных часах. Из самоцветов соберите шлем, нагрудник, поножи и ботинки. Местная броня сохранит защиту на островах, перчатки для зачёта не требуются."
+      ],
+      "tasks": [
+        {
+          "id": "e8/zanite/t1",
+          "type": "item",
+          "item": "aether_ii:zanite_helmet",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Занитовый шлем"
+        },
+        {
+          "id": "e8/zanite/t2",
+          "type": "item",
+          "item": "aether_ii:zanite_chestplate",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Занитовый нагрудник"
+        },
+        {
+          "id": "e8/zanite/t3",
+          "type": "item",
+          "item": "aether_ii:zanite_leggings",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Занитовые поножи"
+        },
+        {
+          "id": "e8/zanite/t4",
+          "type": "item",
+          "item": "aether_ii:zanite_boots",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Занитовые ботинки"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e8/zanite/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 61
+        }
+      ]
+    },
+    {
+      "id": "e8/local",
+      "title": "Гравититовая броня",
+      "icon": "aether_ii:gravitite_helmet",
+      "x": 1.95,
+      "y": -4.29,
+      "dependencies": [
+        "e8/gravitite"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Изготовьте на алтаре ещё пластины гравитита. Соберите четыре основные части брони по рецептам Aether II. Оставьте запас материала для кирки перед встречей со Slider."
+      ],
+      "tasks": [
+        {
+          "id": "e8/local/t1",
+          "type": "item",
+          "item": "aether_ii:gravitite_helmet",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Гравититовый шлем"
+        },
+        {
+          "id": "e8/local/t2",
+          "type": "item",
+          "item": "aether_ii:gravitite_chestplate",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Гравититовый нагрудник"
+        },
+        {
+          "id": "e8/local/t3",
+          "type": "item",
+          "item": "aether_ii:gravitite_leggings",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Гравититовые поножи"
+        },
+        {
+          "id": "e8/local/t4",
+          "type": "item",
+          "item": "aether_ii:gravitite_boots",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Гравититовые ботинки"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e8/local/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 61
+        }
+      ]
+    }
+  ]
+}

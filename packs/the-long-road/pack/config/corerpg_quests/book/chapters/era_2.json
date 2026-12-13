@@ -1,0 +1,611 @@
+{
+  "id": "era_2",
+  "title": "2 · Медь",
+  "subtitle": [
+    "Первый металлический комплект"
+  ],
+  "icon": "minecraft:copper_ingot",
+  "quests": [
+    {
+      "id": "e2/raw",
+      "title": "Медная жила",
+      "icon": "minecraft:raw_copper",
+      "x": 0.0,
+      "y": 0.0,
+      "dependencies": [
+        "e1/gate"
+      ],
+      "description": [
+        "Возьмите каменную кирку и осмотрите каменные стены пещер. Без чар один блок даёт одну сырую медь. Удача может увеличить выход, Шёлковое касание сохранит блок.",
+        "Покажите девять единиц сырой меди до переплавки."
+      ],
+      "tasks": [
+        {
+          "id": "e2/raw/t1",
+          "type": "item",
+          "item": "minecraft:raw_copper",
+          "count": 9,
+          "match_components": "ignore",
+          "title": "Рудная медь ×9"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e2/raw/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "e2/ingots",
+      "title": "Первая плавка",
+      "icon": "minecraft:copper_ingot",
+      "x": 1.95,
+      "y": 0.0,
+      "dependencies": [
+        "e2/raw"
+      ],
+      "description": [
+        "Разожгите обычную печь огнивом Primity, загрузите топливо и сырую медь. Заберите девять слитков. На броню и кирку вместе потребуется 27 слитков только для шаблонов."
+      ],
+      "tasks": [
+        {
+          "id": "e2/ingots/t1",
+          "type": "item",
+          "item": "minecraft:copper_ingot",
+          "count": 9,
+          "match_components": "ignore",
+          "title": "Медный слиток ×9"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e2/ingots/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 15
+        },
+        {
+          "id": "e2/ingots/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:bread",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "e2/pick",
+      "title": "Медная кирка",
+      "icon": "minecraft:copper_pickaxe",
+      "x": 3.9,
+      "y": -2.92,
+      "dependencies": [
+        "e2/ingots"
+      ],
+      "description": [
+        "Оформите глиняный шаблон тремя слитками меди и обожгите. На примитивном столе соедините его с каменной киркой и точилом. Теперь кирка возьмёт железную руду."
+      ],
+      "tasks": [
+        {
+          "id": "e2/pick/t1",
+          "type": "item",
+          "item": "minecraft:copper_pickaxe",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Медная кирка"
+        },
+        {
+          "id": "e2/pick/t2",
+          "type": "advancement",
+          "advancement": "smithing_progression:tiers/tools/copper",
+          "title": "Ступень инструментов · медь"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e2/pick/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 17
+        }
+      ]
+    },
+    {
+      "id": "e2/hammer",
+      "title": "Молот кузнеца",
+      "icon": "smithing_progression:copper_smithing_hammer",
+      "x": 5.85,
+      "y": -1.95,
+      "dependencies": [
+        "e2/ingots"
+      ],
+      "description": [
+        "Положите три медных слитка в верхний ряд, ещё два по краям среднего. В центре и под ним разместите палки. Медный кузнечный молот пригодится для работы со снаряжением."
+      ],
+      "tasks": [
+        {
+          "id": "e2/hammer/t1",
+          "type": "item",
+          "item": "smithing_progression:copper_smithing_hammer",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Медный кузнечный молот"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e2/hammer/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "e2/chest",
+      "title": "Медное хранилище",
+      "icon": "assortedchests:chest_copper",
+      "x": 5.85,
+      "y": 0.0,
+      "dependencies": [
+        "e2/ingots"
+      ],
+      "description": [
+        "Найдите в JEI медный сундук из Assorted Chests. Сделайте его по показанному рецепту. Перед разборкой старого хранилища освободите место для вещей.",
+        "Проверьте название мода. В игре есть и другой медный сундук."
+      ],
+      "tasks": [
+        {
+          "id": "e2/chest/t1",
+          "type": "item",
+          "item": "assortedchests:chest_copper",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Медный сундук"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e2/chest/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 13
+        },
+        {
+          "id": "e2/chest/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:bread",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "e2/plate",
+      "title": "Первая пластина",
+      "icon": "minecraft:copper_chestplate",
+      "x": 3.9,
+      "y": 1.95,
+      "dependencies": [
+        "e2/ingots"
+      ],
+      "description": [
+        "Сделайте из глиняного шаблона и восьми слитков заготовку медного нагрудника, обожгите её. На примитивном столе улучшите кожаный нагрудник с помощью точила.",
+        "Одна деталь открывает кузнецу всю медную ступень брони. Допуск напарника нужно открыть отдельно."
+      ],
+      "tasks": [
+        {
+          "id": "e2/plate/t1",
+          "type": "item",
+          "item": "minecraft:copper_chestplate",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Медный нагрудник"
+        },
+        {
+          "id": "e2/plate/t2",
+          "type": "advancement",
+          "advancement": "smithing_progression:tiers/armor/copper",
+          "title": "Ступень брони · медь"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e2/plate/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 16
+        }
+      ]
+    },
+    {
+      "id": "e2/armor",
+      "title": "От шлема до ботинок",
+      "icon": "minecraft:copper_helmet",
+      "x": 5.85,
+      "y": 1.95,
+      "dependencies": [
+        "e2/plate"
+      ],
+      "description": [
+        "Подготовьте медные шаблоны шлема, поножей и ботинок. На них уйдут ещё 5, 7 и 4 слитка. Обожгите каждый и улучшите оставшиеся кожаные вещи с точилом."
+      ],
+      "tasks": [
+        {
+          "id": "e2/armor/t1",
+          "type": "item",
+          "item": "minecraft:copper_helmet",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Медный шлем"
+        },
+        {
+          "id": "e2/armor/t2",
+          "type": "item",
+          "item": "minecraft:copper_leggings",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Медные поножи"
+        },
+        {
+          "id": "e2/armor/t3",
+          "type": "item",
+          "item": "minecraft:copper_boots",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Медные ботинки"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e2/armor/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 23
+        },
+        {
+          "id": "e2/armor/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:bread",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "e2/lamp",
+      "title": "Медный свет",
+      "icon": "minecraft:copper_torch",
+      "x": 3.9,
+      "y": -0.88,
+      "dependencies": [
+        "e2/ingots"
+      ],
+      "description": [
+        "Разберите слиток на самородки. Положите один над углём и палкой для медных факелов. Окружите один такой факел восемью медными самородками, чтобы собрать фонарь."
+      ],
+      "tasks": [
+        {
+          "id": "e2/lamp/t1",
+          "type": "item",
+          "item": "minecraft:copper_torch",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Медный факел"
+        },
+        {
+          "id": "e2/lamp/t2",
+          "type": "item",
+          "item": "minecraft:copper_lantern",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Медный фонарь"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e2/lamp/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 16
+        }
+      ]
+    },
+    {
+      "id": "e2/gate",
+      "title": "Готовы к железу",
+      "icon": "minecraft:copper_chestplate",
+      "x": 7.8,
+      "y": 0.0,
+      "dependencies": [
+        "e2/pick",
+        "e2/hammer",
+        "e2/chest",
+        "e2/armor",
+        "e2/lamp"
+      ],
+      "shape": "diamond",
+      "size": 1.35,
+      "subtitle": "Врата эпохи 3",
+      "description": [
+        "Покажите медную кирку и все четыре части медной брони. Снимите надетые вещи в инвентарь, если их ещё нет в списке выполненных задач.",
+        "Сохраните этот комплект для кольчуги. Впереди чугун и первые чистые слитки."
+      ],
+      "tasks": [
+        {
+          "id": "e2/gate/t1",
+          "type": "item",
+          "item": "minecraft:copper_pickaxe",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Медная кирка"
+        },
+        {
+          "id": "e2/gate/t2",
+          "type": "item",
+          "item": "minecraft:copper_helmet",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Медный шлем"
+        },
+        {
+          "id": "e2/gate/t3",
+          "type": "item",
+          "item": "minecraft:copper_chestplate",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Медный нагрудник"
+        },
+        {
+          "id": "e2/gate/t4",
+          "type": "item",
+          "item": "minecraft:copper_leggings",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Медные поножи"
+        },
+        {
+          "id": "e2/gate/t5",
+          "type": "item",
+          "item": "minecraft:copper_boots",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Медные ботинки"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e2/gate/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 31
+        },
+        {
+          "id": "e2/gate/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:bread",
+          "count": 4
+        },
+        {
+          "id": "e2/gate/kit",
+          "type": "item",
+          "team_reward": "true",
+          "autoclaim": "enabled",
+          "item": "minecraft:torch",
+          "count": 12
+        },
+        {
+          "id": "e2/gate/open",
+          "type": "command",
+          "team_reward": "true",
+          "autoclaim": "enabled",
+          "command": "function sbs_core:era/open_3",
+          "permission_level": 2,
+          "title": "Открыть эпоху 3"
+        }
+      ]
+    },
+    {
+      "id": "e2/rack",
+      "title": "Коптильня",
+      "icon": "smithing_progression:copper_grate",
+      "x": 1.95,
+      "y": -3.12,
+      "dependencies": [
+        "e2/ingots"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Из медных самородков подготовьте решётку Smithing. Добавьте стенки из булыжника по рецепту стойки для копчения. Устройте место для готовки рядом с запасом еды."
+      ],
+      "tasks": [
+        {
+          "id": "e2/rack/t1",
+          "type": "item",
+          "item": "smithing_progression:copper_grate",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Медная решётка"
+        },
+        {
+          "id": "e2/rack/t2",
+          "type": "item",
+          "item": "smithing_progression:smoker_rack",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Стойка для копчения"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e2/rack/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 9
+        }
+      ]
+    },
+    {
+      "id": "e2/brush",
+      "title": "Кисть археолога",
+      "icon": "minecraft:brush",
+      "x": 0.0,
+      "y": -2.92,
+      "dependencies": [
+        "e2/ingots"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Соедините перо, медный слиток и палку. Увидите подозрительный песок или гравий — расчистите его кистью до конца. Лопатой можно потерять находку."
+      ],
+      "tasks": [
+        {
+          "id": "e2/brush/t1",
+          "type": "item",
+          "item": "minecraft:brush",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Кисть"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e2/brush/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 9
+        }
+      ]
+    },
+    {
+      "id": "e2/tavern",
+      "title": "Привал в таверне",
+      "icon": "minecraft:barrel",
+      "x": 3.9,
+      "y": 4.09,
+      "dependencies": [
+        "e2/plate"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Во время разведки загляните в таверну Explorify. Для зачёта войдите внутрь постройки. Отметьте дорогу к ней для напарника, сундуки можно оставить на месте."
+      ],
+      "tasks": [
+        {
+          "id": "e2/tavern/t1",
+          "type": "structure",
+          "structure": "explorify:tavern",
+          "title": "Таверна Explorify"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e2/tavern/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 9
+        },
+        {
+          "id": "e2/tavern/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:bread",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "e2/village",
+      "title": "На равнине",
+      "icon": "minecraft:bell",
+      "x": 5.85,
+      "y": 4.09,
+      "dependencies": [
+        "e2/plate"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Отыщите деревню на равнине и зайдите на её территорию. Сохраните координаты, осветите дома и поберегите жителей. Позже здесь можно будет встретить рейд."
+      ],
+      "tasks": [
+        {
+          "id": "e2/village/t1",
+          "type": "structure",
+          "structure": "minecraft:village_plains",
+          "title": "Равнинная деревня"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e2/village/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 9
+        }
+      ]
+    },
+    {
+      "id": "e2/rod",
+      "title": "Гроза над крышей",
+      "icon": "minecraft:lightning_rod",
+      "x": 1.95,
+      "y": 3.12,
+      "dependencies": [
+        "e2/ingots"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Поставьте три медных слитка вертикально в сетке крафта. Установите громоотвод под открытым небом на негорючем основании в стороне от деревянного дома."
+      ],
+      "tasks": [
+        {
+          "id": "e2/rod/t1",
+          "type": "place_block",
+          "block": "minecraft:lightning_rod",
+          "title": "Установите громоотвод"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e2/rod/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 9
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,933 @@
+{
+  "id": "era_4",
+  "title": "4 · Механика",
+  "subtitle": [
+    "Вода, вращение и чистое железо"
+  ],
+  "icon": "create:cogwheel",
+  "quests": [
+    {
+      "id": "e4/alloy",
+      "title": "Андезитовый сплав",
+      "icon": "create:andesite_alloy",
+      "x": 0.0,
+      "y": 0.0,
+      "dependencies": [
+        "e3/gate"
+      ],
+      "description": [
+        "Разложите два андезита и два чугунных самородка по диагоналям квадрата 2×2. Накопите 16 единиц сплава. После запуска смешивателя тот же запас сырья даст вдвое больше."
+      ],
+      "tasks": [
+        {
+          "id": "e4/alloy/t1",
+          "type": "item",
+          "item": "create:andesite_alloy",
+          "count": 16,
+          "match_components": "ignore",
+          "title": "Андезитовый сплав ×16"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e4/alloy/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 20
+        }
+      ]
+    },
+    {
+      "id": "e4/casings",
+      "title": "Обшивка",
+      "icon": "create:andesite_casing",
+      "x": 1.95,
+      "y": -1.17,
+      "dependencies": [
+        "e4/alloy"
+      ],
+      "description": [
+        "Снимите кору топором, затем примените андезитовый сплав к обтёсанному бревну. Снимите получившийся корпус. Подготовьте восемь штук для станков и передачи вращения."
+      ],
+      "tasks": [
+        {
+          "id": "e4/casings/t1",
+          "type": "item",
+          "item": "create:andesite_casing",
+          "count": 8,
+          "match_components": "ignore",
+          "title": "Андезитовый корпус ×8"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e4/casings/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 18
+        }
+      ]
+    },
+    {
+      "id": "e4/water",
+      "title": "Водяной привод",
+      "icon": "create:water_wheel",
+      "x": 1.95,
+      "y": 1.17,
+      "dependencies": [
+        "e4/alloy"
+      ],
+      "description": [
+        "Поставьте два водяных колеса на общей оси. Направьте воду вдоль лопастей, передайте вращение валами и шестернями. Большая шестерня, вращающая малую, удвоит скорость.",
+        "Если механизмы остановились от перегрузки, добавьте колёса или снизьте скорость."
+      ],
+      "tasks": [
+        {
+          "id": "e4/water/t1",
+          "type": "item",
+          "item": "create:water_wheel",
+          "count": 2,
+          "match_components": "ignore",
+          "title": "Водяное колесо ×2"
+        },
+        {
+          "id": "e4/water/t2",
+          "type": "item",
+          "item": "create:shaft",
+          "count": 8,
+          "match_components": "ignore",
+          "title": "Вал ×8"
+        },
+        {
+          "id": "e4/water/t3",
+          "type": "item",
+          "item": "create:cogwheel",
+          "count": 4,
+          "match_components": "ignore",
+          "title": "Шестерня ×4"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e4/water/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 24
+        },
+        {
+          "id": "e4/water/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:baked_potato",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "e4/mill",
+      "title": "Первые жернова",
+      "icon": "create:millstone",
+      "x": 3.9,
+      "y": 0.0,
+      "dependencies": [
+        "e4/casings",
+        "e4/water"
+      ],
+      "description": [
+        "Подайте вращение на жернова и бросьте сверху сырое железо. Заберите восемь порций дроблёного железа. Одна единица сырья даёт одну порцию.",
+        "Для следующей задачи сохраните помол сухим."
+      ],
+      "tasks": [
+        {
+          "id": "e4/mill/t1",
+          "type": "item",
+          "item": "create:millstone",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Жёрнов"
+        },
+        {
+          "id": "e4/mill/t2",
+          "type": "item",
+          "item": "create:crushed_raw_iron",
+          "count": 8,
+          "match_components": "ignore",
+          "title": "Дроблёное рудное железо ×8"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e4/mill/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 22
+        }
+      ]
+    },
+    {
+      "id": "e4/iron",
+      "title": "Настоящее железо",
+      "icon": "minecraft:iron_ingot",
+      "x": 5.85,
+      "y": 0.0,
+      "dependencies": [
+        "e4/mill"
+      ],
+      "description": [
+        "Загрузите дроблёное железо из жерновов в доменную печь. Из восьми порций выйдут восемь чистых слитков. Обычная печь снова даст чугун.",
+        "Книга проверяет запас слитков. Этот способ избавит вас от переплавки девяти чугунных слитков ради одного железного."
+      ],
+      "tasks": [
+        {
+          "id": "e4/iron/t1",
+          "type": "item",
+          "item": "minecraft:iron_ingot",
+          "count": 8,
+          "match_components": "ignore",
+          "title": "Железный слиток ×8"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e4/iron/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 30
+        }
+      ]
+    },
+    {
+      "id": "e4/press",
+      "title": "Листовой металл",
+      "icon": "create:mechanical_press",
+      "x": 7.8,
+      "y": -1.17,
+      "dependencies": [
+        "e4/iron"
+      ],
+      "description": [
+        "Соберите пресс с железным блоком и поставьте его над депо, оставив место для хода штока. Подведите вращение. По одному кладите слитки на депо и забирайте листы."
+      ],
+      "tasks": [
+        {
+          "id": "e4/press/t1",
+          "type": "item",
+          "item": "create:mechanical_press",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Механический пресс"
+        },
+        {
+          "id": "e4/press/t2",
+          "type": "item",
+          "item": "create:depot",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Депо"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e4/press/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 23
+        },
+        {
+          "id": "e4/press/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:baked_potato",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "e4/fan",
+      "title": "Воздух и перемешивание",
+      "icon": "create:encased_fan",
+      "x": 9.75,
+      "y": -1.95,
+      "dependencies": [
+        "e4/press"
+      ],
+      "description": [
+        "Пропустите поток закрытого вентилятора через воду для промывки, через костёр для готовки или через лаву для обжига. Проверяйте направление потока.",
+        "Поставьте смешиватель над чашей с зазором в один блок. Ускорьте его шестернями и попробуйте приготовить андезитовый сплав."
+      ],
+      "tasks": [
+        {
+          "id": "e4/fan/t1",
+          "type": "item",
+          "item": "create:encased_fan",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Вентилятор в корпусе"
+        },
+        {
+          "id": "e4/fan/t2",
+          "type": "item",
+          "item": "create:mechanical_mixer",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Механический смешиватель"
+        },
+        {
+          "id": "e4/fan/t3",
+          "type": "item",
+          "item": "create:basin",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Чаша"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e4/fan/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 25
+        }
+      ]
+    },
+    {
+      "id": "e4/chain",
+      "title": "Кольчуга",
+      "icon": "minecraft:chainmail_helmet",
+      "x": 7.8,
+      "y": 2.73,
+      "dependencies": [
+        "e4/iron"
+      ],
+      "description": [
+        "Соберите 24 звена из 96 железных самородков. Сделайте по глиняному шаблону каждой детали кольчуги, добавьте звенья и обожгите заготовки.",
+        "На обычном кузнечном столе соедините шаблон, соответствующую медную вещь и точило. Эта ступень нужна для железной брони."
+      ],
+      "tasks": [
+        {
+          "id": "e4/chain/t1",
+          "type": "item",
+          "item": "minecraft:chainmail_helmet",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Койф"
+        },
+        {
+          "id": "e4/chain/t2",
+          "type": "item",
+          "item": "minecraft:chainmail_chestplate",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Кольчуга"
+        },
+        {
+          "id": "e4/chain/t3",
+          "type": "item",
+          "item": "minecraft:chainmail_leggings",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Кольчужные поножи"
+        },
+        {
+          "id": "e4/chain/t4",
+          "type": "item",
+          "item": "minecraft:chainmail_boots",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Кольчужные ботинки"
+        },
+        {
+          "id": "e4/chain/t5",
+          "type": "advancement",
+          "advancement": "smithing_progression:tiers/armor/chainmail",
+          "title": "Ступень брони · кольчуга"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e4/chain/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 32
+        }
+      ]
+    },
+    {
+      "id": "e4/core",
+      "title": "Огонь в ядре",
+      "icon": "smithing_progression:molten_iron_core",
+      "x": 7.8,
+      "y": 0.88,
+      "dependencies": [
+        "e4/iron"
+      ],
+      "description": [
+        "Найдите аванпост разбойников. Ищите Расплавленное железное ядро в сундуке или у капитана. Перед улучшением скопируйте ядро в запас по рецепту JEI. На каждую дополнительную копию уйдут четыре слитка железа.",
+        "Обожгите железный шаблон кирки. Соедините его на кузнечном столе с медной киркой и ядром. Железной киркой можно добыть золото."
+      ],
+      "tasks": [
+        {
+          "id": "e4/core/t1",
+          "type": "item",
+          "item": "smithing_progression:molten_iron_core",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Расплавленное железное ядро"
+        },
+        {
+          "id": "e4/core/t2",
+          "type": "item",
+          "item": "minecraft:iron_pickaxe",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Железная кирка"
+        },
+        {
+          "id": "e4/core/t3",
+          "type": "advancement",
+          "advancement": "smithing_progression:tiers/tools/iron",
+          "title": "Ступень инструментов · железо"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e4/core/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 30
+        },
+        {
+          "id": "e4/core/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:baked_potato",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "e4/armor",
+      "title": "Железная броня",
+      "icon": "minecraft:iron_helmet",
+      "x": 9.75,
+      "y": 1.95,
+      "dependencies": [
+        "e4/chain",
+        "e4/core"
+      ],
+      "description": [
+        "Для четырёх деталей приготовьте 24 железных слитка на шаблоны и четыре Расплавленных железных ядра. Обожгите формы, затем улучшите каждую часть кольчуги на кузнечном столе.",
+        "Следующая ступень требует Призматическое ядро из подводного монумента."
+      ],
+      "tasks": [
+        {
+          "id": "e4/armor/t1",
+          "type": "item",
+          "item": "minecraft:iron_helmet",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Железный шлем"
+        },
+        {
+          "id": "e4/armor/t2",
+          "type": "item",
+          "item": "minecraft:iron_chestplate",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Железный нагрудник"
+        },
+        {
+          "id": "e4/armor/t3",
+          "type": "item",
+          "item": "minecraft:iron_leggings",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Железные поножи"
+        },
+        {
+          "id": "e4/armor/t4",
+          "type": "item",
+          "item": "minecraft:iron_boots",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Железные ботинки"
+        },
+        {
+          "id": "e4/armor/t5",
+          "type": "advancement",
+          "advancement": "smithing_progression:tiers/armor/iron",
+          "title": "Ступень брони · железо"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e4/armor/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 40
+        }
+      ]
+    },
+    {
+      "id": "e4/belts",
+      "title": "Подача на склад",
+      "icon": "create:belt_connector",
+      "x": 9.75,
+      "y": 0.0,
+      "dependencies": [
+        "e4/press"
+      ],
+      "description": [
+        "Высушите ламинарию для ремней. Соедините ремнём два параллельных вала и подведите вращение. Установите воронки для подачи и выгрузки у хранилища из бочек и железных листов."
+      ],
+      "tasks": [
+        {
+          "id": "e4/belts/t1",
+          "type": "item",
+          "item": "create:belt_connector",
+          "count": 4,
+          "match_components": "ignore",
+          "title": "Механический ремень ×4"
+        },
+        {
+          "id": "e4/belts/t2",
+          "type": "item",
+          "item": "create:andesite_funnel",
+          "count": 2,
+          "match_components": "ignore",
+          "title": "Андезитовый шлюз ×2"
+        },
+        {
+          "id": "e4/belts/t3",
+          "type": "item",
+          "item": "create:item_vault",
+          "count": 2,
+          "match_components": "ignore",
+          "title": "Хранилище предметов ×2"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e4/belts/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 24
+        }
+      ]
+    },
+    {
+      "id": "e4/gate",
+      "title": "Мастерская на воде",
+      "icon": "create:mechanical_press",
+      "x": 11.7,
+      "y": 0.0,
+      "dependencies": [
+        "e4/fan",
+        "e4/armor",
+        "e4/belts"
+      ],
+      "shape": "diamond",
+      "size": 1.35,
+      "subtitle": "Врата эпохи 5",
+      "description": [
+        "Перед походом за латунью соберите 16 чистых слитков, восемь андезитовых корпусов и жернова. Можно временно снять работающие жернова.",
+        "Дальше нужны цинк, медь и жар из Незера. Проверьте снаряжение и оставьте напарнику еду."
+      ],
+      "tasks": [
+        {
+          "id": "e4/gate/t1",
+          "type": "item",
+          "item": "minecraft:iron_ingot",
+          "count": 16,
+          "match_components": "ignore",
+          "title": "Железный слиток ×16"
+        },
+        {
+          "id": "e4/gate/t2",
+          "type": "item",
+          "item": "create:andesite_casing",
+          "count": 8,
+          "match_components": "ignore",
+          "title": "Андезитовый корпус ×8"
+        },
+        {
+          "id": "e4/gate/t3",
+          "type": "item",
+          "item": "create:millstone",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Жёрнов"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e4/gate/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 72
+        },
+        {
+          "id": "e4/gate/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:baked_potato",
+          "count": 5
+        },
+        {
+          "id": "e4/gate/kit",
+          "type": "item",
+          "team_reward": "true",
+          "autoclaim": "enabled",
+          "item": "create:shaft",
+          "count": 8
+        },
+        {
+          "id": "e4/gate/open",
+          "type": "command",
+          "team_reward": "true",
+          "autoclaim": "enabled",
+          "command": "function sbs_core:era/open_5",
+          "permission_level": 2,
+          "title": "Открыть эпоху 5"
+        }
+      ]
+    },
+    {
+      "id": "e4/kit",
+      "title": "Инструменты инженера",
+      "icon": "create:wrench",
+      "x": 11.51,
+      "y": 3.12,
+      "dependencies": [
+        "e4/press",
+        "e4/core"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Спрессуйте золото в листы и соберите ключ Create. Очки покажут нагрузку и скорость механизмов. Для наковальни отложите ещё три железных блока и четыре слитка."
+      ],
+      "tasks": [
+        {
+          "id": "e4/kit/t1",
+          "type": "item",
+          "item": "create:wrench",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Гаечный ключ"
+        },
+        {
+          "id": "e4/kit/t2",
+          "type": "item",
+          "item": "create:goggles",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Инженерные очки"
+        },
+        {
+          "id": "e4/kit/t3",
+          "type": "item",
+          "item": "minecraft:anvil",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Наковальня"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e4/kit/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "e4/wind",
+      "title": "Сила ветра",
+      "icon": "create:windmill_bearing",
+      "x": 1.95,
+      "y": -3.51,
+      "dependencies": [
+        "e4/casings"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Установите подшипник ветряка. Прикрепите к нему раму с парусами или шерстью и запустите вращение. В отличие от водяного колеса, такой привод можно поднять на крышу."
+      ],
+      "tasks": [
+        {
+          "id": "e4/wind/t1",
+          "type": "item",
+          "item": "create:windmill_bearing",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Подшипник ветряка"
+        },
+        {
+          "id": "e4/wind/t2",
+          "type": "advancement",
+          "advancement": "create:windmill",
+          "title": "Запустите ветряк"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e4/wind/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "e4/saw",
+      "title": "Лесопилка",
+      "icon": "create:mechanical_saw",
+      "x": 6.24,
+      "y": -3.31,
+      "dependencies": [
+        "e4/press"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Из железных листов, слитка и корпуса изготовьте механическую пилу. Поверните лезвие вверх и подведите вращение. Подайте бревно на обработку и заберите результат с другой стороны."
+      ],
+      "tasks": [
+        {
+          "id": "e4/saw/t1",
+          "type": "item",
+          "item": "create:mechanical_saw",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Механическая пила"
+        },
+        {
+          "id": "e4/saw/t2",
+          "type": "advancement",
+          "advancement": "create:saw_processing",
+          "title": "Обработайте материал пилой"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e4/saw/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "e4/wash",
+      "title": "Самородки из камня",
+      "icon": "create:mechanical_drill",
+      "x": 11.7,
+      "y": -2.73,
+      "dependencies": [
+        "e4/fan"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Соберите генератор булыжника на границе воды и лавы. Поставьте механический бур и подайте булыжник в жернова. Полученный гравий направьте в поток вентилятора через воду.",
+        "При промывке гравия шанс железного самородка за операцию составляет 3 %. Дождитесь первого самородка на выходе и подтвердите результат."
+      ],
+      "tasks": [
+        {
+          "id": "e4/wash/t1",
+          "type": "item",
+          "item": "create:mechanical_drill",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Механический бур"
+        },
+        {
+          "id": "e4/wash/t2",
+          "type": "item",
+          "item": "minecraft:cobblestone",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Булыжник"
+        },
+        {
+          "id": "e4/wash/t3",
+          "type": "item",
+          "item": "minecraft:gravel",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Гравий"
+        },
+        {
+          "id": "e4/wash/t4",
+          "type": "advancement",
+          "advancement": "create:fan_processing",
+          "title": "Обработайте предмет потоком"
+        },
+        {
+          "id": "e4/wash/t5",
+          "type": "item",
+          "item": "minecraft:iron_nugget",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Кусочек железа"
+        },
+        {
+          "id": "e4/wash/t6",
+          "type": "checkmark",
+          "title": "Подтвердите первый результат"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e4/wash/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 15
+        },
+        {
+          "id": "e4/wash/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:baked_potato",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "e4/farm",
+      "title": "Вращающаяся ферма",
+      "icon": "create:mechanical_bearing",
+      "x": 7.99,
+      "y": -3.31,
+      "dependencies": [
+        "e4/press"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Сделайте поле по кругу. На вращающийся подшипник установите балку, жатку и сундук. Скрепите части конструкции. Жатка должна проходить над зрелыми растениями.",
+        "Один переносной интерфейс закрепите на ферме, второй поставьте напротив у склада. Проверьте выгрузку урожая и поставьте отметку."
+      ],
+      "tasks": [
+        {
+          "id": "e4/farm/t1",
+          "type": "item",
+          "item": "create:mechanical_bearing",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Механический вращатель"
+        },
+        {
+          "id": "e4/farm/t2",
+          "type": "item",
+          "item": "create:mechanical_harvester",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Механический комбайн"
+        },
+        {
+          "id": "e4/farm/t3",
+          "type": "item",
+          "item": "create:portable_storage_interface",
+          "count": 2,
+          "match_components": "ignore",
+          "title": "Складской интерфейс ×2"
+        },
+        {
+          "id": "e4/farm/t4",
+          "type": "checkmark",
+          "title": "Подтвердите первый результат"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e4/farm/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 15
+        }
+      ]
+    },
+    {
+      "id": "e4/pump",
+      "title": "Водопровод",
+      "icon": "create:copper_casing",
+      "x": 9.75,
+      "y": -4.09,
+      "dependencies": [
+        "e4/press"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Обшейте обтёсанные брёвна медью. Подключите механическую помпу к валу и проложите восемь труб до резервуара. Направление движения воды меняется вместе с направлением вращения."
+      ],
+      "tasks": [
+        {
+          "id": "e4/pump/t1",
+          "type": "item",
+          "item": "create:copper_casing",
+          "count": 4,
+          "match_components": "ignore",
+          "title": "Медный корпус ×4"
+        },
+        {
+          "id": "e4/pump/t2",
+          "type": "item",
+          "item": "create:fluid_pipe",
+          "count": 8,
+          "match_components": "ignore",
+          "title": "Жидкостная труба ×8"
+        },
+        {
+          "id": "e4/pump/t3",
+          "type": "item",
+          "item": "create:mechanical_pump",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Механическая помпа"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e4/pump/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 15
+        }
+      ]
+    }
+  ]
+}

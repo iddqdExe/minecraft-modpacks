@@ -1,3 +1,4 @@
+# Core RPG проверяет личные достижения. Факты мира сохраняются и для опоздавших игроков.
 # True Ending снимает своё достижение, но ванильное сохраняется и у прежних победителей.
 execute unless score #dragon sbs_core.era matches 1 if entity @a[advancements={minecraft:end/kill_dragon=true}] run scoreboard players set #dragon sbs_core.era 1
 

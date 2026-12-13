@@ -1,0 +1,643 @@
+{
+  "id": "era_9",
+  "title": "9 · Эндгейм",
+  "subtitle": [
+    "По городам Края за эндеритом"
+  ],
+  "icon": "enderitemod:enderite_chestplate",
+  "quests": [
+    {
+      "id": "e9/islands",
+      "title": "Внешние острова",
+      "icon": "minecraft:end_stone",
+      "x": 0.0,
+      "y": 0.0,
+      "dependencies": [
+        "e8/gate"
+      ],
+      "description": [
+        "После победы бросьте жемчуг Эндера в проход между блоками бедрока. На внешнем острове запишите координаты обратных врат и поставьте заметную метку.",
+        "Ищите большой остров с толстым слоем эндерняка. Один разведчик может отправиться к городу, второй заняться рудой."
+      ],
+      "tasks": [
+        {
+          "id": "e9/islands/t1",
+          "type": "advancement",
+          "advancement": "sbs_core:era_9/islands",
+          "title": "Посетите внешние острова"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e9/islands/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 85
+        },
+        {
+          "id": "e9/islands/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "e9/city",
+      "title": "Башни над пустотой",
+      "icon": "minecraft:purpur_block",
+      "x": 1.95,
+      "y": -1.95,
+      "dependencies": [
+        "e9/islands"
+      ],
+      "description": [
+        "Ищите высокие пурпурные башни города Края. Заходите с запасом блоков и плавного падения. Достаточно побывать в черте города, шаблон ищите следующим шагом."
+      ],
+      "tasks": [
+        {
+          "id": "e9/city/t1",
+          "type": "structure",
+          "structure": "minecraft:end_city",
+          "title": "Город Края"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e9/city/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 90
+        }
+      ]
+    },
+    {
+      "id": "e9/template",
+      "title": "Редкий шаблон",
+      "icon": "enderitemod:enderite_upgrade_smithing_template",
+      "x": 3.9,
+      "y": -1.95,
+      "dependencies": [
+        "e9/city"
+      ],
+      "description": [
+        "Ищите эндеритовый кузнечный шаблон в сундуках города Края. Он попадается не в каждом. Нужен шаблон Enderite Mod. Похожий предмет Stellarity оставьте для Алтаря Проклятых.",
+        "Для двух улучшений нужны два экземпляра. Найдите второй или скопируйте первый до использования, потратив семь слитков незерита и блок эндерняка."
+      ],
+      "tasks": [
+        {
+          "id": "e9/template/t1",
+          "type": "item",
+          "item": "enderitemod:enderite_upgrade_smithing_template",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Эндеритовый кузнечный шаблон"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e9/template/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 135
+        }
+      ]
+    },
+    {
+      "id": "e9/ore",
+      "title": "Трещины в эндерняке",
+      "icon": "enderitemod:cracked_enderite_ore",
+      "x": 1.95,
+      "y": 0.0,
+      "dependencies": [
+        "e9/islands"
+      ],
+      "description": [
+        "Возьмите динамит и алмазную или незеритовую кирку. Копать должен тот, кто открыл соответствующую ступень инструментов в Smithing Progression.",
+        "Ищите жилы внутри эндерняка. Начните на высоте от 8 до 32 блоков, если остров достаточно толстый. Мелкие жилы встречаются и выше. Под островом пустота, так что копайте вбок.",
+        "Сначала расколите руду взрывом. Целый блок при добыче ничего не даст. Треснувшую эндеритовую руду добудьте киркой и подберите."
+      ],
+      "tasks": [
+        {
+          "id": "e9/ore/t1",
+          "type": "advancement",
+          "advancement": "sbs_core:era_9/ore",
+          "title": "Подберите треснувшую руду"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e9/ore/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 115
+        },
+        {
+          "id": "e9/ore/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "e9/scrap",
+      "title": "Эндеритовый лом",
+      "icon": "enderitemod:enderite_scrap",
+      "x": 3.9,
+      "y": 0.0,
+      "dependencies": [
+        "e9/ore"
+      ],
+      "description": [
+        "Передайте треснувшую руду напарнику у плавильной печи. В обычной печи она не плавится. Заберите из плавильной печи первый кусок эндеритового лома.",
+        "С одного блока выходит один кусок. На слиток вам понадобится четыре, так что можно сразу обработать всю партию."
+      ],
+      "tasks": [
+        {
+          "id": "e9/scrap/t1",
+          "type": "advancement",
+          "advancement": "enderitemod:enderite_scrap",
+          "title": "Получите эндеритовый лом"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e9/scrap/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 90
+        }
+      ]
+    },
+    {
+      "id": "e9/ingot",
+      "title": "Последний сплав",
+      "icon": "enderitemod:enderite_ingot",
+      "x": 5.85,
+      "y": 0.0,
+      "dependencies": [
+        "e9/scrap"
+      ],
+      "description": [
+        "Сложите в верстаке 4 куска эндеритового лома и 4 алмаза. Получится один слиток. Для обязательных двух деталей нужно два слитка.",
+        "Если хотите продолжить ветку инструментов, положите на кузнечный стол Netherite Pickaxe Upgrade Template, алмазную кирку и Netherforged Core. Заберите незеритовую кирку."
+      ],
+      "tasks": [
+        {
+          "id": "e9/ingot/t1",
+          "type": "advancement",
+          "advancement": "enderitemod:obtain_enderite_ingot",
+          "title": "Получите слиток эндерита"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e9/ingot/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 120
+        }
+      ]
+    },
+    {
+      "id": "e9/base",
+      "title": "Основа для финала",
+      "icon": "minecraft:netherite_chestplate",
+      "x": 3.9,
+      "y": 1.95,
+      "dependencies": [
+        "e9/islands"
+      ],
+      "description": [
+        "Возьмите незеритовый нагрудник и поножи из шестой главы. Если их уже потратили на MekaSuit или эхо, подготовьте вторую пару.",
+        "Работать за столом должен игрок с открытой незеритовой ступенью брони Smithing."
+      ],
+      "tasks": [
+        {
+          "id": "e9/base/t1",
+          "type": "item",
+          "item": "minecraft:netherite_chestplate",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Незеритовый нагрудник"
+        },
+        {
+          "id": "e9/base/t2",
+          "type": "item",
+          "item": "minecraft:netherite_leggings",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Незеритовые поножи"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e9/base/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 155
+        },
+        {
+          "id": "e9/base/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "e9/upgrade",
+      "title": "Эндеритовый нагрудник",
+      "icon": "enderitemod:enderite_chestplate",
+      "x": 7.8,
+      "y": 0.0,
+      "dependencies": [
+        "e9/template",
+        "e9/ingot",
+        "e9/base"
+      ],
+      "description": [
+        "Положите на кузнечный стол шаблон Enderite Mod, незеритовый нагрудник и эндеритовый слиток. Заберите готовую вещь.",
+        "Отметка первого улучшения могла появиться ещё за инструмент. Для продолжения покажите именно нагрудник."
+      ],
+      "tasks": [
+        {
+          "id": "e9/upgrade/t1",
+          "type": "advancement",
+          "advancement": "sbs_core:era_9/upgrade",
+          "title": "Получите эндеритовую вещь"
+        },
+        {
+          "id": "e9/upgrade/t2",
+          "type": "item",
+          "item": "enderitemod:enderite_chestplate",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Эндеритовый нагрудник"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e9/upgrade/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 110
+        }
+      ]
+    },
+    {
+      "id": "e9/greaves",
+      "title": "Эндеритовые поножи",
+      "icon": "enderitemod:enderite_leggings",
+      "x": 9.75,
+      "y": 0.0,
+      "dependencies": [
+        "e9/upgrade"
+      ],
+      "description": [
+        "Используйте второй шаблон, незеритовые поножи и ещё один слиток эндерита. После зачёта проверьте, у кого хранится нагрудник."
+      ],
+      "tasks": [
+        {
+          "id": "e9/greaves/t1",
+          "type": "item",
+          "item": "enderitemod:enderite_leggings",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Эндеритовые поножи"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e9/greaves/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 160
+        },
+        {
+          "id": "e9/greaves/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "id": "e9/finish",
+      "title": "Долгий путь",
+      "icon": "enderitemod:enderite_chestplate",
+      "x": 11.7,
+      "y": 0.0,
+      "dependencies": [
+        "e9/greaves"
+      ],
+      "shape": "diamond",
+      "size": 1.35,
+      "subtitle": "Финал пути",
+      "description": [
+        "Возьмите в инвентарь эндеритовые нагрудник и поножи. Можно разделить их между участниками партии.",
+        "Когда вы начинали, даже за горстью гравия приходилось идти с самодельной лопатой. Теперь на вас металл с дальних островов. Основной путь пройден. Оставшиеся ветки открыты для новых вылазок."
+      ],
+      "tasks": [
+        {
+          "id": "e9/finish/t1",
+          "type": "item",
+          "item": "enderitemod:enderite_chestplate",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Эндеритовый нагрудник"
+        },
+        {
+          "id": "e9/finish/t2",
+          "type": "item",
+          "item": "enderitemod:enderite_leggings",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Эндеритовые поножи"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e9/finish/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 265
+        },
+        {
+          "id": "e9/finish/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 8
+        },
+        {
+          "id": "e9/finish/kit",
+          "type": "item",
+          "team_reward": "true",
+          "autoclaim": "enabled",
+          "item": "minecraft:ender_pearl",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "id": "e9/survey",
+      "title": "Следы поселенцев",
+      "icon": "minecraft:filled_map",
+      "x": 0.0,
+      "y": 2.34,
+      "dependencies": [
+        "e9/islands"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Необязательно обходить все острова. Отыщите одну постройку Stellarity. Подойдут лагерь, деревня, рыбацкая хижина или пустынные руины.",
+        "Поищите в Аметистовом лесу, Призмариновой роще и Бесконечных дюнах."
+      ],
+      "tasks": [
+        {
+          "id": "e9/survey/t1",
+          "type": "advancement",
+          "advancement": "sbs_core:era_9/survey",
+          "title": "Найдите постройку Stellarity"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e9/survey/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 66
+        }
+      ]
+    },
+    {
+      "id": "e9/elytra",
+      "title": "Обратный полёт",
+      "icon": "minecraft:elytra",
+      "x": 0.0,
+      "y": -2.92,
+      "dependencies": [
+        "e9/islands"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Ищите корабль рядом с городом Края. Заберите элитры и изготовьте восемь ракет для полёта. Первый взлёт попробуйте над сушей и оставьте запас на обратный путь."
+      ],
+      "tasks": [
+        {
+          "id": "e9/elytra/t1",
+          "type": "item",
+          "item": "minecraft:elytra",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Элитры"
+        },
+        {
+          "id": "e9/elytra/t2",
+          "type": "item",
+          "item": "minecraft:firework_rocket",
+          "count": 8,
+          "match_components": "ignore",
+          "title": "Фейерверк ×8"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e9/elytra/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 66
+        },
+        {
+          "id": "e9/elytra/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "e9/shulker",
+      "title": "Броня Stellarity",
+      "icon": "minecraft:shulker_shell",
+      "x": 1.95,
+      "y": 3.31,
+      "dependencies": [
+        "e9/islands"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Проверьте рецепты шалкеровой брони Алтаря Проклятых в Stellarity. Пусть один игрок изготовит весь комплект. Книга ждёт завершения достижения за четыре детали."
+      ],
+      "tasks": [
+        {
+          "id": "e9/shulker/t1",
+          "type": "advancement",
+          "advancement": "stellarity:altar_of_the_accursed/craft_full_shulker_armor",
+          "title": "Соберите полную шалкеровую броню"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e9/shulker/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 66
+        }
+      ]
+    },
+    {
+      "id": "e9/full",
+      "title": "Полный эндерит",
+      "icon": "enderitemod:enderite_helmet",
+      "x": 11.7,
+      "y": 2.54,
+      "dependencies": [
+        "e9/finish"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Подготовьте ещё два шаблона, два слитка эндерита, незеритовый шлем и ботинки. Улучшите обе части на кузнечном столе. Нагрудник и поножи уже закрыли основной путь."
+      ],
+      "tasks": [
+        {
+          "id": "e9/full/t1",
+          "type": "item",
+          "item": "enderitemod:enderite_helmet",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Эндеритовый шлем"
+        },
+        {
+          "id": "e9/full/t2",
+          "type": "item",
+          "item": "enderitemod:enderite_boots",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Эндеритовые ботинки"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e9/full/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 66
+        }
+      ]
+    },
+    {
+      "id": "e9/box",
+      "title": "Походное хранилище",
+      "icon": "enderitemod:enderite_shulker_box",
+      "x": 7.8,
+      "y": -2.34,
+      "dependencies": [
+        "e9/upgrade"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Возьмите шалкеровый ящик и посмотрите в JEI рецепт его эндеритового улучшения. Подготовьте отдельные материалы, чтобы не потратить запас для поножей. Перед улучшением освободите ящик."
+      ],
+      "tasks": [
+        {
+          "id": "e9/box/t1",
+          "type": "item",
+          "item": "enderitemod:enderite_shulker_box",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Эндеритовый шалкеровый ящик"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e9/box/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 66
+        }
+      ]
+    },
+    {
+      "id": "e9/tool",
+      "title": "Последняя кирка",
+      "icon": "enderitemod:enderite_pickaxe",
+      "x": 7.8,
+      "y": 2.34,
+      "dependencies": [
+        "e9/upgrade"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Продолжите личную ветку инструментов Smithing до незерита. Положите на кузнечный стол шаблон Enderite Mod, незеритовую кирку и эндеритовый слиток. Заберите улучшенную кирку."
+      ],
+      "tasks": [
+        {
+          "id": "e9/tool/t1",
+          "type": "item",
+          "item": "enderitemod:enderite_pickaxe",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Эндеритовая кирка"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e9/tool/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 66
+        },
+        {
+          "id": "e9/tool/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 3
+        }
+      ]
+    }
+  ]
+}

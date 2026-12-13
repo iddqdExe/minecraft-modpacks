@@ -1,0 +1,961 @@
+{
+  "id": "era_6",
+  "title": "6 · Энергия",
+  "subtitle": [
+    "Два цеха и незерит"
+  ],
+  "icon": "powah:energy_cell_basic",
+  "quests": [
+    {
+      "id": "e6/drive",
+      "title": "Катушки и моторы",
+      "icon": "oritech:nickel_ingot",
+      "x": 1.95,
+      "y": 0.0,
+      "dependencies": [
+        "e5/gate"
+      ],
+      "description": [
+        "Переплавьте сырой никель и соберите 16 слитков. На верстаке положите 6 слитков никеля сверху и снизу, в средней строке 3 слитка чугуна. Получатся 4 катушки.",
+        "Мотор вручную собирается из точного механизма Create, чугуна, никеля и катушки. Для базового генератора Oritech или электропечи рядом с катушкой нужен латунный корпус Create."
+      ],
+      "tasks": [
+        {
+          "id": "e6/drive/t1",
+          "type": "item",
+          "item": "oritech:nickel_ingot",
+          "count": 16,
+          "match_components": "ignore",
+          "title": "Слиток никеля ×16"
+        },
+        {
+          "id": "e6/drive/t2",
+          "type": "item",
+          "item": "oritech:magnetic_coil",
+          "count": 4,
+          "match_components": "ignore",
+          "title": "Магнитная катушка ×4"
+        },
+        {
+          "id": "e6/drive/t3",
+          "type": "item",
+          "item": "oritech:motor",
+          "count": 4,
+          "match_components": "ignore",
+          "title": "Мотор ×4"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e6/drive/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 44
+        }
+      ]
+    },
+    {
+      "id": "e6/cores",
+      "title": "Как собрать станок",
+      "icon": "oritech:machine_core_2",
+      "x": 1.95,
+      "y": 1.95,
+      "dependencies": [
+        "e5/gate"
+      ],
+      "description": [
+        "Для второго уровня окружите латунный корпус медными или железными слитками. Для третьего положите редстоун в центр и восемь слитков никеля по краю.",
+        "Поставьте главный блок. С ядром в руке нажмите ПКМ по главному блоку. Каждый щелчок ставит одно ядро. Затем ещё раз нажмите ПКМ пустой рукой для проверки сборки.",
+        "Общий лимит расширителей равен среднему качеству ядер с округлением вниз."
+      ],
+      "tasks": [
+        {
+          "id": "e6/cores/t1",
+          "type": "item",
+          "item": "oritech:machine_core_2",
+          "count": 4,
+          "match_components": "ignore",
+          "title": "Ядро машины II ×4"
+        },
+        {
+          "id": "e6/cores/t2",
+          "type": "item",
+          "item": "oritech:machine_core_3",
+          "count": 2,
+          "match_components": "ignore",
+          "title": "Ядро машины III ×2"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e6/cores/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 42
+        }
+      ]
+    },
+    {
+      "id": "e6/case",
+      "title": "Диэлектрик",
+      "icon": "powah:dielectric_paste",
+      "x": 0.0,
+      "y": -1.95,
+      "dependencies": [
+        "e5/gate"
+      ],
+      "description": [
+        "Смешайте уголь, глину и огненный порошок для пасты Powah. Из пасты и железной решётки изготовьте стержни обеих ориентаций.",
+        "Для корпуса в этой сборке нужны латунный корпус Create в центре и чугун Primity. Подготовьте два корпуса."
+      ],
+      "tasks": [
+        {
+          "id": "e6/case/t1",
+          "type": "item",
+          "item": "powah:dielectric_paste",
+          "count": 16,
+          "match_components": "ignore",
+          "title": "Диэлектрическая паста ×16"
+        },
+        {
+          "id": "e6/case/t2",
+          "type": "item",
+          "item": "powah:dielectric_casing",
+          "count": 2,
+          "match_components": "ignore",
+          "title": "Диэлектрический корпус ×2"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e6/case/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 35
+        },
+        {
+          "id": "e6/case/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "e6/power",
+      "title": "Первая сеть Powah",
+      "icon": "powah:furnator_basic",
+      "x": 1.95,
+      "y": -1.95,
+      "dependencies": [
+        "e6/case"
+      ],
+      "description": [
+        "Для задания соберите Furnator (Basic), Energy Cell (Basic) и базовый кабель. Начните со ступени Starter и повысьте её до Basic. Загрузите уголь и соедините генератор с ячейкой.",
+        "Термогенератор над лавой тоже питает завод, но в этой задаче он не засчитывается."
+      ],
+      "tasks": [
+        {
+          "id": "e6/power/t1",
+          "type": "item",
+          "item": "powah:furnator_basic",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Углегенератор (Основной)"
+        },
+        {
+          "id": "e6/power/t2",
+          "type": "item",
+          "item": "powah:energy_cell_basic",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Энергоячейка (Основная)"
+        },
+        {
+          "id": "e6/power/t3",
+          "type": "item",
+          "item": "powah:energy_cable_basic",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Энергокабель (Основной)"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e6/power/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 43
+        }
+      ]
+    },
+    {
+      "id": "e6/machines",
+      "title": "Измельчитель и литейная",
+      "icon": "oritech:pulverizer",
+      "x": 3.9,
+      "y": 0.0,
+      "dependencies": [
+        "e6/drive",
+        "e6/cores",
+        "e6/power"
+      ],
+      "description": [
+        "Измельчитель Pulverizer занимает один блок. Достаточно подвести питание и загрузить сырьё.",
+        "Литейная печь Foundry состоит из нескольких блоков. Добавьте ядра вокруг главного блока и проверьте сборку пустой рукой. Подведите энергию из ячейки Powah."
+      ],
+      "tasks": [
+        {
+          "id": "e6/machines/t1",
+          "type": "item",
+          "item": "oritech:pulverizer",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Измельчитель"
+        },
+        {
+          "id": "e6/machines/t2",
+          "type": "item",
+          "item": "oritech:foundry",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Литейный цех"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e6/machines/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 48
+        }
+      ]
+    },
+    {
+      "id": "e6/double",
+      "title": "Двойной выход и сталь",
+      "icon": "oritech:iron_dust",
+      "x": 5.85,
+      "y": 0.0,
+      "dependencies": [
+        "e6/machines"
+      ],
+      "description": [
+        "С одной порции сырого железа, золота, меди, никеля или платины измельчитель даёт 2 пылинки. Из золотой руды Незера измельчитель даёт 6 малых порций.",
+        "Блок алмазной руды даст четыре порции алмазной пыли на целый алмаз. Сравните с выходом колёс в среднем 0,6–0,7 алмаза.",
+        "Измельчите уголь. В литейной печи сплавьте его пыль с железом. Сталь понадобится для моторов в сборщике, НПЗ и ускорителя Speed Addon."
+      ],
+      "tasks": [
+        {
+          "id": "e6/double/t1",
+          "type": "item",
+          "item": "oritech:iron_dust",
+          "count": 16,
+          "match_components": "ignore",
+          "title": "Железная пыль ×16"
+        },
+        {
+          "id": "e6/double/t2",
+          "type": "item",
+          "item": "oritech:gold_dust",
+          "count": 8,
+          "match_components": "ignore",
+          "title": "Золотая пыль ×8"
+        },
+        {
+          "id": "e6/double/t3",
+          "type": "item",
+          "item": "oritech:steel_ingot",
+          "count": 16,
+          "match_components": "ignore",
+          "title": "Стальной слиток ×16"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e6/double/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 40
+        },
+        {
+          "id": "e6/double/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "e6/orb",
+      "title": "Сфера энергизации",
+      "icon": "powah:energizing_orb",
+      "x": 3.9,
+      "y": -2.54,
+      "dependencies": [
+        "e6/power"
+      ],
+      "description": [
+        "Установите сферу Energizing Orb и рядом с ней два стержня Energizing Rod (Basic). Подключите их к питанию. Когда лучи сойдутся на сфере, положите в неё по слитку железа и золота."
+      ],
+      "tasks": [
+        {
+          "id": "e6/orb/t1",
+          "type": "item",
+          "item": "powah:energizing_orb",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Зарядная сфера"
+        },
+        {
+          "id": "e6/orb/t2",
+          "type": "item",
+          "item": "powah:energizing_rod_basic",
+          "count": 2,
+          "match_components": "ignore",
+          "title": "Зарядоотвод (Основной) ×2"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e6/orb/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 46
+        }
+      ]
+    },
+    {
+      "id": "e6/tier",
+      "title": "Закалка и пламя",
+      "icon": "powah:steel_energized",
+      "x": 7.8,
+      "y": -2.54,
+      "dependencies": [
+        "e6/orb"
+      ],
+      "description": [
+        "В сфере получайте заряженную сталь из железа и золота. Изготовьте закалённую ячейку Hardened из базовой.",
+        "Положите в сферу четыре огненных порошка или стержень сполоха. Кристаллы сполоха пригодятся для ступени Blazing."
+      ],
+      "tasks": [
+        {
+          "id": "e6/tier/t1",
+          "type": "item",
+          "item": "powah:steel_energized",
+          "count": 16,
+          "match_components": "ignore",
+          "title": "Электросталь ×16"
+        },
+        {
+          "id": "e6/tier/t2",
+          "type": "item",
+          "item": "powah:crystal_blazing",
+          "count": 8,
+          "match_components": "ignore",
+          "title": "Пламенный кристалл ×8"
+        },
+        {
+          "id": "e6/tier/t3",
+          "type": "item",
+          "item": "powah:energy_cell_hardened",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Энергоячейка (Усиленная)"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e6/tier/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 48
+        }
+      ]
+    },
+    {
+      "id": "e6/assembler",
+      "title": "Вдвое больше моторов",
+      "icon": "oritech:assembler",
+      "x": 7.8,
+      "y": -0.58,
+      "dependencies": [
+        "e6/double"
+      ],
+      "description": [
+        "Сплавьте алмаз с никелем в литейной печи, чтобы получить адамант. Соберите Assembler, добавьте ядра и подведите питание.",
+        "Вместо чугуна возьмите сталь. Сборщик выдаёт сразу два мотора Oritech за один точный механизм. Подготовьте запас для следующих врат."
+      ],
+      "tasks": [
+        {
+          "id": "e6/assembler/t1",
+          "type": "item",
+          "item": "oritech:assembler",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Сборщик"
+        },
+        {
+          "id": "e6/assembler/t2",
+          "type": "item",
+          "item": "oritech:motor",
+          "count": 2,
+          "match_components": "ignore",
+          "title": "Мотор ×2"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e6/assembler/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 40
+        },
+        {
+          "id": "e6/assembler/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "e6/debris",
+      "title": "Древние обломки",
+      "icon": "minecraft:ancient_debris",
+      "x": 5.85,
+      "y": 2.15,
+      "dependencies": [
+        "e6/machines"
+      ],
+      "description": [
+        "После алмазного снаряжения отправляйтесь в Незер. Древние обломки добывайте алмазной киркой. Механический бур их не возьмёт.",
+        "Измельчитель даёт два куска лома за обломок, домна только один. Соедините четыре куска лома и четыре золотых слитка. Для начала сделайте два слитка незерита."
+      ],
+      "tasks": [
+        {
+          "id": "e6/debris/t1",
+          "type": "item",
+          "item": "minecraft:ancient_debris",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Древние обломки"
+        },
+        {
+          "id": "e6/debris/t2",
+          "type": "item",
+          "item": "minecraft:netherite_scrap",
+          "count": 2,
+          "match_components": "ignore",
+          "title": "Незеритовый лом ×2"
+        },
+        {
+          "id": "e6/debris/t3",
+          "type": "item",
+          "item": "minecraft:netherite_ingot",
+          "count": 2,
+          "match_components": "ignore",
+          "title": "Незеритовый слиток ×2"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e6/debris/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 51
+        }
+      ]
+    },
+    {
+      "id": "e6/armor",
+      "title": "Незеритовая основа",
+      "icon": "smithing_progression:netherforged_core",
+      "x": 7.8,
+      "y": 2.15,
+      "dependencies": [
+        "e6/debris"
+      ],
+      "description": [
+        "Ищите Netherforged Core в сокровищнице бастиона или у брутального пиглина. На копию ядра уйдут четыре куска лома. Сделайте её до улучшения первой вещи.",
+        "Отложите 15 слитков незерита для шаблонов. Обожгите их и улучшите алмазный нагрудник и поножи с помощью двух ядер. Сохраните обе вещи для эндерита."
+      ],
+      "tasks": [
+        {
+          "id": "e6/armor/t1",
+          "type": "item",
+          "item": "smithing_progression:netherforged_core",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Ядро Незера"
+        },
+        {
+          "id": "e6/armor/t2",
+          "type": "item",
+          "item": "minecraft:netherite_chestplate",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Незеритовый нагрудник"
+        },
+        {
+          "id": "e6/armor/t3",
+          "type": "item",
+          "item": "minecraft:netherite_leggings",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Незеритовые поножи"
+        },
+        {
+          "id": "e6/armor/t4",
+          "type": "advancement",
+          "advancement": "smithing_progression:tiers/armor/netherite",
+          "title": "Ступень брони · незерит"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e6/armor/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 83
+        },
+        {
+          "id": "e6/armor/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "e6/gate",
+      "title": "Запас для индустрии",
+      "icon": "oritech:motor",
+      "x": 9.75,
+      "y": 0.0,
+      "dependencies": [
+        "e6/tier",
+        "e6/assembler",
+        "e6/armor"
+      ],
+      "shape": "diamond",
+      "size": 1.35,
+      "subtitle": "Врата эпохи 7",
+      "description": [
+        "Соберите четыре мотора, четыре ядра третьего уровня и четыре диэлектрических корпуса. Каждую четвёрку пусть возьмёт один игрок. Разные четвёрки могут быть у разных игроков.",
+        "Награды выдаются автоматически. Отложите по одной детали каждого вида для металлургического наполнителя Mekanism."
+      ],
+      "tasks": [
+        {
+          "id": "e6/gate/t1",
+          "type": "item",
+          "item": "oritech:motor",
+          "count": 4,
+          "match_components": "ignore",
+          "title": "Мотор ×4"
+        },
+        {
+          "id": "e6/gate/t2",
+          "type": "item",
+          "item": "oritech:machine_core_3",
+          "count": 4,
+          "match_components": "ignore",
+          "title": "Ядро машины III ×4"
+        },
+        {
+          "id": "e6/gate/t3",
+          "type": "item",
+          "item": "powah:dielectric_casing",
+          "count": 4,
+          "match_components": "ignore",
+          "title": "Диэлектрический корпус ×4"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e6/gate/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 130
+        },
+        {
+          "id": "e6/gate/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 6
+        },
+        {
+          "id": "e6/gate/kit",
+          "type": "item",
+          "team_reward": "true",
+          "autoclaim": "enabled",
+          "item": "powah:energy_cable_basic",
+          "count": 8
+        },
+        {
+          "id": "e6/gate/open",
+          "type": "command",
+          "team_reward": "true",
+          "autoclaim": "enabled",
+          "command": "function sbs_core:era/open_7",
+          "permission_level": 2,
+          "title": "Открыть эпоху 7"
+        }
+      ]
+    },
+    {
+      "id": "e6/full",
+      "title": "Полный незерит",
+      "icon": "minecraft:netherite_helmet",
+      "x": 9.75,
+      "y": 2.54,
+      "dependencies": [
+        "e6/armor"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Улучшите алмазный шлем и ботинки. Для двух дополнительных шаблонов нужны девять незеритовых слитков. Не забудьте ещё два ядра из бастиона."
+      ],
+      "tasks": [
+        {
+          "id": "e6/full/t1",
+          "type": "item",
+          "item": "minecraft:netherite_helmet",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Незеритовый шлем"
+        },
+        {
+          "id": "e6/full/t2",
+          "type": "item",
+          "item": "minecraft:netherite_boots",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Незеритовые ботинки"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e6/full/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 27
+        }
+      ]
+    },
+    {
+      "id": "e6/generators",
+      "title": "Солнце и лава",
+      "icon": "powah:solar_panel_basic",
+      "x": 1.95,
+      "y": -4.09,
+      "dependencies": [
+        "e6/power"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Улучшите солнечную панель и магматический генератор Powah до Basic. Панели нужен открытый вид на небо, генератору нужна подача лавы. Соедините оба источника с одной ячейкой."
+      ],
+      "tasks": [
+        {
+          "id": "e6/generators/t1",
+          "type": "item",
+          "item": "powah:solar_panel_basic",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Солнечная панель (Основная)"
+        },
+        {
+          "id": "e6/generators/t2",
+          "type": "item",
+          "item": "powah:magmator_basic",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Магмогенератор (Основной)"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e6/generators/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 27
+        }
+      ]
+    },
+    {
+      "id": "e6/wood",
+      "title": "Лесоруб Oritech",
+      "icon": "oritech:electrum_ingot",
+      "x": 4.68,
+      "y": 2.73,
+      "dependencies": [
+        "e6/double"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Выплавьте электрум. На станок Tree Cutter нужны два слитка электрума, обшивка, мотор и железный топор. Подайте питание и проверьте рубку на первом выросшем дереве. Отметьте результат."
+      ],
+      "tasks": [
+        {
+          "id": "e6/wood/t1",
+          "type": "item",
+          "item": "oritech:electrum_ingot",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Электрумовый слиток"
+        },
+        {
+          "id": "e6/wood/t2",
+          "type": "item",
+          "item": "oritech:tree_cutter",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Станок для рубки"
+        },
+        {
+          "id": "e6/wood/t3",
+          "type": "checkmark",
+          "title": "Подтвердите первый результат"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e6/wood/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 27
+        },
+        {
+          "id": "e6/wood/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "e6/oil",
+      "title": "От угля до пластика",
+      "icon": "oritech:centrifuge",
+      "x": 5.85,
+      "y": 4.29,
+      "dependencies": [
+        "e6/double"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Для первой центрифуги возьмите 3 стеклянные бутылочки, 2 мотора, 2 медных слитка и 2 железных блока. Прокрутите в ней угольную пыль, чтобы получить углеволокно для балок НПЗ и жидкостного аддона.",
+        "Соберите НПЗ (Refinery). Без модулей из нефти получится только тяжёлое масло. Поставьте сверху два модуля колонны, один над другим. На каждый нужно по 5 ядер. Первый модуль даст ещё и нафту, второй — серную кислоту.",
+        "Для топлива прогоните тяжёлое масло с песком через НПЗ ещё раз — получите дизель.",
+        "Для жидкостей подключите к центрифуге Machine Fluid Addon. Из нафты с песком получите полимерную смолу. Переплавьте её в обычной печи в пластик.",
+        "Без нефти тоже можно. Обработайте в центрифуге прессованную пшеницу с водой. Полученный сырой биополимер ещё раз прокрутите с водой — выйдет готовый пластик."
+      ],
+      "tasks": [
+        {
+          "id": "e6/oil/t1",
+          "type": "item",
+          "item": "oritech:centrifuge",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Центрифуга"
+        },
+        {
+          "id": "e6/oil/t2",
+          "type": "item",
+          "item": "oritech:refinery",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "НПЗ"
+        },
+        {
+          "id": "e6/oil/t3",
+          "type": "item",
+          "item": "oritech:plastic_sheet",
+          "count": 8,
+          "match_components": "ignore",
+          "title": "Пластиковый лист ×8"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e6/oil/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 27
+        }
+      ]
+    },
+    {
+      "id": "e6/addons",
+      "title": "Расширители",
+      "icon": "oritech:machine_extender",
+      "x": 7.8,
+      "y": 4.29,
+      "dependencies": [
+        "e6/debris",
+        "e6/oil"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Найдите в интерфейсе место для аддона. Поставьте туда расширитель (Machine Extender). Рядом с ним поставьте Speed Addon, чтобы ускорить работу, и Efficiency Addon, чтобы сэкономить энергию.",
+        "У станка общий лимит расширителей. Возьмите среднее качество ядер и округлите вниз. Например, при 2,5 можно подключить два расширителя. Даже с разных сторон они займут два места.",
+        "Для расширителя сплавьте в литейной печи платину с незеритовым слитком — получится дуратий. Для обоих аддонов запаситесь пластиком."
+      ],
+      "tasks": [
+        {
+          "id": "e6/addons/t1",
+          "type": "item",
+          "item": "oritech:machine_extender",
+          "count": 2,
+          "match_components": "ignore",
+          "title": "Расширитель машины ×2"
+        },
+        {
+          "id": "e6/addons/t2",
+          "type": "item",
+          "item": "oritech:machine_speed_addon",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Аддон скорости"
+        },
+        {
+          "id": "e6/addons/t3",
+          "type": "item",
+          "item": "oritech:machine_efficiency_addon",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Аддон эффективности"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e6/addons/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 27
+        }
+      ]
+    },
+    {
+      "id": "e6/exo",
+      "title": "Экзоброня и полёт",
+      "icon": "oritech:exo_helmet",
+      "x": 9.75,
+      "y": 4.68,
+      "dependencies": [
+        "e6/oil",
+        "e6/assembler",
+        "e6/tier"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Подготовьте экзоброню Oritech. Для линзы в сборщике пригодятся адамант, углеволокно и два соединения из жемчуга Эндера.",
+        "Приготовьте кожу и три слитка стали. Для нижнего ряда выберите один из двух вариантов.",
+        "• Поставьте в центр продвинутую батарею (Advanced Battery), а по бокам положите порох.",
+        "• Или возьмите блок редстоуна и два огненных порошка.",
+        "Заправьте джетпак турботопливом. Когда оно закончится, джетпак начнёт расходовать запасённую энергию."
+      ],
+      "tasks": [
+        {
+          "id": "e6/exo/t1",
+          "type": "item",
+          "item": "oritech:exo_helmet",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Экзо-шлем"
+        },
+        {
+          "id": "e6/exo/t2",
+          "type": "item",
+          "item": "oritech:exo_chestplate",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Экзо-нагрудник"
+        },
+        {
+          "id": "e6/exo/t3",
+          "type": "item",
+          "item": "oritech:exo_leggings",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Экзо-поножи"
+        },
+        {
+          "id": "e6/exo/t4",
+          "type": "item",
+          "item": "oritech:exo_boots",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Экзо-сапоги"
+        },
+        {
+          "id": "e6/exo/t5",
+          "type": "item",
+          "item": "oritech:jetpack",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Реактивный ранец"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e6/exo/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 27
+        },
+        {
+          "id": "e6/exo/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:cooked_beef",
+          "count": 2
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,610 @@
+{
+  "id": "era_3",
+  "title": "3 · Чугун",
+  "subtitle": [
+    "Мастерская и домна"
+  ],
+  "icon": "primity:cast_iron_ingot",
+  "quests": [
+    {
+      "id": "e3/ore",
+      "title": "Под землёй",
+      "icon": "minecraft:raw_iron",
+      "x": 0.0,
+      "y": 0.0,
+      "dependencies": [
+        "e2/gate"
+      ],
+      "description": [
+        "Добудьте девять единиц сырого железа медной киркой. Ищите жилы в толще камня. У самого склона горы искать их не стоит."
+      ],
+      "tasks": [
+        {
+          "id": "e3/ore/t1",
+          "type": "item",
+          "item": "minecraft:raw_iron",
+          "count": 9,
+          "match_components": "ignore",
+          "title": "Рудное железо ×9"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e3/ore/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 16
+        }
+      ]
+    },
+    {
+      "id": "e3/cast",
+      "title": "Чугунная мастерская",
+      "icon": "primity:cast_iron_ingot",
+      "x": 1.95,
+      "y": 0.0,
+      "dependencies": [
+        "e3/ore"
+      ],
+      "description": [
+        "Переплавьте сырое железо в обычной печи. Получится чугун Primity. Соберите 18 слитков и отложите несколько на первые механизмы."
+      ],
+      "tasks": [
+        {
+          "id": "e3/cast/t1",
+          "type": "item",
+          "item": "primity:cast_iron_ingot",
+          "count": 18,
+          "match_components": "ignore",
+          "title": "Чугунный слиток ×18"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e3/cast/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 24
+        },
+        {
+          "id": "e3/cast/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:baked_potato",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "e3/nuggets",
+      "title": "Девять к одному",
+      "icon": "primity:cast_iron_nugget",
+      "x": 3.9,
+      "y": 0.0,
+      "dependencies": [
+        "e3/cast"
+      ],
+      "description": [
+        "Разберите чугунный слиток на девять самородков. Из девяти целых слитков соберите блок чугуна. Не перепутайте два вида самородков в рецептах Create."
+      ],
+      "tasks": [
+        {
+          "id": "e3/nuggets/t1",
+          "type": "item",
+          "item": "primity:cast_iron_nugget",
+          "count": 9,
+          "match_components": "ignore",
+          "title": "Чугунный самородок ×9"
+        },
+        {
+          "id": "e3/nuggets/t2",
+          "type": "item",
+          "item": "primity:cast_iron_block",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Чугунный блок"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e3/nuggets/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 16
+        }
+      ]
+    },
+    {
+      "id": "e3/first",
+      "title": "Первые чистые слитки",
+      "icon": "minecraft:iron_nugget",
+      "x": 5.85,
+      "y": 0.0,
+      "dependencies": [
+        "e3/nuggets"
+      ],
+      "description": [
+        "Ещё раз переплавьте чугунный слиток в печи и получите железный самородок. Переплавка целого чугунного блока даст сразу один чистый железный слиток."
+      ],
+      "tasks": [
+        {
+          "id": "e3/first/t1",
+          "type": "item",
+          "item": "minecraft:iron_nugget",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Кусочек железа"
+        },
+        {
+          "id": "e3/first/t2",
+          "type": "item",
+          "item": "minecraft:iron_ingot",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Железный слиток"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e3/first/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 22
+        }
+      ]
+    },
+    {
+      "id": "e3/light",
+      "title": "Свет над штольней",
+      "icon": "minecraft:iron_chain",
+      "x": 3.9,
+      "y": -1.95,
+      "dependencies": [
+        "e3/cast"
+      ],
+      "description": [
+        "Сделайте цепь и обычный фонарь по рецептам Primity с чугуном. Подвесьте свет над развилкой шахты, чтобы легче находить выход."
+      ],
+      "tasks": [
+        {
+          "id": "e3/light/t1",
+          "type": "item",
+          "item": "minecraft:iron_chain",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Железная цепь"
+        },
+        {
+          "id": "e3/light/t2",
+          "type": "item",
+          "item": "minecraft:lantern",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Фонарь"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e3/light/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 19
+        },
+        {
+          "id": "e3/light/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:baked_potato",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "e3/forge",
+      "title": "Большой кузнечный стол",
+      "icon": "minecraft:smithing_table",
+      "x": 3.9,
+      "y": 1.95,
+      "dependencies": [
+        "e3/cast"
+      ],
+      "description": [
+        "Соберите обычный кузнечный стол из досок и чугуна по рецепту Primity. Поставьте рядом с примитивным. На новом столе будете делать кольчугу и улучшать железные вещи."
+      ],
+      "tasks": [
+        {
+          "id": "e3/forge/t1",
+          "type": "item",
+          "item": "minecraft:smithing_table",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Стол кузнеца"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e3/forge/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 18
+        }
+      ]
+    },
+    {
+      "id": "e3/links",
+      "title": "Первое звено",
+      "icon": "smithing_progression:chainmail_link",
+      "x": 7.8,
+      "y": -0.97,
+      "dependencies": [
+        "e3/first"
+      ],
+      "description": [
+        "Переплавьте ещё четыре слитка чугуна и сложите четыре железных самородка квадратом. Получится звено кольчуги Smithing.",
+        "Для комплекта потребуется 24 звена. Гораздо дешевле закончить его после запуска жерновов и домны."
+      ],
+      "tasks": [
+        {
+          "id": "e3/links/t1",
+          "type": "item",
+          "item": "smithing_progression:chainmail_link",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Звено кольчуги"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e3/links/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 14
+        }
+      ]
+    },
+    {
+      "id": "e3/masonry",
+      "title": "Основание домны",
+      "icon": "minecraft:smooth_stone",
+      "x": 5.85,
+      "y": -2.92,
+      "dependencies": [
+        "e3/cast"
+      ],
+      "description": [
+        "Подготовьте три гладких камня и обычную печь. Обожгите булыжник дважды. Если печь в доме нужна для других работ, изготовьте вторую из восьми булыжников."
+      ],
+      "tasks": [
+        {
+          "id": "e3/masonry/t1",
+          "type": "item",
+          "item": "minecraft:smooth_stone",
+          "count": 3,
+          "match_components": "ignore",
+          "title": "Гладкий камень ×3"
+        },
+        {
+          "id": "e3/masonry/t2",
+          "type": "item",
+          "item": "minecraft:furnace",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Печь"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e3/masonry/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 15
+        },
+        {
+          "id": "e3/masonry/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:baked_potato",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "e3/reserve",
+      "title": "Цена домны",
+      "icon": "minecraft:iron_ingot",
+      "x": 7.8,
+      "y": 0.97,
+      "dependencies": [
+        "e3/first"
+      ],
+      "description": [
+        "Соберите пять чистых железных слитков в один инвентарь. Через переплавку чугунных блоков на них уходит 45 единиц сырого железа.",
+        "Не тратьте этот запас на инструменты. Домна окупится, когда заработают жернова."
+      ],
+      "tasks": [
+        {
+          "id": "e3/reserve/t1",
+          "type": "item",
+          "item": "minecraft:iron_ingot",
+          "count": 5,
+          "match_components": "ignore",
+          "title": "Железный слиток ×5"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e3/reserve/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 44
+        }
+      ]
+    },
+    {
+      "id": "e3/gate",
+      "title": "Жар домны",
+      "icon": "minecraft:blast_furnace",
+      "x": 9.75,
+      "y": 0.0,
+      "dependencies": [
+        "e3/light",
+        "e3/forge",
+        "e3/links",
+        "e3/masonry",
+        "e3/reserve"
+      ],
+      "shape": "diamond",
+      "size": 1.35,
+      "subtitle": "Врата эпохи 4",
+      "description": [
+        "Поставьте печь в центр верстака. Снизу уложите три гладких камня, оставшиеся места заполните пятью железными слитками. Заберите доменную печь.",
+        "Сырое железо и здесь даёт чугун. Чтобы получать чистый слиток за каждую руду, сначала понадобится помол."
+      ],
+      "tasks": [
+        {
+          "id": "e3/gate/t1",
+          "type": "item",
+          "item": "minecraft:blast_furnace",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Плавильная печь"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e3/gate/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 47
+        },
+        {
+          "id": "e3/gate/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:baked_potato",
+          "count": 4
+        },
+        {
+          "id": "e3/gate/kit",
+          "type": "item",
+          "team_reward": "true",
+          "autoclaim": "enabled",
+          "item": "minecraft:coal",
+          "count": 8
+        },
+        {
+          "id": "e3/gate/open",
+          "type": "command",
+          "team_reward": "true",
+          "autoclaim": "enabled",
+          "command": "function sbs_core:era/open_4",
+          "permission_level": 2,
+          "title": "Открыть эпоху 4"
+        }
+      ]
+    },
+    {
+      "id": "e3/kitchen",
+      "title": "Походная кухня",
+      "icon": "minecraft:cauldron",
+      "x": 1.95,
+      "y": -2.92,
+      "dependencies": [
+        "e3/cast"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Соберите котёл по чугунному рецепту Primity и бочку из досок и плит. Рядом с костром будет удобно хранить продукты и запас воды."
+      ],
+      "tasks": [
+        {
+          "id": "e3/kitchen/t1",
+          "type": "item",
+          "item": "minecraft:cauldron",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Котёл"
+        },
+        {
+          "id": "e3/kitchen/t2",
+          "type": "item",
+          "item": "minecraft:barrel",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Бочка"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e3/kitchen/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "e3/bucket",
+      "title": "Первое ведро",
+      "icon": "minecraft:bucket",
+      "x": 5.85,
+      "y": 2.24,
+      "dependencies": [
+        "e3/first"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Выложите три чистых железных слитка буквой V. Принесите воду к дому. Два источника по диагонали в яме 2×2 дадут удобный запас воды."
+      ],
+      "tasks": [
+        {
+          "id": "e3/bucket/t1",
+          "type": "item",
+          "item": "minecraft:bucket",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Ведро"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e3/bucket/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "e3/shears",
+      "title": "Шерсть к зиме",
+      "icon": "minecraft:shears",
+      "x": 7.8,
+      "y": 3.31,
+      "dependencies": [
+        "e3/first"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Соедините два железных слитка по диагонали. Ножницами соберите шерсть живых овец. Сохраните её для парусов ветряка."
+      ],
+      "tasks": [
+        {
+          "id": "e3/shears/t1",
+          "type": "item",
+          "item": "minecraft:shears",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Ножницы"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e3/shears/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 12
+        }
+      ]
+    },
+    {
+      "id": "e3/dungeon",
+      "title": "Подземелье у поверхности",
+      "icon": "minecraft:spawner",
+      "x": 3.9,
+      "y": 3.9,
+      "dependencies": [
+        "e3/forge"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Приготовьте щиты, свет и еду. Отыщите наземное подземелье Dungeons and Taverns и зайдите внутрь. Сокровища и победа над всеми обитателями для зачёта не нужны."
+      ],
+      "tasks": [
+        {
+          "id": "e3/dungeon/t1",
+          "type": "structure",
+          "structure": "nova_structures:surface_dungeon_default",
+          "title": "Наземное подземелье"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e3/dungeon/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 12
+        },
+        {
+          "id": "e3/dungeon/meal",
+          "type": "item",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "item": "minecraft:baked_potato",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "id": "e3/stonecutter",
+      "title": "Ровный срез",
+      "icon": "minecraft:stonecutter",
+      "x": 7.6,
+      "y": -3.31,
+      "dependencies": [
+        "e3/first"
+      ],
+      "optional": true,
+      "shape": "hexagon",
+      "subtitle": "Необязательное задание",
+      "description": [
+        "Положите железный слиток над рядом из трёх камней. На камнерезе удобно делать ступени и плиты поштучно для будущей мастерской."
+      ],
+      "tasks": [
+        {
+          "id": "e3/stonecutter/t1",
+          "type": "item",
+          "item": "minecraft:stonecutter",
+          "count": 1,
+          "match_components": "ignore",
+          "title": "Камнерез"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "e3/stonecutter/xp",
+          "type": "xp",
+          "team_reward": "false",
+          "autoclaim": "enabled",
+          "xp": 12
+        }
+      ]
+    }
+  ]
+}
