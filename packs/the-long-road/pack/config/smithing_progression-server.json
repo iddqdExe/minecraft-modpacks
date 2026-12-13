@@ -271,7 +271,7 @@
   },
   "boar_wild_health": 16,
   "boar_tamed_health": 40,
-  "boar_attack_damage": 4,
+  "boar_attack_damage": 2,
   "taming_food": [
     "minecraft:chicken"
   ],

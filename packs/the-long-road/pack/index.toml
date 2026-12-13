@@ -155,7 +155,7 @@ preserve = true
 
 [[files]]
 file = "config/smithing_progression-server.json"
-hash = "de9b7e60dc0b31f16327f6c9f8abd93f51bc74616f3742a209843bd0b7a7e3c1"
+hash = "9a74f454a9546b1d59829a2baa81cd9e1a210c4623bbb8dc06ff0db54f1b7fc8"
 
 [[files]]
 file = "config/sodium-options.json"
