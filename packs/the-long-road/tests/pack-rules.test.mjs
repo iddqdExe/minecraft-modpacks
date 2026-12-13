@@ -65,3 +65,15 @@ test('End Remastered закреплён вместе с шестнадцатью
   assert.equal(eyes.length, 16);
   for (const file of eyes) assert.equal(json(dir + 'Eyes/' + file).id + '.json', file);
 });
+
+test('Punchy уступает обе руки анимации ремонта Smithing', () => {
+  const config = json('config/punchy/punchy_config.json');
+  assert.notEqual(config.enableMod, false);
+  for (const name of ['axe', 'pickaxe', 'sword', 'shovel', 'hoe', 'spear', 'hammer']) {
+    assert.ok(config.itemBlacklist.includes('*:*_' + name));
+  }
+  for (const id of json('config/smithing_progression-server.json').grindstone_repairable_gear.extras) {
+    assert.ok(config.itemBlacklist.includes(id), id);
+  }
+  for (const id of config.itemBlacklist) assert.equal(config.blacklistApplyDualHanded[id], true, id);
+});

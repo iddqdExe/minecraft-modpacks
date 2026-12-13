@@ -1,0 +1,42 @@
+{
+  "itemBlacklist": [
+    "*:*_axe",
+    "*:*_pickaxe",
+    "*:*_sword",
+    "*:*_spear",
+    "*:*_hoe",
+    "*:*_shovel",
+    "*:*_hammer",
+    "*:*_trowel",
+    "*:*_shears",
+    "*:*_shortsword",
+    "*:*_pike",
+    "aether_ii:hammer_of_demolition",
+    "minecraft:trident",
+    "minecraft:shears",
+    "minecraft:flint_and_steel",
+    "minecraft:brush",
+    "minecraft:mace",
+    "smithing_progression:*_grind_wheel_dresser"
+  ],
+  "blacklistApplyDualHanded": {
+    "*:*_axe": true,
+    "*:*_pickaxe": true,
+    "*:*_sword": true,
+    "*:*_spear": true,
+    "*:*_hoe": true,
+    "*:*_shovel": true,
+    "*:*_hammer": true,
+    "*:*_trowel": true,
+    "*:*_shears": true,
+    "*:*_shortsword": true,
+    "*:*_pike": true,
+    "aether_ii:hammer_of_demolition": true,
+    "minecraft:trident": true,
+    "minecraft:shears": true,
+    "minecraft:flint_and_steel": true,
+    "minecraft:brush": true,
+    "minecraft:mace": true,
+    "smithing_progression:*_grind_wheel_dresser": true
+  }
+}

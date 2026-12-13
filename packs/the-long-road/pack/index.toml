@@ -89,6 +89,10 @@ file = "config/oritech-common.toml"
 hash = "288bdead73f25590c207d741a4780fafe5f89b52395e2326eabbe30485510d2d"
 
 [[files]]
+file = "config/punchy/punchy_config.json"
+hash = "0b3911e53ae6c684c0f13fc98b86d1adc6080bcf977e539abc212d4de681515f"
+
+[[files]]
 file = "config/reliable_remover/primity.json"
 hash = "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
 
@@ -1905,6 +1909,11 @@ metafile = true
 [[files]]
 file = "mods/justquests.pw.toml"
 hash = "e50806dcaa3abcf3a8cc055ffd76bde03eb72c7c4b6fb181e4dbbf0fd2822612"
+metafile = true
+
+[[files]]
+file = "mods/lambdynamiclights.pw.toml"
+hash = "933b5630005a9eb63585400d00fd787bc6e890ea6e13e673396b8daa7c516ef4"
 metafile = true
 
 [[files]]
