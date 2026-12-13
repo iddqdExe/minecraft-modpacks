@@ -82,7 +82,7 @@ hash = "53fbb4a36a20ee5920c97d4f95688086b33e1e2cc29037092b4e3e3bc4957f7c"
 
 [[files]]
 file = "config/corerpg_quests/book/chapters/era_0.json"
-hash = "39b200513ccc617bd7edeedfa9bac6162760fc6f0a9da48179b36a6bb5f593e0"
+hash = "b8eaecb207d0ddf1ede09b0be72dcb07e75fd2815a7939db6aa32eccd8633a5c"
 
 [[files]]
 file = "config/corerpg_quests/book/chapters/era_1.json"
@@ -90,23 +90,23 @@ hash = "50b930c0ebc3a6e8d38dafc8faec6d6e6c839f0ac690d907bc0cc4622c4df463"
 
 [[files]]
 file = "config/corerpg_quests/book/chapters/era_2.json"
-hash = "1f438fed0c3346486122337e7fb6efffdd9548333d5b036658a7824a538d226a"
+hash = "2ac485b3b41d48270a3567c6f549e744f02fe7c62be193e6f6addaf37853de5b"
 
 [[files]]
 file = "config/corerpg_quests/book/chapters/era_3.json"
-hash = "b449b98da8c32d71a7d1835118aeb677a5f25150f45366ac349f90e0e120edd8"
+hash = "d7e4f1a9a6090b35eeb70213133f58bc476fac0c0c88b34c746dde49f946cca6"
 
 [[files]]
 file = "config/corerpg_quests/book/chapters/era_4.json"
-hash = "5cc155e1fe1f10628ec771351fadcd4d35e2f446a1969227b3c8926a8e80abd0"
+hash = "184cbab3312bb6dc09d7ad6d202985a9c7cdd8f5faf10f9a622cb6a51b74ea3c"
 
 [[files]]
 file = "config/corerpg_quests/book/chapters/era_5.json"
-hash = "8c8d60ae033335c90af71d10b17da622d6e722386e73ba917a84479f9ebee270"
+hash = "4280871532449c870da9a0a9cd927d3b7a976e65da7723ef9f37e2bbe172e55f"
 
 [[files]]
 file = "config/corerpg_quests/book/chapters/era_6.json"
-hash = "446135229e2012ee05e83ff87d23e3adba0f4179a8a8b9471963718bf50a6d75"
+hash = "595ea3272ddd24c2fd7a9e74116c7a6cabd7f0464e0818fb6d64fdd824826e6b"
 
 [[files]]
 file = "config/corerpg_quests/book/chapters/era_7.json"
