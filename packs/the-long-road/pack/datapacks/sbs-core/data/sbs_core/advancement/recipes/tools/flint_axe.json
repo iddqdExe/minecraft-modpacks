@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_head": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "smithing_progression:flint_axe_head"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "smithing_progression:flint_axe"
+    ]
+  }
+}

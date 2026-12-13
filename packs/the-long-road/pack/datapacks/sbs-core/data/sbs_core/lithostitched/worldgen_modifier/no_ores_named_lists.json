@@ -1,0 +1,15 @@
+{
+  "type": "lithostitched:add_processor_list_processors",
+  "processor_lists": {
+    "type": "lithostitched:regex",
+    "pattern": "(?!sbs_core:no_structure_ores$).*"
+  },
+  "processors": [
+    {
+      "processor_type": "lithostitched:reference",
+      "processor_lists": [
+        "sbs_core:no_structure_ores"
+      ]
+    }
+  ]
+}

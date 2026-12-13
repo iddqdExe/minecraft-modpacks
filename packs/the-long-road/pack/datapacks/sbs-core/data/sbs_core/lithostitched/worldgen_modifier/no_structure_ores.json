@@ -1,0 +1,9 @@
+{
+  "type": "lithostitched:set_pool_element_processors",
+  "template_pools": {
+    "type": "lithostitched:regex",
+    "pattern": "(mvs|minecraft|stellarity|aether_ii):.*"
+  },
+  "processor_list": "sbs_core:no_structure_ores",
+  "append": true
+}

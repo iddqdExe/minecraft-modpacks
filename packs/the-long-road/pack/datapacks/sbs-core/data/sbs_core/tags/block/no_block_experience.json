@@ -1,6 +1,52 @@
 {
   "values": [
+    "minecraft:coal_ore",
+    "minecraft:deepslate_coal_ore",
     "minecraft:diamond_ore",
-    "minecraft:deepslate_diamond_ore"
+    "minecraft:deepslate_diamond_ore",
+    "minecraft:emerald_ore",
+    "minecraft:deepslate_emerald_ore",
+    "minecraft:lapis_ore",
+    "minecraft:deepslate_lapis_ore",
+    "minecraft:redstone_ore",
+    "minecraft:deepslate_redstone_ore",
+    "minecraft:nether_quartz_ore",
+    "minecraft:nether_gold_ore",
+    {
+      "id": "mekanism:fluorite_ore",
+      "required": false
+    },
+    {
+      "id": "mekanism:deepslate_fluorite_ore",
+      "required": false
+    },
+    {
+      "id": "aether_ii:holystone_quartz_ore",
+      "required": false
+    },
+    {
+      "id": "aether_ii:ambrosium_ore",
+      "required": false
+    },
+    {
+      "id": "aether_ii:undershale_ambrosium_ore",
+      "required": false
+    },
+    {
+      "id": "aether_ii:glint_ore",
+      "required": false
+    },
+    {
+      "id": "aether_ii:undershale_glint_ore",
+      "required": false
+    },
+    {
+      "id": "aether_ii:zanite_ore",
+      "required": false
+    },
+    {
+      "id": "aether_ii:undershale_zanite_ore",
+      "required": false
+    }
   ]
 }

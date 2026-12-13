@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["HT", "ST"],
+  "key": {
+    "H": "smithing_progression:flint_hoe_head",
+    "S": "#c:strings",
+    "T": "minecraft:stick"
+  },
+  "result": {
+    "id": "smithing_progression:flint_hoe"
+  }
+}

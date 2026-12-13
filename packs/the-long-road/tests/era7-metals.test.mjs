@@ -193,12 +193,14 @@ for (const metal of ['iron', 'gold', 'copper', 'osmium', 'tin', 'lead']) {
   });
 
   test(`Mekanism, ${metal}: сборка руды и повторная добыча с Удачей III не увеличивают запас сырья`, () => {
-    // ore_drops при Удаче III даёт максимум ×4. До чар у меди выпадает 2–5, у остальных по одному.
+    // ore_drops при Удаче III даёт максимум ×4. Без чар все эти руды, включая медную, дают по одному сырью.
     for (const prefix of ['', 'deepslate_']) {
       const r = get(`ore/${prefix}from_raw`);
       assert.equal(r.main_input.ingredient, `#c:raw_materials/${metal}`);
       assert.equal(r.output.id, `${metal in ores ? 'minecraft' : 'mekanism'}:${prefix}${metal}_ore`);
-      assert.ok(r.main_input.count >= (metal === 'copper' ? 5 : 1) * 4 * (r.output.count ?? 1));
+      // Цены обратной сборки в комбайнере остаются штатными для Mekanism.
+      assert.equal(r.main_input.count, metal === 'copper' ? 20 : 8);
+      assert.ok(r.main_input.count >= 4 * (r.output.count ?? 1));
     }
   });
 }

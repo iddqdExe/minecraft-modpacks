@@ -1,3 +1,4 @@
+scoreboard players set #dragon sbs_core.era 1
 tag @s remove sbs_core.fighting
 scoreboard players add @s stellarity.dragon.times_killed 1
 # Запустить авторскую выдачу добычи на одноразовом маркере рядом с фонтаном.
