@@ -25,6 +25,14 @@ public final class LevelHunger {
 		return START + PER_STAGE * stage;
 	}
 
+	/** В момент возрождения FoodData ещё не получала первый тик. */
+	public static void respawn(Player player) {
+		var food = player.getFoodData();
+		int max = maxFood(player);
+		((Holder) food).sbsCore$setMaxFood(max);
+		food.setFoodLevel(Math.min(food.getFoodLevel(), max));
+	}
+
 	/** Предел шкалы, который хранит {@code FoodData}: его ставит игрок каждый тик. */
 	public interface Holder {
 		int sbsCore$getMaxFood();
