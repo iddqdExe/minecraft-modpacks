@@ -25,6 +25,14 @@ test('в сборке одна книга, закреплённый движок
   assert.deepEqual(checkQuests(fileURLToPath(pack)), []);
 });
 
+test('при захвате мыши две свободные клавиши Core RPG не дают SDL индекс −1', () => {
+  const options = file('options.txt').split('\n');
+  for (const action of ['team', 'cycle_tracker']) {
+    const key = 'key_key.corerpg_quests.' + action + ':';
+    assert.deepEqual(options.filter(line => line.startsWith(key)), [key + 'key.keyboard.unknown']);
+  }
+});
+
 test('каждая глава приносит пять уровней по ванильной кривой', () => {
   const total = level => level <= 16 ? level ** 2 + 6 * level : level <= 31
     ? 2.5 * level ** 2 - 40.5 * level + 360 : 4.5 * level ** 2 - 162.5 * level + 2220;

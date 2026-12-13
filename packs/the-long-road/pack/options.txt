@@ -4,3 +4,5 @@ preferredGraphicsBackend:"vulkan"
 renderDistance:16
 simulationDistance:10
 resourcePacks:["vanilla","punchy:punchy"]
+key_key.corerpg_quests.team:key.keyboard.unknown
+key_key.corerpg_quests.cycle_tracker:key.keyboard.unknown

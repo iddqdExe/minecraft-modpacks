@@ -135,6 +135,12 @@
 ## Настройки сборки
 - В новом профиле дальность отрисовки составляет 16 чанков, симуляции — 10. У существующего профиля
   остаётся его `options.txt`.
+- В новом профиле у действий Core RPG `team` и `cycle_tracker` стоит `key.keyboard.unknown`.
+  Core RPG 1.0.2 по умолчанию задаёт обеим клавишам код −1. При входе в мир Minecraft 26.3
+  может аварийно завершиться в `KeyMapping.setAll`. Если сохранили прежний `options.txt`,
+  проверьте строки `key_key.corerpg_quests.team` и `key_key.corerpg_quests.cycle_tracker`.
+  При закрытой игре замените в них `key.keyboard.-1` на `key.keyboard.unknown` или перенесите
+  недостающие строки из сборки. Свои назначения клавиш можно оставить. Книга открывается по J.
 - В `config/smithing_progression-client.json` отключены Survival Guide и подсказки предметов. Чтобы вернуть их,
   задайте `"gameplayTips": true`. В индексе packwiz у файла стоит `preserve`.
 - У Punchy в `config/punchy/punchy_config.json` для инструментов, которые принимает точило Smithing,
