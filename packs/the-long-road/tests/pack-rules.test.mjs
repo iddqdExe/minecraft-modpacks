@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
+import { join, relative } from 'node:path';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 
 const pack = new URL('../pack/', import.meta.url);
 const read = file => readFileSync(new URL(file, pack), 'utf8');
@@ -39,6 +41,21 @@ test('рецепт кремнёвого инструмента открывае�
     assert.deepEqual(unlock.rewards, { recipes: [id] });
     assert.equal(unlock.display, undefined);
   }
+});
+
+test('shared-lives включён в синхронизацию и совпадает с исходником хаба', () => {
+  const source = new URL('../../../datapacks/shared-lives/', import.meta.url);
+  const copy = new URL('datapacks/shared-lives/', pack);
+  const files = dir => readdirSync(dir, { recursive: true, withFileTypes: true })
+    .filter(entry => entry.isFile())
+    .map(entry => relative(fileURLToPath(dir), join(entry.parentPath, entry.name)).replaceAll('\\', '/'))
+    .sort();
+  const expected = files(source).filter(name => !name.endsWith('.md'));
+  assert.deepEqual(files(copy), expected);
+  for (const name of expected) {
+    assert.ok(readFileSync(new URL(name, source)).equals(readFileSync(new URL(name, copy))), name);
+  }
+  assert.match(read('../datapacks.txt'), /^shared-lives\s*(?:#.*)?$/m);
 });
 
 test('игрок учитывается один раз, выход из сети не равен выбыванию', () => {
