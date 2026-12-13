@@ -9,6 +9,14 @@ file = "config/baunilla/primity.json5"
 hash = "4705e53fb5f990aa60f4a1570132b997e577ad259ceb8a555d93a0b3a06f3113"
 
 [[files]]
+file = "config/corerpg_quests/book/book.json"
+hash = "3e2414f6fd7a460e8faaff4a55a5de78226ac3169050874a84bcf2bca5d67152"
+
+[[files]]
+file = "config/corerpg_quests/server.toml"
+hash = "c124adaa66761dbe73095032989d7140abb1186ffd43aa1c3de745e980d8f627"
+
+[[files]]
 file = "config/enderitemod.json"
 hash = "f9dba6bbb4dade74e0432efe844b3df14992e0f2a1d119d74a9922ba65e39862"
 
@@ -1546,6 +1554,11 @@ metafile = true
 [[files]]
 file = "mods/clumps.pw.toml"
 hash = "1b69e71b40598ff67a1c2afc5da4ebd02b0caec29a062fa1911b40ae3d868224"
+metafile = true
+
+[[files]]
+file = "mods/core-rpg-quests-engine.pw.toml"
+hash = "9f554dd4ba6a5b8df7e8cdea64faff165fb829fb7a6f4dcc8873cdc4b3935e74"
 metafile = true
 
 [[files]]
