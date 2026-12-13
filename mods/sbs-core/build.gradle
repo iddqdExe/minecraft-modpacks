@@ -71,6 +71,9 @@ if (project.hasProperty('smithingJar')) {
 	dependencies {
 		gametestCompileOnly smithing
 		if (withSmithing) gametestRuntimeOnly smithing
+		if (project.hasProperty('primityMods')) {
+			gametestRuntimeOnly files(project.primityMods.split(File.pathSeparator))
+		}
 	}
 	tasks.named('processGametestResources') {
 		from('../../datapacks/shared-lives') { include 'data/**' }
@@ -87,6 +90,8 @@ if (project.hasProperty('smithingJar')) {
 	}
 	tasks.named('runGameTest') {
 		systemProperty 'sbs.test.smithing', withSmithing
+		systemProperty 'sbs.test.primity', project.hasProperty('primityMods')
+		systemProperty 'fabric-api.gametest.report-file', file('build/core-tests.xml').absolutePath
 	}
 }
 

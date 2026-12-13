@@ -8,6 +8,7 @@
 	"entrypoints": {
 		"fabric-gametest": [
 			"io.github.iddqdexe.sbscore.SharedLivesGameTest",
+			"io.github.iddqdexe.sbscore.RoadGameTest",
 			"io.github.iddqdexe.sbscore.navigation.CompassGameTest"
 		]
 	},
