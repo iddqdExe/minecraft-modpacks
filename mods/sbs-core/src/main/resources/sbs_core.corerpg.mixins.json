@@ -1,0 +1,13 @@
+{
+	"required": false,
+	"minVersion": "0.8",
+	"package": "io.github.iddqdexe.sbscore.mixin.corerpg",
+	"plugin": "io.github.iddqdexe.sbscore.corerpg.CoreRpgMixinPlugin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ScreenHitsMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
