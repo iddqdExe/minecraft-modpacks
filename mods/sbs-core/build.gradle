@@ -28,6 +28,22 @@ test {
 	useJUnitPlatform()
 }
 
+// Knot применяет миксины при загрузке классов. Клиент и сервер для этой проверки не нужны.
+def coreRpgJar = providers.gradleProperty('coreRpgJar').orElse(providers.environmentVariable('CORERPG_QUESTS_JAR'))
+if (coreRpgJar.isPresent()) {
+	sourceSets.test.java.srcDir 'src/coreRpgTest/java'
+	dependencies {
+		testRuntimeOnly files(coreRpgJar.get())
+		testRuntimeOnly "net.fabricmc:fabric-loader-junit:${project.loader_version}"
+	}
+	test {
+		workingDir layout.buildDirectory.dir('coreRpgTest')
+		doFirst { workingDir.mkdirs() }
+		systemProperty 'mixin.debug.export', 'true'
+		systemProperty 'mixin.debug.export.filter', 'dev.nightbeam.corerpg.quests.client.screen.*Screen'
+	}
+}
+
 processResources {
 	def version = project.version
 	inputs.property "version", version
