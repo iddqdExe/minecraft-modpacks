@@ -1649,7 +1649,7 @@ metafile = true
 
 [[files]]
 file = "mods/sbs-core.pw.toml"
-hash = "47d0f27c1dbaec694efde0400003508fb2d2ba597b79ccce6dde8b851d9fcb1c"
+hash = "3ab30393c8d4410b3d643c663260553b82233db07c541c3ec8380263efdb0aed"
 metafile = true
 
 [[files]]
