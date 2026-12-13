@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { test } from 'node:test';
+
+const pack = new URL('../pack/', import.meta.url);
+const read = file => readFileSync(new URL(file, pack), 'utf8');
+const json = file => JSON.parse(read(file));
+const core = 'datapacks/sbs-core/';
+const lives = name => read(`datapacks/shared-lives/data/sbs_lives/function/${name}.mcfunction`);
+
+test('сон разрешён, подсказки выключены только по умолчанию, дальность 16/10', () => {
+  assert.equal(json('config/smithing_progression-server.json').allow_sleeping, true);
+  assert.equal(json('config/smithing_progression-client.json').gameplayTips, false);
+  for (const file of ['config/smithing_progression-client.json', 'options.txt']) {
+    const entry = read('index.toml').split('[[files]]').find(row => row.includes(`file = "${file}"`));
+    assert.match(entry, /^preserve = true$/m);
+  }
+  assert.match(read('options.txt'), /^renderDistance:16$/m);
+  assert.match(read('options.txt'), /^simulationDistance:10$/m);
+});
+
+test('шесть кремнёвых инструментов собираются из навершия, двух палок и любой нити в 2×2', () => {
+  for (const tool of ['axe', 'pickaxe', 'hoe', 'shovel', 'sword', 'spear']) {
+    const id = `smithing_progression:flint_${tool}`;
+    const recipe = json(`${core}data/smithing_progression/recipe/flint_${tool}.json`);
+    assert.equal(recipe.type, 'minecraft:crafting_shaped');
+    assert.deepEqual(recipe.pattern, ['HT', 'ST']);
+    assert.deepEqual(recipe.key, { H: id + '_head', T: 'minecraft:stick', S: '#c:strings' });
+    assert.equal(recipe.result.id, id);
+  }
+});
+
+test('игрок учитывается один раз, выход из сети не равен выбыванию', () => {
+  const tick = lives('tick');
+  assert.match(tick, /as @a\[tag=!sbs_lives.out,tag=!sbs_lives.counted\] run function sbs_lives:register/);
+  assert.ok(tick.indexOf('sbs_lives:register') < tick.indexOf('sbs_lives:on_death'));
+  assert.match(lives('register'), /^scoreboard players add #alive sbs_lives 1$/m);
+  assert.match(lives('register'), /^tag @s add sbs_lives.counted$/m);
+  assert.match(lives('eliminate'), /remove #alive sbs_lives 1/);
+  assert.match(lives('eliminate'), /tag @s remove sbs_lives.counted/);
+  assert.match(lives('revive'), /^function sbs_lives:register$/m);
+  assert.match(tick, /if score #alive sbs_lives matches 0 run function sbs_lives:game_over/);
+  assert.doesNotMatch(tick, /unless entity @a.*game_over/);
+});
+
+test('победа сразу отмечает дракона, даже если рядом с фонтаном никого нет', () => {
+  const victory = read(core + 'dragon/data/sbs_core/function/dragon/victory.mcfunction');
+  assert.match(victory, /^scoreboard players set #dragon sbs_core.era 1$/m);
+});
+
+test('у Экзотического Ока нет рецепта в JEI и связанного достижения рецепта', () => {
+  for (const dir of ['recipe', 'advancement/recipes']) {
+    const removed = json(`${core}data/endrem/${dir}/exotic_eye.json`);
+    assert.deepEqual(removed['fabric:load_conditions'], [{ condition: 'fabric:false' }]);
+  }
+});
+
+test('End Remastered закреплён вместе с шестнадцатью Оками', () => {
+  const dir = 'config/EndRemastered-Fabric/';
+  const config = json(dir + 'endrem.json');
+  for (const key of ['USE_EYE_OF_ENDER', 'THROW_EYE_OF_ENDER', 'FRAME_HAS_RANDOM_EYE']) {
+    assert.equal(config[key], false);
+  }
+  const eyes = readdirSync(new URL(dir + 'Eyes/', pack));
+  assert.equal(eyes.length, 16);
+  for (const file of eyes) assert.equal(json(dir + 'Eyes/' + file).id + '.json', file);
+});

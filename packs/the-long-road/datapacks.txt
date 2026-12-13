@@ -1,2 +1,2 @@
-# Общие датапаки из datapacks/, которые tools/sync-datapacks.sh копирует в pack/datapacks/
-shared-lives
+# У The Long Road своя версия shared-lives с учётом игроков вне сети.
+# Не заменять общей копией при запуске tools/sync-datapacks.sh.

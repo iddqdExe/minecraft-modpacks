@@ -1,6 +1,74 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/EndRemastered-Fabric/Eyes/black_eye.json"
+hash = "bd64ac24830f3fd2fdfb58801050adbb1888a74eb49cd44276d8921088013622"
+
+[[files]]
+file = "config/EndRemastered-Fabric/Eyes/cold_eye.json"
+hash = "4e9542433e6d85602736e8c49a216cf9d24400bd2ed8075c1695e869fd314728"
+
+[[files]]
+file = "config/EndRemastered-Fabric/Eyes/corrupted_eye.json"
+hash = "797527350b095e1bf22a10dc1fe6ae8fb6c726bc4394d833630ff8b15dd44bda"
+
+[[files]]
+file = "config/EndRemastered-Fabric/Eyes/cryptic_eye.json"
+hash = "b8b2954a8601a776d2016166c081560522cd4df002442a15a5211b3dca37050d"
+
+[[files]]
+file = "config/EndRemastered-Fabric/Eyes/cursed_eye.json"
+hash = "2006729adb495463370446bb43ad42825708d6194be30b41c730fd0a793e45bc"
+
+[[files]]
+file = "config/EndRemastered-Fabric/Eyes/evil_eye.json"
+hash = "dddc3c1f442251cf9ad8f51f5ebf249a02b931c603fecad7b88527dfb4754387"
+
+[[files]]
+file = "config/EndRemastered-Fabric/Eyes/exotic_eye.json"
+hash = "8a70c6137ed25a46a4449751330cbd4a6f5b069a48e8a2ae9656bd61524a6171"
+
+[[files]]
+file = "config/EndRemastered-Fabric/Eyes/guardian_eye.json"
+hash = "0cea8f5320df010e96f755a8a8c3364ffd4faaaa92b98668b04864423c1bf06d"
+
+[[files]]
+file = "config/EndRemastered-Fabric/Eyes/lost_eye.json"
+hash = "099a99a74234219cd3427b1ff5a0957493d34ed5c4448e18b671d10b4e8151e6"
+
+[[files]]
+file = "config/EndRemastered-Fabric/Eyes/magical_eye.json"
+hash = "e81089c2edb3b7fbaf237a45e010d240d9ef3b312a0a52aec20ddd6e3abba4ff"
+
+[[files]]
+file = "config/EndRemastered-Fabric/Eyes/nether_eye.json"
+hash = "7ba873856e96e92e66a4257413941b3c16f009b0b92dbdd4850fd4035b8cf333"
+
+[[files]]
+file = "config/EndRemastered-Fabric/Eyes/old_eye.json"
+hash = "833861fcc553d11c69496896595f16e8c612b6e95424cce1a966efe90660a659"
+
+[[files]]
+file = "config/EndRemastered-Fabric/Eyes/rogue_eye.json"
+hash = "025191cce86fa5c02bd426b7f7490496eecb5f11b82c2df418df4a4e174d33e7"
+
+[[files]]
+file = "config/EndRemastered-Fabric/Eyes/undead_eye.json"
+hash = "b7ad1ac24ec6a6a04c1df452c5dc3e7b759e9923d4ca2902c38c7a105562a642"
+
+[[files]]
+file = "config/EndRemastered-Fabric/Eyes/witch_eye.json"
+hash = "50e2069c7121b51d8cb46176b2795845c5f6635b7c9b66ba5bb892698af1fda9"
+
+[[files]]
+file = "config/EndRemastered-Fabric/Eyes/wither_eye.json"
+hash = "4c45391e55663c07a008b77d67fdf3faa654d8cf6d706cd99ddfd145b38c8169"
+
+[[files]]
+file = "config/EndRemastered-Fabric/endrem.json"
+hash = "c86aac0ed06cc08a3bd4c1bb8048a20f54ab3db2af0959212626ae2cffab2e70"
+
+[[files]]
 file = "config/Mekanism/machine-storage.toml"
 hash = "ad04d46aaf7da0e30ec9f6b7205bee32812176781f6035916a5b0a1979ad022e"
 
@@ -29,8 +97,13 @@ file = "config/reliable_remover/the_long_road.json"
 hash = "a28984ca86ea1556be88e8cebcc90134b0385d2fae944f50e7d1c664c8c0a585"
 
 [[files]]
+file = "config/smithing_progression-client.json"
+hash = "209cec7b2047d3909f80893808ab0df07a1d1799b8c959ef0ed79b03ae0b28b7"
+preserve = true
+
+[[files]]
 file = "config/smithing_progression-server.json"
-hash = "fc437255b18f6f166369cd362c14a76ada0932f4c36058d30aa6cb76fdb8bfd5"
+hash = "de9b7e60dc0b31f16327f6c9f8abd93f51bc74616f3742a209843bd0b7a7e3c1"
 
 [[files]]
 file = "config/sodium-options.json"
@@ -149,6 +222,14 @@ hash = "dab50daae80641d9076aae308105d50f15c73f6835fa7e7eaa842865d62a3943"
 [[files]]
 file = "datapacks/sbs-core/data/create/tags/block/non_breakable.json"
 hash = "fbd70931b616617ba55dc434fab64e3f7cfc749ce141ec0936df14eb82b1aefe"
+
+[[files]]
+file = "datapacks/sbs-core/data/endrem/advancement/recipes/exotic_eye.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
+
+[[files]]
+file = "datapacks/sbs-core/data/endrem/recipe/exotic_eye.json"
+hash = "be3e4ea21468286e8c213708db68fb0e8c66ee773670542ba6fd757211623707"
 
 [[files]]
 file = "datapacks/sbs-core/data/ignity/tags/block/needs_igniting.json"
@@ -1267,6 +1348,26 @@ file = "datapacks/sbs-core/data/smithing_progression/recipe/flint_axe.json"
 hash = "820027942ac31331a8bdf101ddc741649e4415dbf177e2adee631266e109a328"
 
 [[files]]
+file = "datapacks/sbs-core/data/smithing_progression/recipe/flint_hoe.json"
+hash = "692bc005213ffde64fc9da1e48ed825a2c66b5c2167daf7f348b71d3099ef37a"
+
+[[files]]
+file = "datapacks/sbs-core/data/smithing_progression/recipe/flint_pickaxe.json"
+hash = "9dd8d5ae99a0074eda0076c5b1b8b9268a66cae9008dcaa0e17999d785317399"
+
+[[files]]
+file = "datapacks/sbs-core/data/smithing_progression/recipe/flint_shovel.json"
+hash = "538b7e615f473d5519753a86ec119cb9694e3d69678755f0f5c831e019b9c3c4"
+
+[[files]]
+file = "datapacks/sbs-core/data/smithing_progression/recipe/flint_spear.json"
+hash = "ab47960e7be1368968d8cb1decfaf0d3681390229f0169bde1daa9dfc078dc9c"
+
+[[files]]
+file = "datapacks/sbs-core/data/smithing_progression/recipe/flint_sword.json"
+hash = "97bfc2723ce60d99444997093b366c64d5d8cb3ec4369d9839a784437f832221"
+
+[[files]]
 file = "datapacks/sbs-core/dragon/data/sbs_core/function/dragon/load.mcfunction"
 hash = "ecb2d76c07ae34425ba4ae7aa25fe10390b55f2a3559e6d2cd379ffc7bb13158"
 
@@ -1276,7 +1377,7 @@ hash = "e46ecd5450e8e347784b011ee61f0894c1be295b3b971c92df61a9bd128b1e57"
 
 [[files]]
 file = "datapacks/sbs-core/dragon/data/sbs_core/function/dragon/victory.mcfunction"
-hash = "4f819a12c63e060c9fb99223a180af4f02b765437033b614feb475d5aa7a27df"
+hash = "0a07380c03ec0309a075d4a36cef0a9227192fc7814918ab4b252cb9f7637742"
 
 [[files]]
 file = "datapacks/sbs-core/dragon/data/stellarity/function/entity/dragon/attacks/cloud_voided.mcfunction"
@@ -1440,7 +1541,7 @@ hash = "31f52071d59a1414e0a5673fc0bba7f528904ee2662c32e72d9f5e74157028ff"
 
 [[files]]
 file = "datapacks/shared-lives/data/sbs_lives/function/eliminate.mcfunction"
-hash = "a0ec309ef40660e017617bae15406500c749646a1f74d0c050d3005fa0ff1fda"
+hash = "1583b27f993c5fca74693a1798d863fd22ae0205cffd552cdb99a8944bb7e59a"
 
 [[files]]
 file = "datapacks/shared-lives/data/sbs_lives/function/game_over.mcfunction"
@@ -1459,8 +1560,12 @@ file = "datapacks/shared-lives/data/sbs_lives/function/on_death.mcfunction"
 hash = "f3a7251b0778127846aa833654a5f788c36dc7cde104833f77e0c375d0227e89"
 
 [[files]]
+file = "datapacks/shared-lives/data/sbs_lives/function/register.mcfunction"
+hash = "c961d5faa318cf5af055fdfc11eb64c569b2f222d64167ce1fea697ada3c39bc"
+
+[[files]]
 file = "datapacks/shared-lives/data/sbs_lives/function/revive.mcfunction"
-hash = "976bbba7559ccc11bce643043d14184d80a2a133f800959537970f83bebf1cc4"
+hash = "3bccc92654f009aa3ac913627b703ce5cb0356094ece84266309751f9fe99d7f"
 
 [[files]]
 file = "datapacks/shared-lives/data/sbs_lives/function/set.mcfunction"
@@ -1472,7 +1577,7 @@ hash = "4d830a5166913b6f544c21764d47cbdeb89c1e1bb9f1b64a4c75b229499be459"
 
 [[files]]
 file = "datapacks/shared-lives/data/sbs_lives/function/tick.mcfunction"
-hash = "1caab30709639928f88093194e62fd551cf578cefd816996e9e2e136e3487008"
+hash = "abd0879a9d2ae2c22e342229eeb4fc0e04808cc1ee78e726fa1214ac1eb2e808"
 
 [[files]]
 file = "datapacks/shared-lives/pack.mcmeta"
@@ -1810,7 +1915,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "7652fd3524121f78762b38b2a82d74ab4539080dd898e4adb191a1b773e0c3d1"
+hash = "32de7f3b4852675a731158b5cb56396c889639aa407e4196bd88f4e6d0c5c137"
 preserve = true
 
 [[files]]

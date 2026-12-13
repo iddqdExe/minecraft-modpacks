@@ -4,6 +4,7 @@ execute unless score #pool sbs_lives matches 1.. run return run tellraw @a {text
 execute unless entity @a[tag=!sbs_lives.out] run return run tellraw @a {text:"Некому принять игрока: выбыли все.",color:"gray"}
 scoreboard players remove #pool sbs_lives 1
 tag @s remove sbs_lives.out
+function sbs_lives:register
 tp @s @r[tag=!sbs_lives.out]
 gamemode survival @s
 tellraw @a [{selector:"@s",color:"green"},{text:" возвращается в игру. Осталось жизней: ",color:"green"},{score:{name:"#pool",objective:"sbs_lives"},color:"green",bold:true}]

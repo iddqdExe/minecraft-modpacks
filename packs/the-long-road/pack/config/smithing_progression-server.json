@@ -167,7 +167,7 @@
   "comfort_radius": 5,
   "comfort_healing_per_pulse": 1,
   "comfort_pulse_interval": 80,
-  "allow_sleeping": false,
+  "allow_sleeping": true,
   "night_bed_rest_resets_insomnia": true,
   "knapping": true,
   "plant_fiber_drops": true,
