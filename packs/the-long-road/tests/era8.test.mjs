@@ -2,15 +2,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { before, marks as tasks, quest as getQuest, text } from './book-data.mjs';
 
 const root = new URL('../pack/datapacks/sbs-core/data/sbs_core/', import.meta.url);
 const read = path => fs.readFileSync(new URL(path, root), 'utf8');
-const quests = 'justquests/quests/era_8/';
-const quest = name => JSON.parse(read(quests + name + '.json'));
+const quest = key => ({ description: text('e8/' + key) });
 const advancement = name => JSON.parse(read('advancement/era_8/' + name + '.json'));
-const list = () => fs.readdirSync(fileURLToPath(new URL(quests, root))).map(f => f.replace(/\.json$/, ''));
-const prev = 'sbs_core:era_7/gate';
 const ref = name => 'sbs_core:era_8/' + name;
 const wins = ['exotic_eye', 'wither_eye', 'guardian_eye', 'magical_eye'];
 const trials = ['cold_eye', 'lost_eye', 'rogue_eye', 'evil_eye', 'corrupted_eye', 'cryptic_eye',
@@ -42,101 +39,41 @@ test('книга называет четыре цели Smithing и три до�
   assert.match(description, /компасы Smithing/i);
 });
 
-test('20 квестов связаны с вратами 7. Все испытания доступны независимо друг от друга', () => {
-  const names = list();
-  assert.deepEqual(names.sort(), [...marks, 'gate'].sort());
-  assert.equal(new Set(names.map(n => quest(n).sort)).size, names.length);
-  for (const name of names) {
-    const q = quest(name);
-    assert.deepEqual(q.requires, [name === 'dragon' ? ref('eyes') : prev], name);
-    assert.equal(q.team === true, name === 'gate', name);
-    assert.match(q.icon, /^minecraft:/);
-    assert.match(q.title, /[А-ЯЁа-яё]/);
-    assert.doesNotMatch(q.title + q.description, /tlr_|sbs_core|\w+:\w+|scoreboard|\/quest/i);
-    assert.deepEqual(q.objectives.map(o => o.advancement),
-      name === 'gate' ? [ref('eyes'), ref('dragon')] : [ref(name)], name);
-    for (const goal of q.objectives) {
-      assert.equal(goal.type, 'justquests:gain_advancement');
-      assert.match(goal.label, /[А-ЯЁа-яё]/);
-    }
+test('четыре победы и три независимые группы, порог берётся из мировых отметок', () => {
+  for (const [i, key] of ['exotic', 'wither', 'guardian', 'raid'].entries()) {
+    assert.deepEqual(tasks('e8/' + key), [ref(wins[i])]);
+    assert.ok(before('e8/eyes').has('e8/' + key));
   }
-});
-
-test('пластина перед Экзотическим Оком даёт только опыт и не закрывает доступ к боссу в книге', () => {
-  const plate = quest('gravitite');
-  const boss = quest('exotic_eye');
-  const order = list().sort((a, b) => quest(a).sort - quest(b).sort);
-  assert.equal(order[order.indexOf('gravitite') + 1], 'exotic_eye');
-  assert.deepEqual(plate['fabric:load_conditions'], boss['fabric:load_conditions']);
-  assert.deepEqual(plate.rewards, [{ type: 'justquests:xp', amount: 25 }]);
-  for (const step of [/джетпак/i, /Amberoot Deposit/, /золотого янтаря/, /Amber Hourglass/,
-    /занит/, /Undershale/, /инертный гравитит/, /алтар/, /осколку амброзиума.*четыре/,
-    /один раз на весь мир/, /останется/, /сундука.*команд.*блока/]) {
-    assert.match(plate.description, step);
+  assert.ok(before('e8/exotic').has('e8/gravitite'));
+  const groups = ['field', 'industry', 'adventure'];
+  const all = [];
+  for (const key of groups) {
+    const goals = tasks('e8/' + key);
+    assert.equal(goals.length, 4);
+    all.push(...goals);
+    assert.ok(!before('e8/gate').has('e8/' + key));
+    assert.ok(before('e8/' + key).has('e7/gate'));
   }
-  for (const step of [/алтаре.*пластину гравитита/, /не разбудит Slider/, /компасе.*Sentry Ruins/,
-    /каждому.*исправная кирка.*Smithing/i, /алмазную/, /до первого удара оба.*зал/i, /385.*490/,
-    /четверть брони и половину твёрдости/, /за пределами Aether.*обычным свойствам/i]) {
-    assert.match(boss.description, step);
-  }
-});
-
-test('у каждого Ока своя подсказка и скрытая отметка без награды', () => {
-  const hints = {
-    exotic_eye: [/Sentry Ruins/, /Holy Isles/, /Slider/, /светокам/, /ядр.*телепортац/, /×5/, /реактор/],
-    wither_eye: [/перв.*три/i, /скелет.*иссушител/, /череп/],
-    guardian_eye: [/древн.*страж/i, /монумент/],
-    magical_eye: [/рейд/i, /побед/, /заклинател/],
-    cold_eye: [/160/, /кост[её]р/, /сена/, /обычном мире/],
-    lost_eye: [/−40/, /фонарь/, /резно.*глубинн.*слан/, /обычном мире/],
-    rogue_eye: [/центр/, /20 блок/, /горизонтал/, /15/],
-    evil_eye: [/горелк/, /чаш/, /воздух/, /последн.*смешивател/],
-    corrupted_eye: [/центрифуг/, /биополимер/, /пластиков.*лист/, /резн.*мед/, /500/],
-    cryptic_eye: [/верстак/, /пламенн/i, /усиленный зарядоотвод/i, /пламенному конденсатору/],
-    black_eye: [/железн.*блок/, /кристаллизатор/, /выход/, /железн.*кристалл/],
-    witch_eye: [/скорост/, /огнестойк/, /ночн.*зрени/, /стойк/, /силы II/],
-    old_eye: [/маяк/, /3 × 3/, /неб/],
-    nether_eye: [/гаст/, /огненн.*шар/],
-    undead_eye: [/слабост/, /золот.*яблок/, /дождись/i],
-    cursed_eye: [/вихр/, /палат.*испытан/],
-  };
-  for (const name of eyes) {
-    const q = quest(name);
-    for (const pattern of hints[name]) assert.match(q.description, pattern, name);
-    assert.match(q.title, /Око/);
-    assert.match(q.description, wins.includes(name) ? /обязательн/i : /на выбор/i);
-  }
-  for (const name of marks) {
-    assert.deepEqual(advancement(name), { criteria: { world: { trigger: 'minecraft:impossible' } } }, name);
-  }
-});
-
-test('675 очков за всю главу, еда и жемчуг, одна команда во вратах', () => {
-  let total = 0, meals = 0;
-  const commands = [];
-  for (const name of list()) {
-    const { rewards } = quest(name);
-    const xp = rewards.filter(r => r.type === 'justquests:xp');
-    assert.equal(xp.length, 1);
-    assert.ok(xp[0].amount > 0);
-    total += xp[0].amount;
-    for (const r of rewards) {
-      if (r.type === 'justquests:xp') continue;
-      if (r.type === 'justquests:command') commands.push([name, r.command]);
-      else {
-        assert.equal(r.type, 'justquests:give_item');
-        if (r.item === 'minecraft:ender_pearl') assert.equal(name, 'gate');
-        else {
-          assert.match(r.item, /^minecraft:(cooked_beef|cooked_porkchop|baked_potato)$/);
-          meals++;
-        }
-      }
-    }
-  }
-  assert.equal(total, 675);
-  assert.equal(meals, 7);
-  assert.deepEqual(commands, [['gate', 'function sbs_core:era/open_9']]);
+  assert.deepEqual(all.sort(), trials.map(ref).sort());
+  assert.deepEqual(tasks('e8/eyes'), [ref('eyes')]);
+  assert.deepEqual(tasks('e8/gate'), [ref('eyes'), ref('dragon')]);
   assert.match(read('function/era/open_9.mcfunction'), /^function sbs_core:era\/set \{n:9,name:"Эндгейм",sub:".+"\}$/m);
+});
+
+test('скрытые отметки не выдают вторые Ока, победа запоминается сразу', () => {
+  for (const key of marks) {
+    assert.deepEqual(advancement(key), { criteria: { world: { trigger: 'minecraft:impossible' } } });
+  }
+  assert.equal(advancement('kill').rewards.function, 'sbs_core:era_8/remember');
+  assert.match(read('function/era_8/remember.mcfunction'), /#dragon sbs_core.era 1/);
+  assert.match(read('function/era_8/sync.mcfunction'), /minecraft:end\/kill_dragon/);
+});
+
+test('подсказки к опасным испытаниям', () => {
+  assert.match(text('e8/exotic'), /дезинтегратор не будит Slider/);
+  assert.match(text('e8/field'), /3×3.*девяти железных блоков/);
+  assert.match(text('e8/adventure'), /прямым попаданием.*не взрывом.*карту палат испытаний/);
+  assert.match(text('e8/industry'), /резной меди.*вручную.*кристаллизатор/i);
 });
 
 test('книга только читает флаги пластины и Ок и выдаёт недостающие отметки при позднем входе', () => {
@@ -183,4 +120,11 @@ test('все 65 536 наборов Ок, включая 495 способов в�
     if (actual && selected === 8) minimum++;
   }
   assert.equal(minimum, 495);
+});
+
+test('каждая подсказка называет то же Око, что и соответствующая цель справа', () => {
+  for (const key of ['field', 'industry', 'adventure']) {
+    const group = getQuest('e8/' + key);
+    group.tasks.forEach((task, i) => assert.ok(group.description[i].startsWith(task.title), task.title));
+  }
 });

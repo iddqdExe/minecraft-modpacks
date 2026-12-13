@@ -1,249 +1,143 @@
-// Факты книги квестов эпох 0–6 против конфигов сборки и модов.
-// Запуск из корня хаба: node --test packs/the-long-road/tests/book.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkQuests } from '../../../tools/check-quests.mjs';
+import { before, book, chapters, items, marks, quest, text } from './book-data.mjs';
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const quests = path.join(here, '..', 'pack', 'datapacks', 'sbs-core', 'data', 'sbs_core', 'justquests', 'quests');
-const quest = (id) => JSON.parse(fs.readFileSync(path.join(quests, `${id}.json`), 'utf8'));
-const text = (id) => quest(id).description;
+const pack = new URL('../pack/', import.meta.url);
+const file = name => fs.readFileSync(new URL(name, pack), 'utf8');
+const fn = name => file('datapacks/sbs-core/data/sbs_core/function/' + name + '.mcfunction');
 
-test('кремнёвый топор делается в инвентаре до получения первых досок', () => {
-  const data = path.resolve(quests, '../../..');
-  const axe = JSON.parse(fs.readFileSync(path.join(data, 'smithing_progression/recipe/flint_axe.json'), 'utf8'));
-  assert.equal(axe.type, 'minecraft:crafting_shaped');
-  assert.equal(axe.result.id, 'smithing_progression:flint_axe');
-  assert.equal(axe.result.count ?? 1, 1);
-  assert.equal(axe.pattern.length, 2);
-  const rows = axe.pattern.map(row => {
-    assert.equal(row.length, 2);
-    return [...row].map(symbol => axe.key[symbol]);
-  });
-  assert.deepEqual(rows, [
-    ['smithing_progression:flint_axe_head', 'minecraft:stick'],
-    ['#c:strings', 'minecraft:stick'],
-  ]);
-  assert.match(text('era_0/flint_axe'), /2×2/);
-  assert.deepEqual(quest('era_0/crafting_table').requires, ['sbs_core:era_0/flint_axe']);
+test('в сборке одна книга, закреплённый движок, партии и закрытый редактор', () => {
+  for (const name of ['mods/justquests.pw.toml', 'config/justquests.json'])
+    assert.ok(!fs.existsSync(new URL(name, pack)), name);
+  const old = new URL('datapacks/sbs-core/data/sbs_core/justquests/quests/', pack);
+  if (fs.existsSync(old)) assert.ok(!fs.readdirSync(old, { recursive: true }).some(name => name.endsWith('.json')));
+  assert.doesNotMatch(file('index.toml'), /justquests/i);
+  assert.match(file('mods/core-rpg-quests-engine.pw.toml'), /version = "vYyHpLx8"/);
+  const config = file('config/corerpg_quests/server.toml');
+  for (const key of ['enabled', 'right_click_harvest', 'single_crop_harvest', 'right_click_tools'])
+    assert.ok(config.split('\n').includes(key + ' = false'));
+  assert.match(config, /parties_enabled = true/);
+  assert.match(config, /editor_permission_level = 2/);
+  assert.equal(book.loot_crate_drops, false);
+  assert.deepEqual(checkQuests(fileURLToPath(pack)), []);
 });
 
-test('после эпохи 6 книга и титр ведут к работающей индустрии', () => {
-  const title = fs.readFileSync(path.resolve(quests, '../../function/era/open_7.mcfunction'), 'utf8');
-  for (const hint of [text('era_6/gate'), title]) {
-    assert.doesNotMatch(hint, /появятся|портом Mekanism/);
-    assert.match(hint, /×5/);
-    assert.match(hint, /реактор/);
-  }
-});
-
-test('меч не обещает открытие после убийств: в сборке sword_combat_unlock = false', () => {
-  assert.doesNotMatch(text('era_1/flint_defense'), /убит/);
-});
-
-test('печь не разжигают факелом: Primity убирает факелы из поджигателей Ignity', () => {
-  assert.doesNotMatch(text('era_1/stone_furnace'), /разжига[а-яё]* факел/i);
-  assert.match(text('era_1/stone_furnace'), /огнив/);
-});
-
-test('достижение кильна разрешает пользоваться печью, а не открывает её рецепт', () => {
-  for (const id of ['era_1/kiln', 'era_1/stone_furnace']) assert.doesNotMatch(text(id), /рецепт[а-яё]* (печи|откро)/, id);
-});
-
-test('ступени кирок для руд: золото — железной киркой, алмазы — золотой', () => {
-  assert.match(text('era_3/gold_nuggets'), /железн[а-яё]* кирк/i);
-  assert.match(text('era_5/diamond_dust'), /золот[а-яё]* кирк/i);
-});
-
-test('медная броня — улучшение кожаной (врата 2 требуют полный комплект)', () => {
-  assert.match(text('era_2/copper_armor'), /кожан/i);
-});
-
-test('приветствие не приписывает другу все квесты глав', () => {
-  assert.doesNotMatch(text('era_0/welcome'), /написал WurfilaXDD/);
-  assert.match(text('era_0/welcome'), /основаны/);
-  assert.match(text('era_0/welcome'), /глав 0–6.*WurfilaXDD/);
-});
-
-// Глава 6 «Энергия» (эпоха 6): квесты друга по Oritech и Powah под эту сборку.
-const era6 = () => fs.readdirSync(path.join(quests, 'era_6')).map((f) => `era_6/${f.replace(/\.json$/, '')}`);
-
-// Проверяем предметы целиком. Например, ядра 4–7 не должны попадать даже в цели и значки.
-const have = (item, count = 1) => ({ type: 'justquests:have_item', item, count });
-const goals = {
-  nickel_coil: [have('oritech:nickel_ingot', 16), have('oritech:magnetic_coil', 4)],
-  motor: [have('oritech:motor', 4)],
-  cores: [have('oritech:machine_core_2', 4), have('oritech:machine_core_3', 2)],
-  dielectric: [have('powah:dielectric_paste', 16), have('powah:dielectric_casing', 2)],
-  powah_gen: [have('powah:furnator_basic'), have('powah:energy_cell_basic')],
-  powah_orb: [have('powah:energizing_orb'), have('powah:energizing_rod_basic', 2)],
-  powah_tiers: [have('powah:steel_energized', 16), have('powah:crystal_blazing', 8), have('powah:energy_cell_hardened')],
-  pulverizer_foundry: [have('oritech:pulverizer'), have('oritech:foundry')],
-  ore_doubling: [have('oritech:iron_dust', 16), have('oritech:gold_dust', 8)],
-  unified_steel: [have('oritech:steel_ingot', 16)],
-  assembler: [have('oritech:assembler')],
-  oil_refinery: [have('oritech:centrifuge'), have('oritech:refinery'), have('oritech:plastic_sheet', 8)],
-  addons: [have('oritech:machine_extender', 2), have('oritech:machine_speed_addon'), have('oritech:machine_efficiency_addon')],
-  jetpack: [have('oritech:jetpack')],
-  gate: [have('oritech:motor', 4), have('oritech:machine_core_3', 4), have('powah:dielectric_casing', 4)],
-};
-
-test('цели и значки главы 6 не требуют предметов следующей эпохи', () => {
-  for (const [name, expected] of Object.entries(goals)) {
-    const q = quest(`era_6/${name}`);
-    assert.deepEqual(q.objectives, expected, name);
-    assert.ok(expected.some(o => o.item === q.icon), name);
-  }
-});
-
-test('все 15 квестов энергии достижимы от врат 5 без циклов', () => {
-  assert.deepEqual(era6().sort(), Object.keys(goals).map(n => `era_6/${n}`).sort());
-  const done = new Set(['sbs_core:era_5/gate']);
-  const pending = new Map(era6().map(id => [`sbs_core:${id}`, quest(id).requires]));
-  while (pending.size) {
-    const ready = [...pending].filter(([, deps]) => deps?.length && deps.every(dep => done.has(dep)));
-    assert.ok(ready.length, `недостижимы: ${[...pending.keys()]}`);
-    for (const [id] of ready) {
-      done.add(id);
-      pending.delete(id);
+test('каждая глава приносит пять уровней по ванильной кривой', () => {
+  const total = level => level <= 16 ? level ** 2 + 6 * level : level <= 31
+    ? 2.5 * level ** 2 - 40.5 * level + 360 : 4.5 * level ** 2 - 162.5 * level + 2220;
+  let main = 0, side = 0;
+  for (const [i, ch] of chapters.entries()) {
+    assert.match(ch.title, new RegExp('^' + i + ' · [А-Я]'));
+    assert.equal(ch.quests.filter(q => !q.optional).length, [11,10,9,10,12,12,12,11,9,10][i]);
+    for (const q of ch.quests) {
+      const points = q.rewards.find(r => r.type === 'xp').xp;
+      if (q.optional) side += points;
+      else main += points;
     }
+    assert.equal(main, total((i+1)*5));
   }
+  assert.equal(main, 5345);
+  assert.equal(side, 1519);
 });
 
-test('командные врата 6 открывают индустрию', () => {
-  const gate = quest('era_6/gate');
-  assert.equal(gate.team, true);
-  assert.deepEqual(gate.requires, ['sbs_core:era_6/assembler', 'sbs_core:era_6/powah_tiers', 'sbs_core:era_6/ore_doubling']);
-  assert.deepEqual(gate.rewards.filter(r => r.type === 'justquests:command'), [
-    { type: 'justquests:command', command: 'function sbs_core:era/open_7' },
-  ]);
+test('команда табло остаётся независимой от партии, повторные врата не понижают эпоху', () => {
+  assert.match(fn('load'), /^team add sbs_road$/m);
+  assert.match(fn('tick'), /^team join sbs_road @a\[team=\]$/m);
+  assert.doesNotMatch(fn('tick') + fn('load') + fn('era/set'), /team modify|justquests/i);
+  assert.match(fn('era/set'), /if score #world sbs_core.era matches .*run return 0/);
+  for (let n = 1; n <= 9; n++) assert.ok(fn('era/open_' + n).includes('sbs_core:era/set {n:' + n + ','));
 });
 
-test('награды главы 6 — 650 опыта, еда и трубы, без предметов следующей эпохи', () => {
-  const food = ['minecraft:cooked_beef', 'minecraft:cooked_porkchop', 'minecraft:baked_potato'];
-  let xp = 0;
-  for (const id of era6()) {
-    for (const reward of quest(id).rewards) {
-      if (reward.type === 'justquests:xp') xp += reward.amount;
-      else if (reward.type === 'justquests:command') assert.equal(id, 'era_6/gate');
-      else {
-        assert.equal(reward.type, 'justquests:give_item', id);
-        if (reward.item === 'oritech:energy_pipe') {
-          assert.equal(id, 'era_6/gate');
-          assert.equal(reward.count, 32);
-        } else assert.ok(food.includes(reward.item), `${id}: ${reward.item}`);
-      }
+test('вступление, авторство и новые правила', () => {
+  const hello = text('e0/welcome');
+  for (const re of [/Team/, /пригласите/i, /до|потом/, /WurfilaXDD/, /Gradual Tech Survival/, /смерти опыт сохраняется/, /35/]) assert.match(hello, re);
+  assert.equal(quest('e0/welcome').tasks[0].type, 'checkmark');
+  assert.match(text('e0/sleep'), /всем игрокам/);
+  assert.match(text('e0/stone'), /руд и плавку опыта нет/);
+});
+
+test('шесть инструментов 2×2, кремень до гравия, топор до верстака', () => {
+  const tip = text('e0/shovel');
+  for (const re of [/Shift/, /ПКМ/, /обычному камню или булыжнику/, /2×2/, /лопаты, топора, кирки, мотыги, меча или копья/]) assert.match(tip, re);
+  assert.match(text('e0/flint'), /земле/);
+  assert.deepEqual(items('e0/fiber'), ['smithing_progression:fiber', 'minecraft:string']);
+  for (const [id, dep] of [['gravel','shovel'], ['shovel','flint'], ['table','axe']]) assert.ok(before('e0/'+id).has('e0/'+dep));
+  assert.equal(quest('e0/gravel').tasks[0].block, 'minecraft:gravel');
+  assert.doesNotMatch(text('e1/defense'), /уби[йт]/);
+  assert.match(text('e1/fire'), /Факел .*не подходит/);
+  assert.match(text('e1/furnace'), /Пользоваться.*25/);
+  assert.match(text('e2/raw'), /одну сырую медь/);
+});
+
+test('ступени брони и кирки до незерита', () => {
+  let prev = 'e1/leather';
+  for (const [id, type] of [['e1/leather','leather'], ['e2/gate','copper'], ['e4/chain','chainmail'], ['e4/armor','iron'], ['e5/gold','golden'], ['e5/armor','diamond'], ['e6/armor','netherite'], ['e9/finish','enderitemod:enderite']]) {
+    const metal = type.includes(':') ? type : 'minecraft:' + type;
+    if (prev !== id) assert.ok(before(id).has(prev), id);
+    for (const piece of ['chestplate', 'leggings', 'helmet', 'boots']) {
+      const extra = ['diamond','netherite','enderitemod:enderite'].includes(type) && ['helmet','boots'].includes(piece);
+      const target = extra ? id.slice(0,3) + 'full' : id;
+      assert.equal(!!quest(target).optional, extra);
+      assert.ok(items(target).includes(metal + '_' + piece));
     }
+    prev = id;
   }
-  assert.equal(xp, 650);
+  for (const [id, dep] of [['e4/chain','e4/iron'], ['e5/nuggets','e4/core'], ['e6/debris','e5/armor'], ['e6/debris','e5/pick']])
+    assert.ok(before(id).has(dep));
+  assert.match(text('e5/nuggets'), /железной киркой/);
+  assert.match(text('e5/diamond'), /золотой киркой/);
 });
 
-test('глава 6 не ссылается на номера эпох друга (у него Oritech — эпоха 3, Mekanism — 4)', () => {
-  for (const id of era6()) assert.doesNotMatch(text(id), /Эпох[а-яё]* [34]\b/, id);
-});
-
-test('глава 6: Mekanism ещё не в сборке — о нём только врата', () => {
-  for (const id of era6().filter((q) => q !== 'era_6/gate')) assert.doesNotMatch(text(id), /Mekanism/i, id);
-});
-
-test('измельчитель — не мультиблок: ядра машин нужны литейной печи, не ему', () => {
-  assert.doesNotMatch(text('era_6/pulverizer_foundry'), /измельчител[а-яё]*[^.]*ядр/i);
-});
-
-test('джетпак без дронов: дрон-порт — эпоха 7', () => {
-  assert.doesNotMatch(text('era_6/jetpack'), /дрон/i);
-});
-
-test('первая центрифуга доступна после стали без сборщика и Processing Unit', () => {
-  const oil = quest('era_6/oil_refinery');
-  assert.deepEqual(oil.requires, ['sbs_core:era_6/unified_steel']);
-  assert.doesNotMatch(oil.description, /Processing Unit/i);
-  assert.match(oil.description, /3 стеклянные бутылочки.*2 мотора.*2 медных слитка.*2 железных блока/i);
-  assert.match(oil.description, /угольн[а-яё]* пыл[а-яё]*.*углеволокн/i);
-  assert.deepEqual(quest('era_6/addons').requires, ['sbs_core:era_6/assembler', 'sbs_core:era_6/oil_refinery']);
-});
-
-test('НПЗ разделяет нефть по модулям, дизель требует ещё одного прохода', () => {
-  const oil = text('era_6/oil_refinery');
-  assert.match(oil, /без модулей.*тяжёлое масло/i);
-  assert.match(oil, /первый модуль.*нафт.*второй.*серную кислоту/i);
-  assert.match(oil, /по 5 ядер/i);
-  assert.match(oil, /тяжёлое масло.*песком.*дизел/i);
-});
-
-test('пластик в центрифуге — с жидкостным аддоном, из биополимера без печи', () => {
-  const oil = text('era_6/oil_refinery');
-  assert.match(oil, /Machine Fluid Addon/);
-  assert.match(oil, /нафт[а-яё]* с песком.*полимерн[а-яё]* смол[а-яё]*.*печи/i);
-  assert.match(oil, /прессованн[а-яё]* пшениц[а-яё]* с водой.*сырой биополимер.*с водой.*пластик/i);
-});
-
-test('руды ×2: 2 пыли с сырого металла и алмазная пыль', () => {
-  assert.match(text('era_6/ore_doubling'), /2 пыл/);
-  assert.match(text('era_6/ore_doubling'), /алмазн[а-яё]* пыл/i);
-  assert.match(text('era_6/ore_doubling'), /руды Незера.*измельчител[а-яё]*.*6 малых/i);
-  assert.match(text('era_6/ore_doubling'), /0,6–0,7/);
-});
-
-test('мотор руками — из чугуна и точного механизма', () => {
-  assert.match(text('era_6/motor'), /чугун/i);
-  assert.match(text('era_6/motor'), /точн[а-яё]* механизм/i);
-});
-
-test('первая катушка и латунный корпус доступны до стали', () => {
-  const coil = text('era_6/nickel_coil');
-  assert.match(coil, /6 слитков никеля.*3 слитка чугуна.*4 катушки/i);
-  assert.match(coil, /генератор.*электропеч.*латунн[а-яё]* корпус/i);
-});
-
-test('ядра ставятся по одному ПКМ, для проверки сборки нужен ещё один щелчок', () => {
-  const cores = text('era_6/cores');
-  assert.match(cores, /ядр[а-яё]*.*ПКМ по главному блоку/i);
-  assert.match(cores, /ещё раз.*ПКМ.*провер/i);
-  assert.doesNotMatch(cores, /появятся полупрозрачные/);
-});
-
-test('при layeredExtenders = false лимит расширителей общий для всех сторон', () => {
-  const config = fs.readFileSync(path.join(here, '../pack/config/oritech-common.toml'), 'utf8');
-  assert.match(config, /^\s*layeredExtenders\s*=\s*false\s*$/m);
-  for (const id of ['era_6/cores', 'era_6/addons']) {
-    assert.match(text(id), /средн[а-яё]* качеств[а-яё]* ядер.*вниз/i);
-    assert.doesNotMatch(text(id), /сло[яёе]/i);
+test('ветки хозяйства, приручения, транспорта и производства не закрывают основную линию', () => {
+  for (const id of ['e1/pen','e1/garden','e1/fish','e1/boar','e2/tavern','e2/village','e3/dungeon','e4/saw','e4/wash','e4/farm','e5/train','e6/generators','e6/wood','e6/exo','e7/wind','e7/qio','e7/suit','e8/moa','e8/zanite','e8/local','e9/shulker','e9/elytra']) {
+    assert.ok(quest(id).optional && !before('e9/finish').has(id), id);
   }
-  assert.match(text('era_6/addons'), /разн[а-яё]* сторон[а-яё]*.*два места/i);
+  assert.equal(quest('e1/boar').tasks[0].entity, 'smithing_progression:boar');
+  assert.match(text('e1/boar'), /сырой курицы/);
+  assert.match(text('e4/wash'), /булыжник.*жернова.*гравий.*воду.*самородка/i);
+  assert.ok(marks('e8/moa').includes('aether_ii:incubate_moa'));
 });
 
-test('Powah требует Furnator и ячейку Basic, затем сферу и два стержня Basic', () => {
-  const gen = quest('era_6/powah_gen');
-  assert.match(gen.description, /задания.*Furnator \(Basic\).*Energy Cell \(Basic\)/i);
-  assert.match(gen.description, /термогенератор.*не засчит/i);
-  const orb = quest('era_6/powah_orb');
-  assert.match(orb.description, /два стержня.*Energizing Rod \(Basic\)/i);
+test('энергия без предметов Mekanism, базовые ступени, корпуса и оборотные детали', () => {
+  assert.doesNotMatch(JSON.stringify(chapters[6]), /mekanism:|дрон/i);
+  assert.match(text('e6/drive'), /6 слитков никеля.*3 слитка чугуна.*4 катушки.*точного механизма.*латунный корпус/);
+  assert.match(text('e6/cores'), /ПКМ по главному блоку.*одно ядро.*ещё раз.*провер/);
+  assert.match(text('e6/machines'), /один блок.*Foundry.*ядра/);
+  assert.match(text('e6/double'), /2 пыл.*руды Незера.*6 малых.*алмазной пыли.*0,6–0,7.*моторов в сборщике.*НПЗ.*Speed Addon/);
+  assert.match(text('e6/power'), /Furnator \(Basic\).*Energy Cell \(Basic\).*Термогенератор.*не засчитывается/);
+  assert.match(text('e6/orb'), /два стержня Energizing Rod \(Basic\)/);
+  assert.match(text('e6/gate'), /четвёрку.*один игрок.*разных игроков.*автоматически/);
+  assert.doesNotMatch(text('e5/gate'), /вместе с портами/);
 });
 
-test('сталь идёт в моторы из сборщика, НПЗ и ускорение', () => {
-  const steel = text('era_6/unified_steel');
-  assert.match(steel, /мотор[а-яё]* в сборщике.*НПЗ.*Speed Addon/i);
-  assert.doesNotMatch(steel, /сталь нужна сборщику|нужна.*центрифуге/i);
+test('центрифуга без сборщика, НПЗ, аддоны и полёт', () => {
+  assert.deepEqual(quest('e6/oil').dependencies, ['e6/double']);
+  assert.ok(before('e6/addons').has('e6/oil'));
+  const oil = text('e6/oil');
+  assert.doesNotMatch(oil, /Processing Unit/);
+  assert.match(oil, /3 стеклянные бутылочки.*2 мотора.*2 медных слитка.*2 железных блока.*угольную пыль.*углеволокно/);
+  assert.match(oil, /без модулей.*тяжёлое масло.*по 5 ядер.*первый модуль.*нафт.*второй.*серную кислоту.*тяжёлое масло.*песком.*дизел/i);
+  assert.match(oil, /Machine Fluid Addon.*нафты с песком.*полимерную смолу.*печи.*пшеницу с водой.*сырой биополимер.*с водой.*пластик/);
+  assert.match(file('config/oritech-common.toml'), /^\s*layeredExtenders\s*=\s*false\s*$/m);
+  assert.match(text('e6/addons'), /среднее качество ядер.*вниз.*разных сторон.*два места/);
+  assert.match(text('e6/exo'), /батаре.*порох.*блок редстоуна и два огненных порошка.*турботоплив.*энерги/);
 });
 
-test('джетпак можно собрать с редстоуном и заправить турботопливом', () => {
-  const jetpack = text('era_6/jetpack');
-  assert.match(jetpack, /батаре[а-яё]*.*порох/i);
-  assert.match(jetpack, /блок редстоуна.*два огненных порошка/i);
-  assert.match(jetpack, /турботоплив[а-яё]*.*энерги/i);
+test('на карточках видны русские названия целей и размер стопки', () => {
+  for (const ch of chapters) for (const q of ch.quests) for (const t of q.tasks) {
+    assert.match(t.title ?? '', /[а-яё]/i, t.id);
+    if (t.type === 'item' && t.count > 1) assert.ok(t.title.includes('×' + t.count), t.id);
+  }
 });
 
-test('врата объясняют зачёт каждой четвёрки и получение награды', () => {
-  const gate = text('era_6/gate');
-  assert.match(gate, /каждую четвёрку.*один игрок/i);
-  assert.match(gate, /разные четвёрки.*разных игроков/i);
-  assert.match(gate, /заберите награду/i);
-});
-
-test('врата 5 не обещают главу энергии «вместе с портами»: она уже в книге', () => {
-  assert.doesNotMatch(text('era_5/gate'), /появятся в книге вместе с портами/);
-  assert.match(text('era_5/gate'), /Эпох[а-яё]* 6 · Энергия/);
+test('число заданий и цель по уровню в документации совпадают с книгой', () => {
+  const count = chapters.flatMap(ch => ch.quests).length;
+  assert.ok(file('../README.md').includes('В книге ' + count + ' задания'));
+  for (const name of ['../PROGRESSION.md', '../README.md']) {
+    assert.match(file(name), /35-.*к концу эпохи 6/);
+    assert.doesNotMatch(file(name), /нет ни запаса сердец|109 заданий/);
+  }
 });

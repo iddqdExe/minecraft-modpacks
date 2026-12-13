@@ -2,71 +2,27 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { before, items, marks, text } from './book-data.mjs';
 
 const root = new URL('../pack/datapacks/sbs-core/data/sbs_core/', import.meta.url);
 const read = file => JSON.parse(fs.readFileSync(new URL(file + '.json', root), 'utf8'));
-const folder = 'justquests/quests/era_9/';
-const quest = name => read(folder + name);
+const quest = name => ({ description: text('e9/' + name) });
 const mark = name => read('advancement/era_9/' + name);
-const id = name => 'sbs_core:era_9/' + name;
-const gate = read('justquests/quests/era_8/gate');
-const prev = 'sbs_core:era_8/gate';
-const route = {
-  islands: [prev, id('islands')],
-  survey: [id('islands'), id('survey')],
-  ore: [id('islands'), id('ore')],
-  scrap: [id('ore'), 'enderitemod:enderite_scrap'],
-  ingot: [id('scrap'), 'enderitemod:obtain_enderite_ingot'],
-  upgrade: [id('ingot'), id('upgrade')],
-};
-const hidden = ['islands', 'survey', 'ore', 'upgrade'];
 
-test('врата после дракона ведут на острова без обещания будущей главы', () => {
-  assert.doesNotMatch(gate.description, /появятся в обновлении/);
-  assert.match(gate.description, /жемчуг Эндера.*внешние острова/);
-  assert.deepEqual(gate.requires, ['sbs_core:era_7/gate']);
-  assert.deepEqual(gate.objectives.map(o => o.advancement), ['sbs_core:era_8/eyes', 'sbs_core:era_8/dragon']);
-  assert.deepEqual(gate.rewards.map(r => r.command).filter(Boolean), ['function sbs_core:era/open_9']);
+test('эндеритовый финал требует обе детали и не требует разведки, эха и полного комплекта', () => {
+  const path = before('e9/finish');
+  for (const key of ['e8/gate','e9/islands','e9/template','e9/ingot','e9/base','e9/upgrade','e9/greaves']) assert.ok(path.has(key));
+  for (const key of ['e9/survey','e7/echo','e9/full','e9/tool']) assert.ok(!path.has(key));
+  assert.deepEqual(items('e9/finish'), ['enderitemod:enderite_chestplate','enderitemod:enderite_leggings']);
+  assert.deepEqual(marks('e9/upgrade'), ['sbs_core:era_9/upgrade']);
+  assert.deepEqual(items('e9/upgrade'), ['enderitemod:enderite_chestplate']);
 });
 
-test('командный финал без десятых врат, разведку можно пропустить', () => {
-  // В отличие от промежуточных эпох, здесь несколько командных заданий и нет перехода дальше.
-  // JustQuests 0.6.6 берёт главу для категории team из папки. Это проверяет и GameTest.
-  const files = fs.readdirSync(new URL(folder, root));
-  assert.deepEqual(files.sort(), Object.keys(route).map(n => n + '.json').sort());
-  const seen = new Set([prev]);
-  let sort = 0;
-  for (const [name, [parent, advancement]] of Object.entries(route)) {
-    const q = quest(name);
-    assert.equal(q.category, 'team', name);
-    assert.equal(q.team, true, name);
-    assert.ok(!q.repeatable && !q.requiresMin && q.sort > sort, name);
-    sort = q.sort;
-    assert.deepEqual(q.requires, [parent]);
-    assert.ok(seen.has(parent), name);
-    seen.add(id(name));
-    assert.equal(q.objectives.length, 1);
-    const [goal] = q.objectives;
-    assert.equal(goal.type, 'justquests:gain_advancement');
-    assert.equal(goal.advancement, advancement);
-    for (const text of [goal.label, q.title, q.description]) {
-      assert.match(text, /[А-ЯЁа-яё]/);
-      assert.doesNotMatch(text, /tlr_|sbs_core|\w+:\w+|эпох[а-яё]* 10/i);
-    }
-    assert.match(q.icon, /^(minecraft|enderitemod):/);
-    assert.equal(q.rewards.length, 1);
-    assert.equal(q.rewards[0].type, 'justquests:xp');
-    assert.ok(q.rewards[0].amount > 0 && q.rewards[0].amount <= 100);
-  }
-});
-
-test('все ресурсы финала условны, в том числе отметки с предметами и структурами модов', () => {
-  const required = [...gate['fabric:load_conditions'][0].values,
-    'justquests', 'smithing_progression', 'stellarity', 'enderitemod'];
-  for (const entry of [...Object.keys(route).map(quest), ...hidden.map(mark)]) {
-    assert.deepEqual(entry['fabric:load_conditions'], [{ condition: 'fabric:all_mods_loaded', values: required }]);
-  }
-  for (const name of hidden) {
+test('все четыре отметки загружаются с Core RPG и полным набором модов', () => {
+  const required = ['mekanism','aether_ii','endrem','mr_true_ending','sbs_core',
+    'corerpg_quests','smithing_progression','stellarity','enderitemod'];
+  for (const name of ['islands','survey','ore','upgrade']) {
+    assert.deepEqual(mark(name)['fabric:load_conditions'], [{ condition: 'fabric:all_mods_loaded', values: required }]);
     assert.equal(mark(name).display, undefined);
     assert.equal(mark(name).rewards, undefined);
   }
@@ -94,7 +50,7 @@ test('достаточно одного ориентира Stellarity, без з
 });
 
 test('добыча треснувшей руды, плавильная печь и один слиток', () => {
-  assert.match(read('justquests/quests/era_8/dragon').description, /обработк[аеу] эндерита.*после.*победы/i);
+  assert.match(text('e8/dragon'), /обработк[аеу] эндерита.*после.*победы/i);
   const { collect } = mark('ore').criteria;
   assert.equal(collect.trigger, 'minecraft:inventory_changed');
   assert.deepEqual(collect.conditions.items, [{ items: 'enderitemod:cracked_enderite_ore' }]);
@@ -105,17 +61,12 @@ test('добыча треснувшей руды, плавильная печь 
   assert.match(quest('ingot').description, /4 куска эндеритового лома и 4 алмаза/);
 });
 
-test('кузнечный эпилог после слитка принимает одну вещь на выбор и не требует разведку', () => {
+test('общая отметка допускает инструмент, книга требует нагрудник', () => {
   const { collect } = mark('upgrade').criteria;
   assert.equal(collect.trigger, 'minecraft:inventory_changed');
   const bases = ['pickaxe', 'axe', 'shovel', 'hoe', 'sword', 'spear', 'helmet', 'chestplate', 'leggings', 'boots'];
   assert.deepEqual(collect.conditions.items, [{ items: bases.map(base => 'enderitemod:enderite_' + base) }]);
-  const { description } = quest('upgrade');
-  assert.match(description, /необязательно/i);
-  assert.match(description, /шаблон.*город[а-яё]* Края.*не в каждом/i);
-  assert.match(description, /Enderite Mod.*Stellarity.*Алтар[ея] Проклятых/);
-  assert.match(description, /шаблон, незеритовую кирку и эндеритовый слиток/);
-  assert.match(description, /ступен[ьи]/);
-  assert.match(quest('ingot').description, /Netherite Pickaxe Upgrade Template, алмазную кирку и Netherforged Core/);
-  assert.doesNotMatch(quest('ingot').description, /последний этап/);
+  assert.match(text('e9/template'), /город[а-яё]* Края.*не в каждом.*Enderite Mod.*Stellarity.*Алтар[ея] Проклятых/);
+  assert.match(text('e9/upgrade'), /шаблон Enderite Mod, незеритовый нагрудник и эндеритовый слиток/);
+  assert.match(text('e9/ingot'), /Netherite Pickaxe Upgrade Template, алмазную кирку и Netherforged Core/);
 });
