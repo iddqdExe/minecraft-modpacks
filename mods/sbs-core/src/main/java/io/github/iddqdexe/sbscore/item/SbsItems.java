@@ -43,6 +43,7 @@ public final class SbsItems {
 	public static void register() {
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS)
 				.register(output -> output.insertAfter(Items.DIAMOND, DIAMOND_DUST));
+		DefaultItemComponentEvents.MODIFY.register(EarlyGear::modify);
 		DefaultItemComponentEvents.MODIFY.register(context -> context.modify(FIRE_RESISTANT_ORES,
 				(builder, lookup, item) -> builder.set(DataComponents.DAMAGE_RESISTANT,
 						new DamageResistant(lookup.getOrThrow(DamageTypeTags.IS_FIRE)))));

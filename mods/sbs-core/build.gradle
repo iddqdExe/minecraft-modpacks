@@ -19,6 +19,13 @@ dependencies {
 
 	// Fabric API: событие LootTableEvents.MODIFY_DROPS (модуль fabric-loot-api-v3). В сборке он уже есть.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.12.2'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.12.2'
+}
+
+test {
+	useJUnitPlatform()
 }
 
 processResources {
