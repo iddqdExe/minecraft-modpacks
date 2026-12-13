@@ -21,6 +21,15 @@ test('сон разрешён, подсказки выключены тольк�
   assert.match(read('options.txt'), /^simulationDistance:10$/m);
 });
 
+test('клиент использует модели EMF без быстрой записи вершин через Sodium', () => {
+  assert.match(read('mods/entity-model-features.pw.toml'), /^side = "client"$/m);
+  const emf = json('config/entity_model_features.json');
+  assert.equal(emf.sodiumFastVertexWriting, false);
+  assert.equal(emf.allowedCEM, 'ALL');
+  assert.equal(emf.renderModeChoice, 'NORMAL');
+  assert.deepEqual(emf.modelsNamesDisabled, []);
+});
+
 test('шесть кремнёвых инструментов собираются из навершия, двух палок и любой нити в 2×2', () => {
   for (const tool of ['axe', 'pickaxe', 'hoe', 'shovel', 'sword', 'spear']) {
     const id = `smithing_progression:flint_${tool}`;

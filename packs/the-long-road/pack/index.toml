@@ -129,6 +129,10 @@ file = "config/enderitemod.json"
 hash = "f9dba6bbb4dade74e0432efe844b3df14992e0f2a1d119d74a9922ba65e39862"
 
 [[files]]
+file = "config/entity_model_features.json"
+hash = "32dbfef503f47e25532be73413025028cea8cf0dc45a59dac1f58304adcb594e"
+
+[[files]]
 file = "config/oritech-common.toml"
 hash = "288bdead73f25590c207d741a4780fafe5f89b52395e2326eabbe30485510d2d"
 

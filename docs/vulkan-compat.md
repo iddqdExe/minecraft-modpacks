@@ -18,7 +18,7 @@
 | LambDynamicLights | [Modrinth, 4.13.1+26.3](https://modrinth.com/mod/lambdynamiclights/version/psn1Sf1S) | Lambda License | ✅ | В The Long Road факел и оба фонаря освещают комнату с Ethereal. `held_lantern_light` Smithing включён |
 | Punchy! | Modrinth, CurseForge | ARR | ✅ | В The Long Road 3.2c дублирует предмет на точиле Smithing. Проверены исключения для обеих рук в `config/punchy/punchy_config.json`. Для остальных предметов анимации сохранены |
 | Not Enough Animations | Modrinth | tr7zw Protective | ✅ | Проверен на стенде вместе с Punchy. Меняет позы модели игрока |
-| Entity Model Features + Entity Texture Features | Modrinth | LGPL-3.0 (EMF) | ✅ | Проверены на стенде с Fresh Animations и шейдером. Подменяют модели мобов; с ними Fresh Animations |
+| Entity Model Features + Entity Texture Features | Modrinth | LGPL-3.0 (EMF) | ⚠️ | Для Fresh Animations в The Long Road RC09 используем EMF 3.3.16 и ETF 7.2.9 с `sodiumFastVertexWriting=false`. После вылета RC08 в `EMFSodiumVertexWriter.fill` отключили быструю запись вершин EMF. |
 | Essential | Modrinth, CurseForge | ARR | ⚠️ | Рисует косметику на модели игрока; Aetherium 0.1.2 исправлял её отрисовку. На стенде меню работает на Vulkan; хостинг с другом не проверен |
 | Smithing Progression | CurseForge, Modrinth | ARR на Modrinth, CC0 в jar | ⚠️ | Свои рендеры: фонари с подсветкой руд, пояс на модели игрока, анимации. На стенде (The Long Road) стартует на Vulkan, новый мир без ошибок; рендер отдельно не проверяли. С Not Enough Animations падает при запуске; в The Long Road исправлено нашей заплаткой `modpacks-compat` (см. packs/the-long-road/README.md) |
 | ImmediatelyFast | Modrinth | LGPL-3.0 | ⚠️ | Настройки завязаны на OpenGL (проверка ошибок GL, фреймбуферы) |
@@ -45,6 +45,7 @@ dev-инстансы `base-dev` и `sbs-dev` (см. docs/dev-setup.md).
 
 | Дата | Что | Результат |
 |---|---|---|
+| 13.12.2026 | The Long Road RC09, Vulkan 1.4.357, Sodium 0.9.4, Aetherium 0.1.4, Ethereal 1.0.2, ZGC | Холодные запуски EMF 3.3.16 с быстрой записью вершин прошли 6/6, без неё 5/6. На EMF 3.3.15 с ETF 7.2.9 прошли 6/6. При `false` за 5 минут с 96 существами и Chunky в журнале JIT нет компиляции `fill`. При входе в мир остаётся редкий вылет в `jvm.dll` (0xC0000409), причина не установлена. |
 | 13.12.2026 | The Long Road, Fabric 26.3, Vulkan 1.4.357, Sodium 0.9.4, Aetherium 0.1.4, Ethereal 1.0.2 | В закрытой комнате сменили пустую руку на факел, обычный фонарь, кремнёвый фонарь Smithing и снова убрали предмет. Стена и пол освещаются, затем темнеют. Ошибок LambDynamicLights в журнале нет. С исключениями Punchy на точиле видны две руки и один топор, износ уменьшается. |
 | 12.12.2026 | The Aether II `66efedfe` | Vulkan, 1 из 1 клиентских GameTest, встроенный мир |
 | 12.12.2026 | Mekanism `793f34f5` | Vulkan, два прогона с OIT и без. Проверены жидкость в трубах, разрыв и соединение сети, Robit, частицы, туман и перезагрузка ресурсов |
