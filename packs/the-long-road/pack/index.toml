@@ -904,6 +904,30 @@ file = "datapacks/sbs-core/data/sbs_core/advancement/era_9/upgrade.json"
 hash = "d8cc7194b8e7e8d521e96fd72efa8c0afad19d58e9ae89733f1591122bb443f5"
 
 [[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/recipes/tools/flint_axe.json"
+hash = "8688b55bbaa5d2208623c2a30ffae61b4c051b370857d40b7bc6f0bf1bab8bd1"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/recipes/tools/flint_hoe.json"
+hash = "def7f48166475b3590b4f04bb744573fc45bc1bc30c3c4b008ea57f32acd2cc0"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/recipes/tools/flint_pickaxe.json"
+hash = "e60f71a18126fac69274a6937bef924b24bab7610337392cf08799aeaaebcf57"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/recipes/tools/flint_shovel.json"
+hash = "1c50dd6b5b12dc24c98661083c74d76552c8a6349784f8b27ef5280660886101"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/recipes/tools/flint_spear.json"
+hash = "da1d88c29a01f15bcfd1c389247b2e2b7424845655a5c7c337a20dc4e485d765"
+
+[[files]]
+file = "datapacks/sbs-core/data/sbs_core/advancement/recipes/tools/flint_sword.json"
+hash = "53a1c1f9307bfa7b8d944c4032ba5f5100516eabc9a7b1c21038b74847355000"
+
+[[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/bosses/guardian_eye.mcfunction"
 hash = "3d9235702917cf4136d449b2e32e17d18b5a819d2c0699dbfd024aaf92974755"
 

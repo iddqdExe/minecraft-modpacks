@@ -30,6 +30,17 @@ test('шесть кремнёвых инструментов собираютс�
   }
 });
 
+test('рецепт кремнёвого инструмента открывается в книге инвентаря при получении навершия', () => {
+  for (const tool of ['axe', 'pickaxe', 'hoe', 'shovel', 'sword', 'spear']) {
+    const id = 'smithing_progression:flint_' + tool;
+    const unlock = json(`${core}data/sbs_core/advancement/recipes/tools/flint_${tool}.json`);
+    assert.equal(unlock.criteria.has_head.trigger, 'minecraft:inventory_changed');
+    assert.deepEqual(unlock.criteria.has_head.conditions.items, [{ items: id + '_head' }]);
+    assert.deepEqual(unlock.rewards, { recipes: [id] });
+    assert.equal(unlock.display, undefined);
+  }
+});
+
 test('игрок учитывается один раз, выход из сети не равен выбыванию', () => {
   const tick = lives('tick');
   assert.match(tick, /as @a\[tag=!sbs_lives.out,tag=!sbs_lives.counted\] run function sbs_lives:register/);
