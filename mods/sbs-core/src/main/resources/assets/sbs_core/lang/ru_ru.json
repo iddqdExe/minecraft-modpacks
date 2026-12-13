@@ -33,15 +33,5 @@
 	"message.sbs_core.aether_core": "Вода не подходит. Нужно ядро телепортации Mekanism.",
 	"message.sbs_core.aether_requires_both": "Чтобы открыть портал, запустите полную линию переработки руды ×5 в Mekanism и один из реакторов — Powah, Oritech или реактор деления Mekanism.",
 	"message.sbs_core.aether_requires_five": "Чтобы открыть портал, запустите полную линию переработки руды ×5 в Mekanism.",
-	"message.sbs_core.aether_requires_reactor": "Чтобы открыть портал, запустите один из реакторов — Powah, Oritech или реактор деления Mekanism.",
-	"justquests.category.era_0": "Эпоха 0 · Первобытная",
-	"justquests.category.era_1": "Эпоха 1 · Глина и огонь",
-	"justquests.category.era_2": "Эпоха 2 · Медь",
-	"justquests.category.era_3": "Эпоха 3 · Чугун",
-	"justquests.category.era_4": "Эпоха 4 · Механика",
-	"justquests.category.era_5": "Эпоха 5 · Латунь и Незер",
-	"justquests.category.era_6": "Эпоха 6 · Энергия",
-	"justquests.category.era_7": "Эпоха 7 · Индустрия",
-	"justquests.category.era_8": "Эпоха 8 · Дракон",
-	"justquests.category.era_9": "Эпоха 9 · Эндгейм"
+	"message.sbs_core.aether_requires_reactor": "Чтобы открыть портал, запустите один из реакторов — Powah, Oritech или реактор деления Mekanism."
 }

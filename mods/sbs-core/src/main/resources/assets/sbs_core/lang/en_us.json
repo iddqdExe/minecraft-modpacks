@@ -33,15 +33,5 @@
 	"message.sbs_core.aether_core": "Water won't work. Use a Mekanism Teleportation Core.",
 	"message.sbs_core.aether_requires_both": "To open the portal, run a complete Mekanism ×5 ore processing line. You also need to run a Powah reactor, an Oritech reactor or a Mekanism fission reactor.",
 	"message.sbs_core.aether_requires_five": "To open the portal, run a complete Mekanism ×5 ore processing line.",
-	"message.sbs_core.aether_requires_reactor": "To open the portal, run a Powah reactor, an Oritech reactor or a Mekanism fission reactor.",
-	"justquests.category.era_0": "Era 0 · Primitive",
-	"justquests.category.era_1": "Era 1 · Clay and Fire",
-	"justquests.category.era_2": "Era 2 · Copper",
-	"justquests.category.era_3": "Era 3 · Cast Iron",
-	"justquests.category.era_4": "Era 4 · Mechanics",
-	"justquests.category.era_5": "Era 5 · Brass and Nether",
-	"justquests.category.era_6": "Era 6 · Energy",
-	"justquests.category.era_7": "Era 7 · Industry",
-	"justquests.category.era_8": "Era 8 · Dragon",
-	"justquests.category.era_9": "Era 9 · Endgame"
+	"message.sbs_core.aether_requires_reactor": "To open the portal, run a Powah reactor, an Oritech reactor or a Mekanism fission reactor."
 }
