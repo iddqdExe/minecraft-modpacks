@@ -466,7 +466,7 @@ public class SliderGameTests {
 	}
 
 	@GameTest
-	public void noSpawnEggReward(GameTestHelper h) {
+	public void rewardWithoutDungeon(GameTestHelper h) {
 		if (ACTIVE) try (var team = Team.opened(h)) {
 			var level = isles(h);
 			var user = player(h);
@@ -475,8 +475,8 @@ public class SliderGameTests {
 			boss.setPos(20, 200, 20);
 			h.assertTrue(level.addFreshEntity(boss), "Не создался Slider без комнаты");
 			fight(h, level, boss, user);
-			h.assertValueEqual(user.getInventory().countItem(eye(REQUIRED).getItem()) + drops(level, boss), 0, "Призванный босс");
-			h.assertValueEqual(team.score(REQUIRED), 0, "Ложный командный флаг");
+			h.assertValueEqual(user.getInventory().countItem(eye(REQUIRED).getItem()) + drops(level, boss), 1, "Победа без Dungeon");
+			h.assertValueEqual(team.score(REQUIRED), 1, "Не зачтена победа без Dungeon");
 		}
 		h.succeed();
 	}
