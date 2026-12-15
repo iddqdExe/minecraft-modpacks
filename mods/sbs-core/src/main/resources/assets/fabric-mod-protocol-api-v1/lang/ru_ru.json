@@ -1,0 +1,21 @@
+{
+	"text.fabric-mod-protocol-v1.and_x_more": "...и ещё %s...",
+	"text.fabric-mod-protocol-v1.entry": "%s (локально: %s, удалённо: %s)",
+	"text.fabric-mod-protocol-v1.fabric_api": "Fabric API",
+	"text.fabric-mod-protocol-v1.loader_and_fabric_api": "Fabric Loader и Fabric API",
+	"text.fabric-mod-protocol-v1.local": "Локально",
+	"text.fabric-mod-protocol-v1.mismatched.contact": "За подробностями обратитесь к администратору сервера!",
+	"text.fabric-mod-protocol-v1.mismatched.desc": "Обычно это значит, что моды на клиенте и сервере различаются.",
+	"text.fabric-mod-protocol-v1.mismatched.entries.title": "== Список несовпадений ==",
+	"text.fabric-mod-protocol-v1.mismatched.title": "Версии обязательных модов не совпадают!",
+	"text.fabric-mod-protocol-v1.mismatched.vanilla_client.desc": "У вас не установлен ни один из модов, необходимых для игры на этом сервере!",
+	"text.fabric-mod-protocol-v1.mismatched.vanilla_client.title": "Чтобы играть на этом сервере, установите на клиент %s!",
+	"text.fabric-mod-protocol-v1.mismatched.vanilla_server.desc": "Некоторые из ваших модов должны быть установлены и на клиенте, и на сервере!",
+	"text.fabric-mod-protocol-v1.mismatched.vanilla_server.title": "Сервер не поддерживает ваш набор модов!",
+	"text.fabric-mod-protocol-v1.mismatched_versions.button": "Несовпадение версий модов...",
+	"text.fabric-mod-protocol-v1.mismatched_versions.title": "Несовпадение версий модов",
+	"text.fabric-mod-protocol-v1.missing": "Отсутствует!",
+	"text.fabric-mod-protocol-v1.mod_name": "Название мода",
+	"text.fabric-mod-protocol-v1.remote": "Удалённо",
+	"text.fabric-mod-protocol-v1.status.incompatible_mods": "Несовместимые моды!"
+}

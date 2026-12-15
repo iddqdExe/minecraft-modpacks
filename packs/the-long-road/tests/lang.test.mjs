@@ -84,6 +84,11 @@ const sources = {
   },
   // Словарь Placeholder API 3.2.0 в Mod Menu совпадает со словарём отдельного мода.
   placeholderapi: { jar: 'placeholder-api-', id: 'placeholder-api' },
+  'fabric-mod-protocol-api-v1': {
+    jar: 'fabric-api-', nested: 'META-INF/jars/fabric-mod-protocol-api-v1-',
+    allow: ['Fabric API'], // Название обязательного мода.
+  },
+  'fabric-registry-sync-v0': { jar: 'fabric-api-', nested: 'META-INF/jars/fabric-registry-sync-v0-' },
 
   // Порт читает оригинальные ресурсы Aether II, в том числе вложенный Nitrogen.
   aether_ii: { jar: 'aether_ii-fabric-', original: true, allow: ['The Aether II', 'Aether II', 'Aether', '???', '%sx%s'] },
