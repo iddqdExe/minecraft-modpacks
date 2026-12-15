@@ -1,0 +1,6 @@
+{
+	"cristellib.nameAndSource": "%s (через §d§nCristel Lib§r)",
+	"cristellib.autoCategoryInfo": "Этот экран создан с помощью %s. Автоматическое создание экранов можно отключить в настройках.\nАвторы модов могут нажать здесь, чтобы открыть вики и узнать подробности.",
+	"cristellib.placementCategoryTitle": "Размещение структур",
+	"cristellib.toggleCategoryTitle": "Выбор структур"
+}

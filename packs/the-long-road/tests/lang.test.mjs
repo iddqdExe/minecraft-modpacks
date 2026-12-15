@@ -93,6 +93,8 @@ const sources = {
   terralith: { jar: 'Terralith_' },
   // Название мода и кнопки его меню, формат архива и графический API.
   aetherium: { jar: 'aetherium-', allow: ['Aetherium', 'Aetherium...', 'Zip', 'Vulkan'] },
+  cristellib: { jar: 'cristellib-fabric-' },
+  globalpacks: { jar: 'globalpacks-fabric-' },
 
   // Порт читает оригинальные ресурсы Aether II, в том числе вложенный Nitrogen.
   aether_ii: { jar: 'aether_ii-fabric-', original: true, allow: ['The Aether II', 'Aether II', 'Aether', '???', '%sx%s'] },
