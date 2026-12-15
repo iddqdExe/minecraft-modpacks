@@ -17,15 +17,14 @@
 		"fabric:resource_load_order": {
 			"before": [
 				"aether_ii", "aetherium", "apollib", "appleskin", "assortedchests", "assortedlevelupgrades",
-				"assortedlib", "betteradvancements", "cloth-config", "corerpg_quests", "create",
-				"cristellib", "cumulus_menus", "dynamic_fps_common", "enderitemod", "endrem",
-				"entityculling", "fabric-convention-tags-v2", "fabric-data-attachment-api-v1",
-				"fabric-mod-protocol-api-v1", "fabric-registry-sync-v0", "globalpacks", "ignity", "jade",
-				"jei", "lambdynlights", "mekanism", "mekanismgenerators", "mezz_config", "modmenu",
-				"moogs_structures", "mr_dungeons_andtaverns", "mvs", "nitrogen_internals",
-				"notenoughanimations", "oritech", "placeholder-api", "polymorph_plus", "powah", "primity",
-				"reliable_recipes", "reliable_remover", "smithing_progression", "sodium", "stellarity",
-				"tectonic", "terralith", "trender"
+				"assortedlib", "betteradvancements", "cloth-config", "corerpg_quests", "create", "cristellib",
+				"cumulus_menus", "dynamic_fps_common", "enderitemod", "endrem", "entityculling",
+				"fabric-convention-tags-v2", "fabric-data-attachment-api-v1", "fabric-mod-protocol-api-v1",
+				"fabric-registry-sync-v0", "forgeconfigapiport", "globalpacks", "ignity", "jade", "jei",
+				"lambdynlights", "mekanism", "mekanismgenerators", "mezz_config", "modmenu", "moogs_structures",
+				"mr_dungeons_andtaverns", "mvs", "nitrogen_internals", "notenoughanimations", "oritech",
+				"placeholder-api", "polymorph_plus", "powah", "primity", "reliable_recipes", "reliable_remover",
+				"smithing_progression", "sodium", "stellarity", "tectonic", "terralith", "trender"
 			]
 		}
 	},

@@ -19,7 +19,6 @@ const smithing = {
   jar: 'Smithing-Progression-', nested: 'META-INF/jars/smithing-progression-26.3.jar', id: 'smithing_progression',
 };
 const create = { jar: 'create-fly-', id: 'create' };
-const mekanism = { skipPrefixes: { 'configuration.': 'настройки Mekanism' } };
 const sources = {
   sbs_core: {},
   sbs_core_enderite: {},
@@ -118,12 +117,15 @@ const sources = {
   },
   powah: { jar: 'powah-fabric-', allow: ['Powah'] },
   mekanism: {
-    ...mekanism, jar: 'mekanism-fabric-',
+    jar: 'mekanism-fabric-',
+    // В настройках сохраняем название MekaSuit, как и в игровых строках.
     allow: ['Mekanism', 'MekaSuit', 'QIO', 'NeoForge', 'Ctrl+C, Ctrl+V', 'FE', 'ID: %1$s', 'RGB:', 'RGBA:',
       'STP', 'C', 'F', 'K', 'R', '%1$s mB', '%1$s/mB', '%1$s/t', '%1$s: %2$s mB', '%1$s x %2$s x %3$s',
       '%1$sx%1$s', '%1$s mB/t', '%1$s (%2$s mB)', '%1$s / %2$s mB', '- %1$s: x%2$s'],
   },
-  mekanismgenerators: { ...mekanism, jar: 'mekanism-generators-' },
+  mekanismgenerators: { jar: 'mekanism-generators-' },
+  // Разделитель пути и кнопки добавления, перемещения и удаления элементов списка.
+  forgeconfigapiport: { jar: 'ForgeConfigAPIPort-', allow: ['>', '+', '⏶', '⏷', '❌'] },
 };
 
 // Согласованные 15.12.2026 исправления готовых переводов. Указываем обе формы,
