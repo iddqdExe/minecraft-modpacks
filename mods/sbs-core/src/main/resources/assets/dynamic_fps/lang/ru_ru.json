@@ -1,6 +1,6 @@
 {
 	"config.dynamic_fps.feature.misc": "Разное",
-	"config.dynamic_fps.feature.volume_transition": "Плавное изменение громкости",
+	"config.dynamic_fps.feature.volume_transition": "Смена громкости",
 	"config.dynamic_fps.feature.idle": "Режим ожидания",
 	"config.dynamic_fps.feature.battery": "Работа с батареей",
 	"config.dynamic_fps.idle_condition_vanilla": "Как в Minecraft",
