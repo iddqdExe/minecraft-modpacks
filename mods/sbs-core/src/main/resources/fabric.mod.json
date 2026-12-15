@@ -13,6 +13,17 @@
 	},
 	"license": "MIT",
 	"environment": "*",
+	"custom": {
+		"fabric:resource_load_order": {
+			"after": [
+				"aether_ii", "assortedchests", "assortedlevelupgrades", "assortedlib",
+				"corerpg_quests", "create", "cumulus_menus", "enderitemod", "endrem",
+				"fabric-convention-tags-v2", "ignity", "jade", "jei", "mekanism",
+				"mekanismgenerators", "mr_dungeons_andtaverns", "mvs", "nitrogen_internals",
+				"oritech", "polymorph_plus", "powah", "primity", "smithing_progression", "stellarity"
+			]
+		}
+	},
 	"accessWidener": "sbs_core.navigation.classtweaker",
 	"entrypoints": {
 		"main": [
