@@ -3,7 +3,7 @@
 **Кандидат RC11 от 15.12.2026.** В книге 162 задания в десяти главах.
 После победы над драконом и открытия последних врат становятся доступны 16 заданий эпохи 9.
 
-При импорте `.mrpack` из релизов хаба скачиваются SBS Core 0.6.2+26.3, Modpacks Compat 1.2.0+26.3,
+При импорте `.mrpack` из релизов хаба скачиваются SBS Core 0.6.3+26.3, Modpacks Compat 1.2.0+26.3,
 Mekanism и Generators 10.8.0-alpha.fabric.3, Powah и Oritech. В архив вложены только три локальных jar —
 порт Aether II для Fabric, Nitrogen и клиентский Cumulus. Оригинал Aether II загружается с Modrinth
 в `aether-source/`. Оставьте его там. При установке только через packwiz эти файлы Aether II нужно добавить отдельно.
@@ -25,7 +25,7 @@ Mekanism и Generators 10.8.0-alpha.fabric.3, Powah и Oritech. В архив в
 Если обновляете RC10 на месте, выполните первые два шага у обоих игроков и на сервере, третий — только у игроков.
 
 1. В `mods/` замените `sbs-core-0.6.1+26.3.jar` и `modpacks-compat-1.1.0+26.3.jar` на
-   [SBS Core 0.6.2](https://github.com/iddqdExe/minecraft-modpacks/releases/download/sbs-core-0.6.2%2B26.3/sbs-core-0.6.2%2B26.3.jar)
+   [SBS Core 0.6.3](https://github.com/iddqdExe/minecraft-modpacks/releases/download/sbs-core-0.6.3%2B26.3/sbs-core-0.6.3%2B26.3.jar)
    и [Modpacks Compat 1.2.0](https://github.com/iddqdExe/minecraft-modpacks/releases/download/modpacks-compat-1.2.0%2B26.3/modpacks-compat-1.2.0%2B26.3.jar).
    Обе части Mekanism совпадают с RC10.
 2. Откройте `The-Long-Road-RC11.mrpack` как ZIP. Из `overrides/` скопируйте в корень профиля или сервера
@@ -143,7 +143,7 @@ Mekanism и Generators 10.8.0-alpha.fabric.3, Powah и Oritech. В архив в
 | Core RPG - Quests Engine | 1.0.2+fabric-26.3 | книга по J и партии с общими целями | Apache-2.0 | Главы в `config/corerpg_quests/book/chapters`, редактор с уровня прав 2 |
 | Create Fly | 6.0.9-3 | механическая энергия, жернова, дробление, промывка, смешивание, массовая плавка | CC0 | с шейдером — только вместе с `modpacks-compat` 1.1.0+, см. «Create на Vulkan» |
 | Modpacks Compat | 1.2.0+26.3 | Совместимость Smithing Progression с Not Enough Animations, Create с Aetherium, контуры и нефть Oritech с Ethereal | MIT | исходники — `mods/modpacks-compat`, см. «Конфликты» и «Create на Vulkan» |
-| SBS Core | 0.6.2+26.3 | чистка лута, голод по уровню, алмазная пыль, прогрессия, инструменты, опыт, перевод и исправление кликов Core RPG, русский перевод модов сборки (в исходниках также меню и настройки) | MIT | исходники — `mods/sbs-core`, релиз хаба `sbs-core-0.6.2+26.3` |
+| SBS Core | 0.6.3+26.3 | чистка лута, голод по уровню, алмазная пыль, прогрессия, инструменты, опыт, перевод и исправление кликов Core RPG, русский перевод модов сборки (в исходниках также меню и настройки) | MIT | исходники — `mods/sbs-core`, релиз хаба `sbs-core-0.6.3+26.3` |
 | Polymorph+ | 1.6.0 | выбор результата, когда у рецептов разных модов одинаковая раскладка | LGPL-3.0 | кнопка появляется только при конфликте рецептов |
 | LambDynamicLights | [4.13.1+26.3](https://modrinth.com/mod/lambdynamiclights/version/psn1Sf1S), закреплена | факелы и фонари в руках освещают окружение | Lambda License | Только клиент. Проверены Vulkan, Sodium и Ethereal через Aetherium. Подсветка фонарей Smithing включена |
 | End Remastered | 6.2.2 | 16 видов особых Ок для 12 рамок портала | LGPL-3.0 | В полном составе SBS Core проверяет победы команды. Сам по себе предмет из сундука или от торговца испытание не закрывает. |
@@ -223,7 +223,7 @@ packwiz mr add --project-id ywtf09FK --version-id vYyHpLx8
 packwiz cf add smithing-progression
 packwiz mr add create-fly
 packwiz mr add loot-table-modifier                  # + MonkeyLib538
-# Modpacks Compat 1.2.0+26.3, SBS Core 0.6.2+26.3, Mekanism и Generators 10.8.0-alpha.fabric.3 —
+# Modpacks Compat 1.2.0+26.3, SBS Core 0.6.3+26.3, Mekanism и Generators 10.8.0-alpha.fabric.3 —
 # релизы хаба (15.12.2026); их pw.toml записаны вручную с хэшами опубликованных jar.
 packwiz mr add chunky                               # chunky, spark, clumps — из фундамента (12.12.2026)
 packwiz mr add spark
@@ -688,6 +688,8 @@ KubeJS под 26.3 нет.
   Локальными остались только Aether II и его библиотеки. В чистом импорте 421 файл клиента и 403 файла
   сервера с учётом ручных загрузок. На Vulkan с Ethereal, 10 ГБ и ZGC проверили вход в новый мир,
   русские названия предметов Smithing, Aether II и Mekanism, книгу по J и настройки шейдеров по O.
+- 15.12.2026 — по решению владельца RC11 ждал второй этап перевода (экраны настроек). Он вошёл в SBS Core
+  0.6.3+26.3: в jar 57 русских словарей. Опубликованный jar 0.6.2 не меняли, сборка берёт 0.6.3 из релиза хаба.
 
 ## Открытые вопросы
 1. Create с шейдером: светящиеся части (`glowing`) рисуются программой блоков без полной яркости — проверить,
