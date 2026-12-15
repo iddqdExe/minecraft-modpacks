@@ -1,12 +1,21 @@
 package io.github.iddqdexe.sbscore.lang;
 
+import java.io.ByteArrayInputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.gui.screens.ConfirmScreen;
+import net.minecraft.client.resources.language.ClientLanguage;
 import net.minecraft.client.resources.language.I18n;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.resources.MultiPackResourceManager;
+import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.server.packs.resources.ResourceManager;
 import org.slf4j.LoggerFactory;
 
 @SuppressWarnings("UnstableApiUsage")
@@ -34,6 +43,8 @@ public class LanguageTest implements FabricClientGameTest {
 			languages.setSelected("ru_ru");
 			languages.onResourceManagerReload(client.getResourceManager());
 			checkDictionaries();
+			checkSettings();
+			checkJeiPriority(client.getResourceManager());
 		});
 		if (!errors.isEmpty()) throw new AssertionError(String.join("\n", errors));
 		LoggerFactory.getLogger(LanguageTest.class).info("Проверено ключей I18n: {}", checked);
@@ -111,8 +122,87 @@ public class LanguageTest implements FabricClientGameTest {
 		check("item.oritech.nickel_ingot", "Слиток никеля");
 	}
 
-	private void check(String key, String expected) {
-		String actual = I18n.get(key);
+	private void checkSettings() {
+		// В ru_ru этих модов лежат английские копии. Проверяем результат общей загрузки.
+		check("config.entity_texture_features.optifine.variant_gap.title", "Шаг нумерации правил до 9");
+		check("entity_model_features.config.animate_once", "Один расчёт анимации на сущность");
+		check("option.modmenu.sorting.ascending", "А–Я");
+		check("config.terralith.option.skylands", "Небесные земли");
+		check("biome.terralith.deep_warm_ocean", "Глубокий тёплый океан");
+		check("aetherium.settings.page.hud.title", "Интерфейс");
+		check("aetherium.settings.sys.gpu.name", "Видеокарта");
+
+		// У этих ключей нет русского текста в исходных модах.
+		check("config.entity_texture_features.settings_button_loc.title", "Положение кнопки настроек");
+		check("entity_model_features.config.sulfur_cube_block", "Анимация блока в серном кубе");
+		check("option.modmenu.sorting.has_update", "Есть обновление");
+		check("punchy.menu.row.general.hand_editor", "Редактор поз");
+		check("punchy.menu.tab.blacklist.short", "Список");
+		check("sodium.options.pages.quality", "Качество");
+		check("sodium.options.use_fog_occlusion.name", "Отсечение в тумане");
+		check("config.tectonic.option.underground_rivers", "Подземные реки");
+		check("preset.tectonic.overkill", "Перебор");
+		check("config.apollib.done", "Сохранить и закрыть");
+		check("config.reliable_remover.option.remove_mob_equipment", "Удалять из снаряжения мобов");
+		check("config.reliable_recipes.ignored_tags", "Игнорируемые теги");
+		check("lambdynlights.option.chunk_rebuild_scheduler", "Пересборка чанков");
+		check("config.dynamic_fps.battery_critical_level", "Критический уровень заряда");
+		check("text.autoconfig.appleskin.option.showFoodExhaustionHudUnderlay.@Tooltip",
+				"Показывает полосу истощения на фоне шкалы голода.");
+		check("text.nea.tab.lantern", "Фонари");
+		check("mezz_config.config.fileWatcher", "Отслеживание файлов");
+		check("moogs_structures.config.universal_frequency", "Общая частота");
+		check("text.entityculling.solidLeaves", "Непрозрачная листва");
+		check("text.trender.style", "Стиль интерфейса");
+		check("text.config.primity.option.no_tree_punch", "Топор для брёвен");
+		check("config.jade.plugin_minecraft.pet_armor", "Броня питомца");
+		check("jei.config.client.quickMenu", "Быстрое меню JEI");
+		check("option.enderitemod.restart.tools.spear_config", "Настройки эндеритового копья");
+		check("text.fabric-mod-protocol-v1.mismatched_versions.title", "Несовпадение версий модов");
+		check("fabric-registry-sync-v0.missing-entries.title", "В мире отсутствуют данные!");
+		check("fabric-data-attachment-api-v1.unknown-target.target-type.chunk", "Чанк");
+		check("cristellib.placementCategoryTitle", "Размещение структур");
+		check("betteradvancements.remaining", "Осталось: 3", 3);
+		check("globalpacks.source.global", "[Глобальный] TLR", "TLR");
+		check("modmenu.descriptionTranslation.placeholder-api", "<white>Простой API для модов</> с "
+				+ "<rb sat:0.8>удобным</> форматированием и <i>универсальными подстановками</>!");
+		check("configuration.mekanism.client.last_window_positions.recipe_book.button", "Изменить положение");
+		check("configuration.mekanism.client.hud.color.warning.tooltip", "Цвет предупреждений в интерфейсе MekaSuit (RGB).");
+		check("configuration.mekanismgenerators.capacity.advanced_solar_generator.energy", "Продв. солнечная панель");
+		check("configuration.mekanismgenerators.gear.meka_suit.charge_rate.geothermal", "Зарядка от тепла");
+		check("neoforge.configuration.uitext.title.client", "Mekanism — настройки клиента", "Mekanism");
+
+		// Обозначения клавиш и единицы оставлены самим модам.
+		check("jei.key.combo.shift", "SHIFT + A", "A");
+		check("jei.key.shift", "SHIFT");
+		check("modifier.cloth-config.ctrl", "Ctrl + A", "A");
+		check("info.lollipop.fe.pet.tick", "20 FE/t", 20);
+	}
+
+	// В сборке у jei.key.* нет замен. Проверяем спорный порядок пакетов на отдельном
+	// словаре в памяти, не подменяя клавиши в рабочем языке и на снимках.
+	private static void checkJeiPriority(ResourceManager resources) {
+		var path = Identifier.fromNamespaceAndPath("jei", "lang/ru_ru.json");
+		var stack = resources.getResourceStack(path);
+		var jei = stack.stream().filter(r -> r.sourcePackId().equals("jei")).findFirst().orElseThrow();
+		var core = stack.stream().filter(r -> r.sourcePackId().equals("sbs_core")).findFirst().orElseThrow();
+		var bytes = "{\"jei.key.shift\":\"Проверка SBS Core\"}".getBytes(StandardCharsets.UTF_8);
+		var probe = new Resource(core.source(), () -> new ByteArrayInputStream(bytes));
+		try (var test = new MultiPackResourceManager(PackType.CLIENT_RESOURCES, List.of()) {
+			@Override public Set<String> getNamespaces() { return Set.of("jei"); }
+			@Override public List<Resource> getResourceStack(Identifier id) {
+				return id.equals(path) ? List.of(probe, jei) : List.of();
+			}
+		}) {
+			var language = ClientLanguage.loadFrom(test, List.of("ru_ru"), false);
+			if (!language.getOrDefault("jei.key.shift").equals("Проверка SBS Core")) {
+				throw new AssertionError("Словарь JEI перекрыл контрольную строку SBS Core");
+			}
+		}
+	}
+
+	private void check(String key, String expected, Object... args) {
+		String actual = I18n.get(key, args);
 		checked++;
 		if (!expected.equals(actual)) errors.add(key + " ≠ " + expected + " (" + actual + ")");
 	}
