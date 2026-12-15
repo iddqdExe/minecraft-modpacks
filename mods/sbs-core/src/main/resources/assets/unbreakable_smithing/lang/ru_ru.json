@@ -1,0 +1,13 @@
+{
+	"item.unbreakable_smithing.copper_armor_template": "Шаблон медной брони",
+	"item.unbreakable_smithing.iron_armor_template": "Шаблон железной брони",
+	"item.unbreakable_smithing.gold_armor_template": "Шаблон золотой брони",
+	"item.unbreakable_smithing.diamond_armor_template": "Шаблон алмазной брони",
+	"item.unbreakable_smithing.netherite_armor_template": "Шаблон незеритовой брони",
+	"item.unbreakable_smithing.copper_tool_template": "Шаблон медных инструментов",
+	"item.unbreakable_smithing.stone_tool_template": "Шаблон каменных инструментов",
+	"item.unbreakable_smithing.iron_tool_template": "Шаблон железных инструментов",
+	"item.unbreakable_smithing.gold_tool_template": "Шаблон золотых инструментов",
+	"item.unbreakable_smithing.diamond_tool_template": "Шаблон алмазных инструментов",
+	"item.unbreakable_smithing.netherite_tool_template": "Шаблон незеритовых инструментов"
+}
