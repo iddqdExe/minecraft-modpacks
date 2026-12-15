@@ -1,0 +1,22 @@
+{
+	"alias.mekanismgenerators.gbg.ethene": "Генератор на этене",
+	"alias.mekanismgenerators.gbg.ethylene": "Генератор на этилене",
+	"alias.mekanismgenerators.multiblock.fission": "Компонент многоблочного ядерного реактора",
+	"alias.mekanismgenerators.multiblock.fusion": "Компонент многоблочного термоядерного реактора",
+	"alias.mekanismgenerators.multiblock.turbine": "Компонент многоблочной турбины",
+	"constants.mekanismgenerators.mod_name": "Модуль Mekanism: Generators",
+	"death.attack.mekanismgenerators.fusion": "%1$s исчезает в термоядерной вспышке.",
+	"death.attack.mekanismgenerators.fusion.player": "%1$s исчезает в термоядерной вспышке, спасаясь от %2$s.",
+	"description.mekanismgenerators.reactor.logic.critical_waste_level": "Подавать сигнал при критическом уровне отходов в реакторе (%1$s)",
+	"mekanismgenerators.configuration.section.mekanism.generator.storage.toml": "Настройки хранилищ",
+	"neoforge.screen.mods.info.description.mekanismgenerators": "Модуль генераторов для Mekanism.",
+	"tag.block.mekanismgenerators.structures.reactors": "Компоненты многоблочных реакторов",
+	"tag.block.mekanismgenerators.structures.reactors.fission": "Компоненты многоблочного ядерного реактора",
+	"tag.block.mekanismgenerators.structures.reactors.fusion": "Компоненты многоблочного термоядерного реактора",
+	"tag.block.mekanismgenerators.structures.turbine": "Компоненты многоблочной турбины",
+	"tag.item.mekanismgenerators.structures.reactors": "Компоненты многоблочных реакторов",
+	"tag.item.mekanismgenerators.structures.reactors.fission": "Компоненты многоблочного ядерного реактора",
+	"tag.item.mekanismgenerators.structures.reactors.fusion": "Компоненты многоблочного термоядерного реактора",
+	"tag.item.mekanismgenerators.structures.turbine": "Компоненты многоблочной турбины",
+	"turbine.mekanismgenerators.flow_ratio_required": "Мин. соотношение: %1$s%%"
+}
