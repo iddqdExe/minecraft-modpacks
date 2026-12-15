@@ -1,8 +1,12 @@
 package io.github.iddqdexe.sbscore.mixin.client;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.sugar.Local;
 import io.github.iddqdexe.sbscore.SbsCore;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.resources.language.ClientLanguage;
 import net.minecraft.server.packs.resources.Resource;
@@ -12,6 +16,19 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(ClientLanguage.class)
 abstract class ClientLanguageMixin {
+	// Все пространства имён пишут в общую карту. Smithing уточняет имена ванильных
+	// инструментов, а у Fabric и Mekanism есть общие теги с Create и Oritech.
+	@ModifyExpressionValue(method = "loadFrom", at = @At(value = "INVOKE", target =
+			"Lnet/minecraft/server/packs/resources/ResourceManager;getNamespaces()Ljava/util/Set;"))
+	private static Set<String> sbsCore$orderNamespaces(Set<String> namespaces, @Local(ordinal = 0) String language) {
+		if (!"ru_ru".equals(language)) return namespaces;
+		var ordered = new LinkedHashSet<>(namespaces);
+		for (String id : List.of("smithing_progression", "fabric-convention-tags-v2", "mekanism")) {
+			if (ordered.contains(id)) ordered.addLast(id);
+		}
+		return ordered;
+	}
+
 	// В 26.3 PackRepository.discoverAvailable собирает TreeMap. Fabric 0.169 заново
 	// вставляет скрытые пакеты по этой карте и теряет порядок fabric:resource_load_order.
 	// Восстанавливаем его только для русского словаря, до пользовательских ресурспаков.
