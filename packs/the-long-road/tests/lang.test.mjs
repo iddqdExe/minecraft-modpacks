@@ -166,6 +166,103 @@ const corrections = {
     'container.mekanism.qio_dashboard': ['QIO Панель', 'Панель QIO'],
     // пустая подпись в готовом переводе
     'configuration.mekanism.general.misc.upgrade_multiplier': ['', 'Макс. множитель улучшений'],
+    // В строке оставляем название блока, в подсказке уточняем, что вмещает блок.
+    'configuration.mekanism.capacity.laser_amplifier.energy': ['Вместимость энергии лазерного усилителя', 'Усилитель лазера'],
+    'configuration.mekanism.capacity.laser_amplifier.energy.tooltip': [
+      'Базовая вместимость энергии лазерного усилителя',
+      'Базовая энергоёмкость усилителя лазера.',
+    ],
+    'configuration.mekanism.capacity.laser_tractor_beam.energy': ['Вместимость энергии лазерного тягового луча', 'Лазерный преломитель'],
+    'configuration.mekanism.capacity.sps_port.energy': ['Вместимость энергии порта SPS', 'Порт SPS'],
+    'configuration.mekanism.capacity.sps_port.energy.tooltip': [
+      'Базовая вместимость порта SPS. Также определяет максимальную выходную скорость.',
+      'Базовая энергоёмкость порта SPS. Она же задаёт максимальную скорость выдачи энергии.',
+    ],
+    'configuration.mekanism.capacity.teleporter.energy': ['Вместимость энергии телепорта', 'Телепорт'],
+    // Доступность, интерфейс и QIO. Полные подписи с многоточием должны помещаться в поле.
+    'configuration.mekanism.client.accessibility': ['Настройки специальных возможностей', 'Специальные возможности'],
+    'configuration.mekanism.client.accessibility.button': ['Изменить настройки специальных возможностей', 'Настроить доступность'],
+    'configuration.mekanism.client.accessibility.mode_change.scroll': ['Изменение режима прокрутки', 'Смена режима прокруткой'],
+    'configuration.mekanism.client.accessibility.tooltip': [
+      'Настройки доступности Mekanism. Здесь можно найти параметры, такие как масштаб интерфейса.',
+      'Настройки специальных возможностей Mekanism. Некоторые параметры, например масштаб интерфейса, находятся в других разделах клиентских настроек.',
+    ],
+    'configuration.mekanism.client.accessibility.white_radial_text.tooltip': [
+      'Пытается принудительно отображать весь текст в радиальных меню белым цветом вместо цвета, соответствующего режиму выбранного сектора.',
+      'По возможности показывать все надписи радиального меню белым цветом вместо цвета соответствующего режима.',
+    ],
+    'configuration.mekanism.client.hud': ['Настройки Интерфейса', 'Настройки интерфейса'],
+    'configuration.mekanism.client.hud.avoid_subtitles': ['Избегать Наложения Субтитров', 'Не перекрывать субтитры'],
+    'configuration.mekanism.client.hud.button': ['Изменить Настройки Интерфейса', 'Настроить интерфейс'],
+    'configuration.mekanism.client.hud.compass.tooltip': ['Показывать компас, когда одет шлем MekaSuit.', 'Показывать компас, когда надет шлем MekaSuit.'],
+    'configuration.mekanism.client.hud.jitter.tooltip': [
+      'Визуальная тряска интерфейса МекаКостюма, видна, когда игрок двигает головой. Большие значения увеличивают силу тряски.',
+      'Насколько сильно дрожит интерфейс MekaSuit при поворотах головы. Чем больше значение, тем сильнее дрожание.',
+    ],
+    'configuration.mekanism.client.hud.mekasuit.energy_bar': ['Полоса энергии Mekasuit', 'Полоса энергии MekaSuit'],
+    'configuration.mekanism.client.hud.reverse.tooltip': [
+      'Перемещает компас на правую сторону экрана, а список модулей MekaSuit на левую. Внимание: это может вызвать наложение субтитров с частями интерфейса, такими как компас.',
+      'Выровнять текст интерфейса по правому краю, перенести компас вправо, а список модулей MekaSuit — влево. Субтитры могут перекрыть часть интерфейса, например компас.',
+    ],
+    'configuration.mekanism.client.qio.button': ['Изменить Настройки QIO', 'Настроить QIO'],
+    // Для окон называем само окно и используем одну кнопку «Изменить положение».
+    'configuration.mekanism.client.last_window_positions': ['Последняя позиция окна', 'Положения окон'],
+    'configuration.mekanism.client.last_window_positions.button': ['Изменить позицию окна', 'Изменить положение'],
+    'configuration.mekanism.client.last_window_positions.color': ['Цвет позиции окна', 'Выбор цвета'],
+    'configuration.mekanism.client.last_window_positions.color.button': ['Изменить позицию цвета', 'Изменить положение'],
+    'configuration.mekanism.client.last_window_positions.crafting0': ['Позиция окна создания 1', 'Окно крафта 1'],
+    'configuration.mekanism.client.last_window_positions.crafting0.button': ['Изменить позицию создания', 'Изменить положение'],
+    'configuration.mekanism.client.last_window_positions.crafting1': ['Позиция окна создания 2', 'Окно крафта 2'],
+    'configuration.mekanism.client.last_window_positions.crafting1.button': ['Изменить позицию создания', 'Изменить положение'],
+    'configuration.mekanism.client.last_window_positions.crafting2': ['Позиция окна создания 3', 'Окно крафта 3'],
+    'configuration.mekanism.client.last_window_positions.crafting2.button': ['Изменить позицию создания', 'Изменить положение'],
+    'configuration.mekanism.client.last_window_positions.mekasuit_helmet': ['Позиция окна шлема МекаКостюма', 'Шлем MekaSuit'],
+    'configuration.mekanism.client.last_window_positions.mekasuit_helmet.button': ['Изменить позицию шлема МекаКостюма', 'Изменить положение'],
+    // Резервуар, нагреватель, тяжёлая вода и полоний. Регистр и единицы измерения.
+    'configuration.mekanism.general.dynamic_tank.capacity': ['Вместимость за блок', 'Вместимость на блок'],
+    'configuration.mekanism.general.dynamic_tank.capacity.tooltip': [
+      'Количество mB, которое добавляет каждый блок динамического резервуара к общему объему. Общая вместимость = объем * mb на блок резервуара',
+      'Сколько mB добавляет каждый блок динамического резервуара. Общая вместимость равна объёму в блоках, умноженному на mBPerTank.',
+    ],
+    'configuration.mekanism.general.heater.resistive.efficiency.tooltip': [
+      'Количество тепловой энергии, создаваемой из одной единицы FE в Устойчивом нагревателе.',
+      'Сколько тепла вырабатывает устойчивый нагреватель из 1 FE.',
+    ],
+    'configuration.mekanism.general.pump.heavy_water': ['Количество Тяжелой Воды', 'Количество тяжёлой воды'],
+    'configuration.mekanism.general.sps.antimatter_cost': ['Полония На Антиматерию', 'Полония на антиматерию'],
+    'configuration.mekanism.general.sps.antimatter_cost.tooltip': [
+      'Сколько полония в mB нужно обработать, чтобы получить 1 mB антиматерии. Входная ёмкость бака в 2 раза больше этого значения.',
+      'Сколько mB полония нужно для получения 1 mB антиматерии. Вместимость входного бака вдвое больше этого значения.',
+    ],
+    // Квантовый телепорт. Буфер одной частоты ограничивает передачу за такт.
+    'configuration.mekanism.general.qe.buffer.chemical.tooltip': [
+      'Максимальный буфер химикатов (в mB) для частоты Квантового телепортера — то есть максимальная скорость передачи за тик на одну частоту. По умолчанию равна вместимости совершенного химического бака.',
+      'Размер буфера химикатов в mB на одной частоте квантового телепорта. Определяет предел передачи за такт. По умолчанию равен вместимости совершенного химического бака.',
+    ],
+    'configuration.mekanism.general.qe.buffer.energy.tooltip': [
+      'Максимальный буфер энергии (в FE) для частоты Квантового телепортера — то есть максимальная скорость передачи за тик на одну частоту. По умолчанию равна вместимости совершенного энергетического куба.',
+      'Размер буфера энергии в FE на одной частоте квантового телепорта. Определяет предел передачи за такт. По умолчанию равен энергоёмкости совершенного энергетического куба.',
+    ],
+    'configuration.mekanism.general.qe.buffer.fluid.tooltip': [
+      'Максимальный буфер жидкостей (в mB) для частоты Квантового телепортера — то есть максимальная скорость передачи за тик на одну частоту. По умолчанию равна вместимости совершенного жидкостного бака.',
+      'Размер буфера жидкостей в mB на одной частоте квантового телепорта. Определяет предел передачи за такт. По умолчанию равен вместимости совершенного жидкостного бака.',
+    ],
+    // В настройке сторон различаем автоматическое и ручное извлечение.
+    'configuration.mekanism.config_type': ['%1$s настройка', 'Настройки (%1$s)'],
+    'configuration.mekanism.no_eject': ['Невозможно извлечь', 'Нет автоизвлечения'],
+    'configuration.mekanism.no_eject.tooltip': [
+      'Авто-выброс не поддерживается, ручное извлечение всё ещё возможно.',
+      'Автоизвлечение не поддерживается. Ручное извлечение при этом может быть доступно.',
+    ],
+    'configuration.mekanism.side.clear': ['Очистить настройки всех сторон ', 'Сбросить все стороны'],
+    'configuration.mekanism.side.clear.all': [
+      'Удерживайте Shift, чтобы очистить стороны всех типов вещества сразу',
+      'Удерживайте Shift, чтобы сбросить настройки сторон сразу для всех типов передачи.',
+    ],
+    'configuration.mekanism.side.increment': [
+      'Наращивание боковой конфигурации (меняет все стороны на следующий или предыдущий тип конфигурации)',
+      'Переключить все стороны на следующий или предыдущий режим',
+    ],
   },
   mekanismgenerators: {
     // Подписи настроек в стиле ядра. В заголовке generators.toml авторы указали модуль Tools.
