@@ -1,0 +1,12 @@
+{
+    "schemaVersion": 1,
+    "id": "generators_client_test",
+    "version": "1.0.0",
+    "name": "Проверка настроек Mekanism и Generators",
+    "license": "MIT",
+    "environment": "client",
+    "entrypoints": {
+        "fabric-client-gametest": ["mekanism.generators.gametest.ConfigScreensTest"]
+    },
+    "depends": { "mekanismgenerators": "*", "modmenu": "*" }
+}

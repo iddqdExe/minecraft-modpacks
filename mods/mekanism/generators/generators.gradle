@@ -123,35 +123,50 @@ tasks.named('test') {
 if (providers.gradleProperty('upstreamGameTest').isPresent() || providers.gradleProperty('generatorsGameTest').isPresent()) {
     dependencies { gametestImplementation files(moduleJar) }
 }
+def modMenu = providers.gradleProperty('configScreenTest').orNull
+def configCheck = modMenu != null
 def clientCheck = providers.gradleProperty('generatorsClientTest').isPresent()
-if (clientCheck || providers.gradleProperty('generators').isPresent()) {
+if (configCheck && (clientCheck || !modMenu || !file(modMenu).isFile())) {
+    throw new GradleException('Запустите настройки отдельно с -PconfigScreenTest=<путь к jar Mod Menu>')
+}
+if (configCheck || clientCheck || providers.gradleProperty('generators').isPresent()) {
     tasks.named('runClient') { classpath files(moduleJar) }
 }
-if (clientCheck) {
+if (configCheck || clientCheck) {
+    def testRoot = configCheck ? 'generators/src/configTest' : 'generators/src/clientTest'
     sourceSets {
         generatorsClientTest {
-            java.setSrcDirs(['generators/src/clientTest/java'])
-            resources.setSrcDirs(['generators/src/clientTest/resources'])
+            java.setSrcDirs(["${testRoot}/java"])
+            resources.setSrcDirs(["${testRoot}/resources"])
             compileClasspath += sourceSets.generators.compileClasspath + sourceSets.generators.output
+            if (configCheck) compileClasspath += files(modMenu)
         }
     }
     def checkJar = tasks.register('generatorsClientTestJar', Jar) {
         destinationDirectory = layout.buildDirectory.dir('client-fixtures')
         archiveBaseName = 'generators-client-test'
         from sourceSets.generatorsClientTest.output
+        if (configCheck) {
+            // Только словари сборки, без зависимостей от остальных модов The Long Road.
+            from('../sbs-core/src/main/resources') {
+                include 'assets/forgeconfigapiport/lang/ru_ru.json', 'assets/mekanism/lang/ru_ru.json',
+                        'assets/mekanismgenerators/lang/ru_ru.json'
+            }
+        }
     }
-    loom.runs.named('client') { runDir 'build/generators-client' }
+    loom.runs.named('client') { runDir(configCheck ? 'build/config-client' : 'build/generators-client') }
     tasks.named('runClient') {
         classpath files(checkJar)
+        if (configCheck) classpath files(modMenu)
         doFirst {
             def head = providers.exec { commandLine 'git', 'rev-parse', 'HEAD' }.standardOutput.asText.get().trim()
             def dirty = !providers.exec { commandLine 'git', 'status', '--porcelain', '--untracked-files=normal' }.standardOutput.asText.get().trim().isEmpty()
             logger.lifecycle("Generators runClient HEAD=${head} dirty=${dirty}")
         }
         // На стандартной высоте 480 с автоматическим масштабом не помещается экран реактора деления.
-        args '--width', '1136', '--height', '680'
+        args '--width', configCheck ? '1600' : '1136', '--height', configCheck ? '960' : '680'
         systemProperty 'fabric.client.gametest', 'true'
         systemProperty 'fabric.client.gametest.modid', 'generators_client_test'
-        systemProperty 'fabric.client.gametest.testModResourcesPath', file('generators/src/clientTest/resources').absolutePath
+        systemProperty 'fabric.client.gametest.testModResourcesPath', file("${testRoot}/resources").absolutePath
     }
 }
