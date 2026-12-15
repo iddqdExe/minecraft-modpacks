@@ -1,0 +1,13 @@
+{
+	"jei.tooltip.config.open.quick": "Нажмите, чтобы открыть меню быстрых настроек JEI.",
+	"jei.tooltip.config.open.full": "Нажмите ещё раз, чтобы открыть настройки.",
+	"jei.tooltip.config.open.full.direct": "Нажмите, чтобы открыть настройки.",
+	"description.jei.wooden.door.1": "Деревянные двери не дают монстрам войти в дом.\\nПроверка предложений.",
+	"description.jei.wooden.door.2": "Нажмите на дверь, чтобы открыть или закрыть её.",
+	"description.jei.wooden.door.3": "Деревянные двери можно открывать и закрывать сигналом редстоуна.",
+	"description.jei.debug.formatting.1": "Проверка подстановки %s.",
+	"description.jei.debug.formatting.2": "Проверка подстановок %s и %s.",
+	"description.jei.debug.formatting.3": "Вложенное значение: %s",
+	"jei.alias.panda.spawn.egg": "под угрозой исчезновения",
+	"jei.alias.villager.spawn.egg": "ХМММ"
+}
