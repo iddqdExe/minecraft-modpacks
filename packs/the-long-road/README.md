@@ -1,6 +1,6 @@
 # The Long Road (Долгий путь)
 
-**Локальная сборка для испытаний от 13.12.2026.** В книге 162 задания в десяти главах.
+**Локальная сборка для испытаний от 15.12.2026.** В книге 162 задания в десяти главах.
 После победы над драконом и открытия последних врат становятся доступны 16 заданий эпохи 9.
 Последние главы требуют локальных версий SBS Core, Mekanism с Generators и Aether II с библиотеками.
 Один только импорт опубликованных файлов packwiz эти версии не устанавливает.
@@ -200,6 +200,7 @@ packwiz mr add create-fly
 packwiz mr add loot-table-modifier                  # + MonkeyLib538
 packwiz url add "Modpacks Compat" https://github.com/iddqdExe/minecraft-modpacks/releases/download/modpacks-compat-1.1.0%2B26.3/modpacks-compat-1.1.0%2B26.3.jar
 # SBS Core 0.6.1+26.3 до публикации берём из локальной сборки mods/sbs-core.
+# Mekanism и Generators 10.8.0-alpha.fabric.3 до публикации берём из mods/mekanism/build/libs.
 packwiz mr add chunky                               # chunky, spark, clumps — из фундамента (12.12.2026)
 packwiz mr add spark
 packwiz mr add clumps
@@ -586,6 +587,9 @@ KubeJS под 26.3 нет.
 - 15.12.2026 — развели клавиши нового профиля. В `options.txt` модификатор Ctrl для JEI 31.25.0.136
   хранится отдельно от клавиши O в `jei_modifiers_key.jei.toggleOverlay` (192). Aetherium 0.1.4
   видит архив Ethereal и без заранее созданного конфига. На первом экране шейдеры выключены.
+- 15.12.2026 — для Mekanism и Generators 10.8.0-alpha.fabric.3 добавлены метафайлы packwiz.
+  SHA-256 обоих jar совпадают с RC09. До релиза `mekanism-10.8.0-alpha.fabric.3` упаковщик
+  должен сверить обе записи с локальными jar и исключить их из списка загрузок, как SBS Core.
 
 ## Открытые вопросы
 1. Create с шейдером: светящиеся части (`glowing`) рисуются программой блоков без полной яркости — проверить,

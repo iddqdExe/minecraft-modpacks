@@ -1588,6 +1588,16 @@ hash = "756e31a0e81ef47508a07d42f2b0b8671ec1721b7ba27d22077864e8601dc962"
 metafile = true
 
 [[files]]
+file = "mods/mekanism-generators.pw.toml"
+hash = "006e1224a1b3c639153b832c67a9f4f0c54c56e1d1aebedee40bddcfcd090fb6"
+metafile = true
+
+[[files]]
+file = "mods/mekanism.pw.toml"
+hash = "c54b5d58840b6361db586ab9d2f03c9127358de75d1f525519f7263c487d7ac9"
+metafile = true
+
+[[files]]
 file = "mods/mezzconfig.pw.toml"
 hash = "f3a9e417455555742ecdfbd8b93ace320719625ad3d04338f4ac69590e381429"
 metafile = true

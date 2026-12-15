@@ -141,3 +141,21 @@ test('Punchy уступает обе руки анимации ремонта Sm
   }
   for (const id of config.itemBlacklist) assert.equal(config.blacklistApplyDualHanded[id], true, id);
 });
+
+test('оба модуля Mekanism закреплены для клиента и сервера в одном релизе хаба', () => {
+  const version = '10.8.0-alpha.fabric.3';
+  const base = 'https://github.com/iddqdExe/minecraft-modpacks/releases/download/mekanism-' + version;
+  for (const [slug, prefix, sha256] of [
+    ['mekanism', 'mekanism-fabric', 'bcc1a99223a379418bae46ee9becd81515f2df4e32ccb44c363113a55879a54b'],
+    ['mekanism-generators', 'mekanism-generators', '1b21de0f411943e019d2107534cb5b192b67d2dbd60e20196aa3e451d13e1d41']
+  ]) {
+    const path = `mods/${slug}.pw.toml`;
+    const filename = `${prefix}-${version}.jar`;
+    const lines = read(path).split('\n');
+    for (const [key, value] of Object.entries({
+      filename, side: 'both', url: `${base}/${filename}`, 'hash-format': 'sha256', hash: sha256
+    })) assert.ok(lines.includes(`${key} = "${value}"`), path + ' ' + key);
+    assert.equal(read('index.toml').split(`file = "${path}"`).length, 2);
+    assert.ok(!read('index.toml').includes(`file = "mods/${filename}"`));
+  }
+});

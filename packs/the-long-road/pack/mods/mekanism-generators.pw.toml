@@ -1,0 +1,8 @@
+name = "Mekanism Generators"
+filename = "mekanism-generators-10.8.0-alpha.fabric.3.jar"
+side = "both"
+
+[download]
+url = "https://github.com/iddqdExe/minecraft-modpacks/releases/download/mekanism-10.8.0-alpha.fabric.3/mekanism-generators-10.8.0-alpha.fabric.3.jar"
+hash-format = "sha256"
+hash = "1b21de0f411943e019d2107534cb5b192b67d2dbd60e20196aa3e451d13e1d41"
