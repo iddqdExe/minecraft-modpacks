@@ -40,6 +40,10 @@ tasks.register('generatorsBuckets') {
         }
     }
 }
+// В русском заголовке generators.toml авторы по ошибке указали соседний модуль Tools.
+def ruLang = 'assets/mekanismgenerators/lang/ru_ru.json'
+def originalTitle = 'Mekanism: Tools - Общая конфигурация'
+def generatorsTitle = 'Mekanism: Генераторы — общие настройки'
 tasks.named('processGeneratorsResources') {
     from('generators/original/src/generators/resources') { include 'assets/**', 'data/**' }
     from('generators/original/src/datagen/generated/mekanismgenerators') {
@@ -47,6 +51,9 @@ tasks.named('processGeneratorsResources') {
         exclude 'assets/mekanismgenerators/items/*_bucket.json'
     }
     from tasks.named('generatorsBuckets')
+    inputs.property 'generatorsTitle', generatorsTitle
+    filteringCharset = 'UTF-8'
+    filesMatching(ruLang) { filter { line -> line.replace(originalTitle, generatorsTitle) } }
     inputs.property 'version', project.version
     filesMatching('fabric.mod.json') { expand(version: project.version) }
 }
@@ -76,6 +83,7 @@ def verifyModule = tasks.register('verifyGeneratorsJar') {
         }
         def required = ['fabric.mod.json', 'mekanismgenerators.mixins.json', 'LICENSE_mekanism', 'LICENSE_mekanism_fabric',
                         'CREDITS_mekanism.md', 'UPSTREAM_mekanism', 'mekanism/port/generators/GeneratorsFabric.class',
+                        'mekanism/port/generators/GeneratorsClientFabric.class',
                         'mekanism/generators/common/MekanismGenerators.class',
                         'mekanism/generators/client/GeneratorsClientRegistration.class'] as Set
         new java.util.jar.JarFile(moduleArtifact.get().asFile).withCloseable { jar ->
@@ -84,7 +92,14 @@ def verifyModule = tasks.register('verifyGeneratorsJar') {
                 def name = entry.name
                 required.remove(name)
                 if (name.startsWith('assets/') || name.startsWith('data/')) {
-                    def actual = sha.digest(jar.getInputStream(entry).bytes).encodeHex().toString()
+                    def bytes = jar.getInputStream(entry).bytes
+                    if (name == ruLang) {
+                        // Сверяем весь словарь с хешем снимка за вычетом одной замены.
+                        def lang = new String(bytes, 'UTF-8')
+                        if (!lang.contains(generatorsTitle)) throw new GradleException('Неверный заголовок настроек Generators')
+                        bytes = lang.replace(generatorsTitle, originalTitle).getBytes('UTF-8')
+                    }
+                    def actual = sha.digest(bytes).encodeHex().toString()
                     if (hashes.remove(name) != actual) throw new GradleException("Неожиданный ресурс Generators: ${name}")
                 } else if (name.endsWith('.jar') || name.contains('/gametest/') || (name.endsWith('.class') &&
                         !name.startsWith('mekanism/generators/') && !name.startsWith('mekanism/port/generators/'))) {
