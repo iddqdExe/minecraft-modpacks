@@ -1,0 +1,25 @@
+// ./gradlew runClientGameTest -PlangMods=<папка mods профиля>
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'sbs_lang_test'
+		enableGameTests = false
+		enableClientGameTests = true
+	}
+}
+sourceSets.gametest.java.setSrcDirs(['src/langGameTest/java'])
+sourceSets.gametest.resources.setSrcDirs(['src/langGameTest/resources'])
+
+// В среде разработки Loader не разворачивает jar внутри модов.
+def localJar = { prefix -> fileTree(project.langMods) { include "${prefix}-*.jar" }.singleFile }
+def oritech = localJar('oritech-fabric')
+def config = localJar('ForgeConfigAPIPort')
+dependencies {
+	gametestRuntimeOnly files(oritech, config, localJar('Stellarity'), localJar('geckolib-fabric'), localJar('athena'))
+	for (mod in [oritech, config]) {
+		gametestRuntimeOnly files(zipTree(mod).matching { include 'META-INF/jars/*.jar' }.files)
+	}
+}
+loom.runs.named('clientGameTest') {
+	runDir 'build/run/langGameTest'
+}

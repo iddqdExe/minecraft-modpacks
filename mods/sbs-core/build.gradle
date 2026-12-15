@@ -140,3 +140,7 @@ if (project.hasProperty('endGameTest') || project.hasProperty('eyesEula')) {
 if (project.hasProperty('enderiteTest')) {
 	apply from: 'src/enderiteTest/enderite.gradle'
 }
+
+if (project.hasProperty('langMods')) {
+	apply from: 'src/langGameTest/lang.gradle'
+}
