@@ -68,5 +68,5 @@ test('общая отметка допускает инструмент, кни�
   assert.deepEqual(collect.conditions.items, [{ items: bases.map(base => 'enderitemod:enderite_' + base) }]);
   assert.match(text('e9/template'), /город[а-яё]* Края.*не в каждом.*Enderite Mod.*Stellarity.*Алтар[ея] Проклятых/);
   assert.match(text('e9/upgrade'), /шаблон Enderite Mod, незеритовый нагрудник и эндеритовый слиток/);
-  assert.match(text('e9/ingot'), /Netherite Pickaxe Upgrade Template, алмазную кирку и Netherforged Core/);
+  assert.match(text('e9/ingot'), /шаблон незеритовой кирки, алмазную кирку и ядро Незера/);
 });

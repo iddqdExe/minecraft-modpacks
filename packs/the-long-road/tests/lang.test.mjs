@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
+import { chapters } from './book-data.mjs';
 
 const core = fileURLToPath(new URL('../../../mods/sbs-core/', import.meta.url));
 const resources = join(core, 'src/main/resources');
@@ -162,8 +163,22 @@ function dictionaries(ns, source, t) {
 
 const tokens = value => (value.match(/%%|%(?:\d+\$)?(?:\d+)?(?:\.\d+)?[sdf]|§./g) ?? []).sort();
 
+const tasks = chapters.flatMap(ch => ch.quests.flatMap(q => q.tasks))
+  .filter(task => task.type === 'item' && !task.item.startsWith('minecraft:'));
+
+function checkBook(ns, translations) {
+  for (const task of tasks) {
+    const [mod, id] = task.item.split(':');
+    if (mod !== ns) continue;
+    const name = translations['item.' + ns + '.' + id] ?? translations['block.' + ns + '.' + id];
+    assert.ok(name, 'Нет имени для ' + task.item);
+    assert.equal(task.title, name + (task.count > 1 ? ' ×' + task.count : ''), task.id + ' ' + task.item);
+  }
+}
+
 function coverage(ns, ours, { en, ru }, source) {
   checkCorrections(ns, ru, 0);
+  checkBook(ns, { ...ru, ...ours });
   const missing = [];
   for (const [key, text] of Object.entries(en)) {
     if (Object.keys(source.skipPrefixes ?? {}).some(prefix => key.startsWith(prefix))) continue;
@@ -187,6 +202,7 @@ test('SBS Core: все русские словари зарегистриров�
   // В 0.169 ModPackResourcesUtil передаёт сортировщику сначала id из списка, затем id владельца.
   const before = json(join(resources, 'fabric.mod.json')).custom['fabric:resource_load_order'].before;
   assert.ok(Array.isArray(before));
+  for (const { item } of tasks) assert.ok(Object.hasOwn(sources, item.split(':')[0]), item);
   for (const ns of readdirSync(assets)) {
     if (existsSync(lang(ns, 'ru_ru'))) assert.ok(Object.hasOwn(sources, ns), 'Добавьте в таблицу: ' + ns);
   }

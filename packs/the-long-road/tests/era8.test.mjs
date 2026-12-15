@@ -33,7 +33,7 @@ test('книга объясняет активацию и повторное и�
 test('книга называет четыре цели Smithing и три дополнительных маршрута', () => {
   const { description } = quest('eyes');
   for (const goal of [/монумент/i, /аванпост/i, /крепость Незера/i, /бастион/i,
-    /деревн/i, /Sentry Ruins/i, /крепость с порталом в Энд/i]) {
+    /деревн/i, /Руины стражей/i, /крепость с порталом в Энд/i]) {
     assert.match(description, goal);
   }
   assert.match(description, /компасы Smithing/i);
@@ -70,7 +70,7 @@ test('скрытые отметки не выдают вторые Ока, по�
 });
 
 test('подсказки к опасным испытаниям', () => {
-  assert.match(text('e8/exotic'), /дезинтегратор не будит Slider/);
+  assert.match(text('e8/exotic'), /дезинтегратор не будит Слайдера/);
   assert.match(text('e8/field'), /3×3.*девяти железных блоков/);
   assert.match(text('e8/adventure'), /прямым попаданием.*не взрывом.*карту палат испытаний/);
   assert.match(text('e8/industry'), /резной меди.*вручную.*кристаллизатор/i);
