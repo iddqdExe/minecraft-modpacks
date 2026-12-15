@@ -1,0 +1,14 @@
+{
+	"fabric-data-attachment-api-v1.unknown-target.attachment-identifier": "Идентификатор вложения: %s",
+	"fabric-data-attachment-api-v1.unknown-target.block-entity-position": "Координаты блока-сущности: %s",
+	"fabric-data-attachment-api-v1.unknown-target.chunk-position": "Координаты чанка: %s",
+	"fabric-data-attachment-api-v1.unknown-target.entity-network-id": "Сетевой ID сущности: %s",
+	"fabric-data-attachment-api-v1.unknown-target.level": "Мир: %s",
+	"fabric-data-attachment-api-v1.unknown-target.target-type": "Тип объекта: %s",
+	"fabric-data-attachment-api-v1.unknown-target.target-type.block-entity": "Блок-сущность",
+	"fabric-data-attachment-api-v1.unknown-target.target-type.chunk": "Чанк",
+	"fabric-data-attachment-api-v1.unknown-target.target-type.entity": "Сущность",
+	"fabric-data-attachment-api-v1.unknown-target.target-type.global": "Глобальные данные",
+	"fabric-data-attachment-api-v1.unknown-target.target-type.level": "Мир",
+	"fabric-data-attachment-api-v1.unknown-target.title": "Получено изменение вложения для неизвестного объекта!"
+}
