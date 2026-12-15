@@ -38,7 +38,18 @@ public class LanguageTest implements FabricClientGameTest {
 				&& screen.getTitle().getString().equals(I18n.get("aetherium.vulkan.switch.title")))) {
 			context.clickScreenButton("aetherium.vulkan.switch.no");
 		}
+		// В dev-среде после проверки подписей Jade игра может снять дополнительный набор Punchy.
+		// Вернём его до проверки языка, чтобы меню работало с теми же ресурсами, что в сборке.
+		var reload = context.computeOnClient(c -> c.getResourcePackRepository().addPack("punchy:punchy")
+				? c.reloadResourcePacks() : null);
+		if (reload != null) {
+			context.waitFor(c -> reload.isDone() && c.gui.overlay() == null);
+			reload.join();
+		}
 		context.runOnClient(client -> {
+			if (!client.getResourcePackRepository().getSelectedIds().contains("punchy:punchy")) {
+				errors.add("Не загружен набор ресурсов Punchy");
+			}
 			var languages = client.getLanguageManager();
 			languages.setSelected("ru_ru");
 			languages.onResourceManagerReload(client.getResourceManager());
