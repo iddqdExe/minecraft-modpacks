@@ -118,7 +118,7 @@
 | Core RPG - Quests Engine | 1.0.2+fabric-26.3 | книга по J и партии с общими целями | Apache-2.0 | Главы в `config/corerpg_quests/book/chapters`, редактор с уровня прав 2 |
 | Create Fly | 6.0.9-3 | механическая энергия, жернова, дробление, промывка, смешивание, массовая плавка | CC0 | с шейдером — только вместе с `modpacks-compat` 1.1.0+, см. «Create на Vulkan» |
 | Modpacks Compat | 1.2.0+26.3 (локальный кандидат) | Совместимость Smithing Progression с Not Enough Animations, Create с Aetherium, контуры и нефть Oritech с Ethereal | MIT | исходники — `mods/modpacks-compat`, см. «Конфликты» и «Create на Vulkan» |
-| SBS Core | 0.6.1+26.3 (локальный кандидат) | чистка лута, голод по уровню, алмазная пыль, прогрессия, инструменты, опыт, перевод и исправление кликов Core RPG | MIT | исходники — `mods/sbs-core`. До релиза используйте локальный архив RC10 |
+| SBS Core | 0.6.1+26.3 (локальный кандидат) | чистка лута, голод по уровню, алмазная пыль, прогрессия, инструменты, опыт, перевод и исправление кликов Core RPG, русский перевод модов сборки | MIT | исходники — `mods/sbs-core`. До релиза используйте локальный архив RC10 |
 | Polymorph+ | 1.6.0 | выбор результата, когда у рецептов разных модов одинаковая раскладка | LGPL-3.0 | кнопка появляется только при конфликте рецептов |
 | LambDynamicLights | [4.13.1+26.3](https://modrinth.com/mod/lambdynamiclights/version/psn1Sf1S), закреплена | факелы и фонари в руках освещают окружение | Lambda License | Только клиент. Проверены Vulkan, Sodium и Ethereal через Aetherium. Подсветка фонарей Smithing включена |
 | End Remastered | 6.2.2 | 16 видов особых Ок для 12 рамок портала | LGPL-3.0 | В полном составе SBS Core проверяет победы команды. Сам по себе предмет из сундука или от торговца испытание не закрывает. |
@@ -365,6 +365,16 @@ KubeJS под 26.3 нет.
   (коммит `2cc9063` его репозитория). Подробности и расчёт опыта есть в [PROGRESSION.md](PROGRESSION.md).
   Из корня хаба запустите `node tools/check-quests.mjs packs/the-long-road/pack` и
   `node --test "tools/test/*.test.mjs" "packs/the-long-road/tests/*.test.mjs"`.
+- Проверка перевода из корня хаба — `node --test packs/the-long-road/tests/lang.test.mjs`.
+  Без переменных проверяются локальные файлы. Для сверки с модами, включая названия целей книги,
+  нужны `unzip` из Git Bash, каталог jar и исходный архив Aether II. Пример запуска в PowerShell.
+
+  ```powershell
+  $profileDir = "$env:APPDATA/ModrinthApp/profiles/The-Long-Road-RC09"
+  $env:TLR_MODS = "$profileDir/mods"
+  $env:TLR_AETHER_SOURCE = "$profileDir/aether-source/aether_ii-26.1.2-alpha.4.2-neoforge.jar"
+  node --test packs/the-long-road/tests/lang.test.mjs
+  ```
 
 Впереди:
 - Роль для «бесполезных» ресурсов: туф, кальцит, капельник, аметист, гранит, диорит, андезит, глина, кость, ламинария и другие.
@@ -594,6 +604,30 @@ KubeJS под 26.3 нет.
   С Ethereal нефть остаётся тёмной и непрозрачной. Исправление проверено на встроенном Vulkan
   с Sodium 0.9.4 и Aetherium 0.1.4. Оно рассчитано на эти версии и имя `Ethereal1.0.2.zip`.
   [Проверка и причины](../../docs/vulkan-compat.md). Архив шейдеров по-прежнему устанавливается отдельно.
+
+- 15.12.2026 — по решению владельца все русские переводы модов храним в SBS Core, в
+  `assets/<пространство>/lang/ru_ru.json`. Jar модов не меняем. Добавляем недостающие строки и заменяем
+  английские копии в русском словаре. Книга называет предметы как в игре, количество указывает через `×N`.
+  Исправили четыре готовых перевода — «Сборщик», «Станок для рубки» и «Реактивный ранец» в Oritech,
+  «Панель QIO» в Mekanism. Те же имена стоят в достижении сборщика и заголовке окна панели.
+  - На первом этапе добавлено 3547 строк в 26 пространствах имён, помимо 717 строк интерфейса Core RPG.
+    The Aether II — 1688, Nitrogen — 6, Cumulus — 1, Oritech — 181, Powah — 13, Mekanism — 309,
+    Generators — 20. Smithing Progression с Unbreakable Smithing — 454, Primity — 60, Ignity — 4,
+    Dungeons and Taverns — 280, Assorted Chests — 64, Level Upgrades — 36, Assorted Lib — 69,
+    Jade — 63, JEI — 11, Create Fly с Flywheel и Ponder — 27, Stellarity — 36, MVS — 31,
+    End Remastered — 2, Enderite Mod — 4, Polymorph+ — 8, общие теги Fabric — 180.
+  - В Fabric API 0.169 список `custom.fabric:resource_load_order.before` задаёт моды, чьи ресурсы
+    должны идти перед SBS Core. Так наш текст заменяет английские копии. При подключении скрытых
+    пакетов Minecraft 26.3 и Fabric повторно обходят их по ID. `ClientLanguageMixin` восстанавливает
+    приоритет словарей при чтении `ru_ru`. Он также учитывает одинаковые ключи в разных пространствах
+    имён, в том числе кремнёвые инструменты Smithing с ванильными ID и общие теги руд.
+  - На втором этапе займёмся экранами настроек, включая Sodium, EMF и Punchy. В тесте отложены
+    `text.config.` Primity, `config.jade.`, `jei.config.`, `option.` Enderite Mod и `configuration.`
+    в Mekanism и Generators. Названия модов и клавиш сохраняем.
+  - Словарями нельзя заменить текст, записанный прямо в функциях True Ending или в коде модов через
+    `Component.literal`. В Aether II так заданы приветствие и диалог альфы, Alpha Info, Moa Book,
+    пояснение в творческой вкладке, Random и Stored Song. У Smithing Progression в коде заданы
+    подсказки об износе и ремонте инструмента на точиле.
 
 ## Открытые вопросы
 1. Create с шейдером: светящиеся части (`glowing`) рисуются программой блоков без полной яркости — проверить,

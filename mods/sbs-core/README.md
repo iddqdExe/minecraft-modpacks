@@ -2,6 +2,8 @@
 
 Правила сборки The Long Road для Fabric 26.3. Собрать мод можно из этого каталога командой `./gradlew build`. Готовый jar появится в `build/libs/`.
 
+В `assets/<пространство>/lang/ru_ru.json` хранится [русский перевод модов The Long Road](../../packs/the-long-road/README.md#решения). Проверка из корня хаба — `node --test packs/the-long-road/tests/lang.test.mjs`.
+
 ## Русский интерфейс книги
 
 С версии 0.6.0 SBS Core поставляет [русский перевод](src/main/resources/assets/corerpg_quests/lang/ru_ru.json) интерфейса [Core RPG - Quests Engine 1.0.2](https://modrinth.com/mod/ywtf09FK/version/vYyHpLx8). Он охватывает книгу заданий, экран партии, награды, настройки и редактор. Названия глав и тексты заданий находятся в конфигурации книги `config/corerpg_quests/book/` в самой сборке.
