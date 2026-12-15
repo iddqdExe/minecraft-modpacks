@@ -6,3 +6,7 @@ simulationDistance:10
 resourcePacks:["vanilla","punchy:punchy"]
 key_key.corerpg_quests.team:key.keyboard.unknown
 key_key.corerpg_quests.cycle_tracker:key.keyboard.unknown
+key_key.friends:key.keyboard.unknown
+key_key.aetherium.shader_settings:key.keyboard.o
+key_key.jei.toggleOverlay:key.keyboard.o
+jei_modifiers_key.jei.toggleOverlay:192

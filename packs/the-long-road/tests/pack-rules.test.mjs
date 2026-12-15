@@ -21,6 +21,18 @@ test('сон разрешён, подсказки выключены тольк�
   assert.match(read('options.txt'), /^simulationDistance:10$/m);
 });
 
+test('O открывает Aetherium, Ctrl+O переключает JEI, друзья Essential без клавиши', () => {
+  const options = read('options.txt').split('\n');
+  for (const [key, value] of Object.entries({
+    'key_key.friends': 'key.keyboard.unknown',
+    'key_key.aetherium.shader_settings': 'key.keyboard.o',
+    'key_key.jei.toggleOverlay': 'key.keyboard.o',
+    'jei_modifiers_key.jei.toggleOverlay': '192'
+  })) {
+    assert.deepEqual(options.filter(line => line.startsWith(key + ':')), [key + ':' + value]);
+  }
+});
+
 test('клиент использует модели EMF без быстрой записи вершин через Sodium', () => {
   assert.match(read('mods/entity-model-features.pw.toml'), /^side = "client"$/m);
   const emf = json('config/entity_model_features.json');
