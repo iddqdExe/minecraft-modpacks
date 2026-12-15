@@ -90,6 +90,9 @@ const sources = {
   },
   'fabric-registry-sync-v0': { jar: 'fabric-api-', nested: 'META-INF/jars/fabric-registry-sync-v0-' },
   'fabric-data-attachment-api-v1': { jar: 'fabric-api-', nested: 'META-INF/jars/fabric-data-attachment-api-v1-' },
+  terralith: { jar: 'Terralith_' },
+  // Название мода и кнопки его меню, формат архива и графический API.
+  aetherium: { jar: 'aetherium-', allow: ['Aetherium', 'Aetherium...', 'Zip', 'Vulkan'] },
 
   // Порт читает оригинальные ресурсы Aether II, в том числе вложенный Nitrogen.
   aether_ii: { jar: 'aether_ii-fabric-', original: true, allow: ['The Aether II', 'Aether II', 'Aether', '???', '%sx%s'] },

@@ -1,0 +1,21 @@
+{
+	"config.terralith.title": "Настройки Terralith",
+	"config.terralith.default": "По умолчанию: ",
+	"config.terralith.text.warning": "Эти настройки действуют во всех мирах и применяются при каждом входе в мир. Изменения генерации затронут только новые чанки.",
+	"config.terralith.category.modules": "Модули",
+	"config.terralith.option.custom_structures": "Структуры Terralith",
+	"config.terralith.option.custom_structures.tooltip": "Добавляет особые структуры, например укреплённые деревни и башни магов.",
+	"config.terralith.option.fog_tweaks": "Изменения тумана",
+	"config.terralith.option.fog_tweaks.tooltip": "Меняет дальность и цвет тумана в некоторых биомах, например на болотах и в пещерах.",
+	"config.terralith.option.intro_message": "Приветствие",
+	"config.terralith.option.intro_message.tooltip": "При создании мира показывает уведомление со ссылкой на Discord и предупреждением о возможных сложностях при удалении мода.",
+	"config.terralith.option.skylands": "Небесные земли",
+	"config.terralith.option.skylands.tooltip": "Четыре биома по временам года появляются на парящих островах над глубокими океанами.",
+	"config.terralith.option.terrain_slabs": "Плиты в рельефе",
+	"config.terralith.option.terrain_slabs.tooltip": "В биомах, где камень выходит на поверхность, каменные плиты сглаживают рельеф.",
+	"config.terralith.option.vanilla_stone_gen": "Обычная генерация камня",
+	"config.terralith.option.vanilla_stone_gen.tooltip": "Как и в обычном Minecraft, под землёй встречаются небольшие скопления гранита, андезита и диорита.",
+	"config.terralith.option.recipe_changes": "Изменения рецептов",
+	"config.terralith.option.recipe_changes.tooltip": "Позволяет в некоторых рецептах заменять булыжник другими видами камня и добавляет рецепт получения булыжника из каменных плит.",
+	"biome.terralith.deep_warm_ocean": "Глубокий тёплый океан"
+}
