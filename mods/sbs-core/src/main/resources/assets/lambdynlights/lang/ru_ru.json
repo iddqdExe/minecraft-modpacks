@@ -20,5 +20,6 @@
 	"lambdynlights.option.light_sources.glowing_effect": "Эффект «Свечение»",
 	"lambdynlights.option.light_sources.glowing_effect.tooltip": "Сущности с эффектом «Свечение» становятся источниками динамического освещения.",
 	"lambdynlights.option.light_sources.sonic_boom": "Звуковой удар хранителя",
-	"lambdynlights.option.light_sources.sonic_boom.tooltip": "Частицы звукового удара хранителя становятся источниками динамического освещения."
+	"lambdynlights.option.light_sources.sonic_boom.tooltip": "Частицы звукового удара хранителя становятся источниками динамического освещения.",
+	"lambdynlights.option.mode": "Динамич. свет"
 }
