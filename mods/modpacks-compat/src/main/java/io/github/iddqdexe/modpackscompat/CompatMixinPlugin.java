@@ -30,7 +30,15 @@ public final class CompatMixinPlugin implements IMixinConfigPlugin {
 		if (mixinClassName.startsWith(MIXIN_PACKAGE + "create.")) {
 			return isLoaded("create") && isLoaded("aetherium");
 		}
+		if (mixinClassName.startsWith(MIXIN_PACKAGE + "aetherium.")) {
+			return isVersion("aetherium", "0.1.4+mc26.3-fabric") && isVersion("sodium", "0.9.4+mc26.3");
+		}
 		return true;
+	}
+
+	private static boolean isVersion(String modId, String version) {
+		return FabricLoader.getInstance().getModContainer(modId)
+				.map(mod -> version.equals(mod.getMetadata().getVersion().getFriendlyString())).orElse(false);
 	}
 
 	private static boolean isLoaded(String modId) {

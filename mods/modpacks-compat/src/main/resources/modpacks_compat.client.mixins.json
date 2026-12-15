@@ -6,7 +6,10 @@
 	"plugin": "io.github.iddqdexe.modpackscompat.CompatMixinPlugin",
 	"client": [
 		"smithingprogression.NeaLanternAnimationMixin",
-		"create.AetheriumPipelineProgramsMixin"
+		"create.AetheriumPipelineProgramsMixin",
+		"aetherium.WorldProgramMixin",
+		"aetherium.WorldRenderingSettingsMixin",
+		"aetherium.FluidRendererMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
