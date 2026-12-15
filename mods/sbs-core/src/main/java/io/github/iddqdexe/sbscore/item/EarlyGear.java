@@ -23,7 +23,6 @@ enum EarlyGear {
 			items.put("minecraft:stone_" + type, STONE);
 			items.put("minecraft:copper_" + type, COPPER);
 		}
-		items.put("smithing_progression:flint_grind_wheel_dresser", FLINT);
 		items.put("smithing_progression:copper_smithing_hammer", COPPER);
 		for (var piece : List.of("helmet", "chestplate", "leggings", "boots")) {
 			items.put("minecraft:leather_" + piece, LEATHER);

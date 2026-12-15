@@ -12,7 +12,6 @@ class EarlyGearTest {
 	@CsvSource({
 			"smithing_progression:flint_pickaxe, 59, 30, 2, 1",
 			"smithing_progression:flint_spear, 59, 30, 0, 0",
-			"smithing_progression:flint_grind_wheel_dresser, 84, 42, 0, 0",
 			"minecraft:leather_helmet, 55, 28, 0, 0",
 			"minecraft:stone_axe, 131, 79, 4, 2.4",
 			"minecraft:copper_chestplate, 176, 123, 0, 0",
@@ -29,7 +28,8 @@ class EarlyGearTest {
 
 	@ParameterizedTest
 	@ValueSource(strings = {"minecraft:iron_pickaxe", "minecraft:diamond_helmet", "minecraft:flint_and_steel",
-			"smithing_progression:flint_pickaxe_head", "primity:flint_pickaxe", "other:copper_hoe"})
+			"smithing_progression:flint_grind_wheel_dresser", "smithing_progression:flint_pickaxe_head",
+			"primity:flint_pickaxe", "other:copper_hoe"})
 	void ignoresOtherItems(String id) {
 		assertNull(EarlyGear.ITEMS.get(id));
 	}

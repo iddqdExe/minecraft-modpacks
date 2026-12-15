@@ -38,7 +38,11 @@ public class RoadGameTest {
 		checkPick(h, Items.STONE_PICKAXE, 79, 2.4F);
 		checkPick(h, Items.COPPER_PICKAXE, 133, 3.5F);
 		checkPick(h, Items.IRON_PICKAXE, 250, 6F);
-		if (Boolean.getBoolean("sbs.test.smithing")) checkPick(h, flintVersion(Items.STONE_PICKAXE), 30, 1F);
+		if (Boolean.getBoolean("sbs.test.smithing")) {
+			checkPick(h, flintVersion(Items.STONE_PICKAXE), 30, 1F);
+			var dresser = BuiltInRegistries.ITEM.getValue(Identifier.parse("smithing_progression:flint_grind_wheel_dresser"));
+			h.assertValueEqual(new ItemStack(dresser).getMaxDamage(), 84, "Кремнёвая правка круга");
+		}
 		h.assertValueEqual(new ItemStack(Items.LEATHER_HELMET).getMaxDamage(), 28, "Кожа");
 		h.assertValueEqual(new ItemStack(Items.CHAINMAIL_BOOTS).getMaxDamage(), 166, "Кольчуга");
 		h.assertValueEqual(new ItemStack(Items.COPPER_CHESTPLATE).getMaxDamage(), 123, "Медь");
