@@ -181,6 +181,8 @@ public class LanguageTest implements FabricClientGameTest {
 		check("configuration.mekanism.client.hud.color.warning.tooltip", "Цвет предупреждений в интерфейсе MekaSuit (RGB).");
 		check("configuration.mekanismgenerators.capacity.advanced_solar_generator.energy", "Продв. солнечная панель");
 		check("configuration.mekanismgenerators.gear.meka_suit.charge_rate.geothermal", "Зарядка от тепла");
+		check("mekanismgenerators.configuration.title", "Настройки Mekanism: Генераторы");
+		check("mekanismgenerators.configuration.section.mekanism.generators.toml.title", "Mekanism: Генераторы — общие настройки");
 		check("neoforge.configuration.uitext.title.client", "Mekanism — настройки клиента", "Mekanism");
 
 		// Обозначения клавиш и единицы оставлены самим модам.

@@ -167,6 +167,15 @@ const corrections = {
     // пустая подпись в готовом переводе
     'configuration.mekanism.general.misc.upgrade_multiplier': ['', 'Макс. множитель улучшений'],
   },
+  mekanismgenerators: {
+    // Подписи настроек в стиле ядра. В заголовке generators.toml авторы указали модуль Tools.
+    'mekanismgenerators.configuration.section.mekanism.generator.storage.toml.title': ['Mekanism: Generators - Конфигурация хранилища', 'Mekanism: Генераторы — настройки хранилищ'],
+    'mekanismgenerators.configuration.section.mekanism.generators.gear.toml': ['Настройка снаряжения', 'Настройки снаряжения'],
+    'mekanismgenerators.configuration.section.mekanism.generators.gear.toml.title': ['Mekanism: Генераторы - Конфигурация снаряжения', 'Mekanism: Генераторы — настройки снаряжения'],
+    'mekanismgenerators.configuration.section.mekanism.generators.toml': ['Общая конфигурация', 'Общие настройки'],
+    'mekanismgenerators.configuration.section.mekanism.generators.toml.title': ['Mekanism: Tools - Общая конфигурация', 'Mekanism: Генераторы — общие настройки'],
+    'mekanismgenerators.configuration.title': ['Mekanism: Настройка генераторов', 'Настройки Mekanism: Генераторы'],
+  },
 };
 
 function checkCorrections(ns, data, index) {
