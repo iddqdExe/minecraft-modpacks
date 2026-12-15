@@ -96,6 +96,16 @@ const sources = {
   cristellib: { jar: 'cristellib-fabric-' },
   globalpacks: { jar: 'globalpacks-fabric-' },
   betteradvancements: { jar: 'BetterAdvancements-', allow: [' — '] }, // Разделитель частей заголовка.
+  // В русском словаре мода совпадают с оригиналом только сочетания клавиш.
+  'cloth-config2': {
+    jar: 'cloth-config-fabric-', id: 'cloth-config', noOverrides: true,
+    allow: ['Alt + %s', 'Ctrl + %s', 'Shift + %s'],
+  },
+  // В библиотеке нашего порта Powah сохранены единицы энергии, объёма и температуры.
+  lollipop: {
+    jar: 'powah-fabric-', id: 'powah', noOverrides: true,
+    allow: ['%s FE', '%s FE/%s mb', '%s FE/t', '%s/%s FE', '%s mB', '%s mb/t', '%s/%s mB', '%s C'],
+  },
 
   // Порт читает оригинальные ресурсы Aether II, в том числе вложенный Nitrogen.
   aether_ii: { jar: 'aether_ii-fabric-', original: true, allow: ['The Aether II', 'Aether II', 'Aether', '???', '%sx%s'] },
@@ -248,16 +258,19 @@ test('SBS Core: все русские словари зарегистриров�
     if (existsSync(lang(ns, 'ru_ru'))) assert.ok(Object.hasOwn(sources, ns), 'Добавьте в таблицу: ' + ns);
   }
   for (const [ns, source] of Object.entries(sources)) {
+    if (source.noOverrides) assert.ok(!existsSync(lang(ns, 'ru_ru')), 'Не нужен словарь SBS Core: ' + ns);
     if (source.jar) assert.ok(before.includes(source.id ?? ns), 'Нет порядка загрузки для ' + ns);
   }
 });
 
 for (const [ns, source] of Object.entries(sources)) {
-  test(ns + ': русский словарь', () => translation(ns, source));
+  // При noOverrides достаточно перевода самого мода. Его покрытие проверяем наравне с прочими.
+  if (!source.noOverrides) test(ns + ': русский словарь', () => translation(ns, source));
   // Без локальных jar регистрируем только проверки, которым хватает файлов репозитория.
   if (source.jar && !mods) continue;
   test(ns + ': покрытие и формат', t => {
     if (source.original) assert.ok(original, 'Укажите TLR_AETHER_SOURCE вместе с TLR_MODS');
-    coverage(ns, json(lang(ns, 'ru_ru')), dictionaries(ns, source, t), source);
+    const ours = source.noOverrides ? {} : json(lang(ns, 'ru_ru'));
+    coverage(ns, ours, dictionaries(ns, source, t), source);
   });
 }
