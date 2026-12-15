@@ -30,17 +30,24 @@ test {
 
 // Knot применяет миксины при загрузке классов. Клиент и сервер для этой проверки не нужны.
 def coreRpgJar = providers.gradleProperty('coreRpgJar').orElse(providers.environmentVariable('CORERPG_QUESTS_JAR'))
+def trueEndingJar = providers.gradleProperty('trueEndingJar').orElse(providers.environmentVariable('TRUE_ENDING_JAR'))
 if (coreRpgJar.isPresent()) {
 	sourceSets.test.java.srcDir 'src/coreRpgTest/java'
+	dependencies { testRuntimeOnly files(coreRpgJar.get()) }
+}
+if (trueEndingJar.isPresent()) {
+	sourceSets.test.java.srcDir 'src/trueEndingTest/java'
+	dependencies { testRuntimeOnly files(trueEndingJar.get()) }
+}
+if (coreRpgJar.isPresent() || trueEndingJar.isPresent()) {
 	dependencies {
-		testRuntimeOnly files(coreRpgJar.get())
 		testRuntimeOnly "net.fabricmc:fabric-loader-junit:${project.loader_version}"
 	}
 	test {
 		workingDir layout.buildDirectory.dir('coreRpgTest')
 		doFirst { workingDir.mkdirs() }
 		systemProperty 'mixin.debug.export', 'true'
-		systemProperty 'mixin.debug.export.filter', 'dev.nightbeam.corerpg.quests.client.screen.*Screen'
+		systemProperty 'mixin.debug.export.filter', 'dev.nightbeam.corerpg.quests.**'
 	}
 }
 
@@ -113,6 +120,38 @@ if (project.hasProperty('smithingJar')) {
 
 if (project.hasProperty('fiveGameTest')) {
 	apply from: 'src/fiveGameTest/five.gradle'
+}
+
+if (project.hasProperty('partyGameTest')) {
+	fabricApi {
+		configureTests {
+			createSourceSet = true
+			modId = 'sbs_party_test'
+			enableGameTests = true
+			enableClientGameTests = false
+			eula = true
+		}
+	}
+	sourceSets.gametest.java.setSrcDirs(['src/partyGameTest/java'])
+	sourceSets.gametest.resources.setSrcDirs(['src/partyGameTest/resources'])
+	dependencies {
+		gametestImplementation files(coreRpgJar.get())
+	}
+	loom.runs.gameTest.runDir "build/party/${UUID.randomUUID()}"
+	tasks.named('runGameTest') {
+		def report = file('build/party/result.xml')
+		systemProperty 'java.awt.headless', 'true'
+		systemProperty 'fabric-api.gametest.report-file', report.absolutePath
+		doFirst { report.delete() }
+		doLast {
+			def xml = javax.xml.parsers.DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(report)
+			def cases = xml.getElementsByTagName('testcase')
+			def count = (0..<cases.length).count { cases.item(it).getAttribute('name').startsWith('sbs_party_test:') }
+			if (count != 2 || ['failure', 'error', 'skipped'].any { xml.getElementsByTagName(it).length }) {
+				throw new GradleException("Не пройдены обе проверки партий. См. ${report}")
+			}
+		}
+	}
 }
 
 jar {

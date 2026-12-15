@@ -4,6 +4,12 @@
 	"package": "io.github.iddqdexe.sbscore.mixin.corerpg",
 	"plugin": "io.github.iddqdexe.sbscore.corerpg.CoreRpgMixinPlugin",
 	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"TeamAccess",
+		"TeamCommandsMixin",
+		"VanillaTeamCommandMixin",
+		"ServerQuestsMixin"
+	],
 	"client": [
 		"ScreenHitsMixin"
 	],

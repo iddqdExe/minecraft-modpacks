@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 import java.util.List;
 import java.util.Set;
 
-/** У новой версии Core RPG может быть свой порядок очистки областей клика. */
+/** Команды, синхронизация и экраны проверены только на одной версии Core RPG. */
 public final class CoreRpgMixinPlugin implements IMixinConfigPlugin {
 	private static final String SUPPORTED = "1.0.2";
 	private boolean enabled;
@@ -21,7 +21,7 @@ public final class CoreRpgMixinPlugin implements IMixinConfigPlugin {
 		enabled = SUPPORTED.equals(version);
 		if (!enabled) {
 			LoggerFactory.getLogger("sbs_core").warn(
-					"Core RPG - Quests Engine {}. Исправление кликов в партии и редакторе фильтров отключено, нужна версия {}.",
+					"Core RPG - Quests Engine {}. Исправления команд, списка партий и кликов отключены, нужна версия {}.",
 					version, SUPPORTED);
 		}
 	}
