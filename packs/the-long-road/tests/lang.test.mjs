@@ -14,7 +14,7 @@ const json = path => JSON.parse(readFileSync(path, 'utf8'));
 const mods = process.env.TLR_MODS;
 const original = process.env.TLR_AETHER_SOURCE;
 
-// По умолчанию id Fabric совпадает с пространством имён. Исключения этапа 2 — экраны настроек.
+// По умолчанию id Fabric совпадает с пространством имён.
 const smithing = {
   jar: 'Smithing-Progression-', nested: 'META-INF/jars/smithing-progression-26.3.jar', id: 'smithing_progression',
 };
@@ -256,7 +256,6 @@ function coverage(ns, ours, { en, ru }, source) {
   checkBook(ns, { ...ru, ...ours });
   const missing = [];
   for (const [key, text] of Object.entries(en)) {
-    if (Object.keys(source.skipPrefixes ?? {}).some(prefix => key.startsWith(prefix))) continue;
     // Create дополняет описания инструментов схемы пустыми строками-разделителями.
     if (key.startsWith('create.schematic.tool.') && text === '') continue;
     // В окне подтверждения ETF три пустые строки зарезервированы под длинные переводы.
