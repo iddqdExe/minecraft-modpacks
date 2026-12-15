@@ -143,7 +143,7 @@ Mekanism и Generators 10.8.0-alpha.fabric.3, Powah и Oritech. В архив в
 | Core RPG - Quests Engine | 1.0.2+fabric-26.3 | книга по J и партии с общими целями | Apache-2.0 | Главы в `config/corerpg_quests/book/chapters`, редактор с уровня прав 2 |
 | Create Fly | 6.0.9-3 | механическая энергия, жернова, дробление, промывка, смешивание, массовая плавка | CC0 | с шейдером — только вместе с `modpacks-compat` 1.1.0+, см. «Create на Vulkan» |
 | Modpacks Compat | 1.2.0+26.3 | Совместимость Smithing Progression с Not Enough Animations, Create с Aetherium, контуры и нефть Oritech с Ethereal | MIT | исходники — `mods/modpacks-compat`, см. «Конфликты» и «Create на Vulkan» |
-| SBS Core | 0.6.2+26.3 | чистка лута, голод по уровню, алмазная пыль, прогрессия, инструменты, опыт, перевод и исправление кликов Core RPG, русский перевод модов сборки | MIT | исходники — `mods/sbs-core`, релиз хаба `sbs-core-0.6.2+26.3` |
+| SBS Core | 0.6.2+26.3 | чистка лута, голод по уровню, алмазная пыль, прогрессия, инструменты, опыт, перевод и исправление кликов Core RPG, русский перевод модов сборки (в исходниках также меню и настройки) | MIT | исходники — `mods/sbs-core`, релиз хаба `sbs-core-0.6.2+26.3` |
 | Polymorph+ | 1.6.0 | выбор результата, когда у рецептов разных модов одинаковая раскладка | LGPL-3.0 | кнопка появляется только при конфликте рецептов |
 | LambDynamicLights | [4.13.1+26.3](https://modrinth.com/mod/lambdynamiclights/version/psn1Sf1S), закреплена | факелы и фонари в руках освещают окружение | Lambda License | Только клиент. Проверены Vulkan, Sodium и Ethereal через Aetherium. Подсветка фонарей Smithing включена |
 | End Remastered | 6.2.2 | 16 видов особых Ок для 12 рамок портала | LGPL-3.0 | В полном составе SBS Core проверяет победы команды. Сам по себе предмет из сундука или от торговца испытание не закрывает. |
@@ -653,9 +653,30 @@ KubeJS под 26.3 нет.
     пакетов Minecraft 26.3 и Fabric повторно обходят их по ID. `ClientLanguageMixin` восстанавливает
     приоритет словарей при чтении `ru_ru`. Он также учитывает одинаковые ключи в разных пространствах
     имён, в том числе кремнёвые инструменты Smithing с ванильными ID и общие теги руд.
-  - На втором этапе займёмся экранами настроек, включая Sodium, EMF и Punchy. В тесте отложены
-    `text.config.` Primity, `config.jade.`, `jei.config.`, `option.` Enderite Mod и `configuration.`
-    в Mekanism и Generators. Названия модов и клавиш сохраняем.
+  - На втором этапе добавлено 2827 строк в 33 пространствах имён. Перевели экраны настроек,
+    меню и служебные сообщения. Заменили 92 английские копии и в трёх местах укоротили
+    готовый русский текст по результатам проверки на экране.
+    - Mekanism — 968, Generators — 120, Forge Config API Port — 41.
+    - Punchy — 741, Entity Model Features — 267, Entity Texture Features — 77.
+    - Sodium — 107, Tectonic — 109, Apollib — 7, Terralith — 19, Aetherium — 2,
+      LambDynamicLights — 23, Dynamic FPS — 22, Entity Culling — 7, TRender — 11.
+    - Reliable Remover — 79, Reliable Recipes — 27, AppleSkin — 10, Not Enough Animations — 17,
+      MezzConfig — 18, Moog’s Structure Lib — 15, Mod Menu — 7, Cristel Lib — 4,
+      Better Advancements — 3, Global Packs — 2, Placeholder API — 1.
+    - Primity — 17, Jade — 25, JEI — 15, Enderite Mod — 19.
+    - Модули Fabric API для проверки версий модов — 19, синхронизации реестров — 16
+      и прикреплённых данных — 12.
+  - В проверке покрытия больше нет отложенных префиксов. Для Cloth Config и Lollipop
+    `noOverrides` проверяет словари модов без копий в SBS Core. Совпадают только клавиши
+    и единицы измерения. При чтении `fabric.mod.json` тест экранирует управляющие символы
+    внутри строк, в том числе переносы в описаниях EMF и ETF. Словари разбираются строго.
+    Разделители Create и три резервные строки ETF пропускаются, только пока они пусты.
+  - Клиентский GameTest на OpenGL проверил 113 строк через I18n, включая все пространства
+    второго этапа. По снимкам проверили вкладку «Качество» Sodium, список и фильтры Mod Menu,
+    настройки Tectonic и Reliable Remover, меню и редактор поз Punchy, экраны ETF и EMF.
+    Укоротили подписи и повторили проверку. В `mods/sbs-core` для неё есть команда
+    `./gradlew runClientGameTest --max-workers=2 --no-configuration-cache "-PlangMods=$env:TLR_MODS" -PlangShots`.
+    Без `-PlangShots` клиент проверяет словари без создания мира.
   - Словарями нельзя заменить текст, записанный прямо в функциях True Ending или в коде модов через
     `Component.literal`. В Aether II так заданы приветствие и диалог альфы, Alpha Info, Moa Book,
     пояснение в творческой вкладке, Random и Stored Song. У Smithing Progression в коде заданы
@@ -687,3 +708,6 @@ KubeJS под 26.3 нет.
 9. Oritech: место в эпохах решено 12.12.2026 (база — эпоха 6, вершина — 7), базу объясняет глава 6 книги;
    в эпохе 7 проверяем выходы машин с улучшениями. Справки Oracle Index нет. Генерация никеля, платины,
    урана, нефтяных источников и узлов ресурсов включена, как в оригинале.
+10. В портах Mekanism и Generators 10.8.0-alpha.fabric.3 нет доступа к настройкам через Mod Menu.
+    У обоих модов отсутствует кнопка настройки, попытка открытия оставляет список модов на экране.
+    Проверить регистрацию экранов Forge Config API Port. Русские строки обоих модулей загружаются.
