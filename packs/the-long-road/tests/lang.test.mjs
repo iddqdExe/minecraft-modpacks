@@ -34,11 +34,13 @@ const sources = {
   assortedlevelupgrades: { jar: 'assortedlevelupgrades-fabric-' },
   assortedlib: { jar: 'assortedlib-fabric-' },
   jade: {
-    jar: 'Jade-', skipPrefixes: { 'config.jade.': 'экран настройки наложения и плагинов' },
+    jar: 'Jade-',
+    // Названия мода и тем, оси координат и служебные данные языка.
     allow: ['Jade', 'One Probe', 'Create', 'X {0} Y {1} Z {2} ', '{lang:[ru_ru],nameClasses:{}}'],
   },
   jei: {
-    jar: 'jei-', skipPrefixes: { 'jei.config.': 'настройки JEI, кроме подсказок в игре' },
+    jar: 'jei-',
+    // Обозначения клавиш и сочетаний на разных платформах.
     allow: ['SHIFT', 'CTRL', 'CMD', 'ALT', 'Command', 'Cmd', 'SHIFT + %s', 'CTRL + %s', 'CMD + %s', 'ALT + %s'],
   },
   create: { ...create, allow: ['Create', 'Ctrl', 'Shift', 'killtps', '> %1$s x%2$s', ' >| %1$s'] },

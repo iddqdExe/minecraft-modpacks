@@ -2,6 +2,17 @@
 	"jei.tooltip.config.open.quick": "Нажмите, чтобы открыть меню быстрых настроек JEI.",
 	"jei.tooltip.config.open.full": "Нажмите ещё раз, чтобы открыть настройки.",
 	"jei.tooltip.config.open.full.direct": "Нажмите, чтобы открыть настройки.",
+	"jei.config.client.quickMenu": "Быстрое меню JEI",
+	"jei.config.client.bookmarkList.bookmarkPreviewMode": "Просмотр рецептов в закладках",
+	"jei.config.client.bookmarkList.bookmarkPreviewMode.description": "Когда показывать рецепты и подробности в закладках. В режиме «При удержании Shift» используется назначенная клавиша подробностей закладки.",
+	"jei.config.client.bookmarkList.bookmarkPreviewMode.value.DISABLED": "Выключено",
+	"jei.config.client.bookmarkList.bookmarkPreviewMode.value.DISABLED.description": "Скрывать предпросмотр рецептов в закладках.",
+	"jei.config.client.bookmarkList.bookmarkPreviewMode.value.SHIFT": "При удержании Shift",
+	"jei.config.client.bookmarkList.bookmarkPreviewMode.value.SHIFT.description": "Показывать рецепт и подробности, пока нажата клавиша подробностей закладки (по умолчанию Shift).",
+	"jei.config.client.bookmarkList.bookmarkPreviewMode.value.ALWAYS": "Всегда",
+	"jei.config.client.bookmarkList.bookmarkPreviewMode.value.ALWAYS.description": "Показывать рецепт и подробности без нажатия клавиши.",
+	"jei.config.client.ingredientList.ignoredIngredientComponents": "Игнорируемые компоненты ингредиентов",
+	"jei.config.client.ingredientList.ignoredIngredientComponents.description": "Идентификаторы компонентов данных предмета, которые не учитываются при определении подтипа, если у предмета нет собственного обработчика.",
 	"description.jei.wooden.door.1": "Деревянные двери не дают монстрам войти в дом.\\nПроверка предложений.",
 	"description.jei.wooden.door.2": "Нажмите на дверь, чтобы открыть или закрыть её.",
 	"description.jei.wooden.door.3": "Деревянные двери можно открывать и закрывать сигналом редстоуна.",
@@ -9,5 +20,9 @@
 	"description.jei.debug.formatting.2": "Проверка подстановок %s и %s.",
 	"description.jei.debug.formatting.3": "Вложенное значение: %s",
 	"jei.alias.panda.spawn.egg": "под угрозой исчезновения",
-	"jei.alias.villager.spawn.egg": "ХМММ"
+	"jei.alias.villager.spawn.egg": "ХМММ",
+	"jei.config.client.recipes.showTagBadges": "Значки тегов",
+	"jei.config.client.recipes.showTagBadges.description": "Отмечать значком ячейки рецепта, в которые можно положить любой ингредиент с заданным тегом.",
+	"jei.config.client.recipes.showListBadges": "Значки списков",
+	"jei.config.client.recipes.showListBadges.description": "Отмечать значком ячейки рецепта, в которые можно положить любой ингредиент из списка."
 }
