@@ -1,5 +1,6 @@
 package mekanism.port.core.client;
 
+import fuzs.forgeconfigapiport.fabric.api.v5.client.ConfigScreenFactoryRegistry;
 import mekanism.client.MekanismClient;
 import mekanism.client.gui.GuiChemicalTank;
 import mekanism.client.gui.GuiEnergyCube;
@@ -27,10 +28,12 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEvent;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 
 public final class MekanismClientFabric implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        ConfigScreenFactoryRegistry.INSTANCE.register(Mekanism.MODID, ConfigurationScreen::new);
         ClientPayloadHandlers.registerAll();
         MachineModels.register();
         WorldRenderers.register();
