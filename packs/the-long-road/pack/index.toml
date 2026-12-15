@@ -86,7 +86,7 @@ hash = "dc52e06247af0dbb17d9180521bab9a8e5c97c25181a0d6ecc02b46fa08c50c3"
 
 [[files]]
 file = "config/corerpg_quests/book/chapters/era_1.json"
-hash = "c878cf6519d626106b6ebaa9ae0468625bd13b24dbabe8e7092600d7cf5e5634"
+hash = "617dbb25409cabd9b5a1aa26ae4a706c6c202da83a1fd10e9152f80083c643b8"
 
 [[files]]
 file = "config/corerpg_quests/book/chapters/era_2.json"
