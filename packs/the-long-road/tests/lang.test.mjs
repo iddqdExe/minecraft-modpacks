@@ -58,6 +58,9 @@ const sources = {
   polymorph_plus: { jar: 'polymorph_plus-fabric-' },
   'fabric-convention-tags-v2': { jar: 'fabric-api-', nested: 'META-INF/jars/fabric-convention-tags-v2-' },
   sodium: { jar: 'sodium-fabric-' },
+  tectonic: { jar: 'tectonic-' },
+  // В Tectonic и Lithostitched одна версия Apollib (1.2.4). Fabric Loader загружает одну копию.
+  apollib: { jar: 'tectonic-', nested: 'META-INF/jars/apollib-' },
 
   // Порт читает оригинальные ресурсы Aether II, в том числе вложенный Nitrogen.
   aether_ii: { jar: 'aether_ii-fabric-', original: true, allow: ['The Aether II', 'Aether II', 'Aether', '???', '%sx%s'] },
