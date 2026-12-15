@@ -71,6 +71,10 @@ const sources = {
   mezz_config: { jar: 'mezz_config-' },
   // Названия мода и библиотеки в заголовках окон.
   moogs_structures: { jar: 'MoogsStructureLib-', allow: ["Moog's Structures", "Moog's Structure Lib"] },
+  entityculling: { jar: 'entityculling-fabric-', allow: ['EntityCulling'] }, // Название мода.
+  // В Entity Culling и Not Enough Animations один и тот же TRender 1.0.18.
+  // Fabric Loader загружает одну копию. Trender — название библиотеки в интерфейсе.
+  trender: { jar: 'entityculling-fabric-', nested: 'META-INF/jars/TRender-', allow: ['Trender'] },
 
   // Порт читает оригинальные ресурсы Aether II, в том числе вложенный Nitrogen.
   aether_ii: { jar: 'aether_ii-fabric-', original: true, allow: ['The Aether II', 'Aether II', 'Aether', '???', '%sx%s'] },

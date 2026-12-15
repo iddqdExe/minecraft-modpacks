@@ -1,0 +1,13 @@
+{
+	"modmenu.descriptionTranslation.trender": "Библиотека отрисовки на основе CottonMC LibGui с поддержкой нескольких версий Minecraft",
+	"text.trender.name": "Trender",
+	"text.trender.tab.general_options": "Настройки",
+	"text.trender.style": "Стиль интерфейса",
+	"text.trender.style.tooltip": "Меняет стиль интерфейса всех модов от tr7zw.",
+	"text.trender.style.MODERN": "Современный",
+	"text.trender.style.MODERN_DARK": "Современный тёмный",
+	"text.trender.style.VANILLA_OLD": "Классический Minecraft",
+	"text.trender.style.VANILLA_MODERN": "Современный Minecraft",
+	"text.trender.sendstacktraces": "Отправка трассировок стека",
+	"text.trender.sendstacktraces.tooltip": "Если в трассировке стека из журнала или отчёта о сбое упоминаются моды tr7zw, она отправляется автору через Sentry (Sentry.io). Это помогает быстрее исправлять ошибки. Личные данные не собираются и не передаются. После включения нужен перезапуск игры."
+}

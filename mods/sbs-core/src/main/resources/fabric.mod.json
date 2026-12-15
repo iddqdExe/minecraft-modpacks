@@ -18,11 +18,11 @@
 			"before": [
 				"aether_ii", "apollib", "appleskin", "assortedchests", "assortedlevelupgrades",
 				"assortedlib", "corerpg_quests", "create", "cumulus_menus", "dynamic_fps_common",
-				"enderitemod", "endrem", "fabric-convention-tags-v2", "ignity", "jade", "jei",
-				"lambdynlights", "mekanism", "mekanismgenerators", "mezz_config", "moogs_structures",
+				"enderitemod", "endrem", "entityculling", "fabric-convention-tags-v2", "ignity", "jade",
+				"jei", "lambdynlights", "mekanism", "mekanismgenerators", "mezz_config", "moogs_structures",
 				"mr_dungeons_andtaverns", "mvs", "nitrogen_internals", "notenoughanimations", "oritech",
 				"polymorph_plus", "powah", "primity", "reliable_recipes", "reliable_remover",
-				"smithing_progression", "sodium", "stellarity", "tectonic"
+				"smithing_progression", "sodium", "stellarity", "tectonic", "trender"
 			]
 		}
 	},
