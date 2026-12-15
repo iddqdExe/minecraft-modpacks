@@ -1,8 +1,8 @@
 name = "Mekanism"
-filename = "mekanism-fabric-10.8.0-alpha.fabric.3.jar"
+filename = "mekanism-fabric-10.8.0-alpha.fabric.4.jar"
 side = "both"
 
 [download]
-url = "https://github.com/iddqdExe/minecraft-modpacks/releases/download/mekanism-10.8.0-alpha.fabric.3/mekanism-fabric-10.8.0-alpha.fabric.3.jar"
+url = "https://github.com/iddqdExe/minecraft-modpacks/releases/download/mekanism-10.8.0-alpha.fabric.4/mekanism-fabric-10.8.0-alpha.fabric.4.jar"
 hash-format = "sha256"
-hash = "bcc1a99223a379418bae46ee9becd81515f2df4e32ccb44c363113a55879a54b"
+hash = "e7a1846f94a22c7ed9c99cc63e6d4f8da3716513ff6ae1816d6aeea969b2379b"

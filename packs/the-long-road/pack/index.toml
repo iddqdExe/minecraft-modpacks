@@ -1589,12 +1589,12 @@ metafile = true
 
 [[files]]
 file = "mods/mekanism-generators.pw.toml"
-hash = "006e1224a1b3c639153b832c67a9f4f0c54c56e1d1aebedee40bddcfcd090fb6"
+hash = "c6cf49c60bac70d05fd7af06d1b4e8393c4b07d14a99276db42f1e9cf4ba3e4b"
 metafile = true
 
 [[files]]
 file = "mods/mekanism.pw.toml"
-hash = "c54b5d58840b6361db586ab9d2f03c9127358de75d1f525519f7263c487d7ac9"
+hash = "dc290a960bb9bd5d8157e30ec5c19679f0b5f52bdd3d960e2614165ee083beba"
 metafile = true
 
 [[files]]
@@ -1679,7 +1679,7 @@ metafile = true
 
 [[files]]
 file = "mods/sbs-core.pw.toml"
-hash = "e148d117e5ca21842ed934dc88e1454125d7775bc8919f1452a11b0725854a5b"
+hash = "fe10837940c09e0e9882b87db93a4896cfc296ba54820045d154ad80fcf80594"
 metafile = true
 
 [[files]]

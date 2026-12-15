@@ -4,7 +4,7 @@
 После победы над драконом и открытия последних врат становятся доступны 16 заданий эпохи 9.
 
 При импорте `.mrpack` из релизов хаба скачиваются SBS Core 0.6.3+26.3, Modpacks Compat 1.2.0+26.3,
-Mekanism и Generators 10.8.0-alpha.fabric.3, Powah и Oritech. В архив вложены только три локальных jar —
+Mekanism и Generators 10.8.0-alpha.fabric.4, Powah и Oritech. В архив вложены только три локальных jar —
 порт Aether II для Fabric, Nitrogen и клиентский Cumulus. Оригинал Aether II загружается с Modrinth
 в `aether-source/`. Оставьте его там. При установке только через packwiz эти файлы Aether II нужно добавить отдельно.
 До первого запуска добавьте с CurseForge [Smithing Progression](https://www.curseforge.com/minecraft/mc-mods/smithing-progression/files/9247418)
@@ -27,7 +27,9 @@ Mekanism и Generators 10.8.0-alpha.fabric.3, Powah и Oritech. В архив в
 1. В `mods/` замените `sbs-core-0.6.1+26.3.jar` и `modpacks-compat-1.1.0+26.3.jar` на
    [SBS Core 0.6.3](https://github.com/iddqdExe/minecraft-modpacks/releases/download/sbs-core-0.6.3%2B26.3/sbs-core-0.6.3%2B26.3.jar)
    и [Modpacks Compat 1.2.0](https://github.com/iddqdExe/minecraft-modpacks/releases/download/modpacks-compat-1.2.0%2B26.3/modpacks-compat-1.2.0%2B26.3.jar).
-   Обе части Mekanism совпадают с RC10.
+   Так же замените обе части Mekanism `10.8.0-alpha.fabric.3` на
+   [ядро](https://github.com/iddqdExe/minecraft-modpacks/releases/download/mekanism-10.8.0-alpha.fabric.4/mekanism-fabric-10.8.0-alpha.fabric.4.jar)
+   и [Generators](https://github.com/iddqdExe/minecraft-modpacks/releases/download/mekanism-10.8.0-alpha.fabric.4/mekanism-generators-10.8.0-alpha.fabric.4.jar) `fabric.4`.
 2. Откройте `The-Long-Road-RC11.mrpack` как ZIP. Из `overrides/` скопируйте в корень профиля или сервера
    папки `datapacks/sbs-core/`, `datapacks/shared-lives/`, `config/corerpg_quests/book/chapters/` и файл
    `config/smithing_progression-server.json`. Сохраните пути и подтвердите замену совпадающих файлов.
@@ -223,7 +225,7 @@ packwiz mr add --project-id ywtf09FK --version-id vYyHpLx8
 packwiz cf add smithing-progression
 packwiz mr add create-fly
 packwiz mr add loot-table-modifier                  # + MonkeyLib538
-# Modpacks Compat 1.2.0+26.3, SBS Core 0.6.3+26.3, Mekanism и Generators 10.8.0-alpha.fabric.3 —
+# Modpacks Compat 1.2.0+26.3, SBS Core 0.6.3+26.3, Mekanism и Generators 10.8.0-alpha.fabric.4 —
 # релизы хаба (15.12.2026); их pw.toml записаны вручную с хэшами опубликованных jar.
 packwiz mr add chunky                               # chunky, spark, clumps — из фундамента (12.12.2026)
 packwiz mr add spark
@@ -690,6 +692,11 @@ KubeJS под 26.3 нет.
   русские названия предметов Smithing, Aether II и Mekanism, книгу по J и настройки шейдеров по O.
 - 15.12.2026 — по решению владельца RC11 ждал второй этап перевода (экраны настроек). Он вошёл в SBS Core
   0.6.3+26.3: в jar 57 русских словарей. Опубликованный jar 0.6.2 не меняли, сборка берёт 0.6.3 из релиза хаба.
+- 15.12.2026 — по решению владельца RC11 ждал экран настроек Mekanism и вычитку его перевода. В портах
+  Mekanism и Generators 10.8.0-alpha.fabric.4 настройки открываются из Mod Menu (открытый вопрос 10 закрыт).
+  В SBS Core 0.6.3 вычитали 219 строк настроек от авторов Mekanism, 170 из них перекрыли: регистр, MekaSuit
+  вместо «МекаКостюм», устаревшие подсказки и 15 подписей, не помещавшихся на кнопки. В клиенте обошли
+  133 страницы настроек, все 912 подписей помещаются. Таблица замен — в отчёте задачи mek-config.
 
 ## Открытые вопросы
 1. Create с шейдером: светящиеся части (`glowing`) рисуются программой блоков без полной яркости — проверить,
@@ -712,6 +719,3 @@ KubeJS под 26.3 нет.
 9. Oritech: место в эпохах решено 12.12.2026 (база — эпоха 6, вершина — 7), базу объясняет глава 6 книги;
    в эпохе 7 проверяем выходы машин с улучшениями. Справки Oracle Index нет. Генерация никеля, платины,
    урана, нефтяных источников и узлов ресурсов включена, как в оригинале.
-10. В портах Mekanism и Generators 10.8.0-alpha.fabric.3 нет доступа к настройкам через Mod Menu.
-    У обоих модов отсутствует кнопка настройки, попытка открытия оставляет список модов на экране.
-    Проверить регистрацию экранов Forge Config API Port. Русские строки обоих модулей загружаются.

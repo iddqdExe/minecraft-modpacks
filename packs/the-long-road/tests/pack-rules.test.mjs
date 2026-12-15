@@ -158,11 +158,11 @@ test('Punchy уступает обе руки анимации ремонта Sm
 });
 
 test('оба модуля Mekanism закреплены для клиента и сервера в одном релизе хаба', () => {
-  const version = '10.8.0-alpha.fabric.3';
+  const version = '10.8.0-alpha.fabric.4';
   const base = 'https://github.com/iddqdExe/minecraft-modpacks/releases/download/mekanism-' + version;
   for (const [slug, prefix, sha256] of [
-    ['mekanism', 'mekanism-fabric', 'bcc1a99223a379418bae46ee9becd81515f2df4e32ccb44c363113a55879a54b'],
-    ['mekanism-generators', 'mekanism-generators', '1b21de0f411943e019d2107534cb5b192b67d2dbd60e20196aa3e451d13e1d41']
+    ['mekanism', 'mekanism-fabric', 'e7a1846f94a22c7ed9c99cc63e6d4f8da3716513ff6ae1816d6aeea969b2379b'],
+    ['mekanism-generators', 'mekanism-generators', 'f49a7079127a07cf95570652820b647b9ea18bf34376dc38ef91ea14bd208cd0']
   ]) {
     const path = `mods/${slug}.pw.toml`;
     const filename = `${prefix}-${version}.jar`;
