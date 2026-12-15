@@ -1,0 +1,14 @@
+{
+	"argument.flywheel_backend.id.unknown": "Неизвестный графический бэкенд «%s»",
+	"command.flywheel.backend.get": "Текущий графический бэкенд Flywheel: «%s»",
+	"command.flywheel.backend.set": "Выбран графический бэкенд Flywheel «%s»",
+	"command.flywheel.backend.set.unavailable": "Графический бэкенд «%s» недоступен",
+	"command.flywheel.limit_updates.get.off": "Ограничение частоты обновлений отключено",
+	"command.flywheel.limit_updates.get.on": "Ограничение частоты обновлений включено",
+	"command.flywheel.limit_updates.set.off": "Ограничение частоты обновлений снято",
+	"command.flywheel.limit_updates.set.on": "Частота обновлений ограничена",
+	"command.flywheel.use_light_directions.get.off": "Направление света не учитывается",
+	"command.flywheel.use_light_directions.get.on": "Направление света учитывается",
+	"command.flywheel.use_light_directions.set.off": "Учёт направления света отключён",
+	"command.flywheel.use_light_directions.set.on": "Учёт направления света включён"
+}

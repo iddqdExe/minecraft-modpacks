@@ -1,0 +1,16 @@
+{
+	"create.display_source.value_list.million": "млн",
+	"create.generic.daytime.am": "до полудня",
+	"create.generic.daytime.pm": "после полудня",
+	"create.gui.stock_keeper.click_to_cycle": "Нажмите, чтобы сменить режим",
+	"create.gui.stock_keeper.jei_sync.none": "Без синхронизации",
+	"create.gui.stock_keeper.jei_sync.none.description": "Поиск у кладовщика и в просмотрщике рецептов работает независимо",
+	"create.gui.stock_keeper.jei_sync.sync_both": "Двусторонняя синхронизация ",
+	"create.gui.stock_keeper.jei_sync.sync_both.description": "Поиск у кладовщика и в просмотрщике рецептов синхронизирован",
+	"create.gui.stock_keeper.jei_sync.sync_from_jei": "Из просмотрщика рецептов",
+	"create.gui.stock_keeper.jei_sync.sync_from_jei.description": "Запрос из просмотрщика рецептов копируется в поиск у кладовщика",
+	"create.gui.stock_keeper.jei_sync.sync_from_stock_keeper": "От кладовщика",
+	"create.gui.stock_keeper.jei_sync.sync_from_stock_keeper.description": "Запрос у кладовщика копируется в поиск в просмотрщике рецептов",
+	"tag.item.c.foods.dough.wheat": "Пшеничное тесто",
+	"key.category.create.binding": "Create"
+}
