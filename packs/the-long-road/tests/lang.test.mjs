@@ -164,6 +164,8 @@ const corrections = {
     // Название блока и заголовок его окна должны совпадать с книгой.
     'block.mekanism.qio_dashboard': ['QIO Панель', 'Панель QIO'],
     'container.mekanism.qio_dashboard': ['QIO Панель', 'Панель QIO'],
+    // пустая подпись в готовом переводе
+    'configuration.mekanism.general.misc.upgrade_multiplier': ['', 'Макс. множитель улучшений'],
   },
 };
 

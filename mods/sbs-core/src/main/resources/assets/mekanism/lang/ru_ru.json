@@ -407,6 +407,7 @@
 	"configuration.mekanism.general.misc.packet_logging.tooltip": "Записывать в журнал названия сетевых пакетов Mekanism для отладки.",
 	"configuration.mekanism.general.misc.rate.sna": "Скорость активатора",
 	"configuration.mekanism.general.misc.rate.sna.tooltip": "Пиковая скорость обработки в солнечном нейтронном активаторе (mB/t). В экстремальных условиях она может быть ещё выше.",
+	"configuration.mekanism.general.misc.upgrade_multiplier": "Макс. множитель улучшений",
 	"configuration.mekanism.general.misc.upgrade_multiplier.tooltip": "Базовый множитель производительности машины с улучшениями. Формула: UpgradeModifier * (UpgradesInstalled/UpgradesPossible).",
 	"configuration.mekanism.general.oredictionificator": "Унификатор словаря руд",
 	"configuration.mekanism.general.oredictionificator.button": "Настроить унификатор",
