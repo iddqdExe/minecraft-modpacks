@@ -82,7 +82,7 @@ hash = "53fbb4a36a20ee5920c97d4f95688086b33e1e2cc29037092b4e3e3bc4957f7c"
 
 [[files]]
 file = "config/corerpg_quests/book/chapters/era_0.json"
-hash = "e376d54c593812f0059440aa7cfd6c5410e02dcb09b6dd0d1abb5fdd1ae6ff92"
+hash = "dc52e06247af0dbb17d9180521bab9a8e5c97c25181a0d6ecc02b46fa08c50c3"
 
 [[files]]
 file = "config/corerpg_quests/book/chapters/era_1.json"
@@ -110,7 +110,7 @@ hash = "595ea3272ddd24c2fd7a9e74116c7a6cabd7f0464e0818fb6d64fdd824826e6b"
 
 [[files]]
 file = "config/corerpg_quests/book/chapters/era_7.json"
-hash = "edf7323e73e1324cd92413a1fafd5c5b57fa3916df2dbe6cbe0cf0edd9d99b48"
+hash = "713f0fccccafb2442490452c77b165f5fe6d19e7079e30d2e2a4c2b35cb03583"
 
 [[files]]
 file = "config/corerpg_quests/book/chapters/era_8.json"
@@ -1025,7 +1025,7 @@ hash = "16dbf4ff56a444d5cc3c1367f2df3c94f0c835610ce38b7692471bcce0dc993c"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/era/set.mcfunction"
-hash = "229f259e305e1cef66b2cae80ecdca2e1eb169a1c236b0b975b200ccf7884a47"
+hash = "fcc4903fb84e9a7d4bcc837d286b1df9234203d1c112fec9dafbf6d202230c7e"
 
 [[files]]
 file = "datapacks/sbs-core/data/sbs_core/function/era_7/sync.mcfunction"
@@ -1325,7 +1325,7 @@ hash = "31f52071d59a1414e0a5673fc0bba7f528904ee2662c32e72d9f5e74157028ff"
 
 [[files]]
 file = "datapacks/shared-lives/data/sbs_lives/function/eliminate.mcfunction"
-hash = "1583b27f993c5fca74693a1798d863fd22ae0205cffd552cdb99a8944bb7e59a"
+hash = "a956cba14c8f837c2371d2e1aa2bb592fdc8eceeeb82d7df37b07d8a7be2ed20"
 
 [[files]]
 file = "datapacks/shared-lives/data/sbs_lives/function/game_over.mcfunction"
@@ -1337,19 +1337,31 @@ hash = "c42396185ac599cd082ce1efc03735d713675f77dd56c20bbaa07bbc811da36a"
 
 [[files]]
 file = "datapacks/shared-lives/data/sbs_lives/function/load.mcfunction"
-hash = "faf83486b08dc93c2090209c35b25460dd59e60b69a3574abaf9df3d0ea7689a"
+hash = "cd12d9a175d6f6ec7a46b30e622874fdbf5cfd6ed81b76acd408c6794f80bc20"
 
 [[files]]
 file = "datapacks/shared-lives/data/sbs_lives/function/on_death.mcfunction"
 hash = "f3a7251b0778127846aa833654a5f788c36dc7cde104833f77e0c375d0227e89"
 
 [[files]]
+file = "datapacks/shared-lives/data/sbs_lives/function/refill.mcfunction"
+hash = "c3549031612bace74fe0884a7ed803f5a7556fbfcc0952e708bb0e8d037f9982"
+
+[[files]]
 file = "datapacks/shared-lives/data/sbs_lives/function/register.mcfunction"
 hash = "c961d5faa318cf5af055fdfc11eb64c569b2f222d64167ce1fea697ada3c39bc"
 
 [[files]]
+file = "datapacks/shared-lives/data/sbs_lives/function/remember_anchor.mcfunction"
+hash = "ce737e55be0ce30b616ad91584b8e5a4266a7839e90f0836cdb693073283f6dd"
+
+[[files]]
+file = "datapacks/shared-lives/data/sbs_lives/function/restore.mcfunction"
+hash = "ffa58b7eb840f0c89f254ceabe9c4f8aaa6d4f877f21ce9499bbd5cded55b420"
+
+[[files]]
 file = "datapacks/shared-lives/data/sbs_lives/function/revive.mcfunction"
-hash = "3bccc92654f009aa3ac913627b703ce5cb0356094ece84266309751f9fe99d7f"
+hash = "fb911d1d790ab197eb03160e2ce1643ee04e1f25220dcfaaa896f2654e89e61a"
 
 [[files]]
 file = "datapacks/shared-lives/data/sbs_lives/function/set.mcfunction"
@@ -1361,7 +1373,11 @@ hash = "4d830a5166913b6f544c21764d47cbdeb89c1e1bb9f1b64a4c75b229499be459"
 
 [[files]]
 file = "datapacks/shared-lives/data/sbs_lives/function/tick.mcfunction"
-hash = "abd0879a9d2ae2c22e342229eeb4fc0e04808cc1ee78e726fa1214ac1eb2e808"
+hash = "cf1e8076dfe1ac1d2137347ec7c128392c26cc58b903b1168c3cf5d4cd1ac59d"
+
+[[files]]
+file = "datapacks/shared-lives/data/sbs_lives/function/to_anchor.mcfunction"
+hash = "eef42ad29d08a9ea0d9b3aa80fc754480ae4718f3a85495026a15605d1e5f3ec"
 
 [[files]]
 file = "datapacks/shared-lives/pack.mcmeta"

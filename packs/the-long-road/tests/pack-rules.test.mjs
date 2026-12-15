@@ -75,9 +75,24 @@ test('игрок учитывается один раз, выход из сет�
   assert.match(lives('register'), /^tag @s add sbs_lives.counted$/m);
   assert.match(lives('eliminate'), /remove #alive sbs_lives 1/);
   assert.match(lives('eliminate'), /tag @s remove sbs_lives.counted/);
-  assert.match(lives('revive'), /^function sbs_lives:register$/m);
+  assert.match(lives('revive'), /^function sbs_lives:restore$/m);
+  assert.match(lives('restore'), /^function sbs_lives:register$/m);
   assert.match(tick, /if score #alive sbs_lives matches 0 run function sbs_lives:game_over/);
   assert.doesNotMatch(tick, /unless entity @a.*game_over/);
+});
+
+test('только первые врата эпохи пополняют жизни, об этом знают обе главы книги', () => {
+  const set = read(core + 'data/sbs_core/function/era/set.mcfunction');
+  const guard = set.indexOf('$execute if score #world sbs_core.era matches $(n).. run return 0');
+  const advance = set.indexOf('$scoreboard players set #world sbs_core.era $(n)');
+  assert.ok(guard >= 0 && guard < advance && advance < set.indexOf('function sbs_lives:refill'));
+  assert.equal(set.match(/function sbs_lives:refill/g)?.length, 1);
+  assert.match(lives('init'), /^scoreboard players set #max sbs_lives 5$/m);
+  for (const [era, id] of [[0, 'welcome'], [7, 'echo']]) {
+    const { quests } = json(`config/corerpg_quests/book/chapters/era_${era}.json`);
+    const quest = quests.find(q => q.id === `e${era}/${id}`);
+    assert.match(quest.description.join(' '), /Закрытие эпохи восстанавливает все 5 жизней и возвращает выбывших/);
+  }
 });
 
 test('победа сразу отмечает дракона, даже если рядом с фонтаном никого нет', () => {

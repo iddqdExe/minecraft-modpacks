@@ -4,6 +4,8 @@ execute if score #over sbs_lives matches 1 run tag @a[tag=!sbs_lives.out] add sb
 execute as @a[tag=!sbs_lives.out,tag=!sbs_lives.counted] run function sbs_lives:register
 # Обрабатываем каждую смерть
 execute as @a[scores={sbs_lives.deaths=1..}] run function sbs_lives:on_death
+# В том числе выбывшие до обновления, у которых пока нет личного счёта.
+execute if score #over sbs_lives matches 0 if score #refill sbs_lives matches 1.. as @a[tag=sbs_lives.out] unless score @s sbs_lives >= #refill sbs_lives run function sbs_lives:restore
 # Выбывшие остаются наблюдателями, даже если кто-то сменит им режим
 gamemode spectator @a[tag=sbs_lives.out,gamemode=!spectator]
 # До первого входа #alive ещё нет. Выбывание последнего участника обнулит счёт.
