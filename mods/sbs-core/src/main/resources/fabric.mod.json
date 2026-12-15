@@ -15,7 +15,7 @@
 	"environment": "*",
 	"custom": {
 		"fabric:resource_load_order": {
-			"after": [
+			"before": [
 				"aether_ii", "assortedchests", "assortedlevelupgrades", "assortedlib",
 				"corerpg_quests", "create", "cumulus_menus", "enderitemod", "endrem",
 				"fabric-convention-tags-v2", "ignity", "jade", "jei", "mekanism",

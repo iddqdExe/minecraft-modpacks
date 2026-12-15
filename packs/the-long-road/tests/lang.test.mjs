@@ -156,13 +156,14 @@ function coverage(ours, { en, ru }, source) {
 }
 
 test('SBS Core: все русские словари зарегистрированы и загружаются после исходных модов', () => {
-  const after = json(join(resources, 'fabric.mod.json')).custom['fabric:resource_load_order'].after;
-  assert.ok(Array.isArray(after));
+  // В 0.169 ModPackResourcesUtil передаёт сортировщику сначала id из списка, затем id владельца.
+  const before = json(join(resources, 'fabric.mod.json')).custom['fabric:resource_load_order'].before;
+  assert.ok(Array.isArray(before));
   for (const ns of readdirSync(assets)) {
     if (existsSync(lang(ns, 'ru_ru'))) assert.ok(Object.hasOwn(sources, ns), 'Добавьте в таблицу: ' + ns);
   }
   for (const [ns, source] of Object.entries(sources)) {
-    if (source.jar) assert.ok(after.includes(source.id ?? ns), 'Нет порядка загрузки для ' + ns);
+    if (source.jar) assert.ok(before.includes(source.id ?? ns), 'Нет порядка загрузки для ' + ns);
   }
 });
 

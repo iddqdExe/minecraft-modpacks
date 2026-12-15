@@ -24,11 +24,12 @@ abstract class ClientLanguageMixin {
 		}
 		if (core < 0 || core == stack.size() - 1) return stack;
 
-		var after = FabricLoader.getInstance().getModContainer(SbsCore.MOD_ID).orElseThrow().getMetadata()
-				.getCustomValue("fabric:resource_load_order").getAsObject().get("after").getAsArray();
+		// В Fabric 0.169 before перечисляет те пакеты, которые должны идти перед нами.
+		var predecessors = FabricLoader.getInstance().getModContainer(SbsCore.MOD_ID).orElseThrow().getMetadata()
+				.getCustomValue("fabric:resource_load_order").getAsObject().get("before").getAsArray();
 		for (int i = stack.size() - 1; i > core; i--) {
 			String id = stack.get(i).sourcePackId();
-			for (var mod : after) {
+			for (var mod : predecessors) {
 				if (id.equals(mod.getAsString())) {
 					var ordered = new ArrayList<>(stack);
 					ordered.add(i, ordered.remove(core));
