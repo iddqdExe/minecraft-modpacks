@@ -38,7 +38,9 @@ def nested = jars.collectMany { mod ->
 	}.files
 }.unique { it.name }
 dependencies {
-	gametestCompileOnly files(fileTree(mods) { include 'jei-*.jar' }.singleFile)
+	gametestCompileOnly files(fileTree(mods) {
+		include 'jei-*.jar', 'modmenu-*.jar', 'sodium-fabric-*.jar', 'punchy-*.jar', 'entity_texture_features-*.jar'
+	})
 	gametestRuntimeOnly files(jars, nested)
 }
 loom.runs.named('clientGameTest') {
