@@ -66,6 +66,8 @@ const sources = {
   // Названия мода и социальной сети.
   lambdynlights: { jar: 'lambdynamiclights-', allow: ['LambDynamicLights', 'Bluesky'] },
   dynamic_fps: { jar: 'dynamic-fps-', nested: 'META-INF/jars/dynamic-fps-', id: 'dynamic_fps_common' },
+  appleskin: { jar: 'appleskin-fabric-' },
+  notenoughanimations: { jar: 'notenoughanimations-fabric-' },
 
   // Порт читает оригинальные ресурсы Aether II, в том числе вложенный Nitrogen.
   aether_ii: { jar: 'aether_ii-fabric-', original: true, allow: ['The Aether II', 'Aether II', 'Aether', '???', '%sx%s'] },

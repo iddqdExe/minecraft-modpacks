@@ -1,0 +1,19 @@
+{
+	"text.nea.tab.lantern": "Фонари",
+	"text.nea.line.rotationAngle": "Угол поворота",
+	"text.nea.holdUpItemsMode.CONFIG_INVERTED": "Все, кроме настроенных",
+	"text.nea.enable.clampCrossbowAnimations": "Ограничение анимации арбалета",
+	"text.nea.enable.clampCrossbowAnimations.tooltip": "Ограничивает размах анимации арбалета.",
+	"text.nea.enable.holdupLockToFP": "Осмотр только от первого лица",
+	"text.nea.enable.holdupLockToFP.tooltip": "Анимация осмотра предмета видна только от первого лица.",
+	"text.nea.enable.customBowRotationLock": "Фиксация поворота с луком",
+	"text.nea.enable.customBowRotationLock.tooltip": "При пользовательской анимации стрельбы из лука тело поворачивается под углом.",
+	"text.nea.animateLanterns": "Анимация фонарей",
+	"text.nea.animateLanterns.tooltip": "Фонарь в руке покачивается.",
+	"text.nea.enable.applyRotationLockToEveryone": "Фиксация поворота для всех",
+	"text.nea.enable.applyRotationLockToEveryone.tooltip": "Фиксирует поворот тела у всех игроков, включая вас.",
+	"text.nea.maxNormalAngle": "Обычный угол",
+	"text.nea.maxNormalAngle.tooltip": "Угол фиксации поворота в обычном состоянии. Действует только в режиме «Отключено».",
+	"text.nea.maxBlockingAngle": "Угол при блокировании",
+	"text.nea.maxBlockingAngle.tooltip": "Угол фиксации поворота при блокировании. Действует только в режиме «Отключено»."
+}

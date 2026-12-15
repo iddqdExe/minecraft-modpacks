@@ -1,0 +1,12 @@
+{
+	"text.autoconfig.appleskin.option.showFoodValuesInTooltip.@Tooltip": "Показывает в подсказке, сколько голода утолит еда и сколько насыщения даст, пока вы удерживаете SHIFT.",
+	"text.autoconfig.appleskin.option.showFoodValuesInTooltipAlways.@Tooltip": "Всегда показывает в подсказке, сколько голода утолит еда и сколько насыщения даст. Удерживать SHIFT не нужно.",
+	"text.autoconfig.appleskin.option.showFoodValuesHudOverlay.@Tooltip": "Показывает, сколько голода утолит еда в руке. Если включена настройка showSaturationHudOverlay, показывает и прирост насыщения.",
+	"text.autoconfig.appleskin.option.showFoodValuesHudOverlayWhenOffhand.@Tooltip": "Показывает, как еда во второй руке повлияет на голод, насыщение и здоровье.",
+	"text.autoconfig.appleskin.option.showFoodHealthHudOverlay.@Tooltip": "Показывает на шкале здоровья, сколько здоровья примерно восстановит еда.",
+	"text.autoconfig.appleskin.option.showFoodExhaustionHudUnderlay.@Tooltip": "Показывает полосу истощения на фоне шкалы голода.",
+	"text.autoconfig.appleskin.option.showSaturationHudOverlay.@Tooltip": "Показывает текущее насыщение поверх шкалы голода.",
+	"text.autoconfig.appleskin.option.showFoodDebugInfo.@Tooltip": "Показывает уровни голода, насыщения и истощения на экране отладки.",
+	"text.autoconfig.appleskin.option.showVanillaAnimationsOverlay.@Tooltip": "Значки на шкалах здоровья и голода дрожат в такт обычной анимации Minecraft.",
+	"text.autoconfig.appleskin.option.maxHudOverlayFlashAlpha.@Tooltip": "Максимальная непрозрачность мигающих значков (1.0 — полностью непрозрачные, 0.0 — полностью прозрачные)."
+}
