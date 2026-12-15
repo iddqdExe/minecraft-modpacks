@@ -27,8 +27,9 @@
 			"config": "sbs_core.appleskin.mixins.json",
 			"environment": "client"
 		},
+		"sbs_core.corerpg.mixins.json",
 		{
-			"config": "sbs_core.corerpg.mixins.json",
+			"config": "sbs_core.trueending.mixins.json",
 			"environment": "client"
 		},
 		"sbs_core.five.mixins.json",
