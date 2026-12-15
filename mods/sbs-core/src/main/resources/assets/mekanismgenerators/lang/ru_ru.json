@@ -4,7 +4,7 @@
 	"alias.mekanismgenerators.multiblock.fission": "Компонент многоблочного ядерного реактора",
 	"alias.mekanismgenerators.multiblock.fusion": "Компонент многоблочного термоядерного реактора",
 	"alias.mekanismgenerators.multiblock.turbine": "Компонент многоблочной турбины",
-	"constants.mekanismgenerators.mod_name": "Mekanism: Generators",
+	"constants.mekanismgenerators.mod_name": "Модуль Mekanism: Generators",
 	"death.attack.mekanismgenerators.fusion": "%1$s исчезает в термоядерной вспышке.",
 	"death.attack.mekanismgenerators.fusion.player": "%1$s исчезает в термоядерной вспышке, спасаясь от %2$s.",
 	"description.mekanismgenerators.reactor.logic.critical_waste_level": "Подавать сигнал при критическом уровне отходов в реакторе (%1$s)",
