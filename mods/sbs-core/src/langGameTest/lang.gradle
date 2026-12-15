@@ -1,4 +1,4 @@
-// ./gradlew runClientGameTest -PlangMods=<папка mods профиля>
+// ./gradlew runClientGameTest -PlangMods=<папка mods профиля> [-PlangShots]
 fabricApi {
 	configureTests {
 		createSourceSet = true
@@ -10,16 +10,46 @@ fabricApi {
 sourceSets.gametest.java.setSrcDirs(['src/langGameTest/java'])
 sourceSets.gametest.resources.setSrcDirs(['src/langGameTest/resources'])
 
-// В среде разработки Loader не разворачивает jar внутри модов.
-def localJar = { prefix -> fileTree(project.langMods) { include "${prefix}-*.jar" }.singleFile }
-def oritech = localJar('oritech-fabric')
-def config = localJar('ForgeConfigAPIPort')
+def mods = file(project.langMods)
+def original = providers.environmentVariable('TLR_AETHER_SOURCE')
+		.getOrElse(new File(mods.parentFile, 'aether-source/aether_ii-26.1.2-alpha.4.2-neoforge.jar').path)
+def copyOriginal = tasks.register('copyLangAether', Copy) {
+	// Loom очищает каталог перед каждым запуском.
+	mustRunAfter 'deleteGameTestRunDir'
+	from original
+	into layout.buildDirectory.dir('run/langGameTest/aether-source')
+}
+
+// В среде разработки Loader не разворачивает jar внутри модов. Исключаем компоненты
+// Loom, новые версии библиотек берём из Forge Config API Port и Modpacks Compat.
+def jars = fileTree(mods) {
+	include '*.jar'
+	exclude 'fabric-api-*', 'sbs-core-*', 'Essential_*'
+}.files
+def nested = jars.collectMany { mod ->
+	zipTree(mod).matching {
+		include 'META-INF/jars/*.jar'
+		exclude 'META-INF/jars/fabric-*-v*.jar',
+				'META-INF/jars/fabric-api-base-*.jar', 'META-INF/jars/placeholder-api-*',
+				'META-INF/jars/mixinextras-*', 'META-INF/jars/mixinsquared-fabric-0.3.7-*',
+				'META-INF/jars/core-3.6.*', 'META-INF/jars/core-3.8.0.*',
+				'META-INF/jars/toml-3.6.*', 'META-INF/jars/toml-3.8.0.*',
+				'META-INF/jars/smithing-progression-26.1.*', 'META-INF/jars/smithing-progression-26.2.*'
+	}.files
+}.unique { it.name }
 dependencies {
-	gametestRuntimeOnly files(oritech, config, localJar('Stellarity'), localJar('geckolib-fabric'), localJar('athena'))
-	for (mod in [oritech, config]) {
-		gametestRuntimeOnly files(zipTree(mod).matching { include 'META-INF/jars/*.jar' }.files)
-	}
+	gametestCompileOnly files(fileTree(mods) { include 'jei-*.jar' }.singleFile)
+	gametestRuntimeOnly files(jars, nested)
 }
 loom.runs.named('clientGameTest') {
 	runDir 'build/run/langGameTest'
+	vmArg '-Xmx6G'
+	vmArg '-Dnitrogen.offline=true'
+	// При случайном порядке dev-запуска старый NightConfig внутри Iceberg иногда
+	// подменяет 3.8.4 из Forge Config API Port (нет WritingMode.REPLACE_ATOMIC).
+	vmArg '-Dfabric.debug.loadLate=iceberg'
+	if (project.hasProperty('langShots')) vmArg '-Dsbs.langShots=true'
+}
+tasks.named('runClientGameTest') {
+	dependsOn copyOriginal
 }
