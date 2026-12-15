@@ -153,7 +153,7 @@ public class LanguageTest implements FabricClientGameTest {
 		check("sodium.options.use_fog_occlusion.name", "Отсечение в тумане");
 		check("config.tectonic.option.underground_rivers", "Подземные реки");
 		check("preset.tectonic.overkill", "Перебор");
-		check("config.apollib.done", "Сохранить и закрыть");
+		check("config.apollib.done", "Сохранить");
 		check("config.reliable_remover.option.remove_mob_equipment", "Удалять из снаряжения мобов");
 		check("config.reliable_recipes.ignored_tags", "Игнорируемые теги");
 		check("lambdynlights.option.chunk_rebuild_scheduler", "Пересборка чанков");
