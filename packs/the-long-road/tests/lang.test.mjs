@@ -712,6 +712,28 @@ const corrections = {
     'mekanismgenerators.configuration.section.mekanism.generators.toml': ['Общая конфигурация', 'Общие настройки'],
     'mekanismgenerators.configuration.section.mekanism.generators.toml.title': ['Mekanism: Tools - Общая конфигурация', 'Mekanism: Генераторы — общие настройки'],
     'mekanismgenerators.configuration.title': ['Mekanism: Настройка генераторов', 'Настройки Mekanism: Генераторы'],
+    // Подписи реакторов и число лопастей на одну катушку.
+    'configuration.mekanismgenerators.server.fission.meltdowns.radius': ['Радиус Взрыва', 'Радиус взрыва'],
+    'configuration.mekanismgenerators.server.fusion.capacity.fuel': ['Объём бака', 'Объём топливного бака'],
+    'configuration.mekanismgenerators.server.turbine.blades': ['Лопасти турбины', 'Лопастей на катушку'],
+    'configuration.mekanismgenerators.server.turbine.capacity.chemical': ['Химикатов на бак', 'Объём пара на блок'],
+    // Выработка ветрогенератора ограничена высотой мира.
+    'configuration.mekanismgenerators.server.generator.wind.gen.max.height.tooltip': [
+      'Максимальное значение Y для генерации энергии ветрогенераторов. Это значение достигается по логической высоте мира. Например, для миров, таких как Незера, высота 256 блоков, но с потолком в 128 блоков, это было бы застряло 128.',
+      'Максимальная высота Y, до которой растёт выработка ветрогенератора. Предел задаёт логическая высота мира. Например, в Незере при общей высоте 256 блоков она равна 128 блокам.',
+    ],
+    'configuration.mekanismgenerators.server.generator.wind.gen.min.height.tooltip': [
+      'Минимальное значение Y для генерации ветрогенератора. Это значение достигается при минимальной высоте в мире.',
+      'Минимальная высота Y, с которой растёт выработка ветрогенератора. Если указать значение ниже дна мира, отсчёт начнётся от дна.',
+    ],
+    // Короткие кнопки разделов. Скорость заполнения камеры измеряется в mB/t.
+    'configuration.mekanismgenerators.server.hohlraum.button': ['Изменить реакционную камеру', 'Настроить камеру'],
+    'configuration.mekanismgenerators.server.hohlraum.fill_rate': ['Частота заполнения', 'Скорость заполнения'],
+    'configuration.mekanismgenerators.server.hohlraum.fill_rate.tooltip': [
+      'Скорость в mB/t, на котором реакционная камера может принимать топливо D-T.',
+      'Скорость заполнения реакционной камеры Д-Т топливом (mB/t).',
+    ],
+    'configuration.mekanismgenerators.server.turbine.button': ['Изменить настройки турбины', 'Настроить турбину'],
   },
 };
 
