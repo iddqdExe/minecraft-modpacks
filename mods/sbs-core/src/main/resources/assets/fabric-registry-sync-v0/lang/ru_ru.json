@@ -1,6 +1,6 @@
 {
 	"fabric-registry-sync-v0.missing-entries.description": "Часть содержимого этого мира больше недоступна. Когда игра попытается загрузить эти данные, они будут потеряны. Восстановить их можно будет только из более ранней версии мира. Обычно такое происходит после удаления модов или смены их версий. Ниже можно узнать, чего не хватает.",
-	"fabric-registry-sync-v0.missing-entries.details.missing_for_namespace": "Отсутствует записей: %s. Пространство имён «%s»:",
+	"fabric-registry-sync-v0.missing-entries.details.missing_for_namespace": "Недостающие записи (%s) из пространства имён «%s»:",
 	"fabric-registry-sync-v0.missing-entries.details.missing_for_namespace.entry": " - %s",
 	"fabric-registry-sync-v0.missing-entries.details.missing_for_namespace.too_many": "И ещё %d...",
 	"fabric-registry-sync-v0.missing-entries.details.missing_registry": "Отсутствуют реестры.",
@@ -9,10 +9,10 @@
 	"fabric-registry-sync-v0.missing-entries.details.title": "Сведения об отсутствующих данных",
 	"fabric-registry-sync-v0.missing-entries.invalid_file": "Не удалось прочитать файл с данными реестров! Возможно, он повреждён или занят другим процессом. Нельзя определить, совместим ли мир с этой сборкой Minecraft.",
 	"fabric-registry-sync-v0.missing-entries.title": "В мире отсутствуют данные!",
-	"fabric-registry-sync-v0.missing-entries.unsupported_version": "Файл с данными реестров записан в несовместимой версии. Часть сведений может быть потеряна или пропущена!",
+	"fabric-registry-sync-v0.missing-entries.unsupported_version": "Файл с данными реестров создан несовместимой версией игры. Часть сведений может быть потеряна или пропущена!",
 	"fabric-registry-sync-v0.unknown-registry.footer": "И ещё %d...",
 	"fabric-registry-sync-v0.unknown-registry.subtitle.1": "Обычно это происходит, когда наборы модов на клиенте и сервере различаются.",
 	"fabric-registry-sync-v0.unknown-registry.subtitle.2": " Подробности в журнале клиента.\nНа клиенте отсутствуют следующие реестры:\n\n",
-	"fabric-registry-sync-v0.unknown-registry.title.plural": "Получено неизвестных клиенту реестров: %d.\n",
+	"fabric-registry-sync-v0.unknown-registry.title.plural": "Число полученных реестров, неизвестных клиенту: %d.\n",
 	"fabric-registry-sync-v0.unknown-registry.title.singular": "Получен неизвестный клиенту реестр.\n"
 }
