@@ -18,7 +18,7 @@
 			"before": [
 				"aether_ii", "assortedchests", "assortedlevelupgrades", "assortedlib",
 				"corerpg_quests", "create", "cumulus_menus", "enderitemod", "endrem",
-				"fabric-convention-tags-v2", "ignity", "jade", "jei", "mekanism",
+				"fabric-convention-tags-v2", "forgeconfigapiport", "ignity", "jade", "jei", "mekanism",
 				"mekanismgenerators", "mr_dungeons_andtaverns", "mvs", "nitrogen_internals",
 				"oritech", "polymorph_plus", "powah", "primity", "smithing_progression", "stellarity"
 			]

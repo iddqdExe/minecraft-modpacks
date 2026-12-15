@@ -73,6 +73,8 @@ const sources = {
       '%1$sx%1$s', '%1$s mB/t', '%1$s (%2$s mB)', '%1$s / %2$s mB', '- %1$s: x%2$s'],
   },
   mekanismgenerators: { ...mekanism, jar: 'mekanism-generators-' },
+  // Разделитель пути и кнопки добавления, перемещения и удаления элементов списка.
+  forgeconfigapiport: { jar: 'ForgeConfigAPIPort-', allow: ['>', '+', '⏶', '⏷', '❌'] },
 };
 
 // Согласованные 15.12.2026 исправления готовых переводов. Указываем обе формы,
