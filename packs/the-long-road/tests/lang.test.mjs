@@ -582,6 +582,127 @@ const corrections = {
       'Вместимость Совершенного универсального кабеля в FE.',
       'Вместимость совершенного универсального провода в FE.',
     ],
+    // MachineEnergyContainer берёт из этих полей базовый расход за такт работы. Названия машин согласованы с игрой.
+    'configuration.mekanism.usage.chemical_crystallizer.energy.tooltip': [
+      'Энергии для одной операции в: Химический кристаллизатор',
+      'Базовый расход энергии химического кристаллизатора за такт работы.',
+    ],
+    'configuration.mekanism.usage.chemical_dissolution_chamber.energy.tooltip': [
+      'Энергии для одной операции в: Химическая камера растворения',
+      'Базовый расход энергии химической камеры растворения за такт работы.',
+    ],
+    'configuration.mekanism.usage.chemical_infuser.energy.tooltip': [
+      'Энергии для одной операции в: Химический наполнитель',
+      'Базовый расход энергии химического наполнителя за такт работы.',
+    ],
+    'configuration.mekanism.usage.chemical_injection_chamber.energy.tooltip': [
+      'Энергии для одной операции в: Химическая инъекционная камера',
+      'Базовый расход энергии химической инъекционной камеры за такт работы.',
+    ],
+    'configuration.mekanism.usage.chemical_oxidizer.energy.tooltip': [
+      'Энергии для одной операции в: Химический окислитель',
+      'Базовый расход энергии химического окислителя за такт работы.',
+    ],
+    'configuration.mekanism.usage.chemical_washer.energy.tooltip': [
+      'Энергии для одной операции в: Химический мойщик',
+      'Базовый расход энергии химического мойщика за такт работы.',
+    ],
+    'configuration.mekanism.usage.combiner.energy.tooltip': [
+      'Энергии для одной операции в: Объединитель',
+      'Базовый расход энергии объединителя за такт работы.',
+    ],
+    'configuration.mekanism.usage.crusher.energy.tooltip': ['Энергии для одной операции в: Дробитель', 'Базовый расход энергии дробителя за такт работы.'],
+    'configuration.mekanism.usage.digital_miner.energy.tooltip': [
+      'Энергии для одной операции в: Цифровой шахтер',
+      'Базовый расход энергии цифрового шахтёра за такт работы.',
+    ],
+    'configuration.mekanism.usage.electric_pump.energy.tooltip': [
+      'Энергии для одной операции в: Электрическая помпа',
+      'Базовый расход энергии электрической помпы за такт работы.',
+    ],
+    'configuration.mekanism.usage.energized_smelter.energy.tooltip': [
+      'Энергии для одной операции в: Энергетическая плавильня',
+      'Базовый расход энергии энергетической плавильни за такт работы.',
+    ],
+    'configuration.mekanism.usage.enrichment_chamber.energy.tooltip': [
+      'Энергии для одной операции в: Камера обогащения',
+      'Базовый расход энергии камеры обогащения за такт работы.',
+    ],
+    'configuration.mekanism.usage.fluidic_plenisher.energy.tooltip': [
+      'Энергии для одной операции в: Жидкостный снабжатель',
+      'Базовый расход энергии жидкостного заполнителя за такт работы.',
+    ],
+    'configuration.mekanism.usage.formulaic_assemblicator.energy.tooltip': [
+      'Энергии для одной операции в: Формульный сборщик',
+      'Базовый расход энергии формульного сборщика за такт работы.',
+    ],
+    'configuration.mekanism.usage.isotopic_centrifuge.energy.tooltip': [
+      'Энергии для одной операции в: Изотопная центрифуга',
+      'Базовый расход энергии изотопной центрифуги за такт работы.',
+    ],
+    'configuration.mekanism.usage.laser.energy.tooltip': ['Энергии для одной операции в: Лазер', 'Базовый расход энергии лазера за такт работы.'],
+    'configuration.mekanism.usage.metallurgic_infuser.energy.tooltip': [
+      'Энергии для одной операции в: Металлургический наполнитель',
+      'Базовый расход энергии металлургического наполнителя за такт работы.',
+    ],
+    'configuration.mekanism.usage.modification_station.energy.tooltip': [
+      'Энергии для одной операции в: Модификационная станция',
+      'Базовый расход энергии модификационной станции за такт работы.',
+    ],
+    'configuration.mekanism.usage.nucleosynthesizer.energy.tooltip': [
+      'Энергии для одной операции в: Антипротонный нуклеосинтезатор',
+      'Базовый расход энергии антипротонного нуклеосинтезатора за такт работы.',
+    ],
+    'configuration.mekanism.usage.nutritional_liquifier.energy.tooltip': [
+      'Энергии для одной операции в: Блендер',
+      'Базовый расход энергии блендера за такт работы.',
+    ],
+    'configuration.mekanism.usage.osmium_compressor.energy.tooltip': [
+      'Энергии для одной операции в: Осмиевый компрессор',
+      'Базовый расход энергии осмиевого компрессора за такт работы.',
+    ],
+    'configuration.mekanism.usage.painting_machine.energy.tooltip': [
+      'Энергии для одной операции в: Окрашиватель',
+      'Базовый расход энергии окрашивателя за такт работы.',
+    ],
+    'configuration.mekanism.usage.pigment_extractor.energy.tooltip': [
+      'Энергии для одной операции в: Экстрактор пигмента',
+      'Базовый расход энергии экстрактора пигмента за такт работы.',
+    ],
+    'configuration.mekanism.usage.pigment_mixer.energy.tooltip': [
+      'Энергии для одной операции в: Миксер пигментов',
+      'Базовый расход энергии миксера пигментов за такт работы.',
+    ],
+    'configuration.mekanism.usage.precision_sawmill.energy.tooltip': [
+      'Энергии для одной операции в: Лесопилка',
+      'Базовый расход энергии лесопилки за такт работы.',
+    ],
+    'configuration.mekanism.usage.pressurized_reaction_chamber.energy.tooltip': [
+      'Энергии для одной операции в: Герметичная реакционная камера',
+      'Базовый расход энергии герметичной реакционной камеры за такт работы.',
+    ],
+    'configuration.mekanism.usage.purification_chamber.energy.tooltip': [
+      'Энергии для одной операции в: Камера очистки',
+      'Базовый расход энергии камеры очистки за такт работы.',
+    ],
+    'configuration.mekanism.usage.rotary_condensentrator.energy.tooltip': [
+      'Энергии для одной операции в: Конденсатор вращения',
+      'Базовый расход энергии ротационного конденсентратора за такт работы.',
+    ],
+    'configuration.mekanism.usage.seismic_vibrator.energy.tooltip': [
+      'Энергии для одной операции в: Сейсмический вибромеханизм',
+      'Базовый расход энергии сейсмического вибромеханизма за такт работы.',
+    ],
+    // Стабилизатор и телепорт. Расход за такт и за единицу расстояния.
+    'configuration.mekanism.usage.stabilizer.energy.tooltip': ['Энергии за чанк в тик.', 'Расход энергии на один чанк за такт.'],
+    'configuration.mekanism.usage.teleporter.base.tooltip': [
+      'Базовое количество затрачиваемой энергии за телепортацию существа.',
+      'Базовый расход энергии на телепортацию сущности.',
+    ],
+    'configuration.mekanism.usage.teleporter.distance.tooltip': [
+      'FE за преодоленное расстояние во время телепортирования - sqrt(xDiff^2 + yDiff^2 + zDiff^2).',
+      'Расход энергии в FE на единицу расстояния при телепортации. Расстояние вычисляется по формуле sqrt(xDiff^2 + yDiff^2 + zDiff^2).',
+    ],
   },
   mekanismgenerators: {
     // Подписи настроек в стиле ядра. В заголовке generators.toml авторы указали модуль Tools.
