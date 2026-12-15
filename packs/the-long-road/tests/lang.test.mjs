@@ -61,6 +61,8 @@ const sources = {
   tectonic: { jar: 'tectonic-' },
   // В Tectonic и Lithostitched одна версия Apollib (1.2.4). Fabric Loader загружает одну копию.
   apollib: { jar: 'tectonic-', nested: 'META-INF/jars/apollib-' },
+  reliable_remover: { jar: 'reliable_remover-', allow: ['Reliable Remover'] }, // Название мода в управлении.
+  reliable_recipes: { jar: 'reliable_recipes-' },
 
   // Порт читает оригинальные ресурсы Aether II, в том числе вложенный Nitrogen.
   aether_ii: { jar: 'aether_ii-fabric-', original: true, allow: ['The Aether II', 'Aether II', 'Aether', '???', '%sx%s'] },
