@@ -68,6 +68,9 @@ const sources = {
   dynamic_fps: { jar: 'dynamic-fps-', nested: 'META-INF/jars/dynamic-fps-', id: 'dynamic_fps_common' },
   appleskin: { jar: 'appleskin-fabric-' },
   notenoughanimations: { jar: 'notenoughanimations-fabric-' },
+  mezz_config: { jar: 'mezz_config-' },
+  // Названия мода и библиотеки в заголовках окон.
+  moogs_structures: { jar: 'MoogsStructureLib-', allow: ["Moog's Structures", "Moog's Structure Lib"] },
 
   // Порт читает оригинальные ресурсы Aether II, в том числе вложенный Nitrogen.
   aether_ii: { jar: 'aether_ii-fabric-', original: true, allow: ['The Aether II', 'Aether II', 'Aether', '???', '%sx%s'] },

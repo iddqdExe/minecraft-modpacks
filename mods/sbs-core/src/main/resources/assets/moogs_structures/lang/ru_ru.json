@@ -1,0 +1,17 @@
+{
+	"moogs_structures.config.title": "Moog's Structures",
+	"moogs_structures.config.reload_notice": "Выйдите в главное меню и снова войдите в мир. Изменения затронут только новые чанки.",
+	"moogs_structures.config.category.replace_vanilla": "Замена обычных структур",
+	"moogs_structures.config.category.structures": "Структуры",
+	"moogs_structures.config.universal_frequency": "Общая частота",
+	"moogs_structures.config.universal_frequency.tooltip": "Как часто встречаются все перечисленные здесь структуры. При 2× их будет примерно вдвое больше.",
+	"moogs_structures.config.all_of_mod": "Все структуры %s",
+	"moogs_structures.config.mod_frequency.tooltip": "Как часто встречаются структуры этого мода.",
+	"moogs_structures.config.preview": "Предпросмотр",
+	"moogs_structures.config.preview.unavailable": "Для этого мода нет предпросмотра.",
+	"moogs_structures.config.enabled": "Включено",
+	"moogs_structures.config.disabled": "Выключено",
+	"moogs_structures.config.turned_off_by": "%s: отключено из-за %s",
+	"moogs_structures.cloth_required.title": "Moog's Structure Lib",
+	"moogs_structures.cloth_required.message": "Для экрана настроек Moog's Structure Lib требуется Cloth Config API. Установите эту библиотеку, чтобы менять настройки в игре."
+}

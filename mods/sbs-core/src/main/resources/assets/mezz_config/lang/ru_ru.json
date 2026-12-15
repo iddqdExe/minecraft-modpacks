@@ -1,0 +1,20 @@
+{
+	"mezz_config.config.name": "Название: %s",
+	"mezz_config.config.description": "Описание: %s",
+	"mezz_config.config.valueValues": "Допустимые значения: %s",
+	"mezz_config.config.defaultValue": "По умолчанию: %s",
+	"mezz_config.config.requiresWorldRestart": "Чтобы применить изменения, нужно перезайти в мир.",
+	"mezz_config.config.requiresGameRestart": "Чтобы применить изменения, нужен перезапуск игры.",
+	"mezz_config.config.fileWatcher": "Отслеживание файлов",
+	"mezz_config.config.fileWatcher.description": "Определяет, как отслеживать изменения в файлах настроек и когда их перезагружать.",
+	"mezz_config.config.fileWatcher.enabled": "Автоматическое отслеживание",
+	"mezz_config.config.fileWatcher.enabled.description": "Отслеживать файлы настроек и перезагружать их при изменении вне игры.",
+	"mezz_config.config.fileWatcher.changeSettlingDelayMilliseconds": "Задержка перезагрузки",
+	"mezz_config.config.fileWatcher.changeSettlingDelayMilliseconds.description": "Время в мс от последнего события файловой системы до перезагрузки изменённых файлов настроек.",
+	"mezz_config.config.fileWatcher.missingDirectoryRetryIntervalMilliseconds": "Интервал проверки папок",
+	"mezz_config.config.fileWatcher.missingDirectoryRetryIntervalMilliseconds.description": "Интервал в мс между попытками начать отслеживание папок настроек, которые ещё не созданы.",
+	"mezz_config.config.logging": "Журнал",
+	"mezz_config.config.logging.description": "Настройки дополнительных диагностических записей MezzConfig в журнале.",
+	"mezz_config.config.logging.logUntranslatedKeys": "Ключи без перевода в журнале",
+	"mezz_config.config.logging.logUntranslatedKeys.description": "Записывать в журнал ключи категорий и значений, для которых нет перевода на выбранный язык. В среде разработки включено по умолчанию."
+}
