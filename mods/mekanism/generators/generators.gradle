@@ -152,7 +152,9 @@ if (configCheck || clientCheck) {
         // На стандартной высоте 480 с автоматическим масштабом не помещается экран реактора деления.
         args '--width', configCheck ? '1600' : '1136', '--height', configCheck ? '960' : '680'
         systemProperty 'fabric.client.gametest', 'true'
-        systemProperty 'fabric.client.gametest.modid', 'generators_client_test'
+        // Fabric 0.169 повторно вставляет скрытые наборы по алфавиту. Как и sbs_core,
+        // тест со словарями должен идти после обоих модов и при такой сортировке.
+        systemProperty 'fabric.client.gametest.modid', configCheck ? 'mekanismgenerators_config_test' : 'generators_client_test'
         systemProperty 'fabric.client.gametest.testModResourcesPath', file("${testRoot}/resources").absolutePath
     }
 }

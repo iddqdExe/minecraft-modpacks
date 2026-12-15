@@ -1,10 +1,15 @@
 {
     "schemaVersion": 1,
-    "id": "generators_client_test",
+    "id": "mekanismgenerators_config_test",
     "version": "1.0.0",
     "name": "Проверка настроек Mekanism и Generators",
     "license": "MIT",
     "environment": "client",
+    "custom": {
+        "fabric:resource_load_order": {
+            "before": ["forgeconfigapiport", "mekanism", "mekanismgenerators"]
+        }
+    },
     "entrypoints": {
         "fabric-client-gametest": ["mekanism.generators.gametest.ConfigScreensTest"]
     },

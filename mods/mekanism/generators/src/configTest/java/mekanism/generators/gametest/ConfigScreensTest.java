@@ -45,6 +45,7 @@ public final class ConfigScreensTest implements FabricClientGameTest {
                 if (sections.size() != (core ? 9 : 3) || active != (core ? 3 : 0)) {
                     throw new AssertionError(id + " в главном меню, доступны разделы " + active + "/" + sections.size());
                 }
+                if (!core) checkGenerators(screen, sections);
             });
             capture(context, id);
             if (id.equals(Mekanism.MODID)) {
@@ -62,6 +63,19 @@ public final class ConfigScreensTest implements FabricClientGameTest {
             context.waitForScreen(ModsScreen.class);
         }
         context.setScreen(() -> title);
+    }
+
+    private static void checkGenerators(ConfigurationScreen screen, List<Button> sections) {
+        String title = screen.getTitle().getString();
+        if (!title.equals("Настройки Mekanism: Генераторы")) {
+            throw new AssertionError("Неверный заголовок Generators: " + title);
+        }
+        var labels = sections.stream().map(button -> button.getMessage().getString()).toList();
+        for (String name : List.of("Общие настройки", "Настройки снаряжения", "Настройки хранилищ")) {
+            if (!labels.contains(I18n.get("neoforge.configuration.uitext.section", name))) {
+                throw new AssertionError("Нет раздела «" + name + "» среди " + labels);
+            }
+        }
     }
 
     private static List<Button> buttons(Screen screen) {
