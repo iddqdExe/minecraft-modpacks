@@ -27,7 +27,7 @@ const sources = {
   corerpg_quests: { jar: 'corerpg_quests-fabric-', allow: ['X', 'Y', 'Z'] },
   smithing_progression: { ...smithing, allow: ['Smithing Progression'] },
   unbreakable_smithing: smithing,
-  primity: { jar: 'primity-', allow: ['Primity'], skipPrefixes: { 'text.config.': 'настройки Primity' } },
+  primity: { jar: 'primity-', allow: ['Primity'] }, // Название мода и его вкладки.
   ignity: { jar: 'ignity-' },
   dnt: { jar: 'dungeons-and-taverns-', id: 'mr_dungeons_andtaverns' },
   assortedchests: { jar: 'assortedchests-fabric-' },
@@ -52,7 +52,7 @@ const sources = {
   },
   mvs: { jar: 'MoogsVoyagerStructures-', allow: ["Moog's Voyager Structures", 'Ko-fi', 'CurseForge', 'Modrinth'] },
   endrem: { jar: 'endrem-fabric-', allow: ['End Remastered', /^§7§o§khttps:\/\/www\.youtube\.com\/watch\?v=[\w-]+$/] },
-  enderitemod: { jar: 'enderitemod-fabric-', skipPrefixes: { 'option.': 'настройки Enderite Mod' } },
+  enderitemod: { jar: 'enderitemod-fabric-' },
   polymorph_plus: { jar: 'polymorph_plus-fabric-' },
   'fabric-convention-tags-v2': { jar: 'fabric-api-', nested: 'META-INF/jars/fabric-convention-tags-v2-' },
 

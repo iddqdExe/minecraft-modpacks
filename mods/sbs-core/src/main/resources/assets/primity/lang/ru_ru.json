@@ -58,5 +58,22 @@
 	"tag.item.primity.replaced_tools": "Заменяемые инструменты",
 	"tag.item.primity.replaced_tools.description": "Эти инструменты будут удалены и заменены кремнёвыми",
 	"tag.item.primity.tinder": "Трут",
-	"tag.item.primity.tinder.description": "Легковоспламеняющиеся материалы"
+	"tag.item.primity.tinder.description": "Легковоспламеняющиеся материалы",
+	"text.config.primity.category.primity": "Primity",
+	"text.config.primity.category.primity.tooltip": "Настройки Primity",
+	"text.config.primity.option.creative_mode_tab": "Вкладка в творческом режиме",
+	"text.config.primity.option.creative_mode_tab.comment": "Добавляет вкладку Primity со всеми предметами мода в творческий инвентарь.\nПредметы Primity в любом случае остаются на обычных вкладках.\nПо умолчанию: true.",
+	"text.config.primity.option.creative_mode_tab.description": "Добавляет вкладку Primity со всеми предметами мода в творческий инвентарь.\n\nПредметы Primity в любом случае остаются на обычных вкладках.",
+	"text.config.primity.option.destroy_time_multiplier": "Множитель времени разрушения",
+	"text.config.primity.option.destroy_time_multiplier.comment": "Изменяет время разрушения блоков.\nПри значении выше 1.0 блоки ломаются медленнее, ниже 1.0 — быстрее.\nПо умолчанию: 2.0, в обычной игре: 1.0",
+	"text.config.primity.option.destroy_time_multiplier.description": "Изменяет время разрушения блоков.\n\nПри значении выше 1.0 блоки ломаются медленнее, ниже 1.0 — быстрее.\n\n§eВ обычной игре§r: 1.0",
+	"text.config.primity.option.no_tree_punch": "Брёвна только топором",
+	"text.config.primity.option.no_tree_punch.comment": "Из брёвен выпадают предметы, только если срубить их топором.",
+	"text.config.primity.option.no_tree_punch.description": "Из брёвен выпадают предметы, только если срубить их топором.",
+	"text.config.primity.option.remove_tools": "Удаление инструментов",
+	"text.config.primity.option.remove_tools.comment": "Удаляет инструменты с тегом primity:replaced_tools.\nПо умолчанию: true. Исходный состав тега — деревянные и каменные инструменты.\nТребуется мод Reliable Remover.",
+	"text.config.primity.option.remove_tools.description": "Удаляет инструменты с тегом §7primity:replaced_tools§r.\n\n§eПо умолчанию в теге:§r деревянные и каменные инструменты.\n\n§cТребуется:§r мод Reliable Remover.",
+	"text.config.primity.title": "Настройки Primity",
+	"text.config.primity.value.false": "Выключено",
+	"text.config.primity.value.true": "Включено"
 }
