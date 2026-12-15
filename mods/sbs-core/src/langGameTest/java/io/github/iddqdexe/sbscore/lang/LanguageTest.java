@@ -5,6 +5,7 @@ import java.util.List;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.resources.language.I18n;
 import org.slf4j.LoggerFactory;
 
@@ -20,6 +21,13 @@ public class LanguageTest implements FabricClientGameTest {
 		var metadata = loader.getModContainer("sbs_core").orElseThrow().getMetadata();
 		for (var mod : metadata.getCustomValue("fabric:resource_load_order").getAsObject().get("before").getAsArray()) {
 			if (!loader.isModLoaded(mod.getAsString())) errors.add("Нет мода " + mod.getAsString());
+		}
+		// На первом такте меню Aetherium предлагает сменить бэкенд. Короткий тест
+		// должен вернуться в главное меню, не меняя настройки и не перезапуская игру.
+		context.waitTick();
+		if (context.computeOnClient(c -> c.gui.screen() instanceof ConfirmScreen screen
+				&& screen.getTitle().getString().equals(I18n.get("aetherium.vulkan.switch.title")))) {
+			context.clickScreenButton("aetherium.vulkan.switch.no");
 		}
 		context.runOnClient(client -> {
 			var languages = client.getLanguageManager();
