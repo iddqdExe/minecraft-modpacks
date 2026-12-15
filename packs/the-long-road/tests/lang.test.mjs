@@ -413,6 +413,175 @@ const corrections = {
       'Наращивание боковой конфигурации (меняет все стороны на следующий или предыдущий тип конфигурации)',
       'Переключить все стороны на следующий или предыдущий режим',
     ],
+    // Уровни внутри фразы пишутся со строчной. В игре Creative — «творческий», Universal Cable — «универсальный провод».
+    'configuration.mekanism.tier.chemical_tank.advanced.rate.tooltip': [
+      'Выходная скорость в mB у Продвинутого химического бака.',
+      'Скорость выдачи продвинутого химического бака (mB/t).',
+    ],
+    'configuration.mekanism.tier.chemical_tank.advanced.storage.tooltip': [
+      'Вместимость Продвинутого химического бака в mB.',
+      'Вместимость продвинутого химического бака в mB.',
+    ],
+    'configuration.mekanism.tier.chemical_tank.basic.rate.tooltip': [
+      'Выходная скорость в mB у Базового химического бака.',
+      'Скорость выдачи базового химического бака (mB/t).',
+    ],
+    'configuration.mekanism.tier.chemical_tank.basic.storage.tooltip': [
+      'Вместимость Базового химического бака в mB.',
+      'Вместимость базового химического бака в mB.',
+    ],
+    'configuration.mekanism.tier.chemical_tank.creative.rate.tooltip': [
+      'Выходная скорость в mB у Творческого химического бака.',
+      'Скорость выдачи творческого химического бака (mB/t).',
+    ],
+    'configuration.mekanism.tier.chemical_tank.creative.storage.tooltip': [
+      'Вместимость Творческого химического бака в mB.',
+      'Вместимость творческого химического бака в mB.',
+    ],
+    'configuration.mekanism.tier.chemical_tank.elite.rate.tooltip': [
+      'Выходная скорость в mB у Элитного химического бака.',
+      'Скорость выдачи элитного химического бака (mB/t).',
+    ],
+    'configuration.mekanism.tier.chemical_tank.elite.storage.tooltip': [
+      'Вместимость Элитного химического бака в mB.',
+      'Вместимость элитного химического бака в mB.',
+    ],
+    'configuration.mekanism.tier.chemical_tank.ultimate.rate.tooltip': [
+      'Выходная скорость в mB у Совершенного химического бака.',
+      'Скорость выдачи совершенного химического бака (mB/t).',
+    ],
+    'configuration.mekanism.tier.chemical_tank.ultimate.storage.tooltip': [
+      'Вместимость Совершенного химического бака в mB.',
+      'Вместимость совершенного химического бака в mB.',
+    ],
+    'configuration.mekanism.tier.energy_cube.advanced.rate.tooltip': [
+      'Выходная скорость у Продвинутого энергетического куба.',
+      'Скорость выдачи продвинутого энергетического куба (FE/t).',
+    ],
+    'configuration.mekanism.tier.energy_cube.advanced.storage.tooltip': [
+      'Вместимость Продвинутого энергетического куба.',
+      'Вместимость продвинутого энергетического куба.',
+    ],
+    'configuration.mekanism.tier.energy_cube.basic.rate.tooltip': [
+      'Выходная скорость у Базового энергетического куба.',
+      'Скорость выдачи базового энергетического куба (FE/t).',
+    ],
+    'configuration.mekanism.tier.energy_cube.basic.storage.tooltip': [
+      'Вместимость Базового энергетического куба.',
+      'Вместимость базового энергетического куба.',
+    ],
+    'configuration.mekanism.tier.energy_cube.creative.rate.tooltip': [
+      'Выходная скорость у Творческого энергетического куба.',
+      'Скорость выдачи творческого энергетического куба (FE/t).',
+    ],
+    'configuration.mekanism.tier.energy_cube.creative.storage.tooltip': [
+      'Вместимость Творческого энергетического куба.',
+      'Вместимость творческого энергетического куба.',
+    ],
+    'configuration.mekanism.tier.energy_cube.elite.rate.tooltip': [
+      'Выходная скорость у Элитного энергетического куба.',
+      'Скорость выдачи элитного энергетического куба (FE/t).',
+    ],
+    'configuration.mekanism.tier.energy_cube.elite.storage.tooltip': [
+      'Вместимость Элитного энергетического куба.',
+      'Вместимость элитного энергетического куба.',
+    ],
+    'configuration.mekanism.tier.energy_cube.ultimate.rate.tooltip': [
+      'Выходная скорость у Совершенного энергетического куба.',
+      'Скорость выдачи совершенного энергетического куба (FE/t).',
+    ],
+    'configuration.mekanism.tier.energy_cube.ultimate.storage.tooltip': [
+      'Вместимость Совершенного энергетического куба.',
+      'Вместимость совершенного энергетического куба.',
+    ],
+    'configuration.mekanism.tier.fluid_tank.advanced.rate.tooltip': [
+      'Выходная скорость в mB у Продвинутого жидкостного бака.',
+      'Скорость выдачи продвинутого жидкостного бака (mB/t).',
+    ],
+    'configuration.mekanism.tier.fluid_tank.advanced.storage.tooltip': [
+      'Вместимость Продвинутого жидкостного бака в mB.',
+      'Вместимость продвинутого жидкостного бака в mB.',
+    ],
+    'configuration.mekanism.tier.fluid_tank.basic.rate.tooltip': [
+      'Выходная скорость в mB у Базового жидкостного бака.',
+      'Скорость выдачи базового жидкостного бака (mB/t).',
+    ],
+    'configuration.mekanism.tier.fluid_tank.basic.storage.tooltip': [
+      'Вместимость Базового жидкостного бака в mB.',
+      'Вместимость базового жидкостного бака в mB.',
+    ],
+    'configuration.mekanism.tier.fluid_tank.creative.rate.tooltip': [
+      'Выходная скорость в mB у Творческого жидкостного бака.',
+      'Скорость выдачи творческого жидкостного бака (mB/t).',
+    ],
+    'configuration.mekanism.tier.fluid_tank.creative.storage.tooltip': [
+      'Вместимость Креативного жидкостного бака в mB.',
+      'Вместимость творческого жидкостного бака в mB.',
+    ],
+    'configuration.mekanism.tier.fluid_tank.elite.rate.tooltip': [
+      'Выходная скорость в mB у Элитного жидкостного бака.',
+      'Скорость выдачи элитного жидкостного бака (mB/t).',
+    ],
+    'configuration.mekanism.tier.fluid_tank.elite.storage.tooltip': [
+      'Вместимость Элитного жидкостного бака в mB.',
+      'Вместимость элитного жидкостного бака в mB.',
+    ],
+    'configuration.mekanism.tier.fluid_tank.ultimate.rate.tooltip': [
+      'Выходная скорость в mB у Совершенного жидкостного бака.',
+      'Скорость выдачи совершенного жидкостного бака (mB/t).',
+    ],
+    'configuration.mekanism.tier.fluid_tank.ultimate.storage.tooltip': [
+      'Вместимость Совершенного жидкостного бака в mB.',
+      'Вместимость совершенного жидкостного бака в mB.',
+    ],
+    'configuration.mekanism.tier.induction.cell.advanced.storage.tooltip': [
+      'Максимальное количество энергии которое может вместить Продвинутая индукционная ячейка.',
+      'Максимальный запас энергии продвинутой индукционной ячейки.',
+    ],
+    'configuration.mekanism.tier.induction.cell.basic.storage.tooltip': [
+      'Максимальное количество энергии которое может вместить Базовая индукционная ячейка.',
+      'Максимальный запас энергии базовой индукционной ячейки.',
+    ],
+    'configuration.mekanism.tier.induction.cell.elite.storage.tooltip': [
+      'Максимальное количество энергии которое может вместить Элитная индукционная ячейка.',
+      'Максимальный запас энергии элитной индукционной ячейки.',
+    ],
+    'configuration.mekanism.tier.induction.cell.ultimate.storage.tooltip': [
+      'Максимальное количество энергии которое может вместить Совершенная индукционная ячейка.',
+      'Максимальный запас энергии совершенной индукционной ячейки.',
+    ],
+    'configuration.mekanism.tier.induction.provider.advanced.rate.tooltip': [
+      'Максимальное количество энергии которое может принять или отдать Продвинутый индукционный поставщик.',
+      'Сколько энергии может принять или отдать продвинутый индукционный поставщик.',
+    ],
+    'configuration.mekanism.tier.induction.provider.basic.rate.tooltip': [
+      'Максимальное количество энергии которое может принять или отдать Базовый индукционный поставщик.',
+      'Сколько энергии может принять или отдать базовый индукционный поставщик.',
+    ],
+    'configuration.mekanism.tier.induction.provider.elite.rate.tooltip': [
+      'Максимальное количество энергии которое может принять или отдать Элитный индукционный поставщик.',
+      'Сколько энергии может принять или отдать элитный индукционный поставщик.',
+    ],
+    'configuration.mekanism.tier.induction.provider.ultimate.rate.tooltip': [
+      'Максимальное количество энергии которое может принять или отдать Совершенный индукционный поставщик.',
+      'Сколько энергии может принять или отдать совершенный индукционный поставщик.',
+    ],
+    'configuration.mekanism.tier.transmitter.energy.advanced.storage.tooltip': [
+      'Вместимость Продвинутого универсального кабеля в FE.',
+      'Вместимость продвинутого универсального провода в FE.',
+    ],
+    'configuration.mekanism.tier.transmitter.energy.basic.storage.tooltip': [
+      'Вместимость Базового универсального кабеля в FE.',
+      'Вместимость базового универсального провода в FE.',
+    ],
+    'configuration.mekanism.tier.transmitter.energy.elite.storage.tooltip': [
+      'Вместимость Элитного универсального кабеля в FE.',
+      'Вместимость элитного универсального провода в FE.',
+    ],
+    'configuration.mekanism.tier.transmitter.energy.ultimate.storage.tooltip': [
+      'Вместимость Совершенного универсального кабеля в FE.',
+      'Вместимость совершенного универсального провода в FE.',
+    ],
   },
   mekanismgenerators: {
     // Подписи настроек в стиле ядра. В заголовке generators.toml авторы указали модуль Tools.
