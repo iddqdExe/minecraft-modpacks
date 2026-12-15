@@ -51,6 +51,18 @@ const sources = {
     allow: ['Stellarity', 'Modrinth', 'Discord', '4x', '8x', 'ZUN - Fires of Hokkai',
       'Cohara', 'Kohara', 'Bush', 'Opliz', 'Alligator', 'DocBrown2010641'],
   },
+  punchy: {
+    jar: 'punchy-',
+    // Названия модов и сервиса, многоточие, оси и имена полей профиля в строке отладки.
+    allow: ['Punchy!', 'Punchy', 'Punchy Moves', 'Discord', '💬 Discord 💬 ', '...', 'X', 'Y', 'Z',
+      'offX', 'offY', 'offZ', 'rotX', 'rotY', 'rotZ', 'scale', 'pivotX', 'pivotY', 'pivotZ'],
+  },
+  entity_model_features: { jar: 'entity_model_features-' },
+  entity_texture_features: {
+    jar: 'entity_texture_features-',
+    // Названия модов в списке плащей и предупреждениях уже есть в ru_ru самого ETF.
+    allow: ['ETF', 'OptiFine', 'Enhanced Block Entities', 'Figura', 'Quark'],
+  },
   mvs: { jar: 'MoogsVoyagerStructures-', allow: ["Moog's Voyager Structures", 'Ko-fi', 'CurseForge', 'Modrinth'] },
   endrem: { jar: 'endrem-fabric-', allow: ['End Remastered', /^§7§o§khttps:\/\/www\.youtube\.com\/watch\?v=[\w-]+$/] },
   enderitemod: { jar: 'enderitemod-fabric-' },
@@ -184,7 +196,17 @@ function translation(ns, source) {
 
 const unzip = (...args) => execFileSync('unzip', args, { maxBuffer: 1 << 27 });
 const entries = jar => unzip('-Z1', jar).toString().split(/\r?\n/);
-const readEntry = (jar, path) => JSON.parse(unzip('-p', jar, path).toString().replace(/^\uFEFF/, ''));
+
+function readEntry(jar, path) {
+  let raw = unzip('-p', jar, path).toString().replace(/^\uFEFF/, '');
+  if (path === 'fabric.mod.json') {
+    // У EMF и ETF в description есть сырые переносы строк. Экранируем управляющие
+    // символы только внутри строк метаданных, словари разбираем строго.
+    raw = raw.replace(/"(?:[^"\\]|\\.)*"/g, token =>
+      token.replace(/[\x00-\x1f]/g, char => JSON.stringify(char).slice(1, -1)));
+  }
+  return JSON.parse(raw);
+}
 
 function single(files, prefix) {
   const matches = files.filter(path => path.startsWith(prefix) && path.endsWith('.jar'));
@@ -237,6 +259,8 @@ function coverage(ns, ours, { en, ru }, source) {
     if (Object.keys(source.skipPrefixes ?? {}).some(prefix => key.startsWith(prefix))) continue;
     // Create дополняет описания инструментов схемы пустыми строками-разделителями.
     if (key.startsWith('create.schematic.tool.') && text === '') continue;
+    // В окне подтверждения ETF три пустые строки зарезервированы под длинные переводы.
+    if (text === '' && /^config\.entity_texture_features\.skin_editor\.overlays\.(?:-2|-1|0)_extra_space_for_other_lang$/.test(key)) continue;
     if (Object.hasOwn(ours, key)) continue;
     if (!Object.hasOwn(ru, key) || (ru[key] === text && /[a-z]/i.test(text) && !allowed(text, source))) {
       missing.push(key);
