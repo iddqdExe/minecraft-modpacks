@@ -166,6 +166,9 @@ const corrections = {
     'container.mekanism.qio_dashboard': ['QIO Панель', 'Панель QIO'],
     // пустая подпись в готовом переводе
     'configuration.mekanism.general.misc.upgrade_multiplier': ['', 'Макс. множитель улучшений'],
+    // Ванильная твёрдость брони. Две точки в ключах есть в оригинале.
+    'configuration.mekanism..gear.meka_suit.toughness': ['Стойкость', 'Твёрдость брони'],
+    'configuration.mekanism..gear.meka_suit.toughness.tooltip': ['Значение стойкости MekaSuit.', 'Твёрдость брони MekaSuit.'],
     // В строке оставляем название блока, в подсказке уточняем, что вмещает блок.
     'configuration.mekanism.capacity.laser_amplifier.energy': ['Вместимость энергии лазерного усилителя', 'Усилитель лазера'],
     'configuration.mekanism.capacity.laser_amplifier.energy.tooltip': [
@@ -218,6 +221,153 @@ const corrections = {
     'configuration.mekanism.client.last_window_positions.crafting2.button': ['Изменить позицию создания', 'Изменить положение'],
     'configuration.mekanism.client.last_window_positions.mekasuit_helmet': ['Позиция окна шлема МекаКостюма', 'Шлем MekaSuit'],
     'configuration.mekanism.client.last_window_positions.mekasuit_helmet.button': ['Изменить позицию шлема МекаКостюма', 'Изменить положение'],
+    // Зарядка задаётся в процентах от полного заряда за такт, а не в FE.
+    'configuration.mekanism.gear.bow.charge_rate.tooltip': [
+      'Количество энергии которое электрический лук может принять за тик.',
+      'Какой процент от полного заряда электрический лук может принять за такт.',
+    ],
+    'configuration.mekanism.gear.disassembler.charge_rate.tooltip': [
+      'Количество энергии которое может принять атомный разборщик за тик.',
+      'Какой процент от полного заряда атомный разборщик может принять за такт.',
+    ],
+    'configuration.mekanism.gear.energy_table.charge_rate.tooltip': [
+      'Количество энергии которое энергетический планшет может принять за тик.',
+      'Какой процент от полного заряда энергетический планшет может принять за такт.',
+    ],
+    'configuration.mekanism.gear.free_runners.charge_rate.tooltip': [
+      'Количество энергии которое бегунки могут принять за тик.',
+      'Какой процент от полного заряда бегунки могут принять за такт.',
+    ],
+    'configuration.mekanism.gear.meka_tool.charge_rate.tooltip': [
+      'Количество энергии которое Meka-Инструмент может принять за тик. Квадратично увеличивается за счёт улучшений.',
+      'Какой процент от полного заряда Meka-Инструмент может принять за такт.',
+    ],
+    'configuration.mekanism.gear.portable_teleporter.charge_rate.tooltip': [
+      'Количество энергии которое Переносной телепорт может принять за тик.',
+      'Какой процент от полного заряда переносной телепорт может принять за такт.',
+    ],
+    // Снаряжение. Исправлены регистр, согласование и описание расхода энергии.
+    'configuration.mekanism.gear.bow.energy_usage.flame.tooltip': [
+      'Энергии потребляется электрическим луком когда огненный режим активирован.',
+      'Расход энергии на выстрел из электрического лука в огненном режиме.',
+    ],
+    'configuration.mekanism.gear.bow.energy_usage.tooltip': [
+      'Энергии потребляется при использовании электрического лука.',
+      'Расход энергии на выстрел из электрического лука.',
+    ],
+    'configuration.mekanism.gear.disassembler.attack_speed': ['Скорость Атаки', 'Скорость атаки'],
+    'configuration.mekanism.gear.disassembler.energy_usage': ['Использование энергии', 'Расход энергии'],
+    'configuration.mekanism.gear.disassembler.energy_usage.tooltip': [
+      'Базовое энергопотребление атомным разборщиком (Умножается на коэффициент скорости)',
+      'Базовый расход энергии атомного разборщика при добыче.',
+    ],
+    'configuration.mekanism.gear.disassembler.energy_usage.weapon.tooltip': [
+      'Количество энергии затрачиваемое атомным разборщиком в качестве оружия.',
+      'Расход энергии на удар атомным разборщиком.',
+    ],
+    'configuration.mekanism.gear.disassembler.max_energy.tooltip': [
+      'Максимальное количество энергии вмещаемое атомный разборщик.',
+      'Сколько энергии вмещает атомный разборщик.',
+    ],
+    'configuration.mekanism.gear.energy_table.max_energy.tooltip': [
+      'Максимальное количество энергии вмещаемое энергетическим планшетом.',
+      'Сколько энергии вмещает энергетический планшет.',
+    ],
+    'configuration.mekanism.gear.free_runners': ['Бегунок', 'Бегунки'],
+    'configuration.mekanism.gear.free_runners.fall.energy.tooltip': [
+      'Множитель потребления энергии для уменьшения урона от падения с ботинками MekaSuit. Формула потребления энергии: Урон от падения * высота. (1 урон от падения это 1 половинка сердца)',
+      'Расход энергии бегунков на единицу поглощённого урона от падения. Единица урона равна половине сердца.',
+    ],
+    'configuration.mekanism.gear.free_runners.max_energy.tooltip': [
+      'Максимальное количество энергии вмещаемое бегунками.',
+      'Сколько энергии вмещают бегунки.',
+    ],
+    'configuration.mekanism.gear.portable_teleporter.max_energy.tooltip': [
+      'Максимальное количество энергии вмещаемое Переносным телепортом.',
+      'Сколько энергии вмещает переносной телепорт.',
+    ],
+    // Расход MekaSuit. Уточнены единицы, условия расхода и названия модулей.
+    'configuration.mekanism.gear.meka_suit.charge_rate.inventory.tooltip': [
+      'Скорость зарядки предметов в инвентаре в FE/t когда установлен модуль распределения энергии.',
+      'Скорость зарядки предметов в инвентаре игрока модулем «Распределение энергии» в FE/t.',
+    ],
+    'configuration.mekanism.gear.meka_suit.energy_usage.elytra.tooltip': [
+      'Энергии затрачивает MekaSuit каждую секунду с модулем элитр.',
+      'Расход энергии MekaSuit за секунду полёта с модулем «Элитра».',
+    ],
+    'configuration.mekanism.gear.meka_suit.energy_usage.fall.tooltip': [
+      'Множитель потребления энергии для уменьшения урона от падения с ботинками MekaSuit. Формула потребления энергии: Урон от падения * высота. (1 урон от падения это 1 половинка сердца)',
+      'Расход энергии ботинок MekaSuit на единицу поглощённого урона от падения. Единица урона равна половине сердца.',
+    ],
+    'configuration.mekanism.gear.meka_suit.energy_usage.flight.tooltip': [
+      'Энергии затрачивает MekaSuit в тик с модулем гравитационная модуляция.',
+      'Базовый расход энергии MekaSuit за такт полёта с модулем «Гравитационная модуляция».',
+    ],
+    'configuration.mekanism.gear.meka_suit.energy_usage.food.tooltip': [
+      'Энергии затрачивает MekaSuit за половину окорока при инъекции питания.',
+      'Расход энергии модуля «Питание» на восстановление одной единицы сытости (половины значка на шкале голода).',
+    ],
+    'configuration.mekanism.gear.meka_suit.energy_usage.jump.tooltip': [
+      'Энергии затрачивает MekaSuit при добавлении 0,1 к прыжку.',
+      'Расход энергии MekaSuit на каждые 0,1 прибавки к вертикальной скорости при прыжке.',
+    ],
+    'configuration.mekanism.gear.meka_suit.energy_usage.magic.tooltip': [
+      'Множитель затрата энергии для предотвращения магического урона с модулем дыхательной защиты. Формула потребления энергии: Магический урон * защиту от магии. (1 магический урон это 1 половинка сердца).',
+      'Расход энергии модуля «Дыхательная защита» на единицу поглощённого магического урона. Единица урона равна половине сердца.',
+    ],
+    'configuration.mekanism.gear.meka_suit.energy_usage.magnet.tooltip': [
+      'Энергии затрачивает MekaSuit в тик при притягивании одного предмета.',
+      'Базовый расход энергии MekaSuit за такт притяжения одного предмета. Расход умножается на выбранную дальность модуля «Магнит».',
+    ],
+    'configuration.mekanism.gear.meka_suit.energy_usage.potion.tooltip': [
+      'Энергии затрачивает MekaSuit при снижении эффекта зелья.',
+      'Сколько энергии MekaSuit расходует за такт, чтобы сократить время действия одного эффекта зелья.',
+    ],
+    'configuration.mekanism.gear.meka_suit.energy_usage.sprint.tooltip': [
+      'Энергии затрачивает MekaSuit при добавлении 0,1 к скорости спринта.',
+      'Расход энергии MekaSuit на каждые 0,1 прибавки к скорости бега.',
+    ],
+    'configuration.mekanism.gear.meka_suit.energy_usage.swim.tooltip': [
+      'Энергии затрачивает MekaSuit в тик при использовании гидростатического отталкивателя.',
+      'Расход энергии MekaSuit за такт работы модуля «Гидростатический отталкиватель».',
+    ],
+    'configuration.mekanism.gear.meka_suit.energy_usage.vision.tooltip': [
+      'Энергии затрачивает MekaSuit в тик при использовании ночного зрения.',
+      'Расход энергии MekaSuit за такт работы модуля «Ночное зрение».',
+    ],
+    // Meka-Инструмент. Название из игры, стоимость действий и единицы расстояния и урона.
+    'configuration.mekanism.gear.meka_tool.axe.tooltip': [
+      'Энергии затрачивает Meka-Инструмент в качестве топора при обтёсывании брёвен, соскабливания или удаления воска.',
+      'Расход энергии Meka-Инструмента в режиме топора при обтёсывании брёвен, очистке меди от окислов или снятии воска.',
+    ],
+    'configuration.mekanism.gear.meka_tool.capacity.tooltip': [
+      'Энергоемкость Meka-Инструмента без установленных обновлений. Квадратично увеличивается за счёт улучшений.',
+      'Энергоёмкость Meka-Инструмента без улучшений. С улучшениями она растёт квадратично.',
+    ],
+    'configuration.mekanism.gear.meka_tool.energy_usage.silk.tooltip': [
+      'Энергопотребление Meka-Tool с шёлковым касанием. (Умножается от коэффициента скорости)',
+      'Дополнительный расход энергии Meka-Инструмента при добыче с «Шёлковым касанием».',
+    ],
+    'configuration.mekanism.gear.meka_tool.energy_usage.teleport.tooltip': [
+      'Затраты энергии для телепортации на 10 блоков с помощью Meka-Инструмента.',
+      'Расход энергии Meka-Инструмента на телепортацию на один блок.',
+    ],
+    'configuration.mekanism.gear.meka_tool.energy_usage.weapon.tooltip': [
+      'Затраты энергии для нанесения 4 единицы урона с помощью Meka-Инструмента.',
+      'Расход энергии Meka-Инструмента на нанесение 4 единиц урона.',
+    ],
+    'configuration.mekanism.gear.meka_tool.hoe.tooltip': [
+      'Затраты энергии при использовании Meka-Инструмента как мотыга.',
+      'Расход энергии Meka-Инструмента при использовании в качестве мотыги.',
+    ],
+    'configuration.mekanism.gear.meka_tool.shear.entity.tooltip': [
+      'Затраты энергии при использовании Meka-Инструмента для стрижки существ.',
+      'Расход энергии Meka-Инструмента на стрижку сущностей.',
+    ],
+    'configuration.mekanism.gear.meka_tool.shovel.tooltip': [
+      'Затраты энергии при использовании Meka-Инструмента как лопата для создания тропинок и тушения костров.',
+      'Расход энергии Meka-Инструмента в режиме лопаты при создании тропинок и тушении костров.',
+    ],
     // Резервуар, нагреватель, тяжёлая вода и полоний. Регистр и единицы измерения.
     'configuration.mekanism.general.dynamic_tank.capacity': ['Вместимость за блок', 'Вместимость на блок'],
     'configuration.mekanism.general.dynamic_tank.capacity.tooltip': [
