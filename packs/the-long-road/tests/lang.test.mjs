@@ -56,23 +56,49 @@ const sources = {
   'fabric-convention-tags-v2': { jar: 'fabric-api-', nested: 'META-INF/jars/fabric-convention-tags-v2-' },
 
   // Порт читает оригинальные ресурсы Aether II, в том числе вложенный Nitrogen.
-  aether_ii: { port: true, jar: 'aether_ii-fabric-', original: true, allow: ['The Aether II', 'Aether II', 'Aether', '???', '%sx%s'] },
-  nitrogen_internals: { port: true, jar: 'nitrogen_internals-fabric-', original: true, nested: 'META-INF/jarjar/nitrogen_internals-' },
-  cumulus_menus: { port: true, jar: 'cumulus_menus-fabric-', allow: ['Minecraft', 'Q', 'W'] },
+  aether_ii: { jar: 'aether_ii-fabric-', original: true, allow: ['The Aether II', 'Aether II', 'Aether', '???', '%sx%s'] },
+  nitrogen_internals: { jar: 'nitrogen_internals-fabric-', original: true, nested: 'META-INF/jarjar/nitrogen_internals-' },
+  cumulus_menus: { jar: 'cumulus_menus-fabric-', allow: ['Minecraft', 'Q', 'W'] },
   oritech: {
-    port: true, jar: 'oritech-fabric-',
+    jar: 'oritech-fabric-',
     allow: ['Oritech', 'NBT', 'K', 'M', 'B', '🥣: +%s', '🔌: %s', '%d/%d RF', '%d RF', '⌛ %s%% ', '⚡ %s%% ',
       '🛞 %s su/t', '🔋 %d RF '],
   },
-  powah: { port: true, jar: 'powah-fabric-', allow: ['Powah'] },
+  powah: { jar: 'powah-fabric-', allow: ['Powah'] },
   mekanism: {
-    ...mekanism, port: true, jar: 'mekanism-fabric-',
+    ...mekanism, jar: 'mekanism-fabric-',
     allow: ['Mekanism', 'MekaSuit', 'QIO', 'NeoForge', 'Ctrl+C, Ctrl+V', 'FE', 'ID: %1$s', 'RGB:', 'RGBA:',
       'STP', 'C', 'F', 'K', 'R', '%1$s mB', '%1$s/mB', '%1$s/t', '%1$s: %2$s mB', '%1$s x %2$s x %3$s',
       '%1$sx%1$s', '%1$s mB/t', '%1$s (%2$s mB)', '%1$s / %2$s mB', '- %1$s: x%2$s'],
   },
-  mekanismgenerators: { ...mekanism, port: true, jar: 'mekanism-generators-' },
+  mekanismgenerators: { ...mekanism, jar: 'mekanism-generators-' },
 };
+
+// Согласованные 15.12.2026 исправления готовых переводов. Указываем обе формы,
+// чтобы при исправлении исходного мода обнаружить и убрать лишнее переопределение.
+const corrections = {
+  oritech: {
+    // «Сборка» — процесс. В достижении тот же блок назван ассемблером.
+    'block.oritech.assembler': ['Сборка', 'Сборщик'],
+    'advancements.oritech.assembler.description': [/ассемблер/i, /сборщик/i],
+    // Машина рубит деревья. Название материала здесь вводит в заблуждение.
+    'block.oritech.tree_cutter': ['Деревянный резак', 'Станок для рубки'],
+    'item.oritech.jetpack': ['Реактивный Ранец', 'Реактивный ранец'], // лишняя заглавная
+  },
+  mekanism: {
+    // Название блока и заголовок его окна должны совпадать с книгой.
+    'block.mekanism.qio_dashboard': ['QIO Панель', 'Панель QIO'],
+    'container.mekanism.qio_dashboard': ['QIO Панель', 'Панель QIO'],
+  },
+};
+
+function checkCorrections(ns, data, index) {
+  for (const [key, variants] of Object.entries(corrections[ns] ?? {})) {
+    const expected = variants[index];
+    if (expected instanceof RegExp) assert.match(data[key], expected, key);
+    else assert.equal(data[key], expected, key);
+  }
+}
 
 function allowed(value, source) {
   // Числа и чистые шаблоны, например «%1$s: %2$s» или «%d / %d».
@@ -98,6 +124,7 @@ function translation(ns, source) {
     assert.ok(typeof value === 'string' && value.trim(), 'Пустое значение или не строка: ' + key);
     assert.ok(/[А-Яа-яЁё]/.test(value) || allowed(value, source), key + ' без кириллицы: ' + value);
   }
+  checkCorrections(ns, data, 1);
   return data;
 }
 
@@ -135,7 +162,8 @@ function dictionaries(ns, source, t) {
 
 const tokens = value => (value.match(/%%|%(?:\d+\$)?(?:\d+)?(?:\.\d+)?[sdf]|§./g) ?? []).sort();
 
-function coverage(ours, { en, ru }, source) {
+function coverage(ns, ours, { en, ru }, source) {
+  checkCorrections(ns, ru, 0);
   const missing = [];
   for (const [key, text] of Object.entries(en)) {
     if (Object.keys(source.skipPrefixes ?? {}).some(prefix => key.startsWith(prefix))) continue;
@@ -149,7 +177,7 @@ function coverage(ours, { en, ru }, source) {
   assert.deepEqual(missing, [], 'Нет перевода: ' + missing.join(', '));
   for (const [key, value] of Object.entries(ours)) {
     assert.ok(Object.hasOwn(en, key), 'Нет в en_us: ' + key);
-    assert.ok(!Object.hasOwn(ru, key) || ru[key] === en[key], 'Уже переведено модом: ' + key);
+    assert.ok(!Object.hasOwn(ru, key) || ru[key] === en[key] || Object.hasOwn(corrections[ns] ?? {}, key), 'Уже переведено модом: ' + key);
     assert.deepEqual(tokens(value), tokens(en[key]), 'Подстановки и коды: ' + key);
     assert.equal(value.split('\n').length, en[key].split('\n').length, 'Переносы: ' + key);
   }
@@ -168,11 +196,11 @@ test('SBS Core: все русские словари зарегистриров�
 });
 
 for (const [ns, source] of Object.entries(sources)) {
-  const skip = source.port && !existsSync(lang(ns, 'ru_ru')) && 'перевод порта ещё не влит из ветки B';
-  test(ns + ': русский словарь', { skip }, () => translation(ns, source));
-  const needJar = (source.jar && !mods && 'укажите TLR_MODS')
-    || (source.original && !original && 'укажите TLR_AETHER_SOURCE');
-  test(ns + ': покрытие и формат', { skip: skip || needJar }, t => {
-    coverage(json(lang(ns, 'ru_ru')), dictionaries(ns, source, t), source);
+  test(ns + ': русский словарь', () => translation(ns, source));
+  // Без локальных jar регистрируем только проверки, которым хватает файлов репозитория.
+  if (source.jar && !mods) continue;
+  test(ns + ': покрытие и формат', t => {
+    if (source.original) assert.ok(original, 'Укажите TLR_AETHER_SOURCE вместе с TLR_MODS');
+    coverage(ns, json(lang(ns, 'ru_ru')), dictionaries(ns, source, t), source);
   });
 }
