@@ -63,6 +63,9 @@ const sources = {
   apollib: { jar: 'tectonic-', nested: 'META-INF/jars/apollib-' },
   reliable_remover: { jar: 'reliable_remover-', allow: ['Reliable Remover'] }, // Название мода в управлении.
   reliable_recipes: { jar: 'reliable_recipes-' },
+  // Названия мода и социальной сети.
+  lambdynlights: { jar: 'lambdynamiclights-', allow: ['LambDynamicLights', 'Bluesky'] },
+  dynamic_fps: { jar: 'dynamic-fps-', nested: 'META-INF/jars/dynamic-fps-', id: 'dynamic_fps_common' },
 
   // Порт читает оригинальные ресурсы Aether II, в том числе вложенный Nitrogen.
   aether_ii: { jar: 'aether_ii-fabric-', original: true, allow: ['The Aether II', 'Aether II', 'Aether', '???', '%sx%s'] },
