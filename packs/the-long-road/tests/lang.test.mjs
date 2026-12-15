@@ -1,0 +1,177 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { test } from 'node:test';
+
+const core = fileURLToPath(new URL('../../../mods/sbs-core/', import.meta.url));
+const resources = join(core, 'src/main/resources');
+const assets = join(resources, 'assets');
+const lang = (ns, locale) => join(assets, ns, 'lang', locale + '.json');
+const json = path => JSON.parse(readFileSync(path, 'utf8'));
+const mods = process.env.TLR_MODS;
+const original = process.env.TLR_AETHER_SOURCE;
+
+// По умолчанию id Fabric совпадает с пространством имён. Исключения этапа 2 — экраны настроек.
+const smithing = {
+  jar: 'Smithing-Progression-', nested: 'META-INF/jars/smithing-progression-26.3.jar', id: 'smithing_progression',
+};
+const create = { jar: 'create-fly-', id: 'create' };
+const mekanism = { skipPrefixes: { 'configuration.': 'настройки Mekanism' } };
+const sources = {
+  sbs_core: {},
+  sbs_core_enderite: {},
+  sbs_core_navigation: {},
+  corerpg_quests: { jar: 'corerpg_quests-fabric-', allow: ['X', 'Y', 'Z'] },
+  smithing_progression: { ...smithing, allow: ['Smithing Progression'] },
+  unbreakable_smithing: smithing,
+  primity: { jar: 'primity-', allow: ['Primity'], skipPrefixes: { 'text.config.': 'настройки Primity' } },
+  ignity: { jar: 'ignity-' },
+  dnt: { jar: 'dungeons-and-taverns-', id: 'mr_dungeons_andtaverns' },
+  assortedchests: { jar: 'assortedchests-fabric-' },
+  assortedlevelupgrades: { jar: 'assortedlevelupgrades-fabric-' },
+  assortedlib: { jar: 'assortedlib-fabric-' },
+  jade: {
+    jar: 'Jade-', skipPrefixes: { 'config.jade.': 'экран настройки наложения и плагинов' },
+    allow: ['Jade', 'One Probe', 'Create', 'X {0} Y {1} Z {2} ', '{lang:[ru_ru],nameClasses:{}}'],
+  },
+  jei: {
+    jar: 'jei-', skipPrefixes: { 'jei.config.': 'настройки JEI, кроме подсказок в игре' },
+    allow: ['SHIFT', 'CTRL', 'CMD', 'ALT', 'Command', 'Cmd', 'SHIFT + %s', 'CTRL + %s', 'CMD + %s', 'ALT + %s'],
+  },
+  create: { ...create, allow: ['Create', 'Ctrl', 'Shift', 'killtps', '> %1$s x%2$s', ' >| %1$s'] },
+  flywheel: create,
+  ponder: { ...create, allow: ['Ponder', 'Ctrl +'] },
+  stellarity: {
+    jar: 'Stellarity-',
+    // Авторы картин, названия записи и сервисов, счётчики ингредиентов.
+    allow: ['Stellarity', 'Modrinth', 'Discord', '4x', '8x', 'ZUN - Fires of Hokkai',
+      'Cohara', 'Kohara', 'Bush', 'Opliz', 'Alligator', 'DocBrown2010641'],
+  },
+  mvs: { jar: 'MoogsVoyagerStructures-', allow: ["Moog's Voyager Structures", 'Ko-fi', 'CurseForge', 'Modrinth'] },
+  endrem: { jar: 'endrem-fabric-', allow: ['End Remastered', /^§7§o§khttps:\/\/www\.youtube\.com\/watch\?v=[\w-]+$/] },
+  enderitemod: { jar: 'enderitemod-fabric-', skipPrefixes: { 'option.': 'настройки Enderite Mod' } },
+  polymorph_plus: { jar: 'polymorph_plus-fabric-' },
+  'fabric-convention-tags-v2': { jar: 'fabric-api-', nested: 'META-INF/jars/fabric-convention-tags-v2-' },
+
+  // Порт читает оригинальные ресурсы Aether II, в том числе вложенный Nitrogen.
+  aether_ii: { port: true, jar: 'aether_ii-fabric-', original: true, allow: ['The Aether II', 'Aether II', 'Aether', '???', '%sx%s'] },
+  nitrogen_internals: { port: true, jar: 'nitrogen_internals-fabric-', original: true, nested: 'META-INF/jarjar/nitrogen_internals-' },
+  cumulus_menus: { port: true, jar: 'cumulus_menus-fabric-', allow: ['Minecraft', 'Q', 'W'] },
+  oritech: {
+    port: true, jar: 'oritech-fabric-',
+    allow: ['Oritech', 'NBT', 'K', 'M', 'B', '🥣: +%s', '🔌: %s', '%d/%d RF', '%d RF', '⌛ %s%% ', '⚡ %s%% ',
+      '🛞 %s su/t', '🔋 %d RF '],
+  },
+  powah: { port: true, jar: 'powah-fabric-', allow: ['Powah'] },
+  mekanism: {
+    ...mekanism, port: true, jar: 'mekanism-fabric-',
+    allow: ['Mekanism', 'MekaSuit', 'QIO', 'NeoForge', 'Ctrl+C, Ctrl+V', 'FE', 'ID: %1$s', 'RGB:', 'RGBA:',
+      'STP', 'C', 'F', 'K', 'R', '%1$s mB', '%1$s/mB', '%1$s/t', '%1$s: %2$s mB', '%1$s x %2$s x %3$s',
+      '%1$sx%1$s', '%1$s mB/t', '%1$s (%2$s mB)', '%1$s / %2$s mB', '- %1$s: x%2$s'],
+  },
+  mekanismgenerators: { ...mekanism, port: true, jar: 'mekanism-generators-' },
+};
+
+function allowed(value, source) {
+  // Числа и чистые шаблоны, например «%1$s: %2$s» или «%d / %d».
+  const plain = value.replace(/%(?:\d+\$)?[sdf]|%%/g, '');
+  return (/[\d%]/.test(value) && /^[\d\s.,:;!?+\-—/()[\]#%×<>≥≤]*$/.test(plain))
+    || source.allow?.some(rule => typeof rule === 'string' ? rule === value : rule.test(value));
+}
+
+function translation(ns, source) {
+  const raw = readFileSync(lang(ns, 'ru_ru'), 'utf8');
+  const data = JSON.parse(raw);
+  assert.ok(data && typeof data === 'object' && !Array.isArray(data) && Object.keys(data).length, ns);
+  // Сканируем все строки целиком, чтобы двоеточие в тексте или экранированная кавычка
+  // не стали ложным ключом. JSON.parse сам по себе молча затирает дубли.
+  const seen = new Set();
+  for (const [, token, colon] of raw.matchAll(/("(?:[^"\\]|\\.)*")(\s*:)?/g)) {
+    if (!colon) continue;
+    const key = JSON.parse(token);
+    assert.ok(!seen.has(key), 'Дубль ключа ' + key);
+    seen.add(key);
+  }
+  for (const [key, value] of Object.entries(data)) {
+    assert.ok(typeof value === 'string' && value.trim(), 'Пустое значение или не строка: ' + key);
+    assert.ok(/[А-Яа-яЁё]/.test(value) || allowed(value, source), key + ' без кириллицы: ' + value);
+  }
+  return data;
+}
+
+const unzip = (...args) => execFileSync('unzip', args, { maxBuffer: 1 << 27 });
+const entries = jar => unzip('-Z1', jar).toString().split(/\r?\n/);
+const readEntry = (jar, path) => JSON.parse(unzip('-p', jar, path).toString().replace(/^\uFEFF/, ''));
+
+function single(files, prefix) {
+  const matches = files.filter(path => path.startsWith(prefix) && path.endsWith('.jar'));
+  assert.equal(matches.length, 1, 'Нужен один jar ' + prefix + ', найдены: ' + matches.join(', '));
+  return matches[0];
+}
+
+function dictionaries(ns, source, t) {
+  if (!source.jar) return { en: json(lang(ns, 'en_us')), ru: {} };
+  const mod = join(mods, single(readdirSync(mods), source.jar));
+  let jar = source.original ? original : mod;
+  if (source.nested) {
+    const entry = single(entries(jar), source.nested);
+    const build = join(core, 'build');
+    mkdirSync(build, { recursive: true });
+    const temp = mkdtempSync(join(build, 'lang-'));
+    t.after(() => rmSync(temp, { recursive: true, force: true }));
+    const bytes = unzip('-p', jar, entry);
+    jar = join(temp, 'nested.jar');
+    writeFileSync(jar, bytes);
+  }
+  assert.equal(readEntry(source.original ? mod : jar, 'fabric.mod.json').id, source.id ?? ns);
+  const dir = 'assets/' + ns + '/lang/';
+  return {
+    en: readEntry(jar, dir + 'en_us.json'),
+    ru: entries(jar).includes(dir + 'ru_ru.json') ? readEntry(jar, dir + 'ru_ru.json') : {},
+  };
+}
+
+const tokens = value => (value.match(/%%|%(?:\d+\$)?(?:\d+)?(?:\.\d+)?[sdf]|§./g) ?? []).sort();
+
+function coverage(ours, { en, ru }, source) {
+  const missing = [];
+  for (const [key, text] of Object.entries(en)) {
+    if (Object.keys(source.skipPrefixes ?? {}).some(prefix => key.startsWith(prefix))) continue;
+    // Create дополняет описания инструментов схемы пустыми строками-разделителями.
+    if (key.startsWith('create.schematic.tool.') && text === '') continue;
+    if (Object.hasOwn(ours, key)) continue;
+    if (!Object.hasOwn(ru, key) || (ru[key] === text && /[a-z]/i.test(text) && !allowed(text, source))) {
+      missing.push(key);
+    }
+  }
+  assert.deepEqual(missing, [], 'Нет перевода: ' + missing.join(', '));
+  for (const [key, value] of Object.entries(ours)) {
+    assert.ok(Object.hasOwn(en, key), 'Нет в en_us: ' + key);
+    assert.ok(!Object.hasOwn(ru, key) || ru[key] === en[key], 'Уже переведено модом: ' + key);
+    assert.deepEqual(tokens(value), tokens(en[key]), 'Подстановки и коды: ' + key);
+    assert.equal(value.split('\n').length, en[key].split('\n').length, 'Переносы: ' + key);
+  }
+}
+
+test('SBS Core: все русские словари зарегистрированы и загружаются после исходных модов', () => {
+  const after = json(join(resources, 'fabric.mod.json')).custom['fabric:resource_load_order'].after;
+  assert.ok(Array.isArray(after));
+  for (const ns of readdirSync(assets)) {
+    if (existsSync(lang(ns, 'ru_ru'))) assert.ok(Object.hasOwn(sources, ns), 'Добавьте в таблицу: ' + ns);
+  }
+  for (const [ns, source] of Object.entries(sources)) {
+    if (source.jar) assert.ok(after.includes(source.id ?? ns), 'Нет порядка загрузки для ' + ns);
+  }
+});
+
+for (const [ns, source] of Object.entries(sources)) {
+  const skip = source.port && !existsSync(lang(ns, 'ru_ru')) && 'перевод порта ещё не влит из ветки B';
+  test(ns + ': русский словарь', { skip }, () => translation(ns, source));
+  const needJar = (source.jar && !mods && 'укажите TLR_MODS')
+    || (source.original && !original && 'укажите TLR_AETHER_SOURCE');
+  test(ns + ': покрытие и формат', { skip: skip || needJar }, t => {
+    coverage(json(lang(ns, 'ru_ru')), dictionaries(ns, source, t), source);
+  });
+}
