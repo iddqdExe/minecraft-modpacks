@@ -95,6 +95,7 @@ const sources = {
   aetherium: { jar: 'aetherium-', allow: ['Aetherium', 'Aetherium...', 'Zip', 'Vulkan'] },
   cristellib: { jar: 'cristellib-fabric-' },
   globalpacks: { jar: 'globalpacks-fabric-' },
+  betteradvancements: { jar: 'BetterAdvancements-', allow: [' — '] }, // Разделитель частей заголовка.
 
   // Порт читает оригинальные ресурсы Aether II, в том числе вложенный Nitrogen.
   aether_ii: { jar: 'aether_ii-fabric-', original: true, allow: ['The Aether II', 'Aether II', 'Aether', '???', '%sx%s'] },
