@@ -72,7 +72,7 @@ const sources = {
       'STP', 'C', 'F', 'K', 'R', '%1$s mB', '%1$s/mB', '%1$s/t', '%1$s: %2$s mB', '%1$s x %2$s x %3$s',
       '%1$sx%1$s', '%1$s mB/t', '%1$s (%2$s mB)', '%1$s / %2$s mB', '- %1$s: x%2$s'],
   },
-  mekanismgenerators: { ...mekanism, jar: 'mekanism-generators-' },
+  mekanismgenerators: { jar: 'mekanism-generators-' },
   // Разделитель пути и кнопки добавления, перемещения и удаления элементов списка.
   forgeconfigapiport: { jar: 'ForgeConfigAPIPort-', allow: ['>', '+', '⏶', '⏷', '❌'] },
 };
