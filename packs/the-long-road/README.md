@@ -117,8 +117,8 @@
 | Forge Config API Port | 26.3.1 | конфиги в формате Forge | MPL-2.0 | нужна Oritech |
 | Core RPG - Quests Engine | 1.0.2+fabric-26.3 | книга по J и партии с общими целями | Apache-2.0 | Главы в `config/corerpg_quests/book/chapters`, редактор с уровня прав 2 |
 | Create Fly | 6.0.9-3 | механическая энергия, жернова, дробление, промывка, смешивание, массовая плавка | CC0 | с шейдером — только вместе с `modpacks-compat` 1.1.0+, см. «Create на Vulkan» |
-| Modpacks Compat | 1.2.0+26.3 (локальный кандидат) | Совместимость Smithing Progression с Not Enough Animations, Create с Aetherium, контуры и нефть Oritech с Ethereal | MIT | исходники — `mods/modpacks-compat`, см. «Конфликты» и «Create на Vulkan» |
-| SBS Core | 0.6.1+26.3 (локальный кандидат) | чистка лута, голод по уровню, алмазная пыль, прогрессия, инструменты, опыт, перевод и исправление кликов Core RPG, русский перевод модов сборки | MIT | исходники — `mods/sbs-core`. До релиза используйте локальный архив RC10 |
+| Modpacks Compat | 1.2.0+26.3 | Совместимость Smithing Progression с Not Enough Animations, Create с Aetherium, контуры и нефть Oritech с Ethereal | MIT | исходники — `mods/modpacks-compat`, см. «Конфликты» и «Create на Vulkan» |
+| SBS Core | 0.6.2+26.3 | чистка лута, голод по уровню, алмазная пыль, прогрессия, инструменты, опыт, перевод и исправление кликов Core RPG, русский перевод модов сборки | MIT | исходники — `mods/sbs-core`, релиз хаба `sbs-core-0.6.2+26.3` |
 | Polymorph+ | 1.6.0 | выбор результата, когда у рецептов разных модов одинаковая раскладка | LGPL-3.0 | кнопка появляется только при конфликте рецептов |
 | LambDynamicLights | [4.13.1+26.3](https://modrinth.com/mod/lambdynamiclights/version/psn1Sf1S), закреплена | факелы и фонари в руках освещают окружение | Lambda License | Только клиент. Проверены Vulkan, Sodium и Ethereal через Aetherium. Подсветка фонарей Smithing включена |
 | End Remastered | 6.2.2 | 16 видов особых Ок для 12 рамок портала | LGPL-3.0 | В полном составе SBS Core проверяет победы команды. Сам по себе предмет из сундука или от торговца испытание не закрывает. |
@@ -198,9 +198,8 @@ packwiz mr add --project-id ywtf09FK --version-id vYyHpLx8
 packwiz cf add smithing-progression
 packwiz mr add create-fly
 packwiz mr add loot-table-modifier                  # + MonkeyLib538
-# Modpacks Compat 1.2.0+26.3 до публикации берём из mods/modpacks-compat/build/libs.
-# SBS Core 0.6.1+26.3 до публикации берём из локальной сборки mods/sbs-core.
-# Mekanism и Generators 10.8.0-alpha.fabric.3 до публикации берём из mods/mekanism/build/libs.
+# Modpacks Compat 1.2.0+26.3, SBS Core 0.6.2+26.3, Mekanism и Generators 10.8.0-alpha.fabric.3 —
+# релизы хаба (15.12.2026); их pw.toml записаны вручную с хэшами опубликованных jar.
 packwiz mr add chunky                               # chunky, spark, clumps — из фундамента (12.12.2026)
 packwiz mr add spark
 packwiz mr add clumps

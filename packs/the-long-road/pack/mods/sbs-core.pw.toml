@@ -1,8 +1,8 @@
 name = "SBS Core"
-filename = "sbs-core-0.6.1+26.3.jar"
+filename = "sbs-core-0.6.2+26.3.jar"
 side = "both"
 
 [download]
-url = "https://github.com/iddqdExe/minecraft-modpacks/releases/download/sbs-core-0.6.1%2B26.3/sbs-core-0.6.1%2B26.3.jar"
+url = "https://github.com/iddqdExe/minecraft-modpacks/releases/download/sbs-core-0.6.2%2B26.3/sbs-core-0.6.2%2B26.3.jar"
 hash-format = "sha256"
-hash = "9900f440af0126f8f56cf718962035b53fa8c64350aa77be8fd6f1b4284aec1f"
+hash = "375c87afd181488e9b0fe6eeeee5cd13d48848f3819e3a227d66874f8336a41f"
