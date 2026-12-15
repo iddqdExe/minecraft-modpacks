@@ -1,0 +1,8 @@
+{
+	"required": false,
+	"minVersion": "0.8",
+	"package": "io.github.iddqdexe.sbscore.mixin.trueending",
+	"compatibilityLevel": "JAVA_25",
+	"client": ["TrueEndingMetadataMixin"],
+	"injectors": { "defaultRequire": 1 }
+}

@@ -30,10 +30,17 @@ test {
 
 // Knot применяет миксины при загрузке классов. Клиент и сервер для этой проверки не нужны.
 def coreRpgJar = providers.gradleProperty('coreRpgJar').orElse(providers.environmentVariable('CORERPG_QUESTS_JAR'))
+def trueEndingJar = providers.gradleProperty('trueEndingJar').orElse(providers.environmentVariable('TRUE_ENDING_JAR'))
 if (coreRpgJar.isPresent()) {
 	sourceSets.test.java.srcDir 'src/coreRpgTest/java'
+	dependencies { testRuntimeOnly files(coreRpgJar.get()) }
+}
+if (trueEndingJar.isPresent()) {
+	sourceSets.test.java.srcDir 'src/trueEndingTest/java'
+	dependencies { testRuntimeOnly files(trueEndingJar.get()) }
+}
+if (coreRpgJar.isPresent() || trueEndingJar.isPresent()) {
 	dependencies {
-		testRuntimeOnly files(coreRpgJar.get())
 		testRuntimeOnly "net.fabricmc:fabric-loader-junit:${project.loader_version}"
 	}
 	test {
