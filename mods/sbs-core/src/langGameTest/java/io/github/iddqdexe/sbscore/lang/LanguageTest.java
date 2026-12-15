@@ -179,8 +179,12 @@ public class LanguageTest implements FabricClientGameTest {
 				+ "<rb sat:0.8>удобным</> форматированием и <i>универсальными подстановками</>!");
 		check("configuration.mekanism.client.last_window_positions.recipe_book.button", "Изменить положение");
 		check("configuration.mekanism.client.hud.color.warning.tooltip", "Цвет предупреждений в интерфейсе MekaSuit (RGB).");
+		check("configuration.mekanism.client.hud.mekasuit.energy_bar", "Полоса энергии MekaSuit");
+		check("configuration.mekanism.client.last_window_positions.crafting0.button", "Изменить положение");
 		check("configuration.mekanismgenerators.capacity.advanced_solar_generator.energy", "Продв. солнечная панель");
 		check("configuration.mekanismgenerators.gear.meka_suit.charge_rate.geothermal", "Зарядка от тепла");
+		check("configuration.mekanismgenerators.server.fission.meltdowns.radius", "Радиус взрыва");
+		check("configuration.mekanismgenerators.server.turbine.button", "Настроить турбину");
 		check("mekanismgenerators.configuration.title", "Настройки Mekanism: Генераторы");
 		check("mekanismgenerators.configuration.section.mekanism.generators.toml.title", "Mekanism: Генераторы — общие настройки");
 		check("neoforge.configuration.uitext.title.client", "Mekanism — настройки клиента", "Mekanism");
