@@ -33,6 +33,21 @@ test('O открывает Aetherium, Ctrl+O переключает JEI, дру�
   }
 });
 
+test('версии клиентской заплатки, Aetherium и отдельного шейдерпака согласованы', () => {
+  const compat = read('mods/modpacks-compat.pw.toml');
+  assert.match(compat, /^filename = "modpacks-compat-1\.2\.0\+26\.3\.jar"$/m);
+  assert.match(compat, /\/modpacks-compat-1\.2\.0%2B26\.3\/modpacks-compat-1\.2\.0%2B26\.3\.jar"/);
+  for (const [file, name] of [
+    ['mods/aetherium-vulkan-shader-mod.pw.toml', 'aetherium-0.1.4-mc26.3-fabric.jar'],
+    ['shaderpacks/ethereal-vulkan-shader.pw.toml', 'Ethereal1.0.2.zip']
+  ]) {
+    const meta = read(file);
+    assert.ok(meta.includes(`filename = "${name}"`));
+    assert.match(meta, /^mode = "metadata:curseforge"$/m);
+    assert.match(meta, /^side = "client"$/m);
+  }
+});
+
 test('клиент использует модели EMF без быстрой записи вершин через Sodium', () => {
   assert.match(read('mods/entity-model-features.pw.toml'), /^side = "client"$/m);
   const emf = json('config/entity_model_features.json');

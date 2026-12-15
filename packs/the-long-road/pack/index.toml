@@ -1609,7 +1609,7 @@ metafile = true
 
 [[files]]
 file = "mods/modpacks-compat.pw.toml"
-hash = "c98ab2d1a7cd4db11ca20479f15c6879a426645ec8950feb828ff5635700e6c2"
+hash = "21c8e33281c977b6c4810592435b108d3d5d7f8e782e0bf9fd9f2afb43945767"
 metafile = true
 
 [[files]]
