@@ -1,0 +1,9 @@
+{
+	"modmenu.modrinth.v2_removed.title": "Сбой проверки обновлений",
+	"modmenu.modrinth.v2_removed.description": "Не удалось проверить обновления. API Modrinth версии 2 больше недоступен.",
+	"modmenu.bluesky": "Bluesky",
+	"option.modmenu.sorting.ascending": "А–Я",
+	"option.modmenu.sorting.descending": "Я–А",
+	"option.modmenu.sorting.has_update": "Есть обновление",
+	"option.modmenu.show_libraries.with_config": "С настройками"
+}

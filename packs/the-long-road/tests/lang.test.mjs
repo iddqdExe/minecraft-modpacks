@@ -75,6 +75,15 @@ const sources = {
   // В Entity Culling и Not Enough Animations один и тот же TRender 1.0.18.
   // Fabric Loader загружает одну копию. Trender — название библиотеки в интерфейсе.
   trender: { jar: 'entityculling-fabric-', nested: 'META-INF/jars/TRender-', allow: ['Trender'] },
+  modmenu: {
+    jar: 'modmenu-',
+    // Названия мода, игры, платформы и сервисов в списке ссылок.
+    allow: ['Mod Menu', 'Minecraft', 'Java', 'Bluesky', 'Buy Me a Coffee', 'Coindrop', 'Crowdin', 'CurseForge',
+      'Discord', 'Flattr', 'GitHub Sponsors', 'Ko-fi', 'Liberapay', 'Mastodon', 'Modrinth', 'Open Collective',
+      'Patreon', 'PayPal', 'Reddit', 'Twitch', 'YouTube'],
+  },
+  // Словарь Placeholder API 3.2.0 в Mod Menu совпадает со словарём отдельного мода.
+  placeholderapi: { jar: 'placeholder-api-', id: 'placeholder-api' },
 
   // Порт читает оригинальные ресурсы Aether II, в том числе вложенный Nitrogen.
   aether_ii: { jar: 'aether_ii-fabric-', original: true, allow: ['The Aether II', 'Aether II', 'Aether', '???', '%sx%s'] },
