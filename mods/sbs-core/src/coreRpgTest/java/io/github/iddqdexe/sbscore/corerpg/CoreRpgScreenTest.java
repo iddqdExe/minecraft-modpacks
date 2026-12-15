@@ -31,20 +31,19 @@ class CoreRpgScreenTest {
 	private static final String SUPER = SCREEN + ".extractRenderState";
 
 	@Test
-	void optionalClientConfig() throws IOException {
+	void optionalConfigWithClientScreens() throws IOException {
 		var mod = FabricLoader.getInstance().getModContainer("sbs_core").orElseThrow();
 		String name = "sbs_core.corerpg.mixins.json";
 		var metadata = JsonParser.parseString(Files.readString(mod.findPath("fabric.mod.json").orElseThrow()))
 				.getAsJsonObject();
 		var declarations = metadata.getAsJsonArray("mixins").asList().stream()
-				.filter(element -> element.isJsonObject()).map(element -> element.getAsJsonObject())
-				.filter(config -> name.equals(config.get("config").getAsString()))
-				.map(config -> config.get("environment").getAsString()).toList();
-		assertEquals(List.of("client"), declarations);
+				.filter(element -> element.isJsonPrimitive()).map(element -> element.getAsString())
+				.filter(name::equals).toList();
+		assertEquals(List.of(name), declarations);
 		var config = JsonParser.parseString(Files.readString(mod.findPath(name).orElseThrow())).getAsJsonObject();
 		assertFalse(config.get("required").getAsBoolean());
 		assertEquals(CoreRpgMixinPlugin.class.getName(), config.get("plugin").getAsString());
-		assertFalse(config.getAsJsonArray("client").isEmpty());
+		assertEquals("ScreenHitsMixin", config.getAsJsonArray("client").get(0).getAsString());
 	}
 
 	@Test

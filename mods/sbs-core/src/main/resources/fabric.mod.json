@@ -27,10 +27,7 @@
 			"config": "sbs_core.appleskin.mixins.json",
 			"environment": "client"
 		},
-		{
-			"config": "sbs_core.corerpg.mixins.json",
-			"environment": "client"
-		},
+		"sbs_core.corerpg.mixins.json",
 		"sbs_core.five.mixins.json",
 		"sbs_core.eyes.mixins.json",
 		"sbs_core.enderite.mixins.json",

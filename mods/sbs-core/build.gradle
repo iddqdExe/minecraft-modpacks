@@ -40,7 +40,7 @@ if (coreRpgJar.isPresent()) {
 		workingDir layout.buildDirectory.dir('coreRpgTest')
 		doFirst { workingDir.mkdirs() }
 		systemProperty 'mixin.debug.export', 'true'
-		systemProperty 'mixin.debug.export.filter', 'dev.nightbeam.corerpg.quests.client.screen.*Screen'
+		systemProperty 'mixin.debug.export.filter', 'dev.nightbeam.corerpg.quests.**'
 	}
 }
 
