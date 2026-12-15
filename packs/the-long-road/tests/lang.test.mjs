@@ -56,6 +56,7 @@ const sources = {
     allow: ['Punchy!', 'Punchy', 'Punchy Moves', 'Discord', '💬 Discord 💬 ', '...', 'X', 'Y', 'Z',
       'offX', 'offY', 'offZ', 'rotX', 'rotY', 'rotZ', 'scale', 'pivotX', 'pivotY', 'pivotZ'],
   },
+  entity_model_features: { jar: 'entity_model_features-' },
   mvs: { jar: 'MoogsVoyagerStructures-', allow: ["Moog's Voyager Structures", 'Ko-fi', 'CurseForge', 'Modrinth'] },
   endrem: { jar: 'endrem-fabric-', allow: ['End Remastered', /^§7§o§khttps:\/\/www\.youtube\.com\/watch\?v=[\w-]+$/] },
   enderitemod: { jar: 'enderitemod-fabric-', skipPrefixes: { 'option.': 'настройки Enderite Mod' } },
@@ -137,7 +138,17 @@ function translation(ns, source) {
 
 const unzip = (...args) => execFileSync('unzip', args, { maxBuffer: 1 << 27 });
 const entries = jar => unzip('-Z1', jar).toString().split(/\r?\n/);
-const readEntry = (jar, path) => JSON.parse(unzip('-p', jar, path).toString().replace(/^\uFEFF/, ''));
+
+function readEntry(jar, path) {
+  let raw = unzip('-p', jar, path).toString().replace(/^\uFEFF/, '');
+  if (path === 'fabric.mod.json') {
+    // У EMF и ETF в description есть сырые переносы строк. Экранируем управляющие
+    // символы только внутри строк метаданных, словари разбираем строго.
+    raw = raw.replace(/"(?:[^"\\]|\\.)*"/g, token =>
+      token.replace(/[\x00-\x1f]/g, char => JSON.stringify(char).slice(1, -1)));
+  }
+  return JSON.parse(raw);
+}
 
 function single(files, prefix) {
   const matches = files.filter(path => path.startsWith(prefix) && path.endsWith('.jar'));
