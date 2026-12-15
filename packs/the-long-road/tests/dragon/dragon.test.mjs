@@ -27,7 +27,8 @@ test('Сохраняются основной цикл, мир, структур
     'stellarity/function/entity/dragon/butcher/setup.mcfunction',
     'stellarity/function/post_gen/remove_crystals.mcfunction',
     'stellarity/function/structure/exit_portal/main.mcfunction',
-    'stellarity/worldgen/placed_feature/dragons_den/end_spike/ring.json'
+    'stellarity/worldgen/placed_feature/dragons_den/end_spike/ring.json',
+    'true_ending/function/boss/laser/hit_entity.mcfunction'
   ]);
   assert.equal(JSON.parse(read(new URL('stellarity/worldgen/placed_feature/dragons_den/end_spike/ring.json', overlay))).feature,
     'minecraft:end_spike');
@@ -62,4 +63,23 @@ test('Packwiz индексирует оверлей и его условие б�
     assert.ok(!read(file).startsWith('\uFEFF') && !read(file).includes('\r'), path);
     assert.ok(manifest.includes('file = "datapacks/sbs-core/' + path + '"\nhash = "' + sha(file) + '"'), path);
   }
+});
+
+test('на «Сложно» лазер снимает 24 HP без брони до и после первой победы', () => {
+  const path = 'true_ending/function/boss/laser/hit_entity.mcfunction';
+  const lines = read(new URL(path, overlay)).split('\n').filter(line => line.includes('damage @s'));
+  const hit = amount => `damage @s ${amount} true_ending:mob_attack_pierce_shield by @e[sort=nearest,limit=1,type=ender_dragon]`;
+  const late = 'execute if dimension minecraft:the_end if score #dragon sbs_core.era matches 1 if predicate sbs_core:era_8/enabled run return run ';
+  const base = Number(lines[1].match(/damage @s ([\d.]+)/)[1]);
+  assert.deepEqual(lines, [
+    'execute unless entity @s[type=player] run return run ' + hit(24),
+    late + hit(base),
+    hit(16)
+  ]);
+  const f = Math.fround;
+  let factor = 1;
+  for (let slot = 0; slot < 4; slot++) factor = f(factor + f(0.18));
+  assert.equal(f(f(f(base) * 1.5) * factor), 24);
+  assert.equal(16 * 1.5, 24);
+  assert.deepEqual(files().filter(file => file.startsWith('true_ending/')), [path]);
 });

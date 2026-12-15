@@ -1188,6 +1188,10 @@ file = "datapacks/sbs-core/dragon/data/stellarity/worldgen/placed_feature/dragon
 hash = "fc08bd9f65ca92a5e51022135f26027b13618a9dc193848cdea9aca69e2894d9"
 
 [[files]]
+file = "datapacks/sbs-core/dragon/data/true_ending/function/boss/laser/hit_entity.mcfunction"
+hash = "807901fdf040e1dafe3fe1f838a6ba3d1fab9574b7444e3483ffdf441460eeb4"
+
+[[files]]
 file = "datapacks/sbs-core/enderite_advancements/data/enderitemod/advancement/enderite_scrap.json"
 hash = "8aa4197688c11eea5fd45267722504f82c7acd0790f977b46d16c9ef5f92b5ec"
 
