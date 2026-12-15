@@ -35,6 +35,26 @@
   При запуске серверного GameTest созданы девять файлов в `config/Mekanism/*.toml`, в том числе
   `machine-storage.toml` и `machine-usage.toml`.
 
+## Настройки в Mod Menu
+
+С `10.8.0-alpha.fabric.4` [клиент ядра](src/port/java/mekanism/port/core/client/MekanismClientFabric.java)
+регистрирует `ConfigurationScreen` через `ConfigScreenFactoryRegistry` Forge Config API Port.
+У [Generators](generators/README.md) своя кнопка. В главном меню доступны общие и клиентские настройки ядра
+и настройки запуска. Для серверных настроек загрузите одиночный мир. При изменении настроек запуска
+экран предложит перезапустить игру. Изменения записываются при выходе из раздела файла.
+Для русского интерфейса The Long Road использует словари порта и SBS Core 0.6.3.
+
+[Клиентский тест](generators/src/configTest/java/mekanism/generators/gametest/ConfigScreensTest.java)
+запускается отдельно из `mods/mekanism`. Укажите путь к Mod Menu 21.0.3 для Fabric 26.3.
+
+```powershell
+.\gradlew.bat --max-workers=2 runClient "-PconfigScreenTest=C:/local/modmenu-21.0.3.jar"
+```
+
+Стенд подключает три словаря из соседнего проекта SBS Core только в тестовом jar. Он проверяет обе кнопки
+через `ModsScreen`, доступность разделов до загрузки мира и открытие «Настроек клиента» на русском.
+Снимки обоих экранов и клиентского раздела сохраняются в `build/config-client/screenshots`.
+
 ## Временные исключения из компиляции
 
 Компилируются 372 из 374 файлов API и 1 694 из 1 752 файлов main. Ядро и API оригинала содержат
