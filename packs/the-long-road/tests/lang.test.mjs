@@ -50,6 +50,12 @@ const sources = {
     allow: ['Stellarity', 'Modrinth', 'Discord', '4x', '8x', 'ZUN - Fires of Hokkai',
       'Cohara', 'Kohara', 'Bush', 'Opliz', 'Alligator', 'DocBrown2010641'],
   },
+  punchy: {
+    jar: 'punchy-',
+    // Названия модов и сервиса, многоточие, оси и имена полей профиля в строке отладки.
+    allow: ['Punchy!', 'Punchy', 'Punchy Moves', 'Discord', '💬 Discord 💬 ', '...', 'X', 'Y', 'Z',
+      'offX', 'offY', 'offZ', 'rotX', 'rotY', 'rotZ', 'scale', 'pivotX', 'pivotY', 'pivotZ'],
+  },
   mvs: { jar: 'MoogsVoyagerStructures-', allow: ["Moog's Voyager Structures", 'Ko-fi', 'CurseForge', 'Modrinth'] },
   endrem: { jar: 'endrem-fabric-', allow: ['End Remastered', /^§7§o§khttps:\/\/www\.youtube\.com\/watch\?v=[\w-]+$/] },
   enderitemod: { jar: 'enderitemod-fabric-', skipPrefixes: { 'option.': 'настройки Enderite Mod' } },
