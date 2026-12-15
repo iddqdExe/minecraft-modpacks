@@ -1,0 +1,10 @@
+{
+	"polymorph.inworld.output": "Результат: %s (%s)",
+	"polymorph.inworld.hint": "Нажмите %s для смены",
+	"polymorph_plus.tutorial.conflict": "Рецепты совпадают! Нажмите на стрелку, чтобы выбрать.",
+	"polymorph_plus.tutorial.select": "Нажмите на результат, чтобы сменить рецепт.",
+	"polymorph_plus.tutorial.pin": "Совет: нажмите ПКМ по стрелке, чтобы закрепить панель.",
+	"polymorph_plus.tutorial.scroll": "Больше 7 вариантов! Листайте колёсиком мыши или стрелками по бокам.",
+	"polymorph_plus.tutorial.prefer": "Зажмите Shift и нажмите на результат, чтобы всегда выбирать его. Он будет отмечен звёздочкой.",
+	"polymorph_plus.tutorial.cycle": "Совет: зажмите Shift и прокрутите колёсико над ячейкой результата, чтобы менять рецепт без панели."
+}
