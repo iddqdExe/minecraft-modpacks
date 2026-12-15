@@ -6,7 +6,7 @@
 	"sodium.option_impact.varies": "Переменное",
 	"sodium.options.pages.general": "Общие",
 	"sodium.options.pages.quality": "Качество",
-	"sodium.options.pages.performance": "Производительность",
+	"sodium.options.pages.performance": "Быстродействие",
 	"sodium.options.pages.advanced": "Дополнительно",
 	"sodium.options.view_distance.tooltip": "Дальность прорисовки определяет, как далеко виден мир. Чем она меньше, тем меньше чанков нужно отрисовать и тем выше частота кадров.",
 	"sodium.options.simulation_distance.tooltip": "Дальность симуляции определяет, на каком расстоянии загружаются и обновляются чанки и сущности. Уменьшите её, чтобы снизить нагрузку на встроенный сервер и, возможно, повысить частоту кадров.",
