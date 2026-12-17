@@ -4,26 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c1212">
-  <title>The Long Road — модпак Minecraft для двоих</title>
-  <meta name="description" content="От кремня до реакторов и островов Эфира. Пройдите вместе десять эпох в Minecraft Java 26.3. Карта эпох, 109 квестов, планировщик Ок и установка The Long Road.">
-  <meta property="og:title" content="The Long Road — один мир на двоих">
+  <title>The Long Road — 10 эпох выживания в Minecraft 26.3</title>
+  <meta name="description" content="The Long Road — модпак для Minecraft Java 26.3 на Fabric. Изучите 10 эпох, найдите любой из 162 квестов и соберите 12 Ок для портала в Край.">
+  <meta property="og:title" content="The Long Road — от кремня до реакторов">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:description" content="Пять общих жизней. Десять эпох. Выберите свой путь в Край и отправляйтесь в дорогу вместе.">
-  <meta property="og:image" content="https://iddqdexe.github.io/minecraft-modpacks/assets/share.jpg?v=2">
+  <meta property="og:description" content="Соберите первый топор, запустите реактор и откройте путь на острова Эфира. Интерактивная карта всех десяти эпох.">
+  <meta property="og:image" content="https://iddqdexe.github.io/minecraft-modpacks/assets/share.jpg?v=11">
+  <meta property="og:image:alt" content="The Long Road RC11 — от кремнёвого топора до ядерного реактора">
   <meta property="og:url" content="https://iddqdexe.github.io/minecraft-modpacks/">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://iddqdexe.github.io/minecraft-modpacks/">
   <link rel="icon" type="image/svg+xml" href="./assets/camp.svg">
   <link rel="preload" as="image" href="assets/valley.webp" media="(aspect-ratio > 7/5)" fetchpriority="high">
   <link rel="preload" as="image" href="assets/valley-tablet.webp" media="(9/10 < aspect-ratio <= 7/5)" fetchpriority="high">
   <link rel="preload" as="image" href="assets/valley-phone.webp" media="(max-aspect-ratio:9/10)" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/golos-text-cyrillic.woff2">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script type="module" src="app.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=11">
+  <script type="module" src="app.js?v=11"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 10 5v10l-10 5-10-5V7ZM2 7l10 5 10-5m-10 5v10M7 4.5l10 5"/></symbol>
     <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2ZM9 3v15m6-12v15"/></symbol>
     <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
     <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
@@ -31,6 +34,7 @@
     <symbol id="i-go" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h13v13H8zM3 16V3h13"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
     <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14 14 10m-3-4 2-2a5 5 0 0 1 7 7l-4 4c-2 2-5 2-7 0m4 3-2 2a5 5 0 0 1-7-7l4-4c2-2 5-2 7 0"/></symbol>
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6V21M2 4l5-1 5 3 5-3 5 1v15l-5-1-5 3-5-3-5 1Z"/></symbol>
@@ -44,8 +48,9 @@
         <img src="assets/camp.svg" alt="" width="42" height="42"><span>The Long Road</span>
       </a>
       <nav id="nav" aria-label="Разделы сайта">
-        <a href="#home" aria-current="location">Пролог</a>
-        <a href="#eras">Карта квестов</a>
+        <a href="#home" aria-current="location">Обзор</a>
+        <a href="#mechanics">Механики</a>
+        <a href="#eras">Квесты</a>
         <a href="#eyes">Путь в Край</a>
         <a href="#install">Установка</a>
       </nav>
@@ -61,29 +66,80 @@
   </header>
   <canvas id="dust" aria-hidden="true"></canvas>
   <main>
-    <section id="home" class="hero" aria-label="Пролог">
+    <section id="home" class="hero" aria-label="Обзор">
       <div class="hero-view">
         <picture id="landscape">
           <source media="(max-aspect-ratio: 9/10)" srcset="assets/valley-phone.webp">
           <source media="(max-aspect-ratio:7/5)" srcset="assets/valley-tablet.webp">
-          <img src="assets/valley.webp" fetchpriority="high" width="2400" height="1350" alt="Двое путешественников на краю долины. Вдалеке видны мосты и мельница.">
+          <img src="assets/valley.webp" fetchpriority="high" width="2400" height="1350" alt="Тропа спускается в лесную долину к мосту и ветряной мельнице.">
         </picture>
         <div class="veil"></div>
         <div class="intro">
-          <div class="eyebrow"><i></i>Minecraft Java 26.3 <b>✦</b> Fabric <i></i></div>
-          <h1><picture><source media="(max-width:680px)" srcset="assets/title.svg"><img src="assets/wordmark.svg" alt="The Long Road" width="934" height="127"></picture></h1>
-          <p>Два игрока. Пять жизней. Десять эпох.</p>
-          <a class="btn gold" href="#oath"><svg class="ico"><use href="#i-map"/></svg>Начать путь</a>
-        </div>
-        <a class="scroll-hint" href="#oath"><span></span>Листайте, чтобы начать</a>
-        <div id="oath">
-          <div class="oath-story">
-            <div class="kicker">Пролог <b>◆</b> День первый</div>
-            <h2>Пять жизней<br>на двоих</h2>
-            <div id="hearts" role="img" aria-label="Пять общих жизней"></div>
-            <p>До темноты вам нужно укрытие. У одного в руках палка, у второго — кремень. Даже за первым поленом придётся идти вместе.</p>
-            <p>Если друг упадёт, успейте поднять его. Опоздаете — на двоих останется четыре жизни.</p>
+          <div class="eyebrow"><i></i>Minecraft Java 26.3 <b>✦</b> Fabric <b>✦</b> RC11<i></i></div>
+          <h1><picture><source media="(max-width:680px) and (min-height:500px)" srcset="assets/title.svg"><img src="assets/wordmark.svg" alt="The Long Road" width="934" height="127"></picture></h1>
+          <p>От кремнёвого топора до ядерного реактора</p>
+          <div class="actions">
+            <a class="btn gold" href="#eras"><svg class="ico"><use href="#i-map"/></svg>Карта эпох</a>
+            <button type="button" class="btn glass" data-catalog><svg class="ico"><use href="#i-box"/></svg>Состав сборки</button>
           </div>
+        </div>
+        <div class="stats">
+          <a href="#mechanics" id="lives-link"><img src="assets/heart.svg" width="32" height="32" alt="">5 жизней</a>
+          <a href="#eras"><img src="assets/gear.svg" width="32" height="32" alt="">10 эпох</a>
+          <button type="button" id="all-quests"><img src="assets/book.svg" width="32" height="32" alt="">162 задания</button>
+        </div>
+        <a class="scroll-hint" href="#mechanics" aria-label="Перейти к механикам"><svg class="ico"><use href="#i-chevron"/></svg></a>
+      </div>
+    </section>
+    <section id="mechanics" class="region">
+      <div class="wrap workshop">
+        <div class="bench-menu">
+          <div class="kicker">The Long Road <b>◆</b> Правила мира</div>
+          <h2>Как устроено <br>выживание</h2>
+          <div id="examples" role="group" aria-label="Выберите механику">
+            <button aria-pressed="true" aria-controls="health"><img src="assets/heart.svg" alt="">Здоровье и голод</button>
+            <button aria-pressed="false" aria-controls="lives"><img src="assets/camp.svg" alt="">Запас жизней</button>
+            <button aria-pressed="false" aria-controls="craft"><img src="assets/flint.svg" alt="">Первый топор</button>
+            <button aria-pressed="false" aria-controls="yield"><img src="assets/iron.svg" alt="">Переработка руды</button>
+          </div>
+        </div>
+        <div class="bench">
+          <article id="health">
+            <h3>От трёх сердец до десяти</h3>
+            <div class="meter" id="hearts" aria-hidden="true"></div>
+            <div class="meter" id="food" aria-hidden="true"></div>
+            <div class="range">
+              <label for="level">Уровень опыта <output id="xp" for="level">0</output></label>
+              <input id="level" type="range" min="0" max="35" value="0">
+              <div aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span><span>35</span></div>
+            </div>
+            <p>Каждые 5 уровней дают одно сердце и одно деление сытости. После смерти опыт сохраняется, а на ремонт и зачарование он расходуется.</p>
+          </article>
+          <article id="lives" hidden>
+            <h3>Пять общих жизней</h3>
+            <div class="meter" id="pool" aria-hidden="true"></div>
+            <strong id="remaining" role="status"></strong>
+            <div class="sim-buttons">
+              <button id="lose">Потерять жизнь</button>
+              <button id="revive">Открыть новые врата</button>
+            </div>
+            <p>Во время нокаута жизнь ещё можно спасти шприцем Lifeblood. Если время вышло, запас уменьшится на одну жизнь.</p>
+            <p>Заберите награду за новые врата эпохи. Все выбывшие вернутся, а запас восстановится до пяти. Это работает один раз для каждых врат.</p>
+          </article>
+          <article id="craft" hidden>
+            <h3>Топор без верстака</h3>
+            <div class="recipe">
+              <div id="grid" aria-label="Рецепт в инвентаре"></div>
+              <svg class="ico"><use href="#i-next"/></svg>
+              <img src="assets/axe.svg" width="96" height="96" alt="Кремнёвый топор">
+            </div>
+            <p id="ingredient" role="status"></p>
+          </article>
+          <article id="yield" hidden>
+            <h3>Один блок железной руды</h3>
+            <div id="outputs" role="group" aria-label="Выход слитков по способу переработки"></div>
+            <p id="process" role="status"></p>
+          </article>
         </div>
       </div>
     </section>
@@ -93,7 +149,7 @@
         <div class="expedition wrap">
           <div class="chapter-bar">
             <h2>Карта квестов</h2>
-            <button type="button" id="atlas"><svg class="ico"><use href="#i-book"/></svg>Все эпохи <span>· 109 квестов</span></button>
+            <button type="button" id="atlas"><svg class="ico"><use href="#i-book"/></svg>Все эпохи <span>· 162 задания</span></button>
           </div>
           <div id="era" role="tabpanel" tabindex="0">
             <div id="exhibit">
@@ -110,7 +166,7 @@
               <div id="goals" aria-label="Опорные задания"></div>
               <div class="chapter-actions">
                 <button id="journal" class="btn gold"><svg class="ico"><use href="#i-book"/></svg><span>Квесты эпохи</span></button>
-                <button id="unlock" aria-label="Цель эпохи"><svg class="ico"><use href="#i-lock"/></svg><span>Врата эпохи</span></button>
+                <button id="unlock" title="Цель эпохи"><svg class="ico"><use href="#i-lock"/></svg><span>Врата эпохи</span></button>
                 <div class="pair">
                   <button class="square" id="era-prev" aria-label="Предыдущая эпоха"><svg class="ico"><use href="#i-back"/></svg></button>
                   <button class="square" id="era-next" aria-label="Следующая эпоха"><svg class="ico"><use href="#i-next"/></svg></button>
@@ -133,9 +189,9 @@
     <section id="eyes" class="region">
       <div class="wrap">
         <div class="heading">
-          <div class="kicker">Ваш маршрут <b>◆</b> Двенадцать Ок</div>
+          <div class="kicker">Эпоха 8 <b>◆</b> 12 разных Ок</div>
           <h2>Путь в Край</h2>
-          <p>Спланируйте поход к дракону. Четыре Ока дают за обязательные победы. Остальные восемь выберите вместе.</p>
+          <p>Четыре Ока вы получите за победы. Выберите ещё 8 испытаний из 12, чтобы заполнить все гнёзда портала.</p>
         </div>
         <div class="planning">
           <div class="portal-area">
@@ -146,8 +202,8 @@
             <button id="share" type="button" class="btn glass"><svg class="ico"><use href="#i-link"/></svg>Поделиться маршрутом</button>
             <input id="url" aria-label="Ссылка на маршрут" readonly hidden>
             <div class="reward">
-              <span id="locked">Соберите 12 Ок, чтобы получить открытку</span>
-              <button id="postcard" hidden class="plain">Открыть путевую открытку</button>
+              <span id="locked">Заполните портал, чтобы скачать маршрут</span>
+              <button id="postcard" hidden class="plain">Скачать маршрут с QR-кодом</button>
             </div>
           </div>
           <div class="tasks">
@@ -155,7 +211,7 @@
             <div id="must" class="choices"></div>
             <h3>Испытания на выбор <small id="selected"></small><button type="button" class="plain" id="reset">Сбросить</button></h3>
             <div id="optional" class="choices"></div>
-            <div class="tips"><button class="plain" id="auto">Подобрать 8 испытаний</button><button class="plain" id="hint">Как получить Око?</button></div>
+            <div class="tips"><button class="plain" id="auto">Выбрать 8 случайных</button><button class="plain" id="hint">Условия испытаний</button></div>
           </div>
         </div>
       </div>
@@ -163,27 +219,35 @@
     <section class="region" id="install">
       <div class="wrap install-inner">
         <div class="install-copy">
-          <div class="eyebrow"><span class="light"></span>Релиз-кандидат 08</div>
-          <h2>Теперь ваш ход</h2>
+          <div class="eyebrow"><span class="light"></span>Пробная версия · RC11</div>
+          <h2>Установка</h2>
           <p>Minecraft Java 26.3 <b>·</b> Fabric 0.20.1</p>
-          <a class="btn gold" href="https://github.com/iddqdExe/minecraft-modpacks/releases/download/the-long-road-rc08/The-Long-Road-RC08.mrpack"><svg class="ico"><use href="#i-download"/></svg>Скачать сборку</a>
-          <div class="size">.mrpack <b>·</b> 19,4 МБ</div>
-          <a class="text-link" href="https://github.com/iddqdExe/minecraft-modpacks/releases/tag/the-long-road-rc08" target="_blank" rel="noopener">Страница релиза <svg class="ico"><use href="#i-go"/></svg></a>
-          <p class="test-note">Версия для пробного прохождения. Полный путь вдвоём ещё предстоит проверить.</p>
+          <a class="btn gold" href="https://github.com/iddqdExe/minecraft-modpacks/releases/download/the-long-road-rc11/The-Long-Road-RC11.mrpack"><svg class="ico"><use href="#i-download"/></svg>Скачать сборку</a>
+          <div class="size">.mrpack <b>·</b> 4,55 МБ</div>
+          <a class="text-link" href="https://github.com/iddqdExe/minecraft-modpacks/releases/tag/the-long-road-rc11" target="_blank" rel="noopener">Страница релиза <svg class="ico"><use href="#i-go"/></svg></a>
+          <a class="text-link" href="https://github.com/iddqdExe/minecraft-modpacks/releases/download/the-long-road-rc11/The-Long-Road-RC11-guide.zip">Скачать руководство (ZIP) <svg class="ico"><use href="#i-download"/></svg></a>
+          <button class="text-link" data-catalog>Состав сборки <svg class="ico"><use href="#i-box"/></svg></button>
+          <p class="test-note">Для игры с друзьями используйте Essential. Полное совместное прохождение RC11 пока не проверено.</p>
         </div>
         <div class="setup">
-          <h3>Как начать игру</h3>
+          <h3>Перед первым запуском</h3>
           <ol>
-            <li><strong>Создайте новый профиль</strong><p>Откройте скачанный файл в <a href="https://modrinth.com/app" target="_blank" rel="noopener">Modrinth App</a> и дождитесь завершения импорта.</p></li>
-            <li><strong>Добавьте ещё три файла</strong><p>До первого запуска каждый игрок скачивает их отдельно и кладёт в папку своего профиля.</p>
-              <a class="file" href="https://www.curseforge.com/minecraft/mc-mods/smithing-progression/files/9247418" target="_blank" rel="noopener">Smithing Progression <code>mods/</code><svg class="ico"><use href="#i-go"/></svg></a>
-              <a class="file" href="https://www.curseforge.com/minecraft/mc-mods/aetherium-vulkan-shader-mod/files/9946648" target="_blank" rel="noopener">Aetherium <code>mods/</code><svg class="ico"><use href="#i-go"/></svg></a>
-              <a class="file" href="https://www.curseforge.com/minecraft/shaders/ethereal-vulkan-shader/files/10142766" target="_blank" rel="noopener">Ethereal <code>shaderpacks/</code><svg class="ico"><use href="#i-go"/></svg></a>
-              <p>Оставьте Ethereal в ZIP. Проверьте, что при импорте оригинал Aether II попал в <code>aether-source/</code>.</p>
+            <li><strong>Импортируйте .mrpack</strong><p>Откройте файл в <a href="https://modrinth.com/app" target="_blank" rel="noopener">Modrinth App</a>. Создайте новый профиль без старого <code>options.txt</code>.</p></li>
+            <li><strong>Добавьте три файла вручную</strong>
+              <a class="file" href="https://www.curseforge.com/minecraft/mc-mods/smithing-progression/files/9247418" target="_blank" rel="noopener">Smithing Progression 1.21.110+26 <code>mods/</code><svg class="ico"><use href="#i-go"/></svg></a>
+              <a class="file" href="https://www.curseforge.com/minecraft/mc-mods/aetherium-vulkan-shader-mod/files/9946648" target="_blank" rel="noopener">Aetherium 0.1.4 <code>mods/</code><svg class="ico"><use href="#i-go"/></svg></a>
+              <a class="file" href="https://www.curseforge.com/minecraft/shaders/ethereal-vulkan-shader/files/10142766" target="_blank" rel="noopener">Ethereal 1.0.2 (ZIP) <code>shaderpacks/</code><svg class="ico"><use href="#i-go"/></svg></a>
+              <p>Не распаковывайте Ethereal. Проверьте, что <a href="https://modrinth.com/mod/aether-ii/version/hVPk1MVE" target="_blank" rel="noopener">оригинал Aether II</a> загрузился в <code>aether-source/</code>.</p>
             </li>
-            <li><strong>Пригласите напарника</strong><p>Сверьте версии. Создайте новый мир в режиме выживания на сложности «Сложно». Пригласите друга через Essential.</p></li>
+            <li><strong>Настройте Java в профиле</strong>
+              <p>Выделите 10 ГБ (10 240 МБ). Добавьте аргумент <button id="copy-arg" title="Скопировать аргумент Java"><code>-XX:+UseZGC</code><svg class="ico"><use href="#i-copy"/></svg></button> вместо параметра другого сборщика мусора, если он задан.</p></li>
+            <li><strong>Запустите игру с Vulkan</strong>
+              <p>В мире нажмите <kbd>O</kbd> → «Выбрать пак» → Ethereal 1.0.2 → «Применить». Для прохождения рекомендуем режим «Выживание» и сложность «Сложно».</p></li>
           </ol>
-          <details><summary>Если игра не запускается <svg class="ico"><use href="#i-chevron"/></svg></summary><p>Убедитесь, что <a href="https://modrinth.com/mod/aether-ii/version/hVPk1MVE" target="_blank" rel="noopener">оригинал Aether II</a> находится в <code>aether-source/</code>, а Ethereal остался в ZIP. Если Vulkan закрывает игру при загрузке, попробуйте аргумент Java <code>-Dmax.bg.threads=1</code> в настройках профиля. Загрузка может занять больше времени.</p></details>
+          <details><summary>Как начать вместе? <svg class="ico"><use href="#i-chevron"/></svg></summary><p>Каждый игрок устанавливает сборку и три файла. Пригласите друзей в мир через Essential. Нажмите <kbd>J</kbd> → «Партия», создайте партию и разошлите приглашения. Когда все имена появятся в списке, отметьте «Мы готовы». На выделенном сервере из трёх ручных загрузок нужен только Smithing Progression.</p></details>
+          <details><summary>Можно перенести старый мир? <svg class="ico"><use href="#i-chevron"/></svg></summary><p>С RC10 можно. Закройте игру, остановите сервер и сделайте резервную копию. Скопируйте мир из <code>saves/</code> в новый профиль. До первой смерти всем участникам стоит войти в мир. Для RC08 и более ранних версий создайте новый мир. Прогресс JustQuests не переносится.</p></details>
+          <details><summary>Игра закрылась при входе в мир <svg class="ico"><use href="#i-chevron"/></svg></summary><p>Проверьте три ручные загрузки, папку <code>aether-source/</code> и настройки Java. При сбое Vulkan повторите запуск. Причина редких вылетов при входе в мир пока неизвестна.</p></details>
+          <details><summary>Где посмотреть рецепты? <svg class="ico"><use href="#i-chevron"/></svg></summary><p>В инвентаре нажмите <kbd>Ctrl + O</kbd>, чтобы показать или скрыть панель JEI. Книга заданий Core RPG открывается по <kbd>J</kbd>. Рецепты доступны независимо от открытой главы.</p></details>
         </div>
       </div>
     </section>
@@ -192,7 +256,7 @@
     <div class="wrap footer-inner">
       <a href="#home" class="logo"><img src="assets/camp.svg" width="32" height="32" alt=""><span>The Long Road</span></a>
       <p>Неофициальная сборка для Minecraft.<br>Не связана с Mojang или Microsoft.</p>
-      <a class="text-link" href="https://github.com/iddqdExe/minecraft-modpacks/tree/the-long-road-rc08" target="_blank" rel="noopener"><svg class="ico"><use href="#i-hub"/></svg> GitHub</a>
+      <a class="text-link" href="https://github.com/iddqdExe/minecraft-modpacks/tree/the-long-road-rc11" target="_blank" rel="noopener"><svg class="ico"><use href="#i-hub"/></svg> GitHub</a>
       <button class="plain" id="credits">Об авторах</button>
       <a class="text-link" href="#home">Наверх <svg class="ico up"><use href="#i-next"/></svg></a>
     </div>

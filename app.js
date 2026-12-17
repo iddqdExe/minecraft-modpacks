@@ -23,36 +23,36 @@ const sprite = name => {
   return img
 }
 const route = [
-  ['Первобытная','Кремень','flint','Primity',
-    'Голыми руками дерево здесь не срубить. Пока один собирает палки и волокно из травы, второй ищет кремень у воды. Отколите лезвие о камень и свяжите первый топор.',
-    'Смастерите кремнёвые топор и кирку, соберите верстак.'],
-  ['Глина и огонь','Огонь','camp','Smithing Progression · Ignity',
-    'Найдите глину на берегу и поставьте кильн над костром. Запаситесь топливом для обжига. Держите огниво под рукой — даже обычную печь здесь нужно разжигать.',
-    'Обожгите 25 предметов в кильне и изготовьте печь.'],
+  ['Первобытная','Кремень','flint','Primity · Smithing Progression',
+    'Дерево поддаётся только топору. Соберите палки, свейте нить из травы и поищите кремень на берегу.',
+    'Кремнёвые топор и кирка, верстак'],
+  ['Обжиг','Огонь','camp','Smithing Progression · Ignity',
+    'Поставьте глиняный кильн над костром. Обожгите шаблон для каменной кирки и приготовьте огниво для первой печи.',
+    '25 обжигов в кильне и печь'],
   ['Медь','Медь','copper','Smithing Progression',
-    'Вернитесь в пещеры за первым металлом. Решите, кому достанется первый комплект брони, а кто останется у печи плавить медь для следующей вылазки.',
-    'Сделайте медную кирку и полный комплект медной брони.'],
+    'Медная кирка возьмёт железную руду. Прежде чем спускаться в шахту, выкуйте пластины для доспехов.',
+    'Медная кирка и полный комплект медной брони'],
   ['Чугун','Чугун','iron','Primity',
-    'Медная кирка открывает доступ к железной руде. Вместо железного слитка из печи выходит чугун. Пока вы собираете первую домну, оставьте у реки место под водяное колесо.',
-    'Соберите доменную печь.'],
-  ['Механика','Механика','gear','Create',
-    'Поставьте водяное колесо прямо в русле реки и передайте вращение в мастерскую. Шестерни приводят в движение жернова, а ручной труд уступает место первым конвейерам.',
-    'Получите 16 железных слитков, 8 андезитовых корпусов и жернова.'],
-  ['Латунь и Незер','Латунь','gate','Create',
-    'Вам нужен жар, которого нет в обычной печи. Отправляйтесь за всполохом в крепость Незера. Дома его горелка поможет наладить выпуск латуни и точных деталей.',
-    'Соберите 4 точных механизма и 8 латунных корпусов.'],
+    'В обычной печи из сырого железа выходит чугун. Переплавьте целый блок чугуна, чтобы получить один железный слиток.',
+    'Плавильная печь для обработки металла'],
+  ['Механика','Механика','gear','Create Fly',
+    'Пустите воду на колесо и подключите жернова. Из каждой порции дроблёного железа в домне получится целый слиток.',
+    '16 слитков железа, 8 андезитовых корпусов и жёрнов'],
+  ['Латунь','Латунь','gate','Create Fly · Незер',
+    'Поймайте сполоха в крепости Незера. На горелке можно плавить латунь, а при перегреве — спекать алмазную пыль.',
+    '4 механизма точности и 8 латунных корпусов'],
   ['Энергия','Энергия','bolt','Oritech · Powah',
-    'Протяните первые кабели. Пока один налаживает подачу энергии, второй собирает моторы и корпуса. Для зачёта держите каждую четвёрку деталей у одного игрока.',
-    'Соберите 4 мотора Oritech, 4 ядра машин 3-го уровня и 4 диэлектрических корпуса Powah.'],
+    'Подключите измельчитель к электросети. Из одной порции сырого железа теперь можно получить две порции пыли и выплавить два слитка.',
+    '4 двигателя, 4 улучшенных ядра машины и 4 диэлектрических корпуса'],
   ['Индустрия','Индустрия','reactor','Mekanism · Oritech · Powah',
-    'Превратите один блок железной руды в пять слитков. Запустите реактор Powah, Oritech или реактор деления Mekanism. Мир запомнит первый запуск, и вам откроется компас с выбором цели.',
-    'Завершите линию ×5 и запустите любой из трёх реакторов.'],
-  ['Эфир и дракон','Дракон','eye','Aether II · True Ending',
-    'Активируйте рамку из светокамня ядром телепортации. На островах Эфира смените броню на местную и изготовьте на алтаре пластину гравитита, чтобы разбудить Слайдера.',
-    'Одержите 4 обязательные победы, выберите ещё 8 испытаний и сразите дракона Края.'],
-  ['За гранью Края','Эндгейм','gem','Stellarity · Enderite Mod',
-    'После победы над драконом весь мир получает доступ к обработке эндерита. Ищите шаблон улучшения в городах Края. Оставьте MekaSuit для полётов, а для боя улучшите незеритовую броню.',
-    'Соедините 4 куска эндеритового лома и 4 алмаза в первый слиток.']
+    'Получите пять слитков из блока железной руды на полностью автоматической линии. Запустите реактор Powah, Oritech или реактор деления Mekanism.',
+    'Полный цикл ×5, запуск реактора и ядро телепортации'],
+  ['Дракон','Дракон','eye','Aether II · End Remastered',
+    'Сделайте пластину гравитита на алтаре Эфира. Теперь можно разбудить Слайдера киркой и добыть одно из двенадцати Ок.',
+    '4 обязательные победы, 8 разных испытаний и победа над драконом Края'],
+  ['Эндгейм','Эндерит','gem','Stellarity · Enderite Mod',
+    'За победой над драконом следует ещё одна глава. Ищите шаблон в городе Края и добывайте эндерит, чтобы улучшить незеритовые доспехи.',
+    'Эндеритовые нагрудник и поножи']
 ]
 
 let notice
@@ -109,6 +109,90 @@ $('sound').onclick = () => sound(!sounding)
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && sounding) sound(false)
 })
+// Примеры используют только локальное состояние, отдельно от отметок в книге.
+function selectButton(button) {
+  for (const child of button.parentElement.children) child.setAttribute('aria-pressed',child===button)
+}
+for (const tab of $('examples').children) {
+  tab.onclick = () => {
+    selectButton(tab)
+    for (const pane of document.querySelectorAll('.bench article')) pane.hidden=pane.id!==tab.getAttribute('aria-controls')
+  }
+}
+function meter(id, art, max) {
+  const ticks=Array.from({length:max},()=>sprite(art))
+  $(id).append(...ticks)
+  return value=>ticks.forEach((img,i)=>img.classList.toggle('filled',i<value))
+}
+$('lives-link').onclick=()=>document.querySelector('[aria-controls=lives]').click()
+const health=meter('hearts','heart',10)
+const food=meter('food','food',10)
+const pool=meter('pool','heart',5)
+function setLevel(){
+  const level=$('level').valueAsNumber
+  const units=3+Math.floor(level/5)
+  $('xp').textContent=level
+  $('level').style.setProperty('--level',level/35*100+'%')
+  $('level').setAttribute('aria-valuetext','Уровень '+level+'. Здоровье и сытость — '+units+' из 10')
+  health(units)
+  food(units)
+}
+$('level').oninput=setLevel
+setLevel()
+let remaining
+function setLives(count){
+  remaining=count
+  pool(count)
+  $('remaining').textContent=count?'Общий запас · '+count+' / 5':'Пострадавший выбывает. Остальные могут играть до своей следующей смерти.'
+  $('lose').disabled=!count
+  $('revive').disabled=count===5
+}
+$('lose').onclick=()=>setLives(remaining-1)
+$('revive').onclick=()=>setLives(5)
+setLives(5)
+function optionRow(parent, name, description, result){
+  const button=node('button')
+  button.setAttribute('aria-label',name)
+  button.setAttribute('aria-pressed','false')
+  button.onclick=()=>{
+    selectButton(button)
+    $(result).textContent=description
+  }
+  $(parent).append(button)
+  return button
+}
+const stick=['stick','Палка','Подберите палки под деревьями или обыщите кусты. Для рукояти нужны две палки.']
+for (const [art,label,tip] of [
+  ['blade','Навершие','Возьмите по куску кремня в каждую руку. Зажмите Shift и нажмите ПКМ по камню или булыжнику. Выберите навершие топора.'],
+  stick,
+  ['thread','Нить','Сорвите траву или папоротник. Соедините три волокна в сетке крафта или возьмите обычную нить.'],
+  stick
+]) optionRow('grid',label,tip,'ingredient').append(sprite(art),label)
+$('grid').firstChild.click()
+for(const [i,[name,tip]] of [
+  ['Oritech','Измельчите блок руды в две порции пыли и переплавьте их в обычной печи.'],
+  ['Очистка','Подайте кислород в камеру очистки Mekanism. Три глыбы пройдут через дробитель, обогащение и плавку.'],
+  ['Инъекция','Начните с хлороводорода в инъекционной камере Mekanism. Отправьте четыре осколка на очистку кислородом.'],
+  ['Линия ×5','Для зачёта возьмите блок с «Шёлковым касанием». Растворите руду, промойте взвесь и вырастите пять кристаллов. Вплоть до плавки передавайте всё между машинами автоматически.']
+].entries()){
+  const count=i+2
+  const row=optionRow('outputs', name+' ×'+count,tip,'process')
+  const bar=node('span')
+  for(let n=0;n<count;n++)bar.append(sprite('iron'))
+  row.append(node('span','',name),bar,node('b','','×'+count))
+}
+$('outputs').lastChild.click()
+$('copy-arg').onclick=async()=>{
+  const code=$('copy-arg').firstChild
+  try{
+    await navigator.clipboard.writeText(code.textContent)
+    toast('Аргумент Java скопирован')
+  }catch{
+    getSelection().selectAllChildren(code)
+    toast('Скопируйте выделенный аргумент')
+  }
+}
+
 // Quest journal. Checkmarks are independent of the shared game world.
 const drawer = $('drawer')
 const panel = $('panel')
@@ -133,16 +217,76 @@ $('credits').onclick = () => {
     node('h3', '', 'The Long Road'),
     node('p', '', 'Авторская сборка iddqdExe для совместного прохождения. В разработке участвовали Claude и Codex. Спасибо всем авторам модов, без которых это путешествие было бы невозможно.'),
     node('h3', '', 'Книга квестов'),
-    node('p', '', 'В основе глав 0–6 лежат задания WurfilaXDD для Gradual Tech Survival. Они перенесены с разрешения автора и адаптированы для The Long Road. Здесь вы читаете тексты из RC08.'),
+    node('p', '', 'В основе глав 0–6 лежат задания WurfilaXDD для Gradual Tech Survival. Они перенесены с разрешения автора и адаптированы для The Long Road. Подсказки и цели взяты из книги Core RPG версии RC11.'),
     node('h3', '', 'Миры и звуки'),
     node('p', '', 'Мы собрали пейзажи из блоков в Blender, а десять островов оживают прямо в браузере с помощью Three.js. Это авторские сцены по мотивам сборки. В игре ландшафт зависит от зерна мира. Звуки синтезирует браузер.'),
     node('p', '', 'Шрифты Golos Text, Russo One и Press Start 2P распространяются по лицензии SIL Open Font License.')
   )
 }
 
+const normalize = value=>value.toLowerCase().replaceAll('ё','е').trim()
+function searchField(label){
+  const field=node('input','search')
+  field.type='search'
+  field.placeholder=label
+  field.setAttribute('aria-label',label)
+  return field
+}
+const groups=['camp','gear','gate','book','eye','bolt','iron']
+const highlights=[
+  'Primity меняет добычу дерева, Ignity отвечает за розжиг. В книге Core RPG собраны задания, а SBS Core связывает их с правилами мира.',
+  'С Create Fly вы строите механизмы на валах и шестернях, с Powah — электросети. Oritech и Mekanism увеличивают выход металла.',
+  'Terralith и Tectonic меняют ландшафт. Aether II добавляет острова Эфира, Stellarity меняет Край, а True Ending усложняет бой с драконом.',
+  'Смотрите рецепты в JEI, изучайте блоки с Jade и приглашайте друзей через Essential.',
+  'Aetherium запускает шейдеры на Vulkan. Скачайте Ethereal 1.0.2 отдельно и оставьте ZIP в shaderpacks/.',
+  'Lithium и FerriteCore оптимизируют логику игры и память. Для анализа производительности в сборке есть spark.',
+  'Здесь собраны библиотеки, средства настройки рецептов и исправления совместимости.'
+]
+let mods
+for (const opener of document.querySelectorAll('[data-catalog]')) opener.onclick=async()=>{
+  try{ mods ??= await readData('mods') }
+  catch{ return toast('Список модов не загрузился. Попробуйте ещё раз.') }
+  openPanel('Состав сборки · RC11')
+  drawer.classList.add('wide')
+  const input=searchField('Название мода или файла')
+  const filter=node('select','search')
+  filter.setAttribute('aria-label','Раздел каталога')
+  const sections=[...new Set(mods.map(row=>row[3]))]
+  filter.add(new Option('Все разделы',''))
+  for(const name of sections)filter.add(new Option(name,name))
+  const tools=node('div','catalog-tools')
+  tools.append(input,filter)
+  const info=node('p','note','В папке mods/ будет 71 файл, включая библиотеки. Лаунчер скачает 66, ещё 3 уже в архиве. Два файла добавьте вручную.')
+  const list=node('div','catalog')
+  const total=node('div','result-count')
+  total.setAttribute('role','status')
+  const extras=entry('Что ещё входит в сборку?', 'Датапаки SBS Core и Shared Lives задают рецепты, правила эпох и общие жизни. Enchant Disabler меняет добычу Dungeons and Taverns.\n\nFresh Animations обновляет анимации существ. Шейдер Ethereal 1.0.2 скачайте отдельно в shaderpacks/. Исходный Aether II оставьте в aether-source/.')
+  panel.append(tools,info,extras,total,list)
+  function render(){
+    list.replaceChildren()
+    const matches=mods.filter(row=>(!filter.value||row[3]===filter.value)&&normalize(row.join(' ')).includes(normalize(input.value)))
+    total.textContent=matches.length?'Найдено файлов · '+matches.length:'Ничего не найдено. Измените запрос или раздел.'
+    sections.forEach((group,i)=>{
+      const rows=matches.filter(m=>m[3]===group)
+      if(!rows.length)return
+      const title=node('h3','',group+' · '+rows.length)
+      title.prepend(sprite(groups[i]))
+      list.append(title,node('p','note',highlights[i]))
+      for(const [name,file,source] of rows){
+        const row=node('div','mod-row')
+        const main=node('div')
+        main.append(node('strong','',name),node('code','',file))
+        row.append(main,node('small',source==='Вручную'?'manual':'',source))
+        list.append(row)
+      }
+    })
+  }
+  input.oninput=filter.onchange=()=>{ render();panel.scrollTop=0 }
+  render()
+}
 let book
 let completed = new Set()
-const storageKey = 'tlr:rc08:quests'
+const storageKey = 'tlr:rc11:quests'
 let canSave = true
 try {
   completed = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]'))
@@ -158,7 +302,7 @@ function entry(title, description) {
   return item
 }
 
-// Columns show parallel quests. Edges come from the RC08 "requires" field.
+// Связи из dependencies книги Core RPG.
 let mapObserver
 function disconnectMap(){
   mapObserver?.disconnect()
@@ -187,7 +331,7 @@ function journal(i, questId, view=questId?'list':'tree') {
     graph.hidden=mode!=='tree'
     mapBtn.setAttribute('aria-pressed',mode==='tree')
     listBtn.setAttribute('aria-pressed',mode==='list')
-    note.textContent=mode==='tree'?'Линии показывают, как открываются задания в книге. Выберите задание для подсказки.':canSave?'Отметки сохраняются в этом браузере. В игре принимайте задания отдельно.':'Браузер разрешает сохранить отметки только до перезагрузки страницы.'
+    note.textContent=mode==='tree'?'Выберите узел, чтобы увидеть цели. Пунктирная рамка отмечает дополнительные задания.':canSave?'Отметки сохраняются в этом браузере. В игре принимайте задания отдельно.':'Браузер разрешает сохранить отметки только до перезагрузки страницы.'
     panel.scrollTop=0
     buttons.forEach((b,id)=>b.classList.toggle('picked',id===active))
     if(mode==='tree'){
@@ -261,8 +405,16 @@ function journal(i, questId, view=questId?'list':'tree') {
     from.onclick=()=>{goToEra(i-1);journal(i-1,'gate')}
     graph.append(from)
   }
-  quests.forEach(([id,title,description,parents],j)=>{
-    const item=entry(title,description)
+  quests.forEach(([id,title,description,parents,optional,tasks,xp],j)=>{
+    const item=node('details')
+    const summary=node('summary','',title)
+    summary.append(node('small','',optional?'Доп.':'Основное'),icon('chevron'))
+    const targets=node('div','targets')
+    for(const task of tasks)targets.append(node('span','',task))
+    if(xp)targets.append(node('b','','+'+xp+' XP'))
+    const hint=entry('Подсказка из книги',description)
+    hint.className='hint'
+    item.append(summary,targets,hint)
     const key=keyOf(i,id)
     const checkbox=node('input')
     checkbox.type='checkbox'
@@ -270,7 +422,11 @@ function journal(i, questId, view=questId?'list':'tree') {
     const button=node('button','map-quest')
     buttons.set(id,button)
     button.append(node('b','',String(j+1).padStart(2,'0')),node('span','',id==='gate'?'Врата эпохи '+(i+1):title))
-    if(id==='gate')button.classList.add('exit')
+    if(id==='gate'||id==='finish')button.classList.add('exit')
+    if(optional){
+      button.classList.add('side-quest')
+      button.title='Дополнительное задание'
+    }
     button.onclick=()=>focus(id)
     function trace(on){
       for(const path of svg.children){
@@ -299,7 +455,7 @@ function journal(i, questId, view=questId?'list':'tree') {
     const label=node('label')
     label.append(checkbox,'Пройдено')
     if(parents.length){
-      const prereqs=node('div','requires','В книге открывают')
+      const prereqs=node('div','requires','Сначала пройдите')
       for(const entry of parents){
         const [chapter,required]=entry.split('/')
         const text=book[chapter].find(q=>q[0]===required)[1]
@@ -310,7 +466,7 @@ function journal(i, questId, view=questId?'list':'tree') {
         }
         prereqs.append(button)
       }
-      item.insertBefore(prereqs,item.lastChild)
+      item.insertBefore(prereqs,targets)
     }
     item.append(label)
     list.append(item)
@@ -340,32 +496,31 @@ function journal(i, questId, view=questId?'list':'tree') {
   else switchView(view)
 }// The story has its own cursor. Only checkboxes can update the player's journal.
 const milestones = [
-  [['flint','Кремень'],['flint_axe','Первый топор'],['crafting_table','Верстак']],
-  [['campfire','Костёр'],['kiln','Кильн'],['stone_furnace','Печь']],
-  [['copper_ingots','Слитки'],['copper_pickaxe','Кирка'],['copper_armor','Броня']],
-  [['cast_iron','Чугун'],['first_iron','Слиток железа'],['gate','Доменная печь']],
-  [['water_power','Водяное колесо'],['press','Пресс'],['fan_mill','Жернова']],
-  [['blaze_burner','Горелка'],['brass','Латунь'],['precision_mech','Механизмы']],
-  [['motor','Моторы'],['cores','Ядра машин'],['dielectric','Корпуса']],
-  [['five','Линия ×5'],['reactor','Реактор'],['core','Ядро портала']],
+  [['flint','Кремень'],['axe','Топор'],['table','Верстак']],
+  [['fire','Огонь'],['kiln','Кильн'],['furnace','Печь']],
+  [['ingots','Слитки'],['pick','Кирка'],['armor','Броня']],
+  [['cast','Чугун'],['first','Железо'],['gate','Домна']],
+  [['water','Колесо'],['mill','Жернова'],['press','Пресс']],
+  [['burner','Горелка'],['brass','Латунь'],['diamond','Алмаз']],
+  [['drive','Двигатели'],['power','Сеть'],['double','Сталь']],
+  [['five','Линия ×5'],['reactor','Реактор'],['core','Ядро']],
   [['gravitite','Гравитит'],['eyes','12 Ок'],['dragon','Дракон']],
-  [['ore','Руда'],['scrap','Лом'],['ingot','Эндерит']]
+  [['template','Шаблон'],['ingot','Эндерит'],['finish','Доспехи']]
 ]
 const chapters = [
   'Первый топор','Глина и огонь','Медный век','Чугун',
-  'Сила воды','Латунь и пар','Электричество','Эпоха реакторов','Эфир и дракон','За гранью Края'
+  'Сила воды','Жар Незера','Электричество','Эпоха реакторов','Эфир и дракон','За гранью Края'
 ]
 const travel = [
   null,
-  ['nether','За первой искрой','Незер','В мастерской крутятся шестерни, но для латуни им нужен жар. Через огненный мост вы пойдёте за всполохом. Назад принесёте сердце будущей фабрики.'],
-  ['sky','По ту сторону облаков','Эфир','Реактор заработал. Вставьте ядро телепортации в рамку из светокамня. За водопадами вас ждут руины Слайдера. Привычную броню там лучше сменить на местную.'],
-  ['end','Когда замолкнет дракон','Край','За центральным островом горят огни далёких городов. Вам нужен кузнечный шаблон из их сокровищниц. Взгляните под ноги — в камне прячется руда для последнего комплекта.']
+  ['nether','Крепость Незера','Незер','Войти сюда можно в любой эпохе. Возьмите пустую горелку Create, чтобы увезти сполоха в мастерскую.'],
+  ['sky','Острова над облаками','Эфир','Когда линия ×5 и реактор отработают хотя бы раз, примените ядро телепортации к рамке из светокамня.'],
+  ['end','После дракона','Край','На внешних островах ищите трещины в эндерняке. Четыре куска эндеритового лома и четыре алмаза дадут один слиток.']
 ]
 const colorsByEra = ['#ffc35a','#ff965c','#ffab79','#bed9f1','#76ded7','#ff9852','#77deff','#9cea70','#ffe096','#deacff']
 const frames = [0,1,2,3,4,-1,5,6,7,-2,8,-3,9]
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 let era = 0, island, lastCrossing = 0
-const heroView=document.querySelector('.hero-view')
 const timeline = $('timeline')
 const stage = $('stage')
 const crossing = $('crossing')
@@ -374,7 +529,7 @@ const tabs = route.map(([,label,img],i) => {
   button.id = 'epoch-' + i
   button.setAttribute('role','tab')
   button.setAttribute('aria-controls','era')
-  button.setAttribute('aria-label','Эпоха '+i+' · '+chapters[i])
+  button.setAttribute('aria-description','Эпоха '+i+' · '+chapters[i])
   button.append(sprite(img), node('span','node'), node('small','','0'+i), node('span','ep-name',label))
   button.onclick = () => goToEra(i)
   timeline.append(button)
@@ -387,7 +542,7 @@ function updateMarks(){
     const checked=completed.has(keyOf(era,button.dataset.quest))
     button.classList.toggle('checked',checked)
     button.querySelector('b').textContent=checked?'✓':button.dataset.step
-    button.setAttribute('aria-label',button.querySelector('span').textContent+(checked?', пройдено':'')+'. Открыть задание')
+    button.setAttribute('aria-description',(checked?'Пройдено. ':'')+'Открыть задание')
   })
   tabs.forEach((tab,i)=>{
     tab.classList.toggle('finished',score(i)===book[i].length)
@@ -414,8 +569,9 @@ function showEra(i) {
   $('era-title').textContent=chapters[i]
   $('story').textContent=story
   $('unlock').lastElementChild.textContent= i===9 ? 'Финальная цель' : 'Врата эпохи'
-  $('unlock').title=route[i][4]
-  $('unlock').onclick=()=>openBook(i,i===9?'ingot':'gate')
+  $('unlock').title=route[i][5]
+  $('unlock').setAttribute('aria-label',$('unlock').lastElementChild.textContent+' · '+route[i][5])
+  $('unlock').onclick=()=>openBook(i,i===9?'finish':'gate')
   $('goals').replaceChildren()
   milestones[i].forEach(([id,label],j)=>{
     const step=node('button','waypoint')
@@ -451,17 +607,47 @@ async function openBook(i,id){
   if(!book)return
   journal(i,id)
 }
-$('atlas').onclick = async () => {
+$('all-quests').onclick = $('atlas').onclick = async () => {
   if(!book)await loadQuests()
   if(!book)return
   openPanel('Карта квестов')
   const map=node('div','atlas-list')
-  panel.append(node('p','note','Выберите эпоху, чтобы перейти к ней. Счётчик показывает ваши отметки в этом браузере.'),map)
-  route.forEach(([,,art,,goal],i)=>{
+  panel.append(node('p','note','106 основных и 56 дополнительных заданий. Отметки хранятся только в этом браузере.'),map)
+  const search=searchField('Задание или предмет')
+  const results=node('div','atlas-list')
+  results.hidden=true
+  map.before(search,results)
+  search.oninput=()=>{
+    const query=normalize(search.value)
+    results.replaceChildren()
+    map.hidden=!!query
+    results.hidden=!query
+    if(!query)return
+    book.forEach((chapter,i)=>chapter.forEach(([id,title,,,optional,tasks,xp])=>{
+      if(!normalize([title,...tasks].join(' ')).includes(query))return
+      const row=node('button','map-row')
+      const body=node('span')
+      body.append(node('strong','','0'+i+' · '+title),node('small','',tasks.join(' · ')))
+      row.append(sprite(route[i][2]),body,node('small','tally',optional?'Доп.':xp+' XP'))
+      row.onclick=()=>{goToEra(i);journal(i,id)}
+      results.append(row)
+    }))
+    if(!results.childElementCount)results.append(node('p','','Совпадений нет. Попробуйте другое название.'))
+  }
+  route.forEach(([,,art,,,goal],i)=>{
     const row=node('button','map-row')
     const body=node('span')
     const progress=node('span','tally',score(i)+' / '+book[i].length)
-    body.append(node('strong','','0'+i+'   '+chapters[i]),node('small','',goal))
+    const mainCount=book[i].filter(q=>!q[4]).length
+    const scale=node('span','chapter-scale')
+    scale.setAttribute('aria-hidden','true')
+    book[i].forEach(q=>{
+      const mark=node('i',q[4]?'optional':'')
+      mark.classList.toggle('done',completed.has(keyOf(i,q[0])))
+      scale.append(mark)
+    })
+    body.append(node('strong','','0'+i+'   '+chapters[i]),node('small','',goal),scale,
+      node('small','','Основные · '+mainCount+'     Дополнительные · '+(book[i].length-mainCount)))
     row.append(sprite(art),body,progress)
     row.classList.toggle('here',i===era)
     row.onclick=()=>{drawer.close();goToEra(i);tabs[i].focus({preventScroll:true})}
@@ -471,12 +657,6 @@ $('atlas').onclick = async () => {
 $('journal').onclick = ()=>openBook(era)
 $('era-prev').onclick=()=>goToEra(era-1)
 $('era-next').onclick=()=>goToEra(era+1)
-function begin(e){
-  e.preventDefault()
-  scrollTo({top:$('home').offsetHeight-heroView.offsetHeight,behavior:reduced.matches?'instant':'smooth'})
-}
-document.querySelector('.scroll-hint').onclick=begin
-document.querySelector('.intro a').onclick=begin
 showEra(0)
 const modelObserver = new IntersectionObserver(entries=>{
   if(!entries.some(e=>e.isIntersecting))return
@@ -501,8 +681,6 @@ const ramp = (from,to,x) => {
 }
 const set = (el,key,val)=>el.style.setProperty('--'+key,val.toFixed(4))
 const stepH=()=>($('eras').offsetHeight-stage.offsetHeight)/(frames.length-.42)
-const hearts=Array.from({length:5},()=>sprite('heart'))
-$('hearts').append(...hearts)
 let paintID=0, momentum=0, scrollWas=0, lastSound=-1
 function requestPaint() {
   if(!paintID)paintID=requestAnimationFrame(paint)
@@ -513,26 +691,17 @@ function paint(){
   const height=innerHeight
   const minimal=reduced.matches
   const top=$('eras').getBoundingClientRect().top
-  const scan=clamp(y/($('home').offsetHeight-heroView.offsetHeight))
+  const scan=clamp(y/$('home').offsetHeight)
   const pos=Math.max(0,Math.min(frames.length-1,(-top/stepH())-.29))
   const frame=Math.round(pos)
   const n=frames[frame]
   const eyeTop=$('eyes').getBoundingClientRect().top
   const visit=clamp((height-eyeTop)/(height*.9))
-  const mapOpacity=1-ramp(.2,.6,scan)
-  set($('home'),'story',minimal?Number(scan>.47):ramp(.38,.93,scan))
-  set($('home'),'zoom',minimal?0:ramp(.05,1,scan))
-  set($('home'),'intro',minimal?Number(scan<.48):mapOpacity)
-  hearts.forEach((heart,i)=>heart.style.setProperty('--beat',minimal?1:ramp(.47+i*.072,.67+i*.072,scan)))
+  set($('home'),'zoom',minimal?0:ramp(0,1,scan))
   const out=pos-frame
   const activeEra = n < 0 ? frames[frame-1] : n
   if(activeEra!==era)showEra(activeEra)
   if($('era').inert!==(n<0))$('era').inert=n<0
-  if($('home').classList.contains('onward')!==(scan>.53)){
-    $('home').classList.toggle('onward',scan>.53)
-    document.querySelector('.intro').inert=scan>.53
-    document.querySelector('.scroll-hint').inert=scan>.53
-  }
   const peek=frames.findIndex((f,i)=>f<0&&Math.abs(i-pos)<.88)
   const c=peek===-1?0:-frames[peek]
   const theater=peek===-1?0:minimal?Number(n<0):1-ramp(.39,.61,Math.abs(peek-pos))
@@ -639,9 +808,16 @@ reduced.addEventListener('change',resetDust)
 resetDust()
 // A route is a plan. Sharing its URL never exposes the private checklist.
 const encounters = ['Слайдер','Иссушитель','Древний страж','Победа в рейде']
+// Краткие условия побед. Полные инструкции остаются в главе 8.
+const victories = [
+  'Изготовьте пластину гравитита на алтаре Эфира. В Руинах стражей ударьте Слайдера исправной киркой. Уклоняйтесь от рывков и бейте после остановки.',
+  'Соберите три черепа скелетов-иссушителей в крепости Незера. Призовите Иссушителя подальше от базы. Последний удар должен нанести игрок.',
+  'Найдите Древнего стража в подводном монументе. Последний удар должен нанести игрок. Если мир уже засчитал победу, повторять её не нужно.',
+  'Выпейте зловещую бутылочку и войдите в деревню. Победите хотя бы одного рейдера и останьтесь в живых до победы в рейде.'
+]
 const trials = [
   'Костёр на высоте','Фонарь в шахте','В яблочко',
-  'Смеситель Create','Пластик Oritech','Громоотвод Powah',
+  'Смеситель Create','Пластик Oritech','Зарядоотвод Powah',
   'Кристалл железа','Три эффекта','Зажечь маяк',
   'Отразить шар','Спасти жителя','Победить вихря'
 ]
@@ -715,8 +891,9 @@ function celebrate() {
   if (matchMedia('(max-width:820px)').matches) $('portal').scrollIntoView({block:'center'})
 }
 function guide() {
-  openPanel('Где получить Ока')
+  openPanel('Как получить Ока')
   panel.append(node('p','','После эпохи 7 возьмите обычный компас в основную руку, а вторую оставьте пустой. Нажмите ПКМ в приседе для смены цели. Встаньте и нажмите ПКМ ещё раз для поиска.'))
+  panel.append(entry('Как восстановить потерянное Око?', 'Возьмите обычное око Эндера и нажмите ПКМ по пустой рамке в приседе. Встаньте, чтобы сменить выбор. В течение 10 секунд снова присядьте и нажмите на ту же рамку для подтверждения.'))
   const groups = [
     ['Обязательные победы',[0,1,2,3]],
     ['В вашем маршруте',[...selected]],
@@ -734,14 +911,13 @@ function guide() {
   })
 }
 function makeChoices() {
-  eyes = book[8].filter(([id])=>id.endsWith('_eye'))
   $('must').replaceChildren()
   $('optional').replaceChildren()
   eyes.forEach(([,name,description],i) => {
     const mandatory = i<4
     const btn = node('button','choice')
-    btn.title = mandatory ? name + ' · Как получить' : description.split('\n')[1]
-    const label = node('span','',mandatory?encounters[i]:name.replace(' Око',''))
+    btn.title = mandatory ? name + ' · Как получить' : description.split('\n')[0]
+    const label = node('span','',mandatory?encounters[i]:name)
     if (!mandatory) label.append(node('small','',trials[i-4]))
     btn.append(eye(i),label,icon(mandatory?'lock':'check'))
     btn.onclick = () => {
@@ -753,10 +929,10 @@ function makeChoices() {
   })
   restorePlan()
 }
-$('hint').onclick = () => eyes ? guide() : loadQuests()
+$('hint').onclick = () => eyes ? guide() : loadEyes()
 $('reset').onclick = () => { selected.clear(); changePlan() }
 $('auto').onclick = () => {
-  if (!eyes) return loadQuests()
+  if (!eyes) return loadEyes()
   selected.clear()
   const choices = eyes.map((_,i)=>i).slice(4)
   while (selected.size<8) {
@@ -766,7 +942,7 @@ $('auto').onclick = () => {
   celebrate()
 }
 $('share').onclick = async () => {
-  if (!eyes) return loadQuests()
+  if (!eyes) return loadEyes()
   const url = routeURL()
   try {
     await navigator.clipboard.writeText(url)
@@ -787,10 +963,10 @@ $('postcard').onclick = async () => {
     description: eyes[i][1], hue:colors[i]
   }))
   const pending = node('p','','Собираем ваш маршрут…')
-  openPanel('Открытка для двоих')
+  openPanel('Ваш путь в Край')
   panel.append(pending)
   try {
-    const {makeCard} = await import('./postcard.js')
+    const {makeCard} = await import('./postcard.js?v=11')
     const blob = await makeCard(url,rows)
     if (!pending.isConnected || !drawer.open) return
     const link = URL.createObjectURL(blob)
@@ -807,17 +983,27 @@ $('postcard').onclick = async () => {
     pending.textContent = 'Не удалось создать открытку. Попробуйте ещё раз или поделитесь ссылкой под порталом.'
   }
 }
+async function readData(name) {
+  const response = await fetch('assets/'+name+'.json?v=11')
+  if (!response.ok) throw new Error(name)
+  return response.json()
+}
 async function loadQuests() {
   try {
-    const response = await fetch('assets/quests.json?v=2')
-    if (!response.ok) throw new Error('Quest book not available')
-    book = await response.json()
-    makeChoices()
+    book = await readData('quests')
     updateMarks()
-    markSection()
   } catch {
-    toast('Книга квестов не загрузилась. Нажмите на квесты для повтора')
+    toast('Не удалось загрузить книгу. Нажмите на задание, чтобы повторить попытку.')
   }
 }
+async function loadEyes() {
+  try {
+    eyes = (await readData('eyes')).map(([id,title,tip],i)=>[id,title,victories[i]??tip])
+    makeChoices()
+  } catch {
+    toast('Не удалось загрузить испытания. Нажмите «Условия испытаний», чтобы повторить.')
+  }
+}
+loadEyes()
 markSection()
 loadQuests()
